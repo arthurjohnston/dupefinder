@@ -141,6 +141,10 @@ def evidence_note(rep, lead, sample_rate, doi_a, res, pdf_a=None, pdf_b=None):
     ranked (primary) row. Both may list the pair in the other order; re-oriented to this page's A.
     rep None (the pair's lead rows are gone, e.g. after the 16-shard rebuild): full-text evidence only."""
     local = ["<strong>Local PDFs</strong>", pdf_line("Paper A (left)", pdf_a), pdf_line("Paper B (right)", pdf_b)]
+    if rep is None and res["run"] == "abstract_scan":
+        return "<br>".join(local + ["<strong>Overlap evidence</strong>"] + fulltext_lines(res)
+                           + ["<strong>How this pair was found</strong>: not from the General Index. The two "
+                              "abstracts (from OpenAlex) share a verbatim run of 20+ words (abstract_scan.py)"])
     if rep is None:
         return "<br>".join(local + ["<strong>Overlap evidence</strong>"] + fulltext_lines(res)
                            + ["<strong>General Index</strong>: no lead row for this pair any more (the ranked "

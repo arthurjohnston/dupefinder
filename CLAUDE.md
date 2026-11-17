@@ -739,6 +739,20 @@ Output is staged in `--out-dir` with a `list_manual_downloads.py`-format `_manif
 `import_manual_downloads.py`) plus a per-author `_report.json`. Pilot results (100 authors, 2026-09-18) are
 in todo.md's "Author homepage/CV retrieval pilot".
 
+### `abstract_scan.py` — find copying leads in a whole field from abstracts alone
+
+Harvests every OpenAlex abstract for a field (`harvest --filter topics.id:...`, ~$0.15 per 280k works), pairs
+abstracts sharing a 20+ word verbatim run (sampled 8-word shingles in a sorted array, then difflib), and sorts
+out the pairs that are not copying: same work (similar titles, translations, preprints), shared author, OpenAlex
+metadata errors (one work's abstract attached to another: about 7k pairs in bioethics alone), same venue (a
+book's description as every chapter's abstract), book reviews, repository copies and hub works. The rest are
+`lead`s. `fulltext` downloads OA copies of both sides and measures them as `gi_verify.py measure` does; `report`
+writes `abstract_scan/<field>/leads.csv`, copying side's country first (US, Europe, other Western). Data lives
+in `abstract_scan/` (git-ignored). The bioethics pilot and its precision (about 30% real overlap where both
+PDFs could be fetched) and the computer-ethics run are in `ABSTRACT_SCAN_PILOT.md`. Confirmed pairs go into the GI
+flow with `general_index/gi_add_abstract_scan_pairs.py` (list in `general_index/abstract_scan_cases.tsv`; run
+`abstract_scan`, pages numbered GI-NN like any other).
+
 ## Two databases, deliberately separate
 
 - **`state.sqlite3`** — `retrieve_papers.py`'s retrieval manifest/bookkeeping (one `papers` table: DOI
