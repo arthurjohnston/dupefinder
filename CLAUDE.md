@@ -524,6 +524,30 @@ size whatever the fonts; an exhibit too wide for side by side stacks. Images are
 across six General Index pairs (2026-10-10). It is the default for `general_index/gi_write_pages.py`
 (`--text-pages` there gives the text version).
 
+### `table_values.py` — shared tables found by their values
+
+The shingle matcher only finds a copied table when ten consecutive words of it extract the same on
+both sides, which a results table rarely does: "6.1 ± 3.8" sits between numbers that differ, and a
+table copied with its values re-rounded, truncated or under a new n has no run at all (GI-660, GI-971
+were established by hand and their pages showed no table). `shared_tables()` reads every
+`mean ± SD` / `mean (SD)` pair off each PDF page, with its word boxes, and counts the pairs two pages
+print the same. Two pairs match when both numbers agree once the more precise one is cut to the
+other's decimals by half-up, half-even or truncation (GI-971's later article truncates: 34.353 ->
+34.3). Single numbers are useless evidence (an unrelated pair of clinical papers shares dozens), a mean
+together with its SD isn't: `MIN_PAIRS` = 3 per page pair. Measured on 2026-11-18 over 300 GI pairs:
+300 shuffled unrelated pairings all score 0, 9 real pairs reach 3+, and 5 of the 7 among them that
+had been prepped carry the agent's own `[data]` findings.
+
+`write_dupe_reports_screenshots.passage_shots()` puts each one first, as `value-table-K.jpg`: the whole
+table on both sides, matched values highlighted. This is on by default (`--no-value-tables` turns it
+off) and does not depend on `--tables-first` or a ticked `[data]` finding, so the GI site page, the
+PubPeer image and the emails' table attachment always carry it. A run-found table on the same pages is
+dropped as a duplicate. For tables it can't see (converted units, single values, scanned pages) a
+case's `data/dupe_publisher/GI-NN/tables.json` lists the pages by hand
+(`[{"label": "Table 2", "earlier_page": 4, "later_page": 5}]`, 1-based PDF page indexes), which
+`gi_pubpeer.render()` passes as `--tables-json`. `python3 table_values.py A.pdf B.pdf` prints what it
+finds.
+
 ### `text_overlap.py` — accurate-but-unscalable textual overlap checks
 
 Cosine similarity on embeddings is semantic, not textual, and can be fooled by two paragraphs that

@@ -1028,14 +1028,87 @@ def _side_label(conn, role, pid, pages=()):
     return role + (f" ({', '.join(facts)})" if facts else "") + where   # pages 1-based
 
 
-def passage_shots(conn, sides, writer, case_key, pid1, pid2, earlier_id, args, out_dir, n, tables_first=False):
+def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text_px=DEFAULT_TEXT_PX,
+                      tables_json=None):
+    """The tables both PDFs print with the same mean/SD values (table_values.shared_tables(), rounding-tolerant),
+    after any the case's tables.json names by hand: one side-by-side JPEG each (earlier/PAPER A left), the whole
+    table on both sides, every matched value highlighted. Written as out_dir/value-table-K.jpg. Returns
+    passages.json entries: {file, words: 0, table: True, values: N, label, manual, left/right: {doi, pages,
+    text (the matched values)}}. Found independently of the shingle runs, so a table copied with its values
+    re-rounded or under a new n -- no 10-word run in it -- is still shown (GI-660, GI-971)."""
+    import table_values as tv
+    swap = earlier_id == pid2
+    order = (pid2, pid1) if swap else (pid1, pid2)
+    left, right = sides[order[0]], sides[order[1]]
+    if left.error or right.error:
+        return []
+    found = tv.manual_tables(tv.load_tables_json(tables_json), left.doc, right.doc)
+    taken = {(t.page_a, t.page_b) for t in found}
+    found += [t for t in tv.shared_tables(left.doc, right.doc) if (t.page_a, t.page_b) not in taken
+              and t.page_a not in {p for p, _ in taken} and t.page_b not in {p for _, p in taken}]
+    found.sort(key=lambda t: -len(t.pairs))   # most matched values first: the first is the one the emails attach
+    roles = ("EARLIER", "LATER") if earlier_id else ("PAPER A", "PAPER B")
+    doi = {pid: (conn.execute("SELECT doi FROM papers WHERE id=?", (pid,)).fetchone() or [None])[0] for pid in order}
+    out = []
+    for k, t in enumerate(found, 1):
+        plans = []
+        for side, page_no, other_page, mine in ((left, t.page_a, t.page_b, 0), (right, t.page_b, t.page_a, 1)):
+            page = side.doc[page_no]
+            xa = tv.page_value_pairs(left.doc[t.page_a].get_text("words", sort=True))
+            xb = tv.page_value_pairs(right.doc[t.page_b].get_text("words", sort=True))
+            marked = tv.all_matched(xa, xb)[mine]
+            # the side's own word boxes (PdfSide.page_words: page_words() has shrunk a font's bloated boxes,
+            # which otherwise highlight as blobs three lines tall), matched to the raw ones by their centres
+            fixed = side.page_words.get(page_no, [])
+            rects = []
+            for v in marked:
+                inner = [[f for f in fixed if _inside(f, raw)] for raw in v.rects]
+                got = [f for fs in inner for f in fs]
+                for raw, fs in zip(v.rects, inner):
+                    if not fs and got:   # a "±" page_words() has no box for: the height of its own numbers
+                        fs = [(raw[0], min(f[1] for f in got), raw[2], max(f[3] for f in got))]
+                    rects.extend(fs or [raw])
+            clip = tv.table_clip(page, rects)
+            inside = [r for r in side.page_words.get(page_no, [])
+                      if r[0] >= clip[0] and r[2] <= clip[2] and r[1] >= clip[1] and r[3] <= clip[3]]
+            hl = [Highlight(page_no, 0, 0, r, False) for r in rects]
+            plans.append((side, page_no, clip, hl, text_height_pt(inside)))
+        scales, _ = fit_scales([(h, c[2] - c[0]) for _, _, c, _, h in plans], text_px, WIDE_COLUMN_PX)
+        writer.kept = []
+        try:
+            for tag, (side, page_no, clip, hl, _), scale in zip("ab", plans, scales):
+                writer.render(side, page_no, clip, hl, f"t{k:02d}-{tag}-1", scale or 1.0)
+            name = f"value-table-{k}.jpg"
+            pages = [[t.page_a + 1], [t.page_b + 1]]
+            labels = [_side_label(conn, role, pid, pg) for role, pid, pg in zip(roles, order, pages)]
+            if not compose_shot(writer.kept, labels, Path(out_dir) / name):
+                continue
+        except Exception:   # one table that won't render must not lose the passages
+            continue
+        finally:
+            writer.kept = None
+        out.append({"file": name, "words": 0, "table": True, "values": len(t.pairs), "label": t.label,
+                    "manual": t.manual,
+                    **{key: {"doi": doi[pid], "pages": pg,
+                             "text": "; ".join(f"{v[i].mean} ± {v[i].sd}" for v in t.pairs)}
+                       for i, (key, pid, pg) in enumerate(zip(("left", "right"), order, pages))}})
+    return out
+
+
+def passage_shots(conn, sides, writer, case_key, pid1, pid2, earlier_id, args, out_dir, n, tables_first=False,
+                  value_tables=True, tables_json=None):
     """One side-by-side JPEG per select_passages() run (earlier/PAPER A left), out_dir/passage-K.jpg, and
     out_dir/passages.json describing them: [{file, words, table, left: {doi, pages, text}, right: {...}}], pages
     1-based. A run neither PDF could place is left out. tables_first: the tables first (table_run()), each
-    crop widened to the whole table, one image per table, then the longest runs of text. Returns that list."""
+    crop widened to the whole table, one image per table, then the longest runs of text. value_tables: before
+    all of them, every table the two PDFs share by its values (value_table_shots(); with tables_json's
+    hand-listed ones first), on top of the n passages, whether or not tables_first. Returns that list."""
     import json
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    value_out = (value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, args.text_px, tables_json)
+                 if value_tables else [])
+    value_pages = {(e["left"]["pages"][0], e["right"]["pages"][0]) for e in value_out}
     words_1, words_2 = load_paper_words(conn, pid1), load_paper_words(conn, pid2)
     runs = find_shingle_matches(words_1, words_2, shingle_size=args.shingle_size,
                                 mismatch_penalty=args.mismatch_penalty, x_drop=args.x_drop,
@@ -1077,6 +1150,8 @@ def passage_shots(conn, sides, writer, case_key, pid1, pid2, earlier_id, args, o
                     continue
                 shown_tables.add(key)
             pages = [[p + 1 for p in sorted(set(ps))] for ps in exhibits.pages]
+            if table and any((a, b) in value_pages for a in pages[0] for b in pages[1]):
+                continue   # that table is already shown whole, by its values
             name = f"passage-{len(out) + 1}.jpg"
             labels = [_side_label(conn, role, pid, pg) for role, pid, pg in zip(roles, order, pages)]
             if not compose_shot(writer.kept, labels, out_dir / name):
@@ -1087,6 +1162,7 @@ def passage_shots(conn, sides, writer, case_key, pid1, pid2, earlier_id, args, o
         out.append({"file": name, "words": max(run.length, len(run.text_b.split())), "table": table,
                     **{key: {"doi": doi[pid], "pages": pg, "text": t}
                        for key, pid, pg, t in zip(("left", "right"), order, pages, texts)}})
+    out = value_out + out
     (out_dir / "passages.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     return out
 
@@ -1167,6 +1243,12 @@ def parse_args():
     p.add_argument("--tables-first", action="store_true",
                    help="with --passage-shots: the shared tables first, each as an image of the whole table, "
                         "then the longest passages of text (for a case of copied results data)")
+    p.add_argument("--tables-json", type=Path,
+                   help="with --passage-shots: a case's hand-listed shared tables (table_values.load_tables_json()), "
+                        "shown first whatever their values; for tables the value matcher can't see")
+    p.add_argument("--no-value-tables", action="store_true",
+                   help="with --passage-shots: don't look for tables sharing their mean/SD values "
+                        "(table_values.py; on by default, whatever --tables-first says)")
     p.add_argument("--title-shot", type=Path,
                    help="also write both papers' title and byline, side by side, as one JPEG to this path")
     p.add_argument("--longest-shot", type=Path,
@@ -1232,7 +1314,8 @@ def main():
               "no longest-run image: neither PDF could be used")
     if args.passage_shots:
         shots = passage_shots(conn, sides, writer, case_key, pid1, pid2, earlier_id, args, args.passage_shots,
-                              args.passage_count, tables_first=args.tables_first)
+                              args.passage_count, tables_first=args.tables_first,
+                              value_tables=not args.no_value_tables, tables_json=args.tables_json)
         print(f"wrote {len(shots)} passage image(s) to {args.passage_shots}")
     if args.title_shot:
         size = title_shot(conn, sides, writer, pid1, pid2, earlier_id, args, args.title_shot)

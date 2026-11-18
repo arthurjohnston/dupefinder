@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Unit tests for table_values.py: reading mean/SD pairs off a page's words, the rounding-tolerant
+match, and the per-page count that decides a shared table.
+
+The values are GI-660's and GI-971's own (the two cases the module was written for), so the tests pin
+the shapes that made those cases invisible to the shingle matcher: the same values with a different n
+(GI-660), and values re-rounded or truncated to one decimal and printed "mean (SD)" instead of
+"mean ± SD" (GI-971). No PDF is opened; word tuples are built by hand in PyMuPDF's get_text("words")
+shape.
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+
+import table_values as tv  # noqa: E402
+
+
+def words(*lines):
+    """get_text("words") tuples for lines of space-separated words, one line per 12pt, words 30pt apart."""
+    out = []
+    for y, line in enumerate(lines):
+        for x, w in enumerate(line.split()):
+            out.append((x * 30.0, y * 12.0, x * 30.0 + 25, y * 12.0 + 10, w, 0, y, x))
+    return out
+
+
+class TestRoundingEqual(unittest.TestCase):
+    def test_same(self):
+        self.assertTrue(tv.rounding_equal("6.1", "6.1"))
+
+    def test_rounded(self):   # GI-971: 150.07 printed 150.1
+        self.assertTrue(tv.rounding_equal("150.07", "150.1"))
+        self.assertTrue(tv.rounding_equal("150.1", "150.07"))
+
+    def test_truncated(self):   # GI-971: 34.353 printed 34.3, 86.85 printed 86.8
+        self.assertTrue(tv.rounding_equal("34.353", "34.3"))
+        self.assertTrue(tv.rounding_equal("86.85", "86.8"))
+
+    def test_different(self):
+        self.assertFalse(tv.rounding_equal("150.07", "150.2"))
+        self.assertFalse(tv.rounding_equal("6.1", "6.2"))
+        self.assertFalse(tv.rounding_equal("34.353", "34.5"))
+
+    def test_middle_dot(self):
+        self.assertTrue(tv.rounding_equal("6·1", "6.1"))
+
+
+class TestPairEqual(unittest.TestCase):
+    def test_both_must_match(self):
+        a = tv.ValuePair("8.3", "9.4", ())
+        self.assertFalse(tv.pair_equal(a, tv.ValuePair("8.3", "6.4", ())))   # GI-660 BME: same mean, other SD
+        self.assertTrue(tv.pair_equal(a, tv.ValuePair("8.30", "9.42", ())))
+
+    def test_counts_dont_count(self):   # "3 (2)" is a count and range, coincides constantly
+        self.assertFalse(tv.pair_equal(tv.ValuePair("3", "2", ()), tv.ValuePair("3", "2", ())))
+        self.assertFalse(tv.pair_equal(tv.ValuePair("3", "2.16", ()), tv.ValuePair("2.9", "2.2", ())))
+
+
+class TestPageValuePairs(unittest.TestCase):
+    def test_plus_minus_and_parentheses(self):
+        got = tv.page_value_pairs(words("Synovitis 6.3 ± 3.4 0.71", "Systolic 150.1 (34.3) 0.6913"))
+        self.assertEqual([(v.mean, v.sd) for v in got], [("6.3", "3.4"), ("150.1", "34.3")])
+
+    def test_joined_glyphs(self):
+        got = tv.page_value_pairs(words("Synovitis 6.3±3.4 0.71"))
+        self.assertEqual([(v.mean, v.sd) for v in got], [("6.3", "3.4")])
+
+    def test_rects_are_the_pairs_words(self):
+        got = tv.page_value_pairs(words("Synovitis 6.3 ± 3.4 0.71"))
+        self.assertEqual(len(got[0].rects), 3)   # "6.3", "±", "3.4", not the label or the P value
+        self.assertEqual(got[0].rects[0][0], 30.0)
+
+    def test_percentages_and_p_values_alone_arent_pairs(self):
+        got = tv.page_value_pairs(words("Male 21 (52.5%) 0.5491", "P 0.001"))
+        self.assertEqual([(v.mean, v.sd) for v in got], [])
+
+
+class TestMatchPages(unittest.TestCase):
+    # GI-660 Table 2's synovitis row: the earlier's values under n = 19/37, the later's under n = 25/51
+    EARLIER = words("Synovitis 6.3 ± 3.4 5.9 ± 2.9 0.71 4.6 ± 2.0 3.7 ± 2.6 0.11",
+                    "BME 8.3 ± 9.4 3.7 ± 6.1 0.09")
+    LATER = words("Synovitis 6.3 ± 3.4 5.9 ± 2.9 0.60 4.6 ± 2.0 3.7 ± 2.6 0.13",
+                  "BME 8.3 ± 6.4 3.7 ± 3.1 <0.001")
+
+    def test_counts_matching_pairs_only(self):
+        m = tv.match_pages(tv.page_value_pairs(self.EARLIER), tv.page_value_pairs(self.LATER))
+        self.assertEqual([(a.mean, a.sd) for a, _ in m], [("6.3", "3.4"), ("5.9", "2.9"), ("4.6", "2.0"), ("3.7", "2.6")])
+
+    def test_a_value_printed_twice_counts_once(self):
+        a = tv.page_value_pairs(words("x 6.3 ± 3.4", "y 6.3 ± 3.4"))
+        b = tv.page_value_pairs(words("x 6.3 ± 3.4"))
+        self.assertEqual(len(tv.match_pages(a, b)), 1)
+        self.assertEqual([len(s) for s in tv.all_matched(a, b)], [2, 1])   # both printings highlighted
+
+    def test_rerounded_table(self):   # GI-971 Table 1's vital signs
+        earlier = tv.page_value_pairs(words("SBP 150.07 ± 34.353 147.35 ± 30.132", "DBP 77.05 ± 19.462 77.25 ± 18.749",
+                                            "HR 86.85 ± 23.205 82.68 ± 19.091"))
+        later = tv.page_value_pairs(words("SBP 150.1 (34.3) 147.4 (30.1)", "DBP 77.1 (19.4) 77.3 (18.7)",
+                                          "HR 86.8 (23.2) 82.7 (19.1)"))
+        self.assertEqual(len(tv.match_pages(earlier, later)), 6)
+
+
+class FakePage:
+    def __init__(self, ws):
+        self.ws = ws
+
+    def get_text(self, kind, sort=False):
+        return self.ws
+
+
+class TestSharedTables(unittest.TestCase):
+    def test_threshold_and_one_partner_per_page(self):
+        table = "Synovitis 6.3 ± 3.4 5.9 ± 2.9 4.6 ± 2.0 3.7 ± 2.6"
+        a = [FakePage(words("text only")), FakePage(words(table))]
+        b = [FakePage(words(table)), FakePage(words(table)), FakePage(words("Synovitis 6.3 ± 3.4 5.9 ± 2.9"))]
+        got = tv.shared_tables(a, b)
+        self.assertEqual([(t.page_a, t.page_b, len(t.pairs)) for t in got], [(1, 0, 4)])   # not also (1, 1)
+
+    def test_two_shared_values_arent_a_table(self):
+        a = [FakePage(words("Synovitis 6.3 ± 3.4 5.9 ± 2.9 1.1 ± 0.4"))]
+        b = [FakePage(words("Synovitis 6.3 ± 3.4 5.9 ± 2.9 7.7 ± 0.9"))]
+        self.assertEqual(tv.shared_tables(a, b), [])
+
+
+class TestLoadTablesJson(unittest.TestCase):
+    def test_missing_file(self):
+        self.assertEqual(tv.load_tables_json(Path("/nonexistent/tables.json")), [])
+        self.assertEqual(tv.load_tables_json(None), [])
+
+    def test_manual_pages_are_one_based(self):
+        a = [FakePage(words("x")), FakePage(words("x")), FakePage(words("SBP 150.07 ± 34.353"))]
+        b = [FakePage(words("x")), FakePage(words("x")), FakePage(words("x")), FakePage(words("SBP 150.1 (34.3)"))]
+        got = tv.manual_tables([{"label": "Table 1", "earlier_page": 3, "later_page": 4},
+                                {"earlier_page": 9, "later_page": 1}], a, b)
+        self.assertEqual([(t.page_a, t.page_b, len(t.pairs), t.label, t.manual) for t in got],
+                         [(2, 3, 1, "Table 1", True)])   # the out-of-range entry is skipped
+
+
+if __name__ == "__main__":
+    unittest.main()
