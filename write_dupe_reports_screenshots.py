@@ -537,6 +537,11 @@ def _inside(rect, box):
     return box[0] <= cx <= box[2] and box[1] <= cy <= box[3]
 
 
+def _centre_dist(a, b):
+    """Squared distance between two rects' centres."""
+    return ((a[0] + a[2]) / 2 - (b[0] + b[2]) / 2) ** 2 + ((a[1] + a[3]) / 2 - (b[1] + b[3]) / 2) ** 2
+
+
 def _overlaps(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
@@ -1063,7 +1068,10 @@ def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text
             fixed = side.page_words.get(page_no, [])
             rects = []
             for v in marked:
-                inner = [[f for f in fixed if _inside(f, raw)] for raw in v.rects]
+                # the one nearest its centre: a bloated box reaches the lines above and below (GI-566), and
+                # page_words() splits words the same way, so each raw word has one corrected one
+                inner = [sorted((f for f in fixed if _inside(f, raw)), key=lambda f, raw=raw: _centre_dist(f, raw))[:1]
+                         for raw in v.rects]
                 got = [f for fs in inner for f in fs]
                 for raw, fs in zip(v.rects, inner):
                     if not fs and got:   # a "±" page_words() has no box for: the height of its own numbers
