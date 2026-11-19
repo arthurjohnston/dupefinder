@@ -79,6 +79,42 @@ class TestPageValuePairs(unittest.TestCase):
         self.assertEqual([(v.mean, v.sd) for v in got], [])
 
 
+class TestLoosePairs(unittest.TestCase):
+    def test_lost_plus_minus(self):   # GI-23's later article: the "±" isn't in the text layer
+        got = tv.page_value_pairs(words("Values are mean S.E.M", "Hb 11.8 0.12 9.2 0.17*"))
+        self.assertEqual([(v.mean, v.sd, v.loose) for v in got],
+                         [("11.8", "0.12", True), ("0.12", "9.2", True), ("9.2", "0.17", True)])
+
+    def test_separate_columns(self):   # GI-438: "Mean  Std. deviation" columns, n before them
+        got = tv.page_value_pairs(words("Method N Mean Std. deviation", "DHS 15 66.667 13.84437"))
+        self.assertIn(("66.667", "13.84437"), [(v.mean, v.sd) for v in got])
+
+    def test_only_on_a_page_that_reports_sds(self):
+        self.assertEqual(tv.page_value_pairs(words("Model B 0.784 0.534")), [])
+
+    def test_not_from_a_printed_pairs_words(self):
+        got = tv.page_value_pairs(words("Synovitis 6.3 ± 3.4 0.71"))
+        self.assertEqual([(v.mean, v.sd, v.loose) for v in got], [("6.3", "3.4", False)])
+
+    def test_rows_by_geometry(self):   # GI-120: a number centred in a merged cell sits half a line low
+        ws = [(185, 608.1, 202, 618.6, "36.9"), (269, 602.7, 281, 613.2, "3.1"), (311, 602.7, 325, 613.2, "69.9"),
+              (185, 625.0, 202, 635.5, "38.7"), (269, 625.0, 281, 635.5, "3.6")]
+        got = tv.loose_pairs(ws)
+        self.assertEqual([(v.mean, v.sd) for v in got], [("36.9", "3.1"), ("3.1", "69.9"), ("38.7", "3.6")])
+
+    def test_a_word_counts_once(self):   # "36.9 3.1 69.9 6.7": 36.9/3.1 and 69.9/6.7, not 3.1/69.9 as well
+        a = tv.page_value_pairs(words("Mean ± SD", "36.9 3.1 69.9 6.7"))
+        b = tv.page_value_pairs(words("Mean ± SD", "36.9 3.1 69.9 6.7"))
+        self.assertEqual([(x.mean, x.sd) for x, _ in tv.match_pages(a, b)], [("36.9", "3.1"), ("69.9", "6.7")])
+
+    def test_small_numbers_need_two_significant_digits(self):   # unrelated papers' "0.3 0.3" vs "0.27 0.27"
+        loose = lambda m, s: tv.ValuePair(m, s, (), loose=True)
+        self.assertFalse(tv.pair_equal(loose("0.3", "0.3"), loose("0.27", "0.27")))
+        self.assertFalse(tv.pair_equal(loose("0.32", "0.03"), loose("0.32", "0.03")))
+        self.assertTrue(tv.pair_equal(loose("24.84", "0.17"), tv.ValuePair("24.84", "0.17", ())))
+        self.assertTrue(tv.pair_equal(tv.ValuePair("0.9", "0.7", ()), tv.ValuePair("0.94", "0.74", ())))   # printed pairs keep 1
+
+
 class TestMatchPages(unittest.TestCase):
     # GI-660 Table 2's synovitis row: the earlier's values under n = 19/37, the later's under n = 25/51
     EARLIER = words("Synovitis 6.3 ± 3.4 5.9 ± 2.9 0.71 4.6 ± 2.0 3.7 ± 2.6 0.11",

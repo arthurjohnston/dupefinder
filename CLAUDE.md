@@ -538,6 +538,14 @@ together with its SD isn't: `MIN_PAIRS` = 3 per page pair. Measured on 2026-11-1
 300 shuffled unrelated pairings all score 0, 9 real pairs reach 3+, and 5 of the 7 among them that
 had been prepped carry the agent's own `[data]` findings.
 
+A table without a printed "±" is read too (`loose_pairs()`): on a page that mentions SD/±/Std/S.E.M
+anywhere, every two bare numbers side by side on a row (rows found by geometry) count as a pair, for a
+"±" the text layer dropped (GI-23) and for separate Mean and SD columns (GI-438, GI-120). A loose
+match needs 2 significant digits in both numbers, and no word is used in two matches. Over all 1,059 GI
+pairs this took shared-table pairs from 34 to 48, with 2,559 unrelated control pairings no worse than
+printed pairs alone (one at 3). Captions say "pairs of values" rather than "means and SDs" when any
+match is loose, since adjacent columns need not be a mean and its SD.
+
 `write_dupe_reports_screenshots.passage_shots()` puts each one first, as `value-table-K.jpg`: the whole
 table on both sides, matched values highlighted. This is on by default (`--no-value-tables` turns it
 off) and does not depend on `--tables-first` or a ticked `[data]` finding, so the GI site page, the

@@ -1033,8 +1033,9 @@ def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text
     """The tables both PDFs print with the same mean/SD values (table_values.shared_tables(), rounding-tolerant),
     after any the case's tables.json names by hand: one side-by-side JPEG each (earlier/PAPER A left), the whole
     table on both sides, every matched value highlighted. Written as out_dir/value-table-K.jpg. Returns
-    passages.json entries: {file, words: 0, table: True, values: N, label, manual, left/right: {doi, pages,
-    text (the matched values)}}. Found independently of the shingle runs, so a table copied with its values
+    passages.json entries: {file, words: 0, table: True, values: N, label, manual, loose (how many of the N
+    were read as two numbers side by side, table_values.loose_pairs(), not a printed "±"), left/right: {doi,
+    pages, text (the matched values)}}. Found independently of the shingle runs, so a table copied with its values
     re-rounded or under a new n -- no 10-word run in it -- is still shown (GI-660, GI-971)."""
     import table_values as tv
     swap = earlier_id == pid2
@@ -1088,9 +1089,10 @@ def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text
         finally:
             writer.kept = None
         out.append({"file": name, "words": 0, "table": True, "values": len(t.pairs), "label": t.label,
-                    "manual": t.manual,
+                    "manual": t.manual, "loose": sum(1 for a, b in t.pairs if a.loose or b.loose),
                     **{key: {"doi": doi[pid], "pages": pg,
-                             "text": "; ".join(f"{v[i].mean} ± {v[i].sd}" for v in t.pairs)}
+                             "text": "; ".join(f"{v[i].mean} {v[i].sd}" if v[i].loose else f"{v[i].mean} ± {v[i].sd}"
+                                               for v in t.pairs)}
                        for i, (key, pid, pg) in enumerate(zip(("left", "right"), order, pages))}})
     return out
 

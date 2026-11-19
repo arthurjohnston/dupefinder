@@ -51,6 +51,18 @@ WHOLE_DOCUMENT_PCT = 90  # above this share of either article, the comparison pa
 EXCERPT_HEAD, EXCERPT_TAIL = 30, 10   # words quoted from the start and end of a long passage
 
 
+def value_pairs_phrase(n, loose=0, short=False):
+    """What a value-found table's N matches are called: "the 4 means and standard deviations" when every one
+    was printed as a mean and its SD ("±" or "("); "the 4 pairs of values" when some were two numbers side by
+    side in a row (table_values.loose_pairs()), which may be other columns than a mean and its SD."""
+    if loose:
+        return (f"{n} value pair{'s' if n > 1 else ''}" if short else
+                f"the {n} pairs of values" if n > 1 else "the pair of values")
+    if short:
+        return f"{n} mean{'s' if n > 1 else ''} and SD{'s' if n > 1 else ''}"
+    return f"the {n} means and standard deviations" if n > 1 else "the mean and standard deviation"
+
+
 def pubpeer_url(doi):
     """PubPeer's search for a DOI, which goes to the article's page when PubPeer knows it. None for an
     index-only id (gi:...) that has no DOI."""
@@ -272,8 +284,7 @@ def markdown(fd):
                               if s and s["pages"])
         if im["kind"] == "table" and im.get("values") is not None:   # found by its values (table_values.py)
             n = im["values"]
-            same = ((f"the {n} means and standard deviations the two print the same" if n > 1 else
-                     "the mean and standard deviation the two print the same") +
+            same = ((value_pairs_phrase(n, im.get("loose")) + " the two print the same") +
                     " (to the precision of the less precise) are highlighted yellow" if n else "")
             lines.append(f"**Shared table {im['n']}** ({where}), as printed in both articles"
                          + (f"; {same}:" if same else ":"))
@@ -544,7 +555,7 @@ def publisher_page(f, fd, images=False):
     shown = [t for t in tables if t[0].get("values") is not None] or tables[:1]
     sections = [shot_section(j, fd["earlier_known"], table=True,
                              heading=(f"Shared table {k}" + (f" ({e['label']})" if e.get("label") else "")
-                                      + (f", {e['values']} mean{'s' if e['values'] > 1 else ''} and SD{'s' if e['values'] > 1 else ''} the same in both"
+                                      + (f", {value_pairs_phrase(e['values'], e.get('loose'), short=True)} the same in both"
                                          if e.get("values") else "")) if e.get("values") is not None else None)
                 for k, (e, j) in enumerate(shown, 1)] + \
                ([shot_section(shot, fd["earlier_known"])] if shot else [])

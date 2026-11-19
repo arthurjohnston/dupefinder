@@ -15,6 +15,15 @@ dozens of "1.9"s and "0.05"s); a mean and its SD together almost never coincide 
 real cases and two crossed controls: GI-660 4 (Table 2) and 3 (Table 1), GI-971 5 (Table 1), controls
 at most 1. MIN_PAIRS = 3 is set from that, and is the thing to re-check as more cases come through.
 
+Not every table prints the "±": a PDF's text layer can drop the glyph (GI-23), and Mean and SD are often
+separate columns (GI-438, GI-120). So on a page that says it reports SDs anywhere, every two bare numbers
+side by side on a row are also read as a pair (loose_pairs()); such a match needs 2 significant digits in
+both numbers, since "0.3 0.3" is just two small numbers. Over the 1,059 GI pairs (2026-11-18) that took
+pairs with a shared table from 34 to 48, and 1,059 shifted plus 1,500 crossed table-rich unrelated
+pairings stay where printed pairs alone had them (one crossed pairing at 3, from three "0.9 ± 0.7"-sized
+printed pairs). A loose match may be two columns other than a mean and its SD; the captions then say
+"pairs of values".
+
 What it can't see: values converted to other units (GI-971's creatinine in mg/dl), one-off values with
 no SD, a scanned table. For those the case's tables.json names the pages by hand (load_tables_json());
 those tables are shown whatever the count.
@@ -37,12 +46,21 @@ MIN_DECIMALS = 1  # both numbers of a pair need a decimal place: "3 (2)" is a co
 # joined by single spaces, so "6.1±3.8", "6.1 ± 3.8" and "150.1 (34.3)" all read the same.
 NUM = r"\d+(?:[.·]\d+)?"
 PAIR_RE = re.compile(rf"(?<![\w.·])({NUM})\s?%?\s?(?:±|\+/-|\+-|\(\s?)\s?({NUM})(?![\d.·]|\s?%)")
+# loose_pairs(): a word that is only a number (significance marks after it allowed), on a page that says it
+# reports SDs somewhere (a header "Mean ± SD", "Std. deviation", a footnote "values are mean ± S.E.M")
+BARE_NUM_RE = re.compile(rf"^({NUM})[*§†‡¶#]*$")
+SD_PAGE_RE = re.compile(r"±|\bS\.?\s?D\b|\bStd\b|standard deviation|\bS\.?E\.?M\b", re.I)
+ROW_OVERLAP = 0.4
+MIN_SIG_LOOSE = 2
+STRICT_SIG = False   # True would hold printed pairs to MIN_SIG_LOOSE too: drops GI-242/550's chance-sized
+                     # matches but also GI-994 and GI-76 (2026-11-18), so off
 
 
 class ValuePair(NamedTuple):
     mean: str
     sd: str
     rects: tuple   # the word boxes it's printed in, PDF points
+    loose: bool = False   # two bare numbers side by side on a row (loose_pairs()), not a printed "±" / "("
 
 
 class TableMatch(NamedTuple):
@@ -73,16 +91,26 @@ def rounding_equal(x, y):
     return Decimal(y) in {Decimal(x).quantize(q, mode) for mode in (ROUND_HALF_UP, ROUND_HALF_EVEN, ROUND_DOWN)}
 
 
+def sig_digits(s):
+    """Significant digits as printed: "0.03" 1, "9.0" 2, "24.84" 4."""
+    return len(_norm_num(s).replace(".", "").lstrip("0"))
+
+
 def pair_equal(a, b):
-    """Whether two ValuePairs print the same mean and SD (rounding_equal() on both)."""
+    """Whether two ValuePairs print the same mean and SD (rounding_equal() on both). When either is a
+    loose_pairs() pair, both numbers also need MIN_SIG_LOOSE significant digits on the less precise side:
+    without a "±" saying these are a mean and its SD, "0.3 0.3" against "0.27 0.27" is just two small numbers."""
     if min(decimals(a.mean), decimals(b.mean)) < MIN_DECIMALS or min(decimals(a.sd), decimals(b.sd)) < MIN_DECIMALS:
+        return False
+    if (a.loose or b.loose or STRICT_SIG) and min(sig_digits(a.mean), sig_digits(b.mean), sig_digits(a.sd), sig_digits(b.sd)) < MIN_SIG_LOOSE:
         return False
     return rounding_equal(a.mean, b.mean) and rounding_equal(a.sd, b.sd)
 
 
-def page_value_pairs(words):
+def page_value_pairs(words, loose=True):
     """The mean/SD pairs printed on a page. words: PyMuPDF page.get_text("words") tuples
-    (x0, y0, x1, y1, text, ...), in reading order."""
+    (x0, y0, x1, y1, text, ...), in reading order. With `loose`, also loose_pairs() on a page that says
+    it reports SDs."""
     text, spans = [], []
     pos = 0
     for w in words:
@@ -96,6 +124,41 @@ def page_value_pairs(words):
         rects = tuple(r for s, e, r in spans
                       if s < m.end(2) and m.start(1) < e)
         out.append(ValuePair(_norm_num(m.group(1)), _norm_num(m.group(2)), rects))
+    if loose and SD_PAGE_RE.search(joined):
+        taken = {r for v in out for r in v.rects}
+        out += loose_pairs([w for w in words if tuple(w[:4]) not in taken])
+    return out
+
+
+def loose_pairs(words):
+    """Mean/SD pairs printed without a "±" or "(" between them: every two bare numbers next to each other on a
+    table row. Two shapes need this: a "±" the PDF's text layer drops (GI-23's later article extracts
+    "11.8  0.12"), and Mean and SD as separate columns (GI-438's "Mean  Std. deviation" columns, GI-120's
+    "± SD" only in the header). Rows are found by geometry, not reading order (a number centred in a merged
+    cell sits half a line off its row, GI-120); a word joins a row when it overlaps the row's first word by
+    ROW_OVERLAP of its height. Overlapping pairs are all returned ("36.9 3.1 69.9" gives 36.9/3.1 and
+    3.1/69.9); match_pages() never uses a word twice, so only one of them can count."""
+    nums = []
+    for w in words:
+        m = BARE_NUM_RE.match(w[4])
+        if m:
+            nums.append((w, _norm_num(m.group(1))))
+    nums.sort(key=lambda x: (x[0][1], x[0][0]))
+    rows = []   # [anchor word, [(word, number)]]
+    for w, n in nums:
+        h = w[3] - w[1]
+        for anchor, members in reversed(rows[-6:]):
+            ov = min(w[3], anchor[3]) - max(w[1], anchor[1])
+            if h > 0 and ov >= ROW_OVERLAP * min(h, anchor[3] - anchor[1]):
+                members.append((w, n))
+                break
+        else:
+            rows.append([w, [(w, n)]])
+    out = []
+    for _, members in rows:
+        members.sort(key=lambda x: x[0][0])
+        for (w1, n1), (w2, n2) in zip(members, members[1:]):
+            out.append(ValuePair(n1, n2, (tuple(w1[:4]), tuple(w2[:4])), loose=True))
     return out
 
 
@@ -106,15 +169,18 @@ def doc_value_pairs(doc):
 
 def match_pages(pairs_a, pairs_b):
     """[(ValuePair a, ValuePair b)] the two pages print the same, one per distinct value on side a (a value
-    printed twice on one page counts once, but every printing of it is highlighted: see all_matched())."""
-    out, seen = [], set()
+    printed twice on one page counts once, but every printing of it is highlighted: see all_matched()). No
+    word is used in two matches, so of loose_pairs()' overlapping pairs on a row only one counts."""
+    out, seen, used_a, used_b = [], set(), set(), set()
     for a in pairs_a:
         key = (a.mean, a.sd)
-        if key in seen:
+        if key in seen or used_a.intersection(a.rects):
             continue
-        b = next((b for b in pairs_b if pair_equal(a, b)), None)
+        b = next((b for b in pairs_b if not used_b.intersection(b.rects) and pair_equal(a, b)), None)
         if b is not None:
             seen.add(key)
+            used_a.update(a.rects)
+            used_b.update(b.rects)
             out.append((a, b))
     return out
 
