@@ -102,6 +102,11 @@ class TestLoosePairs(unittest.TestCase):
         got = tv.loose_pairs(ws)
         self.assertEqual([(v.mean, v.sd) for v in got], [("36.9", "3.1"), ("3.1", "69.9"), ("38.7", "3.6")])
 
+    def test_bloated_boxes(self):   # GI-566 under PyMuPDF 2.x: 10pt digits in 56pt boxes, rows 14pt apart
+        ws = [(400, 49.6, 418, 105.4, "2.80"), (512, 49.6, 527, 105.4, "9.4"),
+              (400, 63.6, 413, 119.4, "1.2"), (512, 63.6, 531, 119.4, "10.3")]
+        self.assertEqual([(v.mean, v.sd) for v in tv.loose_pairs(ws)], [("2.80", "9.4"), ("1.2", "10.3")])
+
     def test_a_word_counts_once(self):   # "36.9 3.1 69.9 6.7": 36.9/3.1 and 69.9/6.7, not 3.1/69.9 as well
         a = tv.page_value_pairs(words("Mean ± SD", "36.9 3.1 69.9 6.7"))
         b = tv.page_value_pairs(words("Mean ± SD", "36.9 3.1 69.9 6.7"))

@@ -137,23 +137,30 @@ def loose_pairs(words):
     "± SD" only in the header). Rows are found by geometry, not reading order (a number centred in a merged
     cell sits half a line off its row, GI-120); a word joins a row when it overlaps the row's first word by
     ROW_OVERLAP of its height. Overlapping pairs are all returned ("36.9 3.1 69.9" gives 36.9/3.1 and
-    3.1/69.9); match_pages() never uses a word twice, so only one of them can count."""
+    3.1/69.9); match_pages() never uses a word twice, so only one of them can count.
+
+    The height is taken from the number's width, not its box: some fonts declare boxes five times the text
+    (GI-566's earlier PDF under PyMuPDF 2.x: 10pt digits in 56pt boxes, rows 14pt apart), which would make
+    every row of a table one row. A digit is about half an em wide, so 2.4 x width / characters is a little
+    over the font size; the box's own centre is kept, and its height when that's smaller."""
     nums = []
     for w in words:
         m = BARE_NUM_RE.match(w[4])
         if m:
-            nums.append((w, _norm_num(m.group(1))))
-    nums.sort(key=lambda x: (x[0][1], x[0][0]))
-    rows = []   # [anchor word, [(word, number)]]
-    for w, n in nums:
-        h = w[3] - w[1]
+            cy, h = (w[1] + w[3]) / 2, w[3] - w[1]
+            h = min(h, 2.4 * (w[2] - w[0]) / max(1, len(w[4])))
+            nums.append((w, _norm_num(m.group(1)), (cy - h / 2, cy + h / 2)))
+    nums.sort(key=lambda x: (x[2][0], x[0][0]))
+    rows = []   # [anchor (y0, y1), [(word, number)]]
+    for w, n, (y0, y1) in nums:
+        h = y1 - y0
         for anchor, members in reversed(rows[-6:]):
-            ov = min(w[3], anchor[3]) - max(w[1], anchor[1])
-            if h > 0 and ov >= ROW_OVERLAP * min(h, anchor[3] - anchor[1]):
+            ov = min(y1, anchor[1]) - max(y0, anchor[0])
+            if h > 0 and ov >= ROW_OVERLAP * min(h, anchor[1] - anchor[0]):
                 members.append((w, n))
                 break
         else:
-            rows.append([w, [(w, n)]])
+            rows.append([(y0, y1), [(w, n)]])
     out = []
     for _, members in rows:
         members.sort(key=lambda x: x[0][0])
