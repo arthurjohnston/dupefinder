@@ -172,6 +172,19 @@ class TestLoadTablesJson(unittest.TestCase):
         self.assertEqual(tv.load_tables_json(Path("/nonexistent/tables.json")), [])
         self.assertEqual(tv.load_tables_json(None), [])
 
+    def test_value_tables_off(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "tables.json"
+            self.assertIsNone(tv.value_tables_off(p))   # no file
+            self.assertIsNone(tv.value_tables_off(None))
+            p.write_text(json.dumps([{"earlier_page": 1, "later_page": 2}]))
+            self.assertIsNone(tv.value_tables_off(p))   # a plain list: hand-listed tables, matching stays on
+            p.write_text(json.dumps({"no_value_tables": "public statistics", "tables": [{"earlier_page": 1,
+                                                                                       "later_page": 2}]}))
+            self.assertEqual(tv.value_tables_off(p), "public statistics")
+            self.assertEqual(len(tv.load_tables_json(p)), 1)   # hand-listed ones still load beside it
+
     def test_manual_pages_are_one_based(self):
         a = [FakePage(words("x")), FakePage(words("x")), FakePage(words("SBP 150.07 ± 34.353"))]
         b = [FakePage(words("x")), FakePage(words("x")), FakePage(words("x")), FakePage(words("SBP 150.1 (34.3)"))]

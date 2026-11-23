@@ -1050,7 +1050,8 @@ def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text
         return []
     found = tv.manual_tables(tv.load_tables_json(tables_json), left.doc, right.doc)
     taken = {(t.page_a, t.page_b) for t in found}
-    found += [t for t in tv.shared_tables(left.doc, right.doc) if (t.page_a, t.page_b) not in taken
+    auto = [] if tv.value_tables_off(tables_json) else tv.shared_tables(left.doc, right.doc)   # off: tables.json says why
+    found += [t for t in auto if (t.page_a, t.page_b) not in taken
               and t.page_a not in {p for p, _ in taken} and t.page_b not in {p for _, p in taken}]
     found.sort(key=lambda t: -len(t.pairs))   # most matched values first: the first is the one the emails attach
     roles = ("EARLIER", "LATER") if earlier_id else ("PAPER A", "PAPER B")

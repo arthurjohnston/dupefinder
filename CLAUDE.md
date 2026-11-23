@@ -554,7 +554,10 @@ dropped as a duplicate. For tables it can't see (converted units, single values,
 case's `data/dupe_publisher/GI-NN/tables.json` lists the pages by hand
 (`[{"label": "Table 2", "earlier_page": 4, "later_page": 5}]`, 1-based PDF page indexes), which
 `gi_pubpeer.render()` passes as `--tables-json`. `python3 table_values.py A.pdf B.pdf` prints what it
-finds.
+finds. The opposite case, values that match but aren't copied results (both papers printing the same
+public statistics, GI-266; the later one quoting the earlier's figures with a citation, GI-566), is
+`{"no_value_tables": "<reason>"}` in the same file: `value_tables_off()` switches the automatic matching
+off for that case, and any `"tables": [...]` listed beside it are still shown.
 
 ### `text_overlap.py` — accurate-but-unscalable textual overlap checks
 

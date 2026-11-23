@@ -234,6 +234,18 @@ def load_tables_json(path):
     return data if isinstance(data, list) else data.get("tables", [])
 
 
+def value_tables_off(path):
+    """Why the automatic value matching is switched off for this case, or None: tables.json as an object with
+    "no_value_tables": "<reason>" (and optionally "tables": [...], still shown). For a pair whose shared values
+    are not copied results, e.g. both printing the same public statistics, or the later article quoting the
+    earlier's figures with a citation -- shown under "Shared table" they would read as evidence of copying."""
+    p = Path(path) if path else None
+    if not p or not p.exists():
+        return None
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return (data.get("no_value_tables") or None) if isinstance(data, dict) else None
+
+
 def manual_tables(entries, doc_a, doc_b, a_is_earlier=True):
     """TableMatch for each tables.json entry (doc_a / doc_b being the documents its pages refer to as
     earlier/later, or as A/B), with whatever values the two pages do share filled in for highlighting.
