@@ -4895,5 +4895,31 @@
   "sources": 2,
   "union_words": 4518,
   "union_pct": 65.0
+ },
+ "GI-1074": {
+  "file": "GI-1074.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "POLÍTICA DA GOVERNAÇÃO ECONOMIA E DE CONTROLE DE PODER",
+   "year": 2023,
+   "doi": "10.47820/recima21.v4i2.2732",
+   "pct": 72.0,
+   "journal": "RECIMA21 - Revista Científica Multidisciplinar - ISSN 2675-6218"
+  },
+  "earlier": {
+   "title": "ECONOMIA POLÍTICA DA GOVERNAÇÃO: POLÍTICA ECONÓMICA DE CONTROLE, MANUTENÇÃO E REPRODUÇÃO DE PODER/ Political economy of governance: Economic policy of control, maintenance and reproduction of power/ La economía política de la governación: Control de la política económica, el mantenimiento y la reproducción del poder",
+   "year": 2017,
+   "doi": "10.47946/rnera.v0i38.5294",
+   "pct": 26.0,
+   "journal": "REVISTA NERA"
+  },
+  "matched_words": 2047,
+  "runs": 62,
+  "longest": 170
  }
 }
