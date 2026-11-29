@@ -4921,5 +4921,31 @@
   "matched_words": 2047,
   "runs": 62,
   "longest": 170
+ },
+ "GI-1066": {
+  "file": "GI-1066.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "External Reserves and Macroeconomic Stability: Evidence from Sub-Saharan African Countries",
+   "year": 2024,
+   "doi": "10.61455/sicopus.v2i02.188",
+   "pct": 42.0,
+   "journal": "Solo International Collaboration and Publication of Social Sciences and Humanities"
+  },
+  "earlier": {
+   "title": "FOREIGN RESERVE ACCUMULATION AND MACRO ECONOMIC VARIABLES OF SUB-SAHARAN AFRICAN COUNTRIES",
+   "year": 2021,
+   "doi": "10.57233/gujaf.v2i3.80",
+   "pct": 40.0,
+   "journal": "Gusau Journal of Accounting and Finance"
+  },
+  "matched_words": 1977,
+  "runs": 80,
+  "longest": 124
  }
 }
