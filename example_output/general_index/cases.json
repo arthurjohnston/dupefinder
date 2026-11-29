@@ -4811,5 +4811,31 @@
   "matched_words": 334,
   "runs": 15,
   "longest": 52
+ },
+ "GI-1073": {
+  "file": "GI-1073.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Investigating the Correlation Between Income Inequality and Economic Growth",
+   "year": 2024,
+   "doi": "10.53469/jgebf.2024.06(12).09",
+   "pct": 96.0,
+   "journal": "Journal of Global Economy, Business and Finance"
+  },
+  "earlier": {
+   "title": "A Correlational Study on Income Inequality and Economic Growth",
+   "year": 2024,
+   "doi": "10.21275/sr24829132612",
+   "pct": 96.0,
+   "journal": "International Journal of Science and Research (IJSR)"
+  },
+  "matched_words": 7072,
+  "runs": 23,
+  "longest": 936
  }
 }
