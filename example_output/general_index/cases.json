@@ -4866,5 +4866,34 @@
   "sources": 2,
   "union_words": 1760,
   "union_pct": 38.1
+ },
+ "GI-1064": {
+  "file": "GI-1064.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The Impact of Trade Deficit in Nepalese Economy",
+   "year": 2022,
+   "doi": "10.3126/jbkc.v10i1.42108",
+   "pct": 60.0,
+   "journal": "Journal of Balkumari College"
+  },
+  "earlier": {
+   "title": "Trade deficit impede Nepalese economic growth : an analysis from review perspective",
+   "year": 2020,
+   "doi": "10.47191/ijmra/v3-i10-01",
+   "pct": 55.0,
+   "journal": "INTERNATIONAL JOURNAL OF MULTIDISCIPLINARY RESEARCH AND ANALYSIS"
+  },
+  "matched_words": 4132,
+  "runs": 80,
+  "longest": 191,
+  "sources": 2,
+  "union_words": 4518,
+  "union_pct": 65.0
  }
 }
