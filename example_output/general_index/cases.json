@@ -4837,5 +4837,34 @@
   "matched_words": 7072,
   "runs": 23,
   "longest": 936
+ },
+ "GI-1078": {
+  "file": "GI-1078.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The Causal Relationship between Savings and Investment in Jordan (A prospective study for the period 1980-2013)",
+   "year": 2015,
+   "doi": "gi:openalex:W1559052169",
+   "pct": 13.0,
+   "journal": null
+  },
+  "earlier": {
+   "title": "Investigating the Relationship between Aggregate Savings and Investment in Namibia: A Causality Analysis",
+   "year": 2014,
+   "doi": "gi:openalex:W1598117778",
+   "pct": 8.0,
+   "journal": null
+  },
+  "matched_words": 475,
+  "runs": 7,
+  "longest": 303,
+  "sources": 2,
+  "union_words": 1760,
+  "union_pct": 38.1
  }
 }
