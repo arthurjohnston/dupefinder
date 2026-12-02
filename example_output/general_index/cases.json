@@ -4947,5 +4947,31 @@
   "matched_words": 1977,
   "runs": 80,
   "longest": 124
+ },
+ "GI-1079": {
+  "file": "GI-1079.html",
+  "reported": "2026-12-02",
+  "unreported": null,
+  "published": "2026-12-02",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Energy Use Greenization, Carbon Dioxide Emissions, and Economic Growth: An Empirical Analysis Based in China",
+   "year": 2022,
+   "doi": "10.3389/fenvs.2022.871001",
+   "pct": 0.0,
+   "journal": "Frontiers in Environmental Science"
+  },
+  "earlier": {
+   "title": "Green Energy, Economic Growth and Environmental Quality Nexus in Saudi Arabia",
+   "year": 2021,
+   "doi": "10.3390/su13031264",
+   "pct": 0.0,
+   "journal": "Sustainability"
+  },
+  "matched_words": 14,
+  "runs": 1,
+  "longest": 14
  }
 }
