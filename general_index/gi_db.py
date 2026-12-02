@@ -88,6 +88,12 @@ create table if not exists fulltext (
     library text, paper_a integer, paper_b integer, year_a text, year_b text,
     primary key (pair_lo, pair_hi)
 );
+-- A pair opened as a case on data evidence alone: copied tables, results or statistics with too little shared
+-- text for 'real overlap' (gi_verify.py measure then gives it 'data overlap'; CASE_VERDICTS). note says what.
+create table if not exists data_evidence (
+    pair_lo text, pair_hi text, note text not null, added_at text,
+    primary key (pair_lo, pair_hi)
+);
 -- Downloaded PDFs, keyed by the index's document key so a document with no DOI has one too. doi is the
 -- document's own DOI, or for a no-DOI document the one retrieval resolved from its title (may be null).
 -- Not rebuilt by import-documents.
@@ -125,7 +131,7 @@ left join documents da on da.dkey = p.dkey_a left join documents db on db.dkey =
 drop view if exists to_review;
 create view to_review as
 select f.*, max(f.ft_pct_a, f.ft_pct_b) as ft_pct_max from fulltext f
-where f.ft_verdict = 'real overlap' and f.byline = 'no byline overlap'
+where f.ft_verdict in ('real overlap', 'data overlap') and f.byline = 'no byline overlap'
   and not exists (select 1 from reviews r where r.pair_lo = f.pair_lo and r.pair_hi = f.pair_hi)
 order by ft_pct_max desc, f.ft_matched_words desc;
 
@@ -151,6 +157,11 @@ select (select count(*) from rw) as plagiarism_papers,
        (select count(*) from hits where identified = 0) as unidentified_only,
        (select count(*) from hits) as found;
 """
+
+
+# fulltext verdicts that make a pair a case (a page, the review queue): shared text, or data evidence alone
+CASE_VERDICTS = ("real overlap", "data overlap")
+CASE_VERDICTS_SQL = "('real overlap', 'data overlap')"
 
 
 def connect(path=DB_PATH):

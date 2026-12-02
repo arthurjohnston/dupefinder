@@ -317,7 +317,7 @@ select f.page_number, f.page, f.pair_lo, f.pair_hi, f.doi_a, f.doi_b, f.year_a, 
        r.ai_decision, r.ai_type, r.ai_severity, r.ai_confidence, r.ai_summary, r.ai_checks, r.ai_prompt_version,
        r.human_decision, r.human_type, r.human_severity, r.human_note
 from fulltext f join results r using (pair_lo, pair_hi)
-where f.ft_verdict = 'real overlap' and f.byline = 'no byline overlap' and f.page_number is not null
+where f.ft_verdict in ('real overlap', 'data overlap') and f.byline = 'no byline overlap' and f.page_number is not null
 order by case when r.ai_decision = 'problem' and r.ai_type in ('cross-author copying', 'data copying') then 0
               when r.ai_decision = 'problem' then 1 else 2 end,
          max(f.ft_pct_a, f.ft_pct_b) desc

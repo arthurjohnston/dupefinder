@@ -1,7 +1,9 @@
 """Pairs found by ../abstract_scan.py (not by the General Index) -> the GI full-text check -> GI-NN comparison pages.
 
 Reads abstract_scan_cases.tsv (field, later, earlier, later_pdf, earlier_pdf, note: OpenAlex work ids, PDF paths
-relative to the repo root). Each paper's title, byline and year come from abstract_scan/<field>/scan.sqlite3.
+relative to the repo root; optional data_evidence: what copied data makes the pair a case when it shares too
+little text for 'real overlap' -- recorded in gi.sqlite3's data_evidence, so measure gives it 'data overlap' and
+it gets a page like any other case). Each paper's title, byline and year come from abstract_scan/<field>/scan.sqlite3.
 Then the same steps as gi_manual_import.py, in their own run, abstract_scan:
   - the PDFs are copied into data/verify_abstract_scan/papers/ and listed in that run's state.sqlite3;
   - local_pdfs gets a row per paper (dkey = the DOI, or "openalex:W..." for a paper with no DOI; such a side
@@ -64,7 +66,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="print what would be added; write nothing")
     args = ap.parse_args()
     cases = list(csv.DictReader(open(args.cases), delimiter="\t"))
-    db = sqlite3.connect(gi_db.DB_PATH, timeout=300)
+    db = gi_db.connect()   # applies the schema (data_evidence)
     store = None if args.dry_run else rp.PaperStore((WORK.mkdir(parents=True, exist_ok=True), WORK)[1] / "state.sqlite3")
     (WORK / "papers").mkdir(parents=True, exist_ok=True)
     now = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -90,6 +92,9 @@ def main():
             db.execute("insert or ignore into local_pdfs values (?,?,?,?,?)",
                        (dkey, m["doi"], str(dest.resolve()), RUN, now))
         lo, hi = sorted(keys)
+        if (c.get("data_evidence") or "").strip() and not args.dry_run:   # a case on its data, whatever the text
+            db.execute("insert or replace into data_evidence values (?,?,?,?)",
+                       (lo, hi, c["data_evidence"].strip(), now))
         if db.execute("select 1 from fulltext where pair_lo = ? and pair_hi = ?", (lo, hi)).fetchone():
             print(f"    already in fulltext: {lo} / {hi}")
             continue

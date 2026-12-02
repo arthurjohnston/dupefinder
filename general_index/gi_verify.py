@@ -16,7 +16,8 @@
            papers, rank_paper_pairs.text_check() (10-word exact shingles, lockstep X-drop 3) ->
            ft_pct_a/ft_pct_b (% of each paper's words inside a shared run), ft_matched_words,
            ft_longest, ft_runs; wrong_pdf_side(); the verdict ('real overlap' at >= --min-words matched
-           words, 'no real overlap', 'wrong pdf'); and a byline check (byline_check(): any author surname
+           words; 'data overlap' when there's less but the pair has a data_evidence row, a case opened on copied
+           data; else 'no real overlap'; 'wrong pdf'); and a byline check (byline_check(): any author surname
            of one side in the first paragraphs of the other's text, or in a collaboration paper's full
            text, or the same collaboration named on both page 1s). --fix-years replaces the library's years (taken
            from the index's metadata, often a PDF date) with OpenAlex's publication_year first.
@@ -494,6 +495,7 @@ def measure(db, args):
                                     gap_extend=ctp.DEFAULT_GAP_EXTEND, max_gap=ctp.DEFAULT_MAX_GAP,
                                     strip_page_furniture=False)   # the check every run so far was measured with
     rows = db.execute("select * from fulltext where run = ?", (args.run,)).fetchall()
+    data_cases = {(lo, hi) for lo, hi in db.execute("select pair_lo, pair_hi from data_evidence")}
     counts = {}
     for r in rows:
         a, b = paper_id(r["doi_a"]), paper_id(r["doi_b"])
@@ -512,7 +514,10 @@ def measure(db, args):
             else:
                 upd.update(ft_pct_a=0, ft_pct_b=0, ft_matched_words=0, ft_longest=0, ft_runs=0)
             upd["ft_verdict"] = ("wrong pdf" if upd["wrong_pdf"] else
-                                 "real overlap" if words >= args.min_words else "no real overlap")
+                                 "real overlap" if words >= args.min_words else
+                                 # too little shared text, but opened as a case on its data (data_evidence)
+                                 "data overlap" if (r["pair_lo"], r["pair_hi"]) in data_cases else
+                                 "no real overlap")
             upd["byline"] = byline_check(lib, a, b)
         counts[upd["ft_verdict"] or f"not both retrieved"] = counts.get(upd["ft_verdict"] or "not both retrieved", 0) + 1
         db.execute("update fulltext set " + ", ".join(f"{k} = :{k}" for k in upd) +

@@ -51,6 +51,17 @@ WHOLE_DOCUMENT_PCT = 90  # above this share of either article, the comparison pa
 EXCERPT_HEAD, EXCERPT_TAIL = 30, 10   # words quoted from the start and end of a long passage
 
 
+def near_values_phrase(n, near, short=False):
+    """What a table's N close-but-not-equal matches are called (table_values.near_values() or a tables.json
+    "values" list; near = the largest relative difference among them): "the 24 values, each within 3% of the
+    value in the same place in the other table". Never "the same": they aren't."""
+    pct = f"{near * 100:.1f}".rstrip("0").rstrip(".") + "%"
+    if short:
+        return f"{n} value{'s' if n > 1 else ''} within {pct} of each other"
+    return (f"the {n} values, each within {pct} of the value in the same place in the other table," if n > 1 else
+            f"the value within {pct} of the value in the same place in the other table,")
+
+
 def value_pairs_phrase(n, loose=0, short=False):
     """What a value-found table's N matches are called: "the 4 means and standard deviations" when every one
     was printed as a mean and its SD ("±" or "("); "the 4 pairs of values" when some were two numbers side by
@@ -284,8 +295,11 @@ def markdown(fd):
                               if s and s["pages"])
         if im["kind"] == "table" and im.get("values") is not None:   # found by its values (table_values.py)
             n = im["values"]
-            same = ((value_pairs_phrase(n, im.get("loose")) + " the two print the same") +
-                    " (to the precision of the less precise) are highlighted yellow" if n else "")
+            if im.get("near"):
+                same = (near_values_phrase(n, im["near"]) + " are highlighted yellow") if n else ""
+            else:
+                same = ((value_pairs_phrase(n, im.get("loose")) + " the two print the same") +
+                        " (to the precision of the less precise) are highlighted yellow" if n else "")
             lines.append(f"**Shared table {im['n']}** ({where}), as printed in both articles"
                          + (f"; {same}:" if same else ":"))
         elif im["kind"] == "table":
@@ -555,7 +569,8 @@ def publisher_page(f, fd, images=False):
     shown = [t for t in tables if t[0].get("values") is not None] or tables[:1]
     sections = [shot_section(j, fd["earlier_known"], table=True,
                              heading=(f"Shared table {k}" + (f" ({e['label']})" if e.get("label") else "")
-                                      + (f", {value_pairs_phrase(e['values'], e.get('loose'), short=True)} the same in both"
+                                      + ((f", {near_values_phrase(e['values'], e['near'], short=True)}" if e.get("near") else
+                                          f", {value_pairs_phrase(e['values'], e.get('loose'), short=True)} the same in both")
                                          if e.get("values") else "")) if e.get("values") is not None else None)
                 for k, (e, j) in enumerate(shown, 1)] + \
                ([shot_section(shot, fd["earlier_known"])] if shot else [])

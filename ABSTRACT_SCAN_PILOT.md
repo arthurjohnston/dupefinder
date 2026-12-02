@@ -193,3 +193,146 @@ Western copying side, checked by hand:
 Western-authored sources copied by non-Western later papers (real overlap, measured): Roth et al. 2024 *AI
 Review* (84%/68%), Shokri et al. 2011 IEEE MASS (38%/29%), Nguyen et al. 2022 *Educ Inf Technol* (55% of the
 later paper), Xu et al. 2014 *IEEE Access*, Such & Criado 2016 *IEEE TKDE*.
+
+# Heterodox economics and political economy (2026-11-27 to 2026-12-02)
+
+**Question.** Does the abstract sweep, plus a full-text screen of named faculty, find copying in heterodox economics
+(Marxian, post-Keynesian, development and degrowth economics), preferably by Western authors?
+
+**Answer.** No copying by or of the seeded heterodox faculty (UMass Amherst, The New School, SOAS, Isabella Weber).
+One Western finding, Powell's duplicate publication (self-reuse, a co-author dropped). The strongest finding is
+GI-1079, a paper presenting another country's statistics, altered slightly, as its own, which no verbatim measure
+in the project could see; the GI flow was extended to take cases like it. Everything else is the usual non-Western
+yield: 16 GI cases (GI-1064 to GI-1079), 7 recommended high.
+
+Filters: `topics.id:T11743|T11742|T13360` (Political Economy and Marxism; Economic Theory and Policy, i.e.
+post-Keynesian; Economic and Social Issues, i.e. degrowth and anti-imperialism). T10785 was left out: it is Austrian
+and institutional economics. The topics are broad: "Economic Theory and Policy" and "Economic and Social Issues"
+take in much mainstream applied econometrics (energy, growth and CO2 panels), and most of the real overlaps below
+sit there rather than in political economy. Data in `abstract_scan/left_economics/`; leads triaged by hand in
+`verify_leads_report.md`.
+
+## Abstract sweep
+
+| step | numbers |
+|---|---|
+| harvest | 552,948 works (about $0.25 of credit) |
+| pairs | 116,024 share a 20+ word run: same work 52,989 · shared author 28,827 · metadata error 14,916 · hub 9,263 · same venue 6,783 · book review 1,012 · repository copy 787 · **lead 1,447** |
+| full text | 376 checked (every lead with OA links on both sides): 272 not retrieved, 12 no text, 6 same PDF; **35 of 86 measured show real overlap (41%)** |
+| GI flow | all 35 through `gi_add_abstract_scan_pairs.py`: 15 pages (GI-1064 to GI-1078), 15 shared byline (self-reuse, no page), 5 below GI's real-overlap bar |
+| hand reading | 68 strong Western leads: mostly metadata errors, boilerplate, quotations; 2 checked in full (below) |
+
+All 35 real overlaps are non-Western copying or self-reuse. Abdullah 2010 / Shahrestani 2007 measures 507 words
+here and 0 in GI, probably an extraction failure on one side. The two Western leads checked in full:
+
+- **Powell (GB): one co-authored paper republished under one name, twice.** Powell & Chen 2012, "Globalization
+  and Global Welfare: A Critical Excursion", *Fast Capitalism* → Powell 2015, "Governing Globalization and
+  Justice", *ILSHS* (10.18052/www.scipress.com/ilshs.48.52): 89% of the 2015 paper in shared runs, longest 653
+  words, reference list included → Powell 2023, "Understanding Global Shifts, Social Welfare, and Development",
+  *Social Development Issues* 45(3) (10.3998/sdi.4486): 72% of the 2023 paper shared with 2012 (82% of it), 73%
+  with 2015, longest run 257 words; about 27% of the 2023 paper is new. Neither later paper cites an earlier
+  version, and Chen is on neither; the 2015 abstract still says "the authors argue". Duplicate publication plus an
+  authorship question (whether Chen agreed; asking Chen settles it). A 2013 Powell-only version (ChesterRep
+  10034/611357, EBSCO) carries the same abstract and is unmeasured. The Chinese He 2011 paper the lead paired it
+  with is an authorised translation of Chen & Powell. Not a GI case (self-reuse): sources in `verify/powell/`.
+- **Barros & Ortega 2019**: the Dassios group's stock introduction (about 19% of the body); self-reuse.
+  Kalogeropoulos is on the arXiv preprint's byline and not on the published one. Sources in `verify/barros_ortega/`.
+
+## Seed: heterodox faculty, full-text screen
+
+Seed: Isabella Weber (`authorships.author.id:A5019761427`) and economics works with a UMass Amherst, New School
+or SOAS author (`authorships.institutions.id:I24603500|I102179633|I31575130,primary_topic.field.id:20`): 2,212
+works, 1,350 with a PDF link, 290 downloaded. 260 screened with the screen-for-copied-text skill (a 60-paper pilot
+and 200 more) in `seed/screen/` (`batch_N_report.md`, `batch_7..26.jsonl`). Scripts in `seed/scripts/` (listing,
+download order Weber → core topics → newest, the 200-paper pick); Stage 2 sources in `seed/sources/`.
+
+Nothing was found in the core heterodox faculty's own work, Weber's included, and the abstract sweep found no one
+copying them. What the screen found is in co-authored papers whose SOAS/UMass/New School link is one author:
+
+- **Xinmin, Iqbal & Wang 2022 ← Kahia, Omri & Jarraya 2021: GI-1079** (below).
+- Copied: Leroy Johnson 2022, *IJSRM* (Sierra Leone), about 177 uncredited words with abstracts pasted
+  unquoted; Mubashir, Meraj & Ijaz 2026, *SSRA* (Pakistan), a 335-word close paraphrase of Park & Kim 2020.
+- Minor: Silva & Marques 2022; Machado & Coleman 2023. Self-reuse: Onumadu et al. 2026 (33.5%).
+- Unverified: Iqbal, Hassan, Wang et al. 2022 (probably self-reuse); not found: Sakariyahu et al. 2023. Two
+  downloads were the wrong PDF (Taylor 2017 → Summers; an SFI chapter).
+
+## GI-1079: Saudi statistics presented as China's
+
+**Xinmin, Iqbal & Wang 2022**, "Energy Use Greenization, Carbon Dioxide Emissions, and Economic Growth: An Empirical
+Analysis Based in China", *Frontiers in Environmental Science* (10.3389/fenvs.2022.871001; received 7 February
+2022) ← **Kahia, Omri & Jarraya 2021**, "Green Energy, Economic Growth and Environmental Quality Nexus in Saudi
+Arabia", *Sustainability* (10.3390/su13031264; published 26 January 2021), Saudi Arabia 1990–2016. Kahia is not
+cited.
+
+- **Prose:** paraphrased sentence by sentence in the literature review, only 1.3% verbatim (e.g. "Some
+  researchers suggest that both key macro-variables and economic growth are the most important pillars of energy
+  use" / "Some investigators point out that..."). This is why every text measure missed it.
+- **Table 2 (correlations)** is Kahia's correlation matrix (in its Table 1) with every value nudged: all 55
+  off-diagonal cells within 0.025 of Kahia's value in the same cell, with the same significance stars in all 55.
+  Xinmin redefines the stars as p < 0.05/0.01/0.001, where Kahia's are 10/5/1%. One cell is misprinted "0633".
+- **Table 1 (descriptives)** has Kahia's 11 variables in Kahia's order; six columns (FD, F, T, K, OP, EU) track
+  the Saudi values, 17 cells within 3% (EU mean/SD/min 115.43/16.820/83.714 vs 115.441/16.803/83.677). The prep
+  agent counted five such variables; check on review.
+- **Table 3 (GMM estimates)**, found by the prep agent, is Kahia's Table 2: the same three equations, regressors
+  and diagnostics, every value close (capital 0.416/0.412, constants 7.148/7.211, Hansen 12.429/13.216, DWH
+  4.817/5.001), two p-values differing.
+- The screening agent had flagged it first from the paper alone: Table 1's values fit Saudi Arabia, not China.
+
+How it got into the flow: `abstract_scan_cases.tsv`'s new `data_evidence` column → gi.sqlite3 `data_evidence` →
+`gi_verify.py measure` verdict `data overlap` → page and review queue like any case. Its `tables.json` lists the
+matched cells by position (54 correlation cells, the misprinted one left out; the 17 descriptive cells; and 22
+GMM cells, added by the prep agent), so the case pages highlight exactly those, captioned "each within N% of the
+value in the same place". Prep (gi-cases agent, $3.84): **high**, `[data]`. Sources in `abstract_scan/left_economics/verify/
+xinmin_kahia/`.
+
+## GI cases from this run (prepped 2026-11-29 to 2026-12-02)
+
+All prepped with `gi_prep_batch.py` (16 cases, about $48 API-equivalent on the subscription); findings, contacts
+and draft emails in `general_index/data/dupe_publisher/GI-NN/`. None has a Western later author.
+
+| case | pair | shared (later / earlier) | prep recommends |
+|---|---|---|---|
+| GI-1079 | Xinmin et al. 2022 ← Kahia et al. 2021 | data (three tables) | **high** |
+| GI-1073 | Batta / Sidhu 2024 (India) | 96% / 96% | **high**; read first: the byline is a school, the author may be a minor |
+| GI-1078 | Al-Afeef et al. 2015 (Jordan) ← Ogbokor et al. 2014 | 8% / 13% | **high** (12 findings; Uma et al. also involved) |
+| GI-1074 | Quinhentos 2023 ← Bruna 2017 *Revista NERA* | 72% of later | **high** |
+| GI-1064 | Chhetri 2022 ← Khanal 2020 (Nepal) | 55% / 60% | **high** |
+| GI-1066 | Abba et al. 2024 ← Abdullahi et al. 2021 (Nigeria) | 40% / 42% | **high** |
+| GI-1071 | Nurafni et al. 2026 ← Hariadi et al. 2025 (Indonesia) | 20% / 25%, 517 words | **high**; check it holds at this size |
+| GI-1076 | Singh 2025 (India) ← Segrillo 2012 *Braz Polit Sci Rev* | 22% / 22% | medium |
+| GI-1068, GI-1069 | Vasconcelos & Araújo 2015, 2016 ← Neder & Ribeiro 2010 | 14% / 19%, 14% / 17% | low (one pattern) |
+| GI-1072 | Ifionu & Akinpelumi 2015 ← Usman & Adejare 2014 | 7% / 13% | low |
+| GI-1075 | Uzbekistan pair, both 2023 | 64% / 48% | low (order unsettled) |
+| GI-1077 | Adesoye 2015 ← Orji 2012 | 7% / 18% | low (maybe a common source, Uremadu 2007) |
+| GI-1067 | Spaho 2025 ← Jadoon & Ali 2018 | 43% / 26% | none as indexed (below) |
+| GI-1065 | ENEI papers (Brazil) | 32% / 28% | none (self-reuse) |
+| GI-1070 | Mustafa ← Akarca (Turkey) | 8% / 9% | none (page furniture) |
+
+GI-1067 is not what the index paired: the shared text is Spaho's own 2015 article, which predates both. Spaho 2025
+reuses it undisclosed in *Economicus*, which he edits (low at most); Jadoon & Ali 2018 probably reproduces Spaho
+2015 and is the real copier, not yet a GI case.
+
+## Pipeline changes
+
+- **Data-only cases:** gi.sqlite3 `data_evidence` table; `gi_verify.py measure` gives such a pair `data overlap`;
+  `gi_db.CASE_VERDICTS` takes it everywhere a pair counts as a case (pages, review queue, prep, affiliations,
+  metadata, agent review); `gi_add_abstract_scan_pairs.py` reads `data_evidence` from the case list (and now
+  opens gi.sqlite3 through `gi_db.connect()`, which applies the schema).
+- **Close values:** `table_values.py` `listed_values()` (a hand-listed table's `"values"`, cell for cell) and
+  `near_values()` (`"tolerance"`); the renderer highlights exactly those cells and `gi_pubpeer.near_values_phrase()`
+  captions them as "within N%", never "the same". Unit tests added; 1,007 pass. Documented in CLAUDE.md.
+
+## Open
+
+- About 240 leads with an OA copy on one side only, about 830 with none, and 272 whose OA links failed to
+  download: unchecked, not clean.
+- GI-1079: check the five/six column count on review.
+- Jadoon & Ali 2018 ← Spaho 2015: measure and add as a case.
+- Powell: measure the 2013 ChesterRep/EBSCO version; decide whether to report (duplicate publication is a
+  journal matter whatever Chen says).
+- Abdullah / Shahrestani: find why GI extracts no shared text.
+
+Lessons: precision depends on the base rate, which is low for Western faculty, so a seed screen mostly turns up
+their non-Western co-authors' papers. Copying that changes the numbers rather than the words is invisible to
+every verbatim measure; GI-1079 was caught only because a screening agent read Table 1 and noticed the values
+didn't fit China. Reading the tables, not just measuring the text, is worth keeping in the screen.

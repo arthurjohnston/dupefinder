@@ -61,6 +61,7 @@ class ValuePair(NamedTuple):
     sd: str
     rects: tuple   # the word boxes it's printed in, PDF points
     loose: bool = False   # two bare numbers side by side on a row (loose_pairs()), not a printed "±" / "("
+    near: bool = False    # one number (sd ""), matched to a close one by near_values(), not an equal pair
 
 
 class TableMatch(NamedTuple):
@@ -69,6 +70,7 @@ class TableMatch(NamedTuple):
     pairs: list        # [(ValuePair on a, ValuePair on b)], one per distinct matched value
     label: str = ""    # from tables.json
     manual: bool = False
+    tolerance: float = 0.0   # > 0: pairs are near_values() matches within this relative distance, not equal pairs
 
 
 def _norm_num(s):
@@ -223,10 +225,87 @@ def shared_tables(doc_a, doc_b, min_pairs=MIN_PAIRS):
     return out
 
 
+# near_values(): a number with a decimal point (so not a year, a count or a page number) and at least 3
+# significant digits; a sign ("-", "−", "–") and thousands commas allowed
+NEAR_NUM_RE = re.compile(r"^([-−–]?)(\d{1,3}(?:,\d{3})+\.\d+|\d+\.\d+)[*§†‡¶#]*$")
+MIN_SIG_NEAR = 3
+
+
+def norm_value(s):
+    """A printed number as float() reads it: "−1.30" -> "-1.30", "11,817.6" -> "11817.6", stars dropped."""
+    return re.sub(r"[*§†‡¶#]+$", "", _norm_num(s).replace("−", "-").replace("–", "-").replace(",", ""))
+
+
+def page_numbers(words):
+    """[(number string, word box)] for every near_values()-sized number on a page (PyMuPDF words)."""
+    out = []
+    for w in words:
+        m = NEAR_NUM_RE.match(_norm_num(w[4]))
+        if m and sig_digits(m.group(2).replace(",", "")) >= MIN_SIG_NEAR:
+            out.append(("-" * bool(m.group(1)) + m.group(2).replace(",", ""), tuple(w[:4])))
+    return out
+
+
+def near_values(words_a, words_b, tolerance):
+    """[(ValuePair a, ValuePair b)]: single numbers on two pages within `tolerance` of each other (relative to
+    the larger), one to one, closest first. For a hand-listed table (tables.json "tolerance") whose values were
+    changed a little rather than re-rounded -- Xinmin et al. 2022's Table 1 against Kahia et al. 2021's, 115.43
+    / 16.820 / 83.714 against 115.441 / 16.803 / 83.677 -- which rounding_equal() can't see. Single numbers
+    coincide far more easily than mean/SD pairs, so this is never used to FIND a table, only to highlight the
+    values of one a person has already named, and the caption says "within N%", not "the same"."""
+    na, nb = page_numbers(words_a), page_numbers(words_b)
+    cands = []
+    for i, (x, _) in enumerate(na):
+        fx = float(x)
+        for j, (y, _) in enumerate(nb):
+            fy = float(y)
+            if fx and fy and (fx < 0) == (fy < 0):
+                d = abs(fx - fy) / max(abs(fx), abs(fy))
+                if d <= tolerance:
+                    cands.append((d, i, j))
+    cands.sort()
+    used_a, used_b, out = set(), set(), []
+    for _, i, j in cands:
+        if i in used_a or j in used_b:
+            continue
+        used_a.add(i)
+        used_b.add(j)
+        out.append((ValuePair(na[i][0], "", (na[i][1],), near=True), ValuePair(nb[j][0], "", (nb[j][1],), near=True)))
+    return out
+
+
+def listed_values(words_a, words_b, values):
+    """[(ValuePair a, ValuePair b)] for a hand-listed table's "values": [[as printed on a, as printed on b], ...],
+    each found on its page by its printed text (trailing significance stars and punctuation ignored), the next
+    unused printing in reading order -- so list them row by row. The way to show values matched BY POSITION (the
+    same cell of the same table), which near_values() can't promise: in a dense correlation matrix the nearest
+    value is often another cell's. A listed value a page doesn't print is skipped."""
+    def norm(s):
+        return _norm_num(s).replace("−", "-").replace("–", "-").rstrip("*§†‡¶#,;")
+
+    def printings(words):
+        out = {}
+        for w in words:
+            out.setdefault(norm(w[4]), []).append(tuple(w[:4]))
+        return out
+    pa, pb = printings(words_a), printings(words_b)
+    out = []
+    for va, vb in values:
+        ra, rb = pa.get(norm(str(va))), pb.get(norm(str(vb)))
+        if ra and rb:
+            out.append((ValuePair(str(va), "", (ra.pop(0),), near=True), ValuePair(str(vb), "", (rb.pop(0),), near=True)))
+    return out
+
+
 def load_tables_json(path):
     """A case's hand-listed shared tables: [{"label": "Table 1", "earlier_page": 509, "later_page": 32}], pages
     as printed in the PDF viewer (1-based, the PDF's own page index, not the journal's page number). For a pair
-    whose order isn't known, "a_page"/"b_page" (paper A = the lower paper id). [] when there's no file."""
+    whose order isn't known, "a_page"/"b_page" (paper A = the lower paper id). An entry's "tolerance" (e.g.
+    0.02) highlights single values within that relative distance instead of equal mean/SD pairs
+    (near_values()): for values altered slightly rather than re-rounded. Better, for a report: "values":
+    [[earlier, later], ...], each cell's value as printed on both sides (listed_values()), so only values in
+    the same cell are paired; the caption then gives the largest relative difference among them. [] when
+    there's no file."""
     p = Path(path) if path else None
     if not p or not p.exists():
         return []
@@ -259,9 +338,19 @@ def manual_tables(entries, doc_a, doc_b, a_is_earlier=True):
         pa, pb = (int(first) - 1, int(second) - 1) if a_is_earlier else (int(second) - 1, int(first) - 1)
         if not (0 <= pa < len(doc_a) and 0 <= pb < len(doc_b)):
             continue
-        xa = page_value_pairs(doc_a[pa].get_text("words", sort=True))
-        xb = page_value_pairs(doc_b[pb].get_text("words", sort=True))
-        out.append(TableMatch(pa, pb, match_pages(xa, xb), label=e.get("label", ""), manual=True))
+        wa, wb = doc_a[pa].get_text("words", sort=True), doc_b[pb].get_text("words", sort=True)
+        tol = float(e.get("tolerance") or 0)
+        if e.get("values"):   # listed by hand, cell for cell: [[earlier, later], ...] (A, B when unordered)
+            listed = e["values"] if a_is_earlier else [[y, x] for x, y in e["values"]]
+            pairs = listed_values(wa, wb, listed)
+            tol = tol or max((abs(float(norm_value(x.mean)) - float(norm_value(y.mean)))
+                              / max(abs(float(norm_value(x.mean))), abs(float(norm_value(y.mean))), 1e-9)
+                              for x, y in pairs), default=0) or 1e-9
+        elif tol > 0:
+            pairs = near_values(wa, wb, tol)
+        else:
+            pairs = match_pages(page_value_pairs(wa), page_value_pairs(wb))
+        out.append(TableMatch(pa, pb, pairs, label=e.get("label", ""), manual=True, tolerance=tol))
     return out
 
 

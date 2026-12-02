@@ -1061,9 +1061,12 @@ def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text
         plans = []
         for side, page_no, other_page, mine in ((left, t.page_a, t.page_b, 0), (right, t.page_b, t.page_a, 1)):
             page = side.doc[page_no]
-            xa = tv.page_value_pairs(left.doc[t.page_a].get_text("words", sort=True))
-            xb = tv.page_value_pairs(right.doc[t.page_b].get_text("words", sort=True))
-            marked = tv.all_matched(xa, xb)[mine]
+            if t.tolerance:   # near or hand-listed values (tables.json): exactly the cells matched
+                marked = [pair[mine] for pair in t.pairs]
+            else:
+                xa = tv.page_value_pairs(left.doc[t.page_a].get_text("words", sort=True))
+                xb = tv.page_value_pairs(right.doc[t.page_b].get_text("words", sort=True))
+                marked = tv.all_matched(xa, xb)[mine]
             # the side's own word boxes (PdfSide.page_words: page_words() has shrunk a font's bloated boxes,
             # which otherwise highlight as blobs three lines tall), matched to the raw ones by their centres
             fixed = side.page_words.get(page_no, [])
@@ -1099,8 +1102,12 @@ def value_table_shots(conn, sides, writer, pid1, pid2, earlier_id, out_dir, text
             writer.kept = None
         out.append({"file": name, "words": 0, "table": True, "values": len(t.pairs), "label": t.label,
                     "manual": t.manual, "loose": sum(1 for a, b in t.pairs if a.loose or b.loose),
+                    # > 0: the values are close, not equal: within this relative distance (table_values.near_values()
+                    # / a hand-listed "values"), and captions must say so
+                    "near": round(t.tolerance, 4) if t.tolerance else 0,
                     **{key: {"doi": doi[pid], "pages": pg,
-                             "text": "; ".join(f"{v[i].mean} {v[i].sd}" if v[i].loose else f"{v[i].mean} ± {v[i].sd}"
+                             "text": "; ".join(v[i].mean if v[i].near else f"{v[i].mean} {v[i].sd}" if v[i].loose
+                                               else f"{v[i].mean} ± {v[i].sd}"
                                                for v in t.pairs)}
                        for i, (key, pid, pg) in enumerate(zip(("left", "right"), order, pages))}})
     return out

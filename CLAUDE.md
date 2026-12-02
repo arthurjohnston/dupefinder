@@ -559,6 +559,15 @@ public statistics, GI-266; the later one quoting the earlier's figures with a ci
 `{"no_value_tables": "<reason>"}` in the same file: `value_tables_off()` switches the automatic matching
 off for that case, and any `"tables": [...]` listed beside it are still shown.
 
+Values altered slightly rather than re-rounded (GI-1079: a Saudi correlation matrix republished as China's,
+all 55 cells within 0.025, the same significance stars) match nothing above. A hand-listed table can carry
+`"values": [[earlier, later], ...]`, each cell's value as printed on both sides, row by row
+(`listed_values()`: found by printed text, the next unused printing in reading order), or `"tolerance": 0.02`
+(`near_values()`: single numbers with a decimal point and 3+ significant digits, one to one, closest first).
+Prefer `values` for a report: in a dense correlation matrix the nearest value is often another cell's, and
+`near_values()` is never used to *find* a table. Captions then say "N values, each within X% of the value in
+the same place" (`gi_pubpeer.near_values_phrase()`), never "the same"; X is the largest listed difference.
+
 ### `text_overlap.py` — accurate-but-unscalable textual overlap checks
 
 Cosine similarity on embeddings is semantic, not textual, and can be fooled by two paragraphs that
@@ -786,7 +795,11 @@ writes `abstract_scan/<field>/leads.csv`, copying side's country first (US, Euro
 in `abstract_scan/` (git-ignored). The bioethics pilot and its precision (about 30% real overlap where both
 PDFs could be fetched) and the computer-ethics run are in `ABSTRACT_SCAN_PILOT.md`. Confirmed pairs go into the GI
 flow with `general_index/gi_add_abstract_scan_pairs.py` (list in `general_index/abstract_scan_cases.tsv`; run
-`abstract_scan`, pages numbered GI-NN like any other).
+`abstract_scan`, pages numbered GI-NN like any other). A pair whose evidence is copied data with too little shared text
+gets a `data_evidence` entry in that list: it goes into gi.sqlite3's `data_evidence` table, `gi_verify.py measure`
+then gives it the verdict `data overlap` instead of `no real overlap`, and every place that treats a pair as a
+case (`gi_db.CASE_VERDICTS`: pages, the review queue, prep, affiliations) takes it like `real overlap`. Its
+tables go in the case's `tables.json` (above).
 
 ## Two databases, deliberately separate
 

@@ -78,7 +78,7 @@ def target_dois(db, runs, cases=True):
     real-overlap pair when cases."""
     where = " or ".join("run like ?" for _ in runs) or "0"
     if cases:
-        where += " or ft_verdict = 'real overlap'"
+        where += " or ft_verdict in ('real overlap', 'data overlap')"
     out = set()
     for a, b in db.execute(f"select doi_a, doi_b from fulltext where {where}", runs):
         out.update(d.lower() for d in (a, b) if ga.queryable(d))

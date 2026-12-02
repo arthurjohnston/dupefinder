@@ -194,5 +194,59 @@ class TestLoadTablesJson(unittest.TestCase):
                          [(2, 3, 1, "Table 1", True)])   # the out-of-range entry is skipped
 
 
+# Kahia et al. 2021 (Saudi Arabia) against Xinmin et al. 2022 ("China"): values altered slightly, not re-rounded,
+# which rounding_equal() can't see. Their own numbers.
+KAHIA_EU = "EUt 115.441 16.803 83.677 148.902"
+XINMIN_EU = "EUt 115.43 16.820 83.714 149.904"
+
+
+class TestNearValues(unittest.TestCase):
+    def test_close_values_pair_up(self):
+        got = tv.near_values(words(KAHIA_EU), words(XINMIN_EU), 0.01)
+        self.assertEqual([(a.mean, b.mean) for a, b in got],
+                         [("115.441", "115.43"), ("83.677", "83.714"), ("16.803", "16.820"), ("148.902", "149.904")])
+        self.assertTrue(all(a.near and b.near for a, b in got))
+
+    def test_tolerance_bounds(self):   # 148.902 / 149.904 is 0.67% apart
+        self.assertEqual(len(tv.near_values(words(KAHIA_EU), words(XINMIN_EU), 0.005)), 3)
+
+    def test_years_counts_and_small_numbers_ignored(self):
+        # no decimal point (a year, a count) or under 3 significant digits: too easily equal by chance
+        self.assertEqual(tv.near_values(words("1990 2016 0.05 1.3"), words("1990 2016 0.05 1.3"), 0.01), [])
+
+    def test_sign_and_thousands(self):
+        got = tv.near_values(words("Ft −1.30 Yt 11,817.6"), words("Ft -1.321 Yt 11,820.0"), 0.02)
+        self.assertEqual([(a.mean, b.mean) for a, b in got], [("11817.6", "11820.0"), ("-1.30", "-1.321")])
+
+    def test_one_to_one(self):
+        self.assertEqual(len(tv.near_values(words("10.50"), words("10.51 10.52"), 0.01)), 1)
+
+
+class TestListedValues(unittest.TestCase):
+    def test_by_position_in_reading_order(self):
+        # 0.501 is printed twice on the earlier page: listed in row order, each listing takes the next printing
+        a = words("Lt 0.413 0.501", "EUt 0.658 0.501***")
+        b = words("Lt 0.420 0.499", "EUt 0.661*** 0.503***")
+        got = tv.listed_values(a, b, [["0.413", "0.420"], ["0.501", "0.499"], ["0.658", "0.661"], ["0.501", "0.503"]])
+        self.assertEqual(len(got), 4)
+        self.assertEqual(got[1][0].rects[0][1], 0.0)    # first 0.501: row 1
+        self.assertEqual(got[3][0].rects[0][1], 12.0)   # second: row 2, stars ignored
+
+    def test_unprinted_value_skipped(self):
+        self.assertEqual(len(tv.listed_values(words("0.413"), words("0.420"), [["0.413", "0.420"], ["0.9", "0.8"]])), 1)
+
+    def test_manual_tables_values_set_tolerance(self):
+        a, b = [FakePage(words(KAHIA_EU))], [FakePage(words(XINMIN_EU))]
+        t, = tv.manual_tables([{"label": "Table 1", "earlier_page": 1, "later_page": 1,
+                                "values": [["115.441", "115.43"], ["148.902", "149.904"]]}], a, b)
+        self.assertEqual(len(t.pairs), 2)
+        self.assertAlmostEqual(t.tolerance, (149.904 - 148.902) / 149.904)   # the largest difference listed
+
+    def test_manual_tables_tolerance(self):
+        t, = tv.manual_tables([{"earlier_page": 1, "later_page": 1, "tolerance": 0.01}],
+                              [FakePage(words(KAHIA_EU))], [FakePage(words(XINMIN_EU))])
+        self.assertEqual((len(t.pairs), t.tolerance), (4, 0.01))
+
+
 if __name__ == "__main__":
     unittest.main()
