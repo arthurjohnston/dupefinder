@@ -4973,5 +4973,31 @@
   "matched_words": 14,
   "runs": 1,
   "longest": 14
+ },
+ "GI-1080": {
+  "file": "GI-1080.html",
+  "reported": "2026-12-02",
+  "unreported": null,
+  "published": "2026-12-02",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Does intraarticular PRP injection improve function, pain and quality of life in patients with OA of knee? Case control study of 50 patients",
+   "year": 2018,
+   "doi": "10.1016/j.jajs.2018.06.001",
+   "pct": 56.0,
+   "journal": "Journal of Arthroscopy and Joint Surgery"
+  },
+  "earlier": {
+   "title": "Does intra articular platelet rich plasma injection improve function, pain and quality of life in patients with osteoarthritis of the knee? A randomized clinical trial",
+   "year": 2014,
+   "doi": "10.4081/or.2014.5405",
+   "pct": 36.0,
+   "journal": "Orthopedic Review"
+  },
+  "matched_words": 1574,
+  "runs": 24,
+  "longest": 249
  }
 }
