@@ -396,6 +396,35 @@ def surnames(lib, pid):
     return out
 
 
+def short_surnames(lib, pid):
+    """{(surname, given name)} for the authors whose surname is a single word of 2-3 letters (Li, Wu, Xu, Lee,
+    Kim) -- the ones surnames() leaves out because as a bare word they match too much text. They are looked for
+    only as a name (short_name_rx()), so an author with no given name on file is skipped. Parts of a multi-word
+    surname ("Le" in "Le Moal", "de", "van") stay out: surnames() has the other part. GI-823 (2026-11-24) was a
+    self-reuse pair bylined "G. Li" on both sides that reached the queue as "no byline overlap"."""
+    out = set()
+    for (n,) in lib.execute("select a.name from paper_authors pa join authors a on a.id = pa.author_id "
+                            "where pa.paper_id = ?", (pid,)):
+        n = PLAIN(n)
+        last, given = (n.split(",", 1) if "," in n else
+                       (n.rsplit(None, 1)[::-1] if len(n.split()) > 1 else (n, "")))
+        last, given = re.findall(r"[a-z]+", last), re.findall(r"[a-z]+", given)
+        if len(last) == 1 and 2 <= len(last[0]) <= 3 and given:
+            out.add((last[0], given[0]))
+    return out
+
+
+def short_name_rx(surname, given):
+    """A short surname as a byline prints it, next to the author's own initial or given name: "g. li", "g li",
+    "g.-h. li", "gang li", "li, g.", "li gang", "li, gang". Not a bare "li", not a citation ("g. li et al."),
+    and not just any word starting with the initial: "The, Bertram" is not in "the best", nor LIGO's "De, S"
+    in "de souza"."""
+    i, g = re.escape(given[0]), re.escape(given)
+    first = r"(?:{i}(?![a-z])\.?|{g})(?:\s*-?\s*[a-z]\.)*\s+{s}".format(i=i, g=g, s=surname)
+    last = r"{s}(?:,\s*{i}(?![a-z])\.?|,?\s+{g})".format(i=i, g=g, s=surname)
+    return re.compile(r"\b(?:{}|{})(?![a-z])(?!\s*,?\s*et\s+al\b)".format(first, last))
+
+
 def pdf_text(lib, pid, last_page=None):
     """The retrieved PDF's text (pdftotext), up to last_page (None: all of it), "" if unavailable."""
     row = lib.execute("select file_path from papers where id = ?", (pid,)).fetchone()
@@ -455,6 +484,9 @@ def byline_check(lib, a, b):
     or both sides naming the same collaboration on page 1 ("cms collaboration")."""
     oa, ob, sa, sb = opening(lib, a), opening(lib, b), surnames(lib, a), surnames(lib, b)
     hit = {s for s in sa if re.search(r"\b" + s + r"\b", ob)} | {s for s in sb if re.search(r"\b" + s + r"\b", oa)}
+    # 2-3 letter surnames (surnames() drops them), only where printed as a name with the author's initial
+    hit |= {s for s, i in short_surnames(lib, a) if short_name_rx(s, i).search(ob)}
+    hit |= {s for s, i in short_surnames(lib, b) if short_name_rx(s, i).search(oa)}
     ca, cb = collaborations(pdf_page1(lib, a)), collaborations(pdf_page1(lib, b))
     hit |= {f"{c} collaboration" for c in set(ca) & set(cb)}
     for collab, own, other in ((ca, a, sb), (cb, b, sa)):

@@ -63,6 +63,19 @@ def findings_path(case, report_dir=REPORT_DIR):
     return case_dir(case, report_dir) / "findings.md"
 
 
+RECOMMENDATION = re.compile(r"recommend(?:s|ation:?)?\s*\*{0,2}(none|low|medium-unlikely|medium|high)\b", re.I)
+
+
+def recommendation(case, report_dir=REPORT_DIR):
+    """The weigh-case recommendation in the case's findings.md (none / low / medium-unlikely / medium / high), ''
+    when it was prepped without one (preps before weigh-case existed), None when it isn't prepped."""
+    fp = findings_path(case, report_dir)
+    if not fp.exists():
+        return None
+    m = RECOMMENDATION.search(fp.read_text(encoding="utf-8", errors="replace"))
+    return m.group(1).lower() if m else ""
+
+
 def parse(text):
     """The findings items: [{"state": pending / include / leave out, "text", "evidence": [...], "start", "end"}],
     start/end the line range of the item's own text (evidence lines come after end)."""

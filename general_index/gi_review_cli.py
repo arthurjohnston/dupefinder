@@ -24,11 +24,14 @@ can change one), then offers the other cases' pending ones. A case already repor
 rewritten after a change, so the findings you include are in the PubPeer Markdown and the emails; one not
 reported yet is left alone until it is.
 
-Four quick keys at step 1 skip 2-4: c = problem, cross-author copying, medium; e = unsure, flagged not
+Five quick keys at step 1 skip 2-4: c = problem, cross-author copying, medium; e = unsure, flagged not
 qualified (outside your expertise, e.g. higher-level math); r = problem (the agent's type, else cross-author
-copying), flagged already retracted, and no report files; w = problem, cross-author copying, low, flagged
-not worth reporting: real copying too minor to complain about, so no report files, and the site page is
-published marked not reported (as p does at the report prompt).
+copying), flagged already retracted, and no report files; and two for real copying you won't report, both
+with no report files and the site page published marked not reported (as p does at the report prompt, which
+then asks which of the two), each in its own table on the site (gi_report_case.UNREPORTED_REASONS):
+w = problem (the agent's type, else cross-author copying), medium, flagged won't be acted on: reporting it
+won't do anything (a grad student, an author no longer in academia, a paper mill); i = problem, cross-author
+copying, low, flagged too minor: real copying, too little to be worth a complaint.
 Self-author copying (a problem verdict of type text recycling or duplicate publication, SELF_TYPES) defaults
 to low at the severity step and isn't reported or published: no report prompt and no site page, and the
 agent isn't started on a pair the AI gave one of those types. t on the pair still reports it.
@@ -88,8 +91,8 @@ On the first menu, c is one key for "problem: cross-author copying, medium, most
 PubPeer: each pair shows the PubPeer link of its later (copying) paper (both papers' when the order is
 unknown). Saving a problem verdict, or agreeing (a) with the AI's problem verdict (even when the same year
 saves it as unsure), reports the pair (report_flow()) unless you answer s ("skip") when asked, or p
-("publish only": just the site page, marked not reported, pushed to main; for a pair not worth reporting,
-low say, whose comparison should be public), or a ("authors only": the finding published and the earlier
+("publish only": just the site page, marked not reported, pushed to main; for a pair not worth reporting
+whose comparison should be public -- it asks why, w or i as at step 1, for the site's two tables), or a ("authors only": the finding published and the earlier
 authors told, nothing else -- the site page and their email, no PubPeer page and no journal emails, which
 then don't claim the journal was told); t at the prompt does the same for any pair. In order, each
 step but the report files skippable:
@@ -218,21 +221,27 @@ AI_DECISIONS = {"problem": "problem", "no-problem": "no problem", "unsure": "uns
 FLAGS = {"m": ("paper mill", "both papers look like paper-mill output"),
          "e": ("not qualified", "outside my expertise, not qualified to judge it (e.g. higher-level math)"),
          "r": ("already retracted", "the copying paper is already retracted, nothing to report"),
-         "w": ("not worth reporting", "real cross-author copying, too minor to complain about")}
+         "w": ("won't be acted on", "real copying, but reporting it won't do anything (a grad student, an author "
+               "no longer in academia, a paper mill)"),
+         "i": ("too minor", "real cross-author copying, too minor to be worth reporting")}
+# the flags that mean "real copying, published but not reported" (gi_report_case.UNREPORTED_REASONS)
+UNREPORTED_KEYS = ("w", "i")
 
 # a pair you've looked at without reviewing it (e.g. reported together with another case): --looked-at sets
 # it, and the queue skips it like a reviewed pair (--include-reviewed shows it)
 LOOKED_AT = "looked at"
 
-# the w quick key: problem, this type, this severity; no report, the site page published as not reported
-NOT_WORTH = ("cross-author copying", "low")
+# the w / i quick keys: problem, this severity (w: the agent's problem type, else cross-author copying; i: cross-author
+# copying); no report, the site page published as not reported
+UNREPORTED_SEVERITY = {"w": "medium", "i": "low"}
 
 FLAGS_DDL = """create table if not exists review_flags (   -- your extra judgements on a pair, beside the verdict
     pair_lo text, pair_hi text,
     flag text,                    -- 'paper mill': you think both papers came from a paper mill;
                                   -- 'not qualified': you can't judge the content (e.g. higher-level math);
                                   -- 'already retracted': real copying, but the copying paper is retracted;
-                                  -- 'not worth reporting': real copying, too minor to report;
+                                  -- "won't be acted on": real copying, reporting it won't do anything;
+                                  -- 'too minor': real copying, too minor to report;
                                   -- 'looked at': looked at without a review (--looked-at), skipped by the queue
     flagged_at text,
     primary key (pair_lo, pair_hi, flag)
@@ -830,8 +839,9 @@ def review_one(pair, choices, counts, saved_flags=(), prep=None, shown=None, set
     print(f"   c  {QUICK[0]}: {QUICK[1]}, {QUICK[2]}, {QUICK[3]} (skips severity)")
     print(f"   e  unsure, flagged {FLAGS['e'][0]}: {FLAGS['e'][1]} (skips severity and flags)")
     print(f"   r  problem, flagged {FLAGS['r'][0]}: {FLAGS['r'][1]} (skips severity, flags and report)")
-    print(f"   w  problem: {NOT_WORTH[0]}, {NOT_WORTH[1]}, flagged {FLAGS['w'][0]}: {FLAGS['w'][1]}"
-          " (no report; publishes the site page as not reported)")
+    for k in UNREPORTED_KEYS:
+        print(f"   {k}  problem, {UNREPORTED_SEVERITY[k]}, flagged {FLAGS[k][0]}: {FLAGS[k][1]}"
+              " (no report; publishes the site page as not reported)")
     keys = "   a  agree with the AI" if ai and ai[1] else ""
     print(f"{keys}   o  reopen the page   p  open the PDFs   y  set which paper came first   t  report it   "
           "s  skip   q  quit")
@@ -869,9 +879,10 @@ def review_one(pair, choices, counts, saved_flags=(), prep=None, shown=None, set
             decision, severity, reasons = "problem", DEFAULT_SEVERITY, []
             quick, preset = True, FLAGS["r"][0]
             break
-        if ans == "w":
-            decision, (type_, severity), reasons = "problem", NOT_WORTH, []
-            quick, preset = True, FLAGS["w"][0]
+        if ans in UNREPORTED_KEYS:
+            type_ = ai[1] if ans == "w" and ai and ai[0] == "problem" and ai[1] else QUICK[1]
+            decision, severity, reasons = "problem", UNREPORTED_SEVERITY[ans], []
+            quick, preset = True, FLAGS[ans][0]
             break
         if ans in ("q", "s", "o", "p", "t", "f", "y") or (ans == "d" and case):
             return {"q": "quit", "s": "skip", "o": "reopen", "p": "pdfs", "t": "pubpeer", "f": "findings",
@@ -885,7 +896,7 @@ def review_one(pair, choices, counts, saved_flags=(), prep=None, shown=None, set
             if decision == "no problem" and type_ in TYPE_REASON:
                 severity, reasons, quick = "none", [TYPE_REASON[type_]], True
             break
-        print("  a number from the list, or c / e / r / w / a / o / p / y / t / f / d / g / s / q")
+        print("  a number from the list, or c / e / r / w / i / a / o / p / y / t / f / d / g / s / q")
 
     converted = False
     year = same_year(pair)
@@ -1058,6 +1069,20 @@ HEADLESS_PROMPT = ("Prep {case}: follow \"Prep a case\" in your instructions. Th
                    "saying what you concluded, e.g. '4 findings proposed, recommend high, contacts found', "
                    "'2 findings proposed, recommend low, institution lookups skipped' or 'not a case: already "
                    "retracted'.")
+# gi_prep_batch.py --weigh: a case prepped before weigh-case existed has findings but no recommendation.
+WEIGH_PROMPT = ("Weigh {case}: it was prepped earlier and data/dupe_publisher/{case}/findings.md already has its "
+                "findings, but no weighing. Follow weigh-case (read the skill file as your instructions say) and add "
+                "its recommendation under ## Questions in findings.md, in the usual form ('Weighing (weigh-case): "
+                "recommend **<level>**: ...'). Read both PDFs as far as the weighing needs; the main question is "
+                "whether this is really copying or a false positive (same authors, a shared third source, "
+                "boilerplate, a legitimate reuse, the same paper). Don't change or untick existing findings; add "
+                "a finding only for something that changes what the case is. If {case}'s folder has no "
+                "author_checks.json, write it as step 3 of \"Prep a case\" says. No contact lookups in this "
+                "run. Nobody can answer questions: put anything uncertain under ## Questions. In this run only "
+                "these tools work: Read, Glob, Grep, web search and fetch, `sqlite3 -readonly` (not python) for "
+                "the databases, pdftotext and pdfinfo, and writing in the case's folder. End with one line, e.g. "
+                "'recommend none: same authors under a different name order' or 'recommend medium, author checks "
+                "written'.")
 
 
 def headless_tools(case):
@@ -1077,11 +1102,14 @@ class BackgroundPrep:
     GI-NN/prep-stream.jsonl (claude's stream-json events as they happen: its tool calls, then the result with
     the session id to resume) and GI-NN/prep.log (stderr)."""
 
-    def __init__(self, case, claude="claude"):
+    def __init__(self, case, claude="claude", prompt=None, stream="prep-stream.jsonl"):
+        """prompt / stream: another task than the prep (WEIGH_PROMPT), logged to its own stream file so the prep's
+        session stays the one the review tool resumes."""
         import gi_case_findings
         self.case, self.claude, self.proc = case, claude, None
+        self.prompt = prompt or HEADLESS_PROMPT
         self.dir = gi_case_findings.case_dir(case)
-        self.out = self.dir / "prep-stream.jsonl"
+        self.out = self.dir / stream
         self.started = None
         self.earlier = False   # previous(): an earlier session's finished run, not one started here
 
@@ -1104,7 +1132,7 @@ class BackgroundPrep:
             print(f"  agent prep not started{' on ' + self.case if ahead else ''}: {why}")
             return False
         self.dir.mkdir(parents=True, exist_ok=True)
-        cmd = [self.claude, "-p", HEADLESS_PROMPT.format(case=self.case), "--agent", "gi-cases",
+        cmd = [self.claude, "-p", self.prompt.format(case=self.case), "--agent", "gi-cases",
                "--output-format", "stream-json", "--verbose", "--permission-mode", "dontAsk",
                "--allowedTools", *headless_tools(self.case)]
         with open(self.out, "w") as out, open(self.dir / "prep.log", "a") as log:
@@ -1252,12 +1280,25 @@ def publish_site_background(case):
     return finish
 
 
-def publish_only(db, pair):
-    """Not reported, but public: the site page and index entry (gi_report_case.publish_only()), pushed."""
+def unreported_flag(flags):
+    """The w / i flag among flags (why it's published but not reported), else None."""
+    return next((FLAGS[k][0] for k in UNREPORTED_KEYS if FLAGS[k][0] in flags), None)
+
+
+def ask_unreported():
+    """p at the report prompt: which kind of not reported it is. The flag, or None (Enter: neither)."""
+    keys = "  ".join(f"{k}: {FLAGS[k][0]}" for k in UNREPORTED_KEYS)
+    ans = ask(f"[why not report it? {keys}  Enter: neither] ").lower()[:1]
+    return FLAGS[ans][0] if ans in UNREPORTED_KEYS else None
+
+
+def publish_only(db, pair, unreported=None):
+    """Not reported, but public: the site page and index entry (gi_report_case.publish_only()), pushed. unreported:
+    why (a w / i flag), for its table on the site; None reads it from the saved flags."""
     import gi_report_case
     case = f"GI-{pair['page_number']:02d}"
     try:
-        paths = gi_report_case.publish_only(db, pair)
+        paths = gi_report_case.publish_only(db, pair, unreported=unreported)
     except Exception as e:
         print(f"  site page failed: {e}")
         return
@@ -1577,7 +1618,8 @@ def main():
                         continue
                     break
                 mill = out not in ("quit", "skip") and mill_outside_west(aff_scores, shown, out[4])
-                reporting = out not in ("quit", "skip") and not {FLAGS["r"][0], FLAGS["w"][0]} & set(out[4]) and (
+                skip_flags = {FLAGS[k][0] for k in ("r", *UNREPORTED_KEYS)}
+                reporting = out not in ("quit", "skip") and not skip_flags & set(out[4]) and (
                     out[1] not in SELF_TYPES) and (out[0] == "problem" or (out[5] and pair["ai_decision"] == "problem"))
                 if prep and not reporting:   # not going to be reported: the analysis isn't needed
                     prep.stop()
@@ -1599,9 +1641,9 @@ def main():
                 # agreeing with the AI's problem call also counts when the same year turned it into unsure
                 if FLAGS["r"][0] in flags:
                     print("  already retracted: no report files (t on this pair still writes them)")
-                elif FLAGS["w"][0] in flags:
-                    print("  not worth reporting: no report files; publishing the site page as not reported")
-                    publish_only(db, pair)
+                elif unreported_flag(flags):
+                    print(f"  {unreported_flag(flags)}: no report files; publishing the site page as not reported")
+                    publish_only(db, pair, unreported_flag(flags))
                 elif reported and (decision == "problem" or (agreed and pair["ai_decision"] == "problem")):
                     # the emails follow the severity just chosen; the rest of the flow already ran under t
                     print(f"  already reported (t): emails rewritten for severity {severity}")
@@ -1617,7 +1659,11 @@ def main():
                         if prep:
                             prep.stop()
                         if ans.startswith("p"):
-                            publish_only(db, pair)
+                            why = ask_unreported()
+                            if why:
+                                flags = [*flags, why]
+                                save_review(db, pair, decision, type_, severity, note, flags)
+                            publish_only(db, pair, why)
                         else:
                             print("  report skipped (t on this pair later does it)")
                     else:

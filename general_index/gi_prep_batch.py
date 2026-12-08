@@ -12,6 +12,11 @@ In the review tool such a case then shows what the run concluded, and d resumes 
 --cases prepares a given list instead (in its order, skipping cases already prepped), e.g. one taken from
 gi_western_csv.py's list.
 
+--weigh runs the weighing only (gi_review_cli.WEIGH_PROMPT: weigh-case, plus author_checks.json where missing, no
+contact lookups) on cases prepped before weigh-case existed: findings.md without a recommendation. With --cases
+it weighs those of the list; otherwise every such case you haven't reviewed (--include-reviewed: those too). Its
+stream goes to GI-NN/weigh-stream.jsonl, leaving the prep's session the one the review tool resumes.
+
 --at HH:MM waits until then (today, or tomorrow if that's past) before picking the cases, so the picks
 reflect the queue at that time. Each finished case is logged with its minutes and API-equivalent cost
 (total_cost_usd: what the run would have cost on the API; on the subscription it comes out of your usage
@@ -26,7 +31,7 @@ window held on 2026-11-01 (29 cases, $87.55, before the limit stopped it). If a 
 the batch stops rather than failing every remaining case. --until HH:MM starts nothing after then and stops
 the runs still going at then.
 
-Usage: gi_prep_batch.py [--orders affiliation,professor,publisher] [--per-order 15] [--parallel 3]
+Usage: gi_prep_batch.py [--weigh [--include-reviewed]] [--orders affiliation,professor,publisher] [--per-order 15] [--parallel 3]
                         [--cases GI-NN ... | --cases @FILE]
                         [--at 19:00] [--until 05:00] [--window-budget 55] [--dry-run] [--db data/gi.sqlite3]
 """
@@ -72,6 +77,15 @@ def pick_cases(cases):
     return picked
 
 
+def pick_weigh(db, cases=None, include_reviewed=False):
+    """[(case, "weigh")]: prepped cases with no weigh-case recommendation, the given ones in order, or else every
+    such case with a page (unreviewed only, unless include_reviewed), the review queue's order."""
+    if cases is None:
+        rows = db.execute(cli.QUEUE_SQL.replace("and f.byline = 'no byline overlap' ", "")).fetchall()
+        cases = [f"GI-{r['page_number']:02d}" for r in rows if include_reviewed or r["human_decision"] is None]
+    return [(c, "weigh") for c in dict.fromkeys(cases) if gi_case_findings.recommendation(c) == ""]
+
+
 def next_time(hhmm, now=None):
     """The next HH:MM after now: today, or tomorrow if that's past."""
     now = now or datetime.datetime.now()
@@ -99,7 +113,7 @@ def wait_until(hhmm):
     time.sleep((at - now).total_seconds())
 
 
-def run(picked, parallel, log, until=None, budget=None):
+def run(picked, parallel, log, until=None, budget=None, weigh=False):
     """Run the preps, parallel at a time, starting none past until (a datetime; the running ones are stopped then)
     and keeping window_spend within budget; returns [(case, order, result dict or {})]."""
     todo, running, done = list(picked), [], []
@@ -141,7 +155,8 @@ def run(picked, parallel, log, until=None, budget=None):
                     break
                 pacing = False
                 case, order = todo.pop(0)
-                prep = cli.BackgroundPrep(case)
+                prep = (cli.BackgroundPrep(case, prompt=cli.WEIGH_PROMPT, stream="weigh-stream.jsonl") if weigh
+                        else cli.BackgroundPrep(case))
                 if prep.start():
                     running.append((prep, case, order))
                     say(f"{case}: started ({order})")
@@ -181,6 +196,9 @@ def main():
                                     "such time after the start)")
     ap.add_argument("--window-budget", type=float,
                     help="API-equivalent $ to start in any 5 hours (e.g. 55); cases wait past it")
+    ap.add_argument("--weigh", action="store_true",
+                    help="weigh prepped cases that have no recommendation yet, instead of prepping new ones")
+    ap.add_argument("--include-reviewed", action="store_true", help="--weigh: also cases you've reviewed")
     ap.add_argument("--dry-run", action="store_true", help="print what would be picked now and stop")
     args = ap.parse_args()
     bad = [o for o in args.orders if o not in ORDERS]
@@ -192,9 +210,14 @@ def main():
             sys.exit(f"not starting: {why}")
         if args.at:
             wait_until(args.at)
-    if args.cases:
-        cases = [c for a in args.cases
-                 for c in (open(a[1:]).read().split() if a.startswith("@") else [a])]
+    cases = [c for a in args.cases or [] for c in (open(a[1:]).read().split() if a.startswith("@") else [a])]
+    if args.weigh:
+        db = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True, timeout=300)
+        db.row_factory = sqlite3.Row
+        picked = pick_weigh(db, cases or None, args.include_reviewed)
+        db.close()
+        args.orders = ["weigh"]
+    elif args.cases:
         picked = pick_cases(cases)
         args.orders = ["list"]
     else:
@@ -211,7 +234,7 @@ def main():
     start = time.time()
     with open(out / f"{datetime.datetime.now():%Y-%m-%d_%H%M}.log", "a") as log:
         until = next_time(args.until) if args.until else None
-        done = run(picked, args.parallel, log, until, args.window_budget)
+        done = run(picked, args.parallel, log, until, args.window_budget, weigh=args.weigh)
         ok = [r for _, _, r in done if r and not r.get("is_error")]
         mins = (time.time() - start) / 60
         cost = sum(r.get("total_cost_usd") or 0 for r in ok)
