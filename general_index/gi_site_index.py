@@ -62,6 +62,7 @@ table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
 td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.rep { min-width: 12em; font-variant-numeric: tabular-nums; }
 td.art { min-width: 18rem; }
 """
 
@@ -127,8 +128,16 @@ def _words(c):
 
 
 def _reported(c):
-    """The Reported column: the date, else 'not reported'."""
-    return c.get("reported") or "not reported"
+    """The Reported column: 'Reported to <publisher> and <institution> <date>' (cases.json "reported_to": who the
+    report emails went to, from Gmail Sent Mail, publisher first), the date alone when that isn't recorded, else
+    'not reported'."""
+    when, to = c.get("reported"), c.get("reported_to") or []
+    if not when:
+        return "not reported"
+    if not to:
+        return when
+    names = to[0] if len(to) == 1 else ", ".join(to[:-1]) + " and " + to[-1]
+    return f"Reported to {names} {when}"
 
 
 def _row(case, c, prefix=""):
@@ -136,7 +145,7 @@ def _row(case, c, prefix=""):
     return f"""<tr><td class="num"><a href="{html.escape(prefix + c['file'])}">{html.escape(case)}</a></td>
 <td class="art">{_article(later)}</td><td class="art">{_article(earlier)}</td>
 <td class="num">{pct(later['pct'])} / {pct(earlier['pct'])}{_union(c)}</td>
-<td class="num">{_words(c)}</td><td class="num">{html.escape(_reported(c))}</td></tr>"""
+<td class="num">{_words(c)}</td><td class="rep">{html.escape(_reported(c))}</td></tr>"""
 
 
 def tables_html(cases, prefix="", level=2):
