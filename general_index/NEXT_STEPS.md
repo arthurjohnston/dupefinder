@@ -4,6 +4,25 @@ Handoff for the next session, written 2026-10-06 ~05:30 after the overnight run.
 (every measurement, each filter rule and why it exists, dead ends) is in `PILOT_FINDINGS.md`; this
 file is the short version.
 
+## Done: funder-reporting check (2026-12-05)
+
+`gi_grants.py` + agent verification of the 46 flagged cases with Western agency funders: none reportable to a funder
+now (GI-941/SNSF a maybe), mostly because ORI's 6-year limit has passed. Six `copying` reviews are the same authors
+(byline flag wrong). Full write-up: `FUNDER_REPORTING.md`.
+
+## In progress: settle every case for a "cases to investigate" list (2026-11-16)
+
+Goal (the user): every case checked by an agent for (1) real plagiarism vs false positive and (2) Western or not,
+then published as "cases to investigate". `gi_case_status.py` writes data/case_status.csv: one row per case, with
+verdict (real / false positive / unsettled), who decided it (you > the case agent's weigh-case recommendation),
+level, Western / non-Western / unknown, and notes where you and the agent disagree. On 2026-11-16: 626 real, 155
+false positive, 278 unsettled (80 never prepped, 168 prepped before weigh-case existed, 30 you marked unsure).
+
+`data/prep_batch/settle_all_2026-11-16.sh` (started 2026-11-16) waits for continuous_2026-11-07.sh to finish, then
+preps the cases still without an agent and runs `gi_prep_batch.py --weigh` (new: weigh-case plus
+author_checks.json on an old prep, no contacts; $0.70 on the GI-993 test) on the 167 left, at $12/5h, then rewrites
+the CSV. Log: data/prep_batch/run_2026-11-16_settle_all.out. Not covered: the 30 you marked unsure.
+
 ## Done: one source of truth for who is Western (2026-11-08)
 
 `author_checks` in gi.sqlite3 holds what a case check established about a copying paper's authors (merge,

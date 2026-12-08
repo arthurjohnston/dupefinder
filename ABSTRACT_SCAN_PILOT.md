@@ -51,6 +51,52 @@ Still waiting on manual downloads (not imported):
   *Bangladesh J Bioethics* (10.3329/bioethics.v5i2.19618): the abstract opens with Fayemi's verbatim. D'Souza again.
 - Supiot 2021, *J int de bioéthique* (10.3917/jibes.322.0085) ← Noiville 2019, *Droit Santé et Société*
   (10.54695/dsso.061.0077): near-identical French abstracts, no common author; may be one research project.
+- Madathil et al. 2023 (above): the publisher's PDF is no longer reachable (2026-11-27).
+
+Western leads from screening the ~220 untriaged Western leads with no full text, both fields (2026-11-27; the
+abstract run named is the longest shared one):
+- Akinrele 2025 (Mercer University, US), *World J Adv Res Rev* (10.30574/wjarr.2025.28.2.3710) ← Ridzuan et al.
+  2024, *Information* (MDPI; 10.3390/info15080432; Universiti Brunei Darussalam): 76 words of the earlier paper's
+  findings and recommendations. Measured 2026-11-27 (both PDFs in `abstract_scan/computer_ethics/pdfs/`): 196
+  words in 7 runs, 3% of the later paper / 1%; the longest (114) is in Akinrele's abstract. Ridzuan is cited in
+  the body and listed in the references. Abstract-level reuse of a cited source, too minor to report.
+- Bomiņš 2019 (Turība University, LV), *Administrative and Criminal Justice* (10.17770/acj.v3i84.3655) ← Politou
+  et al. 2018, *J Cybersecurity* (10.1093/cybsec/tyy001; Piraeus): 64 words, including "In this work, we firstly
+  review...". Measured 2026-11-27: 91 words in 7 runs, 2% of the later paper / 1%, all in Bomiņš's abstract;
+  no Politou/Patsakis in Bomiņš's text. Too minor to report.
+- Priescu et al. 2009 (Titu Maiorescu University, RO), ICFCC (10.1109/icfcc.2009.43) ← Raisinghani 2004, IGI
+  chapter (10.4018/978-1-59140-241-1.ch008): 54 words. Weaker.
+- Spânu 2014 (Romanian police academy), Cybersecurity conference (10.19107/cybercon.2014.08) ← Senbagavalli 2013,
+  *CiiT* (no DOI; OpenAlex W2584155424): 34 words. Weaker.
+- Singh et al. 2020 (Chandigarh University, with an ELTE Budapest co-author), *J Phys Conf Ser*
+  (10.1088/1742-6596/1706/1/012142) ← Abrahim 2018, *IJBMR* (10.37391/ijbmr.060401): 39 words. Weaker, mostly Indian.
+Screened out: OpenAlex records carrying another work's abstract (Lally 2011, Kumar 2016, Nor & Pearson 2007,
+Kotalik 2012), ACM page text scraped as an abstract (Rothschild 2022, Grudin 2007, Neumann 2017), reprints and
+shared quotations (Dickenson 2010 reprinting Dubler; Helsinki, Nuremberg, Asimov), French book-review roundups,
+IEEE "Notice of Violation" records, Katfi 2026 / Meena 2025 (both Mohammed V University). The rest are short
+(20-30 word) runs of common phrasing.
+
+Unknown-country and order-unknown leads, both fields (2026-11-27; 1,100 screened, 499 after dropping name overlap,
+same book, junk titles and runs under 35 words with low abstract overlap). Mostly Indian low-tier journals reusing
+older IEEE/ACM abstracts (copying side non-Western), OpenAlex records carrying another work's abstract, and
+proceedings/edited volumes whose every chapter has the volume blurb. Leads with a Western side:
+- Sun 2010, University of Southern Queensland PhD thesis (10.26192/q0x8v; AU) ← LeFevre 2007, Wisconsin PhD thesis
+  "Anonymity in data publishing and distribution" (DeWitt advisor; no DOI): 51 words of the earlier thesis's
+  abstract, including "This thesis presents an extensive study of this problem. We focus primarily on notions
+  of anonymity...". Thesis-to-thesis.
+- Charandabi (Drexel) & Ghanadiof (Central Missouri) 2022, *J Bus Manag Stud* (10.32996/jbms.2022.4.1.4,
+  downloaded) and Dehghani Filabadi 2022, *Academia Letters* (10.20935/al4775): the same 151-word abstract, same
+  year, no shared author. Order unknown.
+- Chintoh, Segun-Falade, Odionu et al. 2025, *Asian Res J Arts Soc Sci* (10.9734/arjass/2025/v23i3644; TD Bank,
+  McKesson US) and Iziduh, Adeyelu, Okesiji 2025, *IJSRSET* (10.32628/ijsrset25121187, downloaded): identical
+  182-word abstracts, different bylines. Paper-mill shape.
+- Casella, Capasso, Bianco 2020, *Perinatal Journal* (10.2399/prn.20.0283007; Naples, IT) ← Selinger 2013, *J Med
+  Ethics* (10.1136/medethics-2013-101558): 43 words of the earlier abstract, including its framing sentence.
+- Richards 2021, *Academia Letters* (10.20935/al2840) ← Kobyliński 2020, *Studia Ecologiae et Bioethicae*
+  (10.21697/seb.2020.18.3.05, downloaded; Warsaw): 42-word run, abstracts of 225 and 224 words.
+Weaker: Papanicolaou, Diba, Antonopoulos 2021, Edward Elgar chapter ← Molnar 2019 (41 words, likely quoted);
+Schwartz 2009 ← Lindemann Nelson 2002 (54 of a 74-word abstract; no DOI on the later side).
+
 To add any of them: put both PDFs under `abstract_scan/<field>/`, add a row to `abstract_scan_cases.tsv`, re-run
 `gi_add_abstract_scan_pairs.py`.
 
