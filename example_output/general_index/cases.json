@@ -23,7 +23,10 @@
   "matched_words": 1872,
   "runs": 77,
   "longest": 81,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Annals of Clinical Microbiology and Antimicrobials"
+  ]
  },
  "GI-428": {
   "file": "GI-428.html",
@@ -49,7 +52,10 @@
   "matched_words": 1053,
   "runs": 55,
   "longest": 50,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Molecular Cytogenetics"
+  ]
  },
  "GI-493": {
   "file": "GI-493.html",
@@ -75,7 +81,10 @@
   "matched_words": 748,
   "runs": 46,
   "longest": 107,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Annals of General Psychiatry"
+  ]
  },
  "GI-436": {
   "file": "GI-436.html",
@@ -335,7 +344,10 @@
   "matched_words": 3259,
   "runs": 47,
   "longest": 488,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "International Journal of Control and Automation"
+  ]
  },
  "GI-217": {
   "file": "GI-217.html",
@@ -387,7 +399,11 @@
   "matched_words": 2447,
   "runs": 47,
   "longest": 238,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Indian Journal of Orthopaedics Surgery",
+   "Aster DM Healthcare"
+  ]
  },
  "GI-725": {
   "file": "GI-725.html",
@@ -439,7 +455,11 @@
   "matched_words": 1069,
   "runs": 23,
   "longest": 235,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Current World Environment Journal",
+   "Dr. C. V. Raman University"
+  ]
  },
  "GI-232": {
   "file": "GI-232.html",
@@ -543,7 +563,11 @@
   "matched_words": 1557,
   "runs": 58,
   "longest": 116,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "KYAMC Journal",
+   "Khwaja Yunus Ali Medical College"
+  ]
  },
  "GI-132": {
   "file": "GI-132.html",
@@ -569,7 +593,11 @@
   "matched_words": 1645,
   "runs": 35,
   "longest": 151,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal of Clinical and Experimental Dentistry",
+   "Universidad de Sevilla"
+  ]
  },
  "GI-332": {
   "file": "GI-332.html",
@@ -595,7 +623,11 @@
   "matched_words": 888,
   "runs": 28,
   "longest": 86,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Dhaka Medical College",
+   "Dhaka Medical College Hospital"
+  ]
  },
  "GI-395": {
   "file": "GI-395.html",
@@ -621,7 +653,11 @@
   "matched_words": 1565,
   "runs": 42,
   "longest": 159,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Comparative Professional Pedagogy",
+   "Khmelnytskyi National University"
+  ]
  },
  "GI-04": {
   "file": "GI-04.html",
@@ -699,7 +735,14 @@
   "matched_words": 658,
   "runs": 35,
   "longest": 137,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Dow University of Health Sciences",
+   "Ziauddin University",
+   "Aga Khan University",
+   "Karachi Grammar School",
+   "The Lyceum School"
+  ]
  },
  "GI-699": {
   "file": "GI-699.html",
@@ -751,7 +794,11 @@
   "matched_words": 2515,
   "runs": 41,
   "longest": 289,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Biomedical Journal of Scientific & Technical Research",
+   "ITM University Gwalior"
+  ]
  },
  "GI-518": {
   "file": "GI-518.html",
@@ -780,7 +827,10 @@
   "sources": 2,
   "union_words": 1736,
   "union_pct": 40.2,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "The Open Nutraceuticals Journal"
+  ]
  },
  "GI-110": {
   "file": "GI-110.html",
@@ -806,7 +856,11 @@
   "matched_words": 2093,
   "runs": 50,
   "longest": 491,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Bangladesh Journal of Medicine",
+   "Enam Medical College"
+  ]
  },
  "GI-566": {
   "file": "GI-566.html",
@@ -910,7 +964,12 @@
   "matched_words": 1779,
   "runs": 28,
   "longest": 251,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Acta Chirurgica Latviensis",
+   "Pauls Stradins Clinical University Hospital",
+   "Riga Stradins University"
+  ]
  },
  "GI-851": {
   "file": "GI-851.html",
@@ -936,7 +995,12 @@
   "matched_words": 2002,
   "runs": 55,
   "longest": 119,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Alexandria Journal of Medicine",
+   "University of Durres",
+   "University of Tirana"
+  ]
  },
  "GI-874": {
   "file": "GI-874.html",
@@ -1043,7 +1107,10 @@
   "matched_words": 2885,
   "runs": 99,
   "longest": 200,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Proceedings of the 3rd International Conference on Material Engineering and Application (ICMEA 2016)"
+  ]
  },
  "GI-929": {
   "file": "GI-929.html",
@@ -1147,7 +1214,10 @@
   "matched_words": 661,
   "runs": 29,
   "longest": 56,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Animal Science Journal"
+  ]
  },
  "GI-841": {
   "file": "GI-841.html",
@@ -1228,7 +1298,12 @@
   "matched_words": 564,
   "runs": 21,
   "longest": 69,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "BMC Palliative Care",
+   "Geneva University Hospitals",
+   "University of Geneva"
+  ]
  },
  "GI-830": {
   "file": "GI-830.html",
@@ -1384,7 +1459,11 @@
   "matched_words": 1293,
   "runs": 48,
   "longest": 142,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Nepalese Journal of Cancer",
+   "B.P. Koirala Memorial Cancer Hospital"
+  ]
  },
  "GI-810": {
   "file": "GI-810.html",
@@ -1410,7 +1489,11 @@
   "matched_words": 526,
   "runs": 30,
   "longest": 51,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Saudi Journal of Biological Sciences",
+   "Xi'an Jiaotong University"
+  ]
  },
  "GI-962": {
   "file": "GI-962.html",
@@ -1462,7 +1545,14 @@
   "matched_words": 1377,
   "runs": 33,
   "longest": 124,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Medicine Today",
+   "Tangail Medical College",
+   "Noakhali Medical College",
+   "250 Bed General Hospital Tangail",
+   "Ad-din Women's Medical College"
+  ]
  },
  "GI-997": {
   "file": "GI-997.html",
@@ -1488,7 +1578,10 @@
   "matched_words": 2838,
   "runs": 138,
   "longest": 111,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal of Inequalities and Applications"
+  ]
  },
  "GI-08": {
   "file": "GI-08.html",
@@ -1514,7 +1607,12 @@
   "matched_words": 1990,
   "runs": 54,
   "longest": 164,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "University Heart Journal",
+   "NICVD Dhaka",
+   "Dhaka Medical College"
+  ]
  },
  "GI-854": {
   "file": "GI-854.html",
@@ -1540,7 +1638,10 @@
   "matched_words": 1023,
   "runs": 44,
   "longest": 71,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Archives of Public Health"
+  ]
  },
  "GI-03": {
   "file": "GI-03.html",
@@ -2219,7 +2320,10 @@
   "matched_words": 1429,
   "runs": 58,
   "longest": 244,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal of Process Management. New Technologies"
+  ]
  },
  "GI-142": {
   "file": "GI-142.html",
@@ -2245,7 +2349,12 @@
   "matched_words": 1417,
   "runs": 43,
   "longest": 131,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "IOSR Journal of Applied Physics",
+   "NIT Durgapur",
+   "NIMS Japan"
+  ]
  },
  "GI-271": {
   "file": "GI-271.html",
@@ -2271,7 +2380,10 @@
   "matched_words": 1372,
   "runs": 52,
   "longest": 161,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Advances in Petroleum Exploration and Development"
+  ]
  },
  "GI-247": {
   "file": "GI-247.html",
@@ -2297,7 +2409,13 @@
   "matched_words": 1627,
   "runs": 62,
   "longest": 97,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Cardiovascular Journal",
+   "Chittagong Medical College",
+   "Bangladesh Medical University",
+   "NICVD Dhaka"
+  ]
  },
  "GI-895": {
   "file": "GI-895.html",
@@ -2323,7 +2441,10 @@
   "matched_words": 1288,
   "runs": 53,
   "longest": 73,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Infectious Diseases in Obstetrics and Gynecology"
+  ]
  },
  "GI-259": {
   "file": "GI-259.html",
@@ -2352,7 +2473,12 @@
   "sources": 2,
   "union_words": 2238,
   "union_pct": 34.3,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Frontiers in Oncology",
+   "Morehouse School of Medicine",
+   "University of Toledo"
+  ]
  },
  "GI-931": {
   "file": "GI-931.html",
@@ -2378,7 +2504,10 @@
   "matched_words": 648,
   "runs": 29,
   "longest": 61,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Advances in Bioscience and Biotechnology"
+  ]
  },
  "GI-327": {
   "file": "GI-327.html",
@@ -2404,7 +2533,14 @@
   "matched_words": 906,
   "runs": 22,
   "longest": 108,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Enam Medical College",
+   "National Institute of Neurosciences Dhaka",
+   "Khulna University of Engineering & Technology",
+   "University of Wollongong",
+   "Institute of Health & Management"
+  ]
  },
  "GI-1032": {
   "file": "GI-1032.html",
@@ -2430,7 +2566,10 @@
   "matched_words": 703,
   "runs": 39,
   "longest": 54,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Twin Research and Human Genetics"
+  ]
  },
  "GI-869": {
   "file": "GI-869.html",
@@ -2508,7 +2647,10 @@
   "matched_words": 948,
   "runs": 34,
   "longest": 91,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Bangladesh Medical University"
+  ]
  },
  "GI-947": {
   "file": "GI-947.html",
@@ -2537,7 +2679,13 @@
   "sources": 4,
   "union_words": 1465,
   "union_pct": 17.1,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Automation",
+   "University of Naples Federico II",
+   "CNR",
+   "University of Basilicata"
+  ]
  },
  "GI-62": {
   "file": "GI-62.html",
@@ -2563,7 +2711,11 @@
   "matched_words": 3544,
   "runs": 63,
   "longest": 209,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Baotou Medical College",
+   "Zhengzhou University of Light Industry"
+  ]
  },
  "GI-88": {
   "file": "GI-88.html",
@@ -2589,7 +2741,10 @@
   "matched_words": 2461,
   "runs": 68,
   "longest": 150,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "R. G. Sapkal Institute of Pharmacy"
+  ]
  },
  "GI-94": {
   "file": "GI-94.html",
@@ -2615,7 +2770,10 @@
   "matched_words": 2328,
   "runs": 46,
   "longest": 251,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Rajarambapu Institute of Technology"
+  ]
  },
  "GI-109": {
   "file": "GI-109.html",
@@ -2641,7 +2799,10 @@
   "matched_words": 2102,
   "runs": 53,
   "longest": 152,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Khwaja Yunus Ali Medical College"
+  ]
  },
  "GI-121": {
   "file": "GI-121.html",
@@ -2667,7 +2828,10 @@
   "matched_words": 1885,
   "runs": 60,
   "longest": 141,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Gandhi Medical College"
+  ]
  },
  "GI-131": {
   "file": "GI-131.html",
@@ -2693,7 +2857,10 @@
   "matched_words": 1648,
   "runs": 36,
   "longest": 175,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Krishna Vishwa Vidyapeeth"
+  ]
  },
  "GI-137": {
   "file": "GI-137.html",
@@ -2719,7 +2886,10 @@
   "matched_words": 1544,
   "runs": 157,
   "longest": 216,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Government Medical College Amritsar"
+  ]
  },
  "GI-193": {
   "file": "GI-193.html",
@@ -2745,7 +2915,11 @@
   "matched_words": 2726,
   "runs": 119,
   "longest": 132,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Noakhali Science and Technology University",
+   "Jahangirnagar University"
+  ]
  },
  "GI-248": {
   "file": "GI-248.html",
@@ -2771,7 +2945,10 @@
   "matched_words": 1575,
   "runs": 68,
   "longest": 53,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Rajshahi University of Engineering & Technology"
+  ]
  },
  "GI-282": {
   "file": "GI-282.html",
@@ -2797,7 +2974,10 @@
   "matched_words": 1255,
   "runs": 37,
   "longest": 163,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Gajra Raja Medical College"
+  ]
  },
  "GI-303": {
   "file": "GI-303.html",
@@ -2823,7 +3003,10 @@
   "matched_words": 1070,
   "runs": 25,
   "longest": 123,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Kalinga University"
+  ]
  },
  "GI-877": {
   "file": "GI-877.html",
@@ -2878,7 +3061,10 @@
   "sources": 2,
   "union_words": 773,
   "union_pct": 18.0,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal of Geographic Information System"
+  ]
  },
  "GI-816": {
   "file": "GI-816.html",
@@ -2907,7 +3093,10 @@
   "sources": 3,
   "union_words": 1192,
   "union_pct": 29.3,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Archives of Public Health"
+  ]
  },
  "GI-300": {
   "file": "GI-300.html",
@@ -2933,7 +3122,10 @@
   "matched_words": 1086,
   "runs": 54,
   "longest": 67,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "University of Waterloo"
+  ]
  },
  "GI-813": {
   "file": "GI-813.html",
@@ -2959,7 +3151,10 @@
   "matched_words": 532,
   "runs": 27,
   "longest": 53,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Gastroenterology Research and Practice"
+  ]
  },
  "GI-897": {
   "file": "GI-897.html",
@@ -2988,7 +3183,10 @@
   "sources": 2,
   "union_words": 2352,
   "union_pct": 59.7,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Université Moulay Ismaïl"
+  ]
  },
  "GI-793": {
   "file": "GI-793.html",
@@ -3066,7 +3264,12 @@
   "matched_words": 675,
   "runs": 31,
   "longest": 68,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Open Medicine",
+   "University of Niš",
+   "University Clinical Centre Niš"
+  ]
  },
  "GI-475": {
   "file": "GI-475.html",
@@ -3092,7 +3295,12 @@
   "matched_words": 822,
   "runs": 19,
   "longest": 213,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Image Fusion",
+   "Osaka Metropolitan University",
+   "University of Miyazaki"
+  ]
  },
  "GI-815": {
   "file": "GI-815.html",
@@ -3118,7 +3326,11 @@
   "matched_words": 1284,
   "runs": 41,
   "longest": 157,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Cancer therapy & Oncology International Journal",
+   "Florida State University"
+  ]
  },
  "GI-938": {
   "file": "GI-938.html",
@@ -3144,7 +3356,10 @@
   "matched_words": 602,
   "runs": 20,
   "longest": 75,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Technische Hochschule Wildau"
+  ]
  },
  "GI-1020": {
   "file": "GI-1020.html",
@@ -3196,7 +3411,10 @@
   "matched_words": 534,
   "runs": 24,
   "longest": 37,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Bangladesh Journal of Zoology"
+  ]
  },
  "GI-906": {
   "file": "GI-906.html",
@@ -3222,7 +3440,10 @@
   "matched_words": 923,
   "runs": 35,
   "longest": 84,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "BioMed Research International"
+  ]
  },
  "GI-873": {
   "file": "GI-873.html",
@@ -3248,7 +3469,13 @@
   "matched_words": 1316,
   "runs": 50,
   "longest": 72,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Breast Cancer - Recent Advances in Biology, Imaging and Therapeutics",
+   "Stanford University",
+   "Institute of Liver and Biliary Sciences",
+   "South Asian University"
+  ]
  },
  "GI-910": {
   "file": "GI-910.html",
@@ -3413,7 +3640,10 @@
   "sources": 2,
   "union_words": 698,
   "union_pct": 19.2,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "University of Central Florida"
+  ]
  },
  "GI-970": {
   "file": "GI-970.html",
@@ -3465,7 +3695,12 @@
   "matched_words": 1742,
   "runs": 77,
   "longest": 93,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "International Journal of Nanomedicine",
+   "Aristotle University of Thessaloniki",
+   "East Suffolk and North Essex NHS Foundation Trust"
+  ]
  },
  "GI-890": {
   "file": "GI-890.html",
@@ -3491,7 +3726,12 @@
   "matched_words": 1617,
   "runs": 43,
   "longest": 146,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Academic Journal of Interdisciplinary Studies",
+   "University of Medicine Tirana",
+   "Mother Teresa University Hospital Centre"
+  ]
  },
  "GI-778": {
   "file": "GI-778.html",
@@ -3569,7 +3809,11 @@
   "matched_words": 737,
   "runs": 18,
   "longest": 114,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal of Medicine",
+   "Bangladesh Medical University"
+  ]
  },
  "GI-975": {
   "file": "GI-975.html",
@@ -3728,7 +3972,12 @@
   "sources": 2,
   "union_words": 1225,
   "union_pct": 33.2,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Clinical and Molecular Hepatology",
+   "Massachusetts General Hospital",
+   "Harvard Medical School"
+  ]
  },
  "GI-1008": {
   "file": "GI-1008.html",
@@ -3757,7 +4006,10 @@
   "sources": 2,
   "union_words": 1436,
   "union_pct": 36.4,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Advances in Pharmacoepidemiology & Drug Safety"
+  ]
  },
  "GI-957": {
   "file": "GI-957.html",
@@ -3841,7 +4093,12 @@
   "sources": 2,
   "union_words": 1187,
   "union_pct": 42.5,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "World Journal of Gastroenterology",
+   "National and Kapodistrian University of Athens",
+   "Attikon University General Hospital"
+  ]
  },
  "GI-982": {
   "file": "GI-982.html",
@@ -3922,7 +4179,10 @@
   "sources": 2,
   "union_words": 1794,
   "union_pct": 18.9,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "An Update on Glomerulopathies - Clinical and Treatment Aspects"
+  ]
  },
  "GI-496": {
   "file": "GI-496.html",
@@ -3974,7 +4234,13 @@
   "matched_words": 775,
   "runs": 28,
   "longest": 85,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Pharmacology & Pharmacy",
+   "University of Rajshahi",
+   "Dhaka College",
+   "Macquarie University"
+  ]
  },
  "GI-1006": {
   "file": "GI-1006.html",
@@ -4000,7 +4266,11 @@
   "matched_words": 1348,
   "runs": 44,
   "longest": 103,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Applied Water Science",
+   "Shri Shivaji College Akola"
+  ]
  },
  "GI-866": {
   "file": "GI-866.html",
@@ -4052,7 +4322,12 @@
   "matched_words": 888,
   "runs": 30,
   "longest": 66,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "JSLS: Journal of the Society of Laparoendoscopic Surgeons",
+   "Université de Strasbourg",
+   "Hôpitaux Universitaires de Strasbourg"
+  ]
  },
  "GI-880": {
   "file": "GI-880.html",
@@ -4081,7 +4356,15 @@
   "sources": 3,
   "union_words": 768,
   "union_pct": 24.7,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Theageneio Anticancer Hospital",
+   "Aristotle University of Thessaloniki",
+   "University of Ioannina",
+   "Bon Secours Mercy Health",
+   "General Clinic of Thessaloniki",
+   "Cardiff and Vale University Health Board"
+  ]
  },
  "GI-963": {
   "file": "GI-963.html",
@@ -4110,7 +4393,12 @@
   "sources": 2,
   "union_words": 750,
   "union_pct": 33.3,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Inserm",
+   "Universidad Miguel Hernández",
+   "Universidad de Zaragoza"
+  ]
  },
  "GI-833": {
   "file": "GI-833.html",
@@ -4136,7 +4424,10 @@
   "matched_words": 336,
   "runs": 17,
   "longest": 45,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Bioinformation"
+  ]
  },
  "GI-809": {
   "file": "GI-809.html",
@@ -4162,7 +4453,10 @@
   "matched_words": 439,
   "runs": 26,
   "longest": 33,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Dentistry - Open Journal"
+  ]
  },
  "GI-905": {
   "file": "GI-905.html",
@@ -4188,7 +4482,10 @@
   "matched_words": 932,
   "runs": 51,
   "longest": 48,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Frontiers in Bioscience"
+  ]
  },
  "GI-33": {
   "file": "GI-33.html",
@@ -4240,7 +4537,10 @@
   "matched_words": 328,
   "runs": 10,
   "longest": 120,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal of Medical Cases"
+  ]
  },
  "GI-946": {
   "file": "GI-946.html",
@@ -4298,7 +4598,13 @@
   "sources": 2,
   "union_words": 465,
   "union_pct": 15.4,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Romanian Journal of Diabetes Nutrition and Metabolic Diseases",
+   "University of Oradea",
+   "Bihor County Emergency Clinical Hospital",
+   "Goethe University Frankfurt"
+  ]
  },
  "GI-1028": {
   "file": "GI-1028.html",
@@ -4350,7 +4656,10 @@
   "matched_words": 500,
   "runs": 23,
   "longest": 49,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "EPMA Journal"
+  ]
  },
  "GI-907": {
   "file": "GI-907.html",
@@ -4434,7 +4743,11 @@
   "matched_words": 5884,
   "runs": 67,
   "longest": 464,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Journal International Review of Research Studies",
+   "Texas Tech University"
+  ]
  },
  "GI-1061": {
   "file": "GI-1061.html",
@@ -4463,7 +4776,11 @@
   "sources": 2,
   "union_words": 1522,
   "union_pct": 79.7,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Global Bioethics Enquiry Journal",
+   "International Chair in Bioethics"
+  ]
  },
  "GI-879": {
   "file": "GI-879.html",
@@ -4515,7 +4832,11 @@
   "matched_words": 1340,
   "runs": 64,
   "longest": 79,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Sport Mont",
+   "University of Split"
+  ]
  },
  "GI-887": {
   "file": "GI-887.html",
@@ -4541,7 +4862,10 @@
   "matched_words": 2073,
   "runs": 100,
   "longest": 83,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Università Politecnica delle Marche"
+  ]
  },
  "GI-1019": {
   "file": "GI-1019.html",
@@ -4567,7 +4891,11 @@
   "matched_words": 924,
   "runs": 41,
   "longest": 79,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "National Rehabilitation Centre Vaivari",
+   "Rīga Stradiņš University"
+  ]
  },
  "GI-1030": {
   "file": "GI-1030.html",
@@ -4596,7 +4924,12 @@
   "sources": 3,
   "union_words": 989,
   "union_pct": 35.9,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "Health",
+   "Tehran University of Medical Sciences",
+   "La Sierra University"
+  ]
  },
  "GI-920": {
   "file": "GI-920.html",
@@ -4622,7 +4955,10 @@
   "matched_words": 731,
   "runs": 25,
   "longest": 88,
-  "unreported": null
+  "unreported": null,
+  "reported_to": [
+   "ISRN Gastroenterology"
+  ]
  },
  "GI-987": {
   "file": "GI-987.html",
@@ -4729,7 +5065,18 @@
   "longest": 84,
   "sources": 3,
   "union_words": 1373,
-  "union_pct": 48.0
+  "union_pct": 48.0,
+  "reported_to": [
+   "Cardiovascular Disorders and Medicine",
+   "Federal University of Uberlândia",
+   "University of São Paulo",
+   "Dante Pazzanese Institute of Cardiology",
+   "Federal University of Minas Gerais",
+   "University of Campinas",
+   "Duke University",
+   "Chinese University of Hong Kong",
+   "Sapienza University of Rome"
+  ]
  },
  "GI-660": {
   "file": "GI-660.html",
@@ -4755,7 +5102,11 @@
   },
   "matched_words": 393,
   "runs": 25,
-  "longest": 57
+  "longest": 57,
+  "reported_to": [
+   "Journal of Orthopaedic Surgery and Research",
+   "Huzhou Central Hospital"
+  ]
  },
  "GI-862": {
   "file": "GI-862.html",
@@ -4784,7 +5135,10 @@
   "longest": 94,
   "sources": 2,
   "union_words": 1408,
-  "union_pct": 36.5
+  "union_pct": 36.5,
+  "reported_to": [
+   "Journal of Cardiothoracic Surgery"
+  ]
  },
  "GI-835": {
   "file": "GI-835.html",
@@ -4836,7 +5190,11 @@
   },
   "matched_words": 7072,
   "runs": 23,
-  "longest": 936
+  "longest": 936,
+  "reported_to": [
+   "Journal of Global Economy, Business and Finance",
+   "Canadian International School Bangalore"
+  ]
  },
  "GI-1078": {
   "file": "GI-1078.html",
@@ -4865,7 +5223,11 @@
   "longest": 303,
   "sources": 2,
   "union_words": 1760,
-  "union_pct": 38.1
+  "union_pct": 38.1,
+  "reported_to": [
+   "Jadara University",
+   "Jerash University"
+  ]
  },
  "GI-1064": {
   "file": "GI-1064.html",
@@ -4894,7 +5256,11 @@
   "longest": 191,
   "sources": 2,
   "union_words": 4518,
-  "union_pct": 65.0
+  "union_pct": 65.0,
+  "reported_to": [
+   "Journal of Balkumari College",
+   "Tribhuvan University"
+  ]
  },
  "GI-1074": {
   "file": "GI-1074.html",
@@ -4920,7 +5286,10 @@
   },
   "matched_words": 2047,
   "runs": 62,
-  "longest": 170
+  "longest": 170,
+  "reported_to": [
+   "RECIMA21 - Revista Científica Multidisciplinar"
+  ]
  },
  "GI-1066": {
   "file": "GI-1066.html",
@@ -4946,7 +5315,11 @@
   },
   "matched_words": 1977,
   "runs": 80,
-  "longest": 124
+  "longest": 124,
+  "reported_to": [
+   "Solo International Collaboration and Publication of Social Sciences and Humanities",
+   "University of Maiduguri"
+  ]
  },
  "GI-1079": {
   "file": "GI-1079.html",
@@ -4972,7 +5345,13 @@
   },
   "matched_words": 14,
   "runs": 1,
-  "longest": 14
+  "longest": 14,
+  "reported_to": [
+   "Frontiers in Environmental Science",
+   "Wuxi University",
+   "SOAS University of London",
+   "RMIT University Vietnam"
+  ]
  },
  "GI-1080": {
   "file": "GI-1080.html",
@@ -4998,7 +5377,10 @@
   },
   "matched_words": 1574,
   "runs": 24,
-  "longest": 249
+  "longest": 249,
+  "reported_to": [
+   "Journal of Arthroscopy and Joint Surgery",
+   "University of Leeds"
+  ]
  }
 }
-
