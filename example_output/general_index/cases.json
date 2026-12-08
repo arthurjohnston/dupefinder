@@ -22,7 +22,11 @@
   },
   "matched_words": 1872,
   "runs": 77,
-  "longest": 81
+  "longest": 81,
+  "unreported": null,
+  "reported_to": [
+   "Annals of Clinical Microbiology and Antimicrobials"
+  ]
  },
  "GI-428": {
   "file": "GI-428.html",
@@ -47,7 +51,11 @@
   },
   "matched_words": 1053,
   "runs": 55,
-  "longest": 50
+  "longest": 50,
+  "unreported": null,
+  "reported_to": [
+   "Molecular Cytogenetics"
+  ]
  },
  "GI-493": {
   "file": "GI-493.html",
@@ -72,7 +80,11 @@
   },
   "matched_words": 748,
   "runs": 46,
-  "longest": 107
+  "longest": 107,
+  "unreported": null,
+  "reported_to": [
+   "Annals of General Psychiatry"
+  ]
  },
  "GI-436": {
   "file": "GI-436.html",
@@ -97,7 +109,8 @@
   },
   "matched_words": 984,
   "runs": 51,
-  "longest": 85
+  "longest": 85,
+  "unreported": "too minor"
  },
  "GI-701": {
   "file": "GI-701.html",
@@ -122,7 +135,8 @@
   },
   "matched_words": 304,
   "runs": 13,
-  "longest": 45
+  "longest": 45,
+  "unreported": "too minor"
  },
  "GI-46": {
   "file": "GI-46.html",
@@ -147,7 +161,8 @@
   },
   "matched_words": 334,
   "runs": 19,
-  "longest": 43
+  "longest": 43,
+  "unreported": "too minor"
  },
  "GI-30": {
   "file": "GI-30.html",
@@ -172,7 +187,8 @@
   },
   "matched_words": 770,
   "runs": 35,
-  "longest": 57
+  "longest": 57,
+  "unreported": "too minor"
  },
  "GI-587": {
   "file": "GI-587.html",
@@ -197,7 +213,8 @@
   },
   "matched_words": 514,
   "runs": 24,
-  "longest": 39
+  "longest": 39,
+  "unreported": "too minor"
  },
  "GI-484": {
   "file": "GI-484.html",
@@ -222,7 +239,8 @@
   },
   "matched_words": 779,
   "runs": 25,
-  "longest": 120
+  "longest": 120,
+  "unreported": "too minor"
  },
  "GI-618": {
   "file": "GI-618.html",
@@ -247,7 +265,8 @@
   },
   "matched_words": 460,
   "runs": 17,
-  "longest": 80
+  "longest": 80,
+  "unreported": "too minor"
  },
  "GI-391": {
   "file": "GI-391.html",
@@ -272,7 +291,8 @@
   },
   "matched_words": 1709,
   "runs": 21,
-  "longest": 240
+  "longest": 240,
+  "unreported": null
  },
  "GI-177": {
   "file": "GI-177.html",
@@ -297,7 +317,8 @@
   },
   "matched_words": 6729,
   "runs": 101,
-  "longest": 617
+  "longest": 617,
+  "unreported": null
  },
  "GI-184": {
   "file": "GI-184.html",
@@ -322,7 +343,11 @@
   },
   "matched_words": 3259,
   "runs": 47,
-  "longest": 488
+  "longest": 488,
+  "unreported": null,
+  "reported_to": [
+   "International Journal of Control and Automation"
+  ]
  },
  "GI-217": {
   "file": "GI-217.html",
@@ -347,7 +372,8 @@
   },
   "matched_words": 2183,
   "runs": 13,
-  "longest": 414
+  "longest": 414,
+  "unreported": "won't be acted on"
  },
  "GI-203": {
   "file": "GI-203.html",
@@ -372,7 +398,12 @@
   },
   "matched_words": 2447,
   "runs": 47,
-  "longest": 238
+  "longest": 238,
+  "unreported": null,
+  "reported_to": [
+   "Indian Journal of Orthopaedics Surgery",
+   "Aster DM Healthcare"
+  ]
  },
  "GI-725": {
   "file": "GI-725.html",
@@ -397,7 +428,8 @@
   },
   "matched_words": 416,
   "runs": 21,
-  "longest": 38
+  "longest": 38,
+  "unreported": "too minor"
  },
  "GI-18": {
   "file": "GI-18.html",
@@ -422,7 +454,12 @@
   },
   "matched_words": 1069,
   "runs": 23,
-  "longest": 235
+  "longest": 235,
+  "unreported": null,
+  "reported_to": [
+   "Current World Environment Journal",
+   "Dr. C. V. Raman University"
+  ]
  },
  "GI-232": {
   "file": "GI-232.html",
@@ -447,7 +484,8 @@
   },
   "matched_words": 1967,
   "runs": 58,
-  "longest": 136
+  "longest": 136,
+  "unreported": "won't be acted on"
  },
  "GI-724": {
   "file": "GI-724.html",
@@ -472,7 +510,8 @@
   },
   "matched_words": 524,
   "runs": 26,
-  "longest": 53
+  "longest": 53,
+  "unreported": "too minor"
  },
  "GI-369": {
   "file": "GI-369.html",
@@ -497,7 +536,8 @@
   },
   "matched_words": 464,
   "runs": 14,
-  "longest": 98
+  "longest": 98,
+  "unreported": null
  },
  "GI-10": {
   "file": "GI-10.html",
@@ -522,7 +562,12 @@
   },
   "matched_words": 1557,
   "runs": 58,
-  "longest": 116
+  "longest": 116,
+  "unreported": null,
+  "reported_to": [
+   "KYAMC Journal",
+   "Khwaja Yunus Ali Medical College"
+  ]
  },
  "GI-132": {
   "file": "GI-132.html",
@@ -547,7 +592,12 @@
   },
   "matched_words": 1645,
   "runs": 35,
-  "longest": 151
+  "longest": 151,
+  "unreported": null,
+  "reported_to": [
+   "Journal of Clinical and Experimental Dentistry",
+   "Universidad de Sevilla"
+  ]
  },
  "GI-332": {
   "file": "GI-332.html",
@@ -572,7 +622,12 @@
   },
   "matched_words": 888,
   "runs": 28,
-  "longest": 86
+  "longest": 86,
+  "unreported": null,
+  "reported_to": [
+   "Dhaka Medical College",
+   "Dhaka Medical College Hospital"
+  ]
  },
  "GI-395": {
   "file": "GI-395.html",
@@ -597,7 +652,12 @@
   },
   "matched_words": 1565,
   "runs": 42,
-  "longest": 159
+  "longest": 159,
+  "unreported": null,
+  "reported_to": [
+   "Comparative Professional Pedagogy",
+   "Khmelnytskyi National University"
+  ]
  },
  "GI-04": {
   "file": "GI-04.html",
@@ -622,7 +682,8 @@
   },
   "matched_words": 2838,
   "runs": 101,
-  "longest": 109
+  "longest": 109,
+  "unreported": null
  },
  "GI-362": {
   "file": "GI-362.html",
@@ -647,7 +708,8 @@
   },
   "matched_words": 523,
   "runs": 22,
-  "longest": 69
+  "longest": 69,
+  "unreported": "won't be acted on"
  },
  "GI-535": {
   "file": "GI-535.html",
@@ -672,7 +734,15 @@
   },
   "matched_words": 658,
   "runs": 35,
-  "longest": 137
+  "longest": 137,
+  "unreported": null,
+  "reported_to": [
+   "Dow University of Health Sciences",
+   "Ziauddin University",
+   "Aga Khan University",
+   "Karachi Grammar School",
+   "The Lyceum School"
+  ]
  },
  "GI-699": {
   "file": "GI-699.html",
@@ -697,7 +767,8 @@
   },
   "matched_words": 308,
   "runs": 12,
-  "longest": 55
+  "longest": 55,
+  "unreported": "too minor"
  },
  "GI-85": {
   "file": "GI-85.html",
@@ -722,7 +793,12 @@
   },
   "matched_words": 2515,
   "runs": 41,
-  "longest": 289
+  "longest": 289,
+  "unreported": null,
+  "reported_to": [
+   "Biomedical Journal of Scientific & Technical Research",
+   "ITM University Gwalior"
+  ]
  },
  "GI-518": {
   "file": "GI-518.html",
@@ -750,7 +826,11 @@
   "longest": 143,
   "sources": 2,
   "union_words": 1736,
-  "union_pct": 40.2
+  "union_pct": 40.2,
+  "unreported": null,
+  "reported_to": [
+   "The Open Nutraceuticals Journal"
+  ]
  },
  "GI-110": {
   "file": "GI-110.html",
@@ -775,7 +855,12 @@
   },
   "matched_words": 2093,
   "runs": 50,
-  "longest": 491
+  "longest": 491,
+  "unreported": null,
+  "reported_to": [
+   "Bangladesh Journal of Medicine",
+   "Enam Medical College"
+  ]
  },
  "GI-566": {
   "file": "GI-566.html",
@@ -800,7 +885,8 @@
   },
   "matched_words": 551,
   "runs": 25,
-  "longest": 165
+  "longest": 165,
+  "unreported": "too minor"
  },
  "GI-464": {
   "file": "GI-464.html",
@@ -825,7 +911,8 @@
   },
   "matched_words": 867,
   "runs": 41,
-  "longest": 47
+  "longest": 47,
+  "unreported": "too minor"
  },
  "GI-577": {
   "file": "GI-577.html",
@@ -850,7 +937,8 @@
   },
   "matched_words": 538,
   "runs": 16,
-  "longest": 87
+  "longest": 87,
+  "unreported": null
  },
  "GI-238": {
   "file": "GI-238.html",
@@ -875,7 +963,13 @@
   },
   "matched_words": 1779,
   "runs": 28,
-  "longest": 251
+  "longest": 251,
+  "unreported": null,
+  "reported_to": [
+   "Acta Chirurgica Latviensis",
+   "Pauls Stradins Clinical University Hospital",
+   "Riga Stradins University"
+  ]
  },
  "GI-851": {
   "file": "GI-851.html",
@@ -900,7 +994,13 @@
   },
   "matched_words": 2002,
   "runs": 55,
-  "longest": 119
+  "longest": 119,
+  "unreported": null,
+  "reported_to": [
+   "Alexandria Journal of Medicine",
+   "University of Durres",
+   "University of Tirana"
+  ]
  },
  "GI-874": {
   "file": "GI-874.html",
@@ -928,7 +1028,8 @@
   "longest": 53,
   "sources": 4,
   "union_words": 1475,
-  "union_pct": 40.8
+  "union_pct": 40.8,
+  "unreported": "too minor"
  },
  "GI-845": {
   "file": "GI-845.html",
@@ -953,7 +1054,8 @@
   },
   "matched_words": 557,
   "runs": 16,
-  "longest": 74
+  "longest": 74,
+  "unreported": "too minor"
  },
  "GI-883": {
   "file": "GI-883.html",
@@ -978,7 +1080,8 @@
   },
   "matched_words": 567,
   "runs": 25,
-  "longest": 58
+  "longest": 58,
+  "unreported": "won't be acted on"
  },
  "GI-74": {
   "file": "GI-74.html",
@@ -1003,7 +1106,11 @@
   },
   "matched_words": 2885,
   "runs": 99,
-  "longest": 200
+  "longest": 200,
+  "unreported": null,
+  "reported_to": [
+   "Proceedings of the 3rd International Conference on Material Engineering and Application (ICMEA 2016)"
+  ]
  },
  "GI-929": {
   "file": "GI-929.html",
@@ -1028,7 +1135,8 @@
   },
   "matched_words": 664,
   "runs": 28,
-  "longest": 72
+  "longest": 72,
+  "unreported": "too minor"
  },
  "GI-912": {
   "file": "GI-912.html",
@@ -1053,7 +1161,8 @@
   },
   "matched_words": 835,
   "runs": 27,
-  "longest": 113
+  "longest": 113,
+  "unreported": "too minor"
  },
  "GI-999": {
   "file": "GI-999.html",
@@ -1078,7 +1187,8 @@
   },
   "matched_words": 1919,
   "runs": 85,
-  "longest": 81
+  "longest": 81,
+  "unreported": "too minor"
  },
  "GI-859": {
   "file": "GI-859.html",
@@ -1103,7 +1213,11 @@
   },
   "matched_words": 661,
   "runs": 29,
-  "longest": 56
+  "longest": 56,
+  "unreported": null,
+  "reported_to": [
+   "Animal Science Journal"
+  ]
  },
  "GI-841": {
   "file": "GI-841.html",
@@ -1128,7 +1242,8 @@
   },
   "matched_words": 306,
   "runs": 13,
-  "longest": 95
+  "longest": 95,
+  "unreported": "too minor"
  },
  "GI-881": {
   "file": "GI-881.html",
@@ -1156,7 +1271,8 @@
   "longest": 56,
   "sources": 2,
   "union_words": 584,
-  "union_pct": 26.8
+  "union_pct": 26.8,
+  "unreported": "too minor"
  },
  "GI-941": {
   "file": "GI-941.html",
@@ -1181,7 +1297,13 @@
   },
   "matched_words": 564,
   "runs": 21,
-  "longest": 69
+  "longest": 69,
+  "unreported": null,
+  "reported_to": [
+   "BMC Palliative Care",
+   "Geneva University Hospitals",
+   "University of Geneva"
+  ]
  },
  "GI-830": {
   "file": "GI-830.html",
@@ -1206,7 +1328,8 @@
   },
   "matched_words": 370,
   "runs": 15,
-  "longest": 61
+  "longest": 61,
+  "unreported": "too minor"
  },
  "GI-959": {
   "file": "GI-959.html",
@@ -1231,7 +1354,8 @@
   },
   "matched_words": 456,
   "runs": 20,
-  "longest": 58
+  "longest": 58,
+  "unreported": "too minor"
  },
  "GI-977": {
   "file": "GI-977.html",
@@ -1256,7 +1380,8 @@
   },
   "matched_words": 382,
   "runs": 16,
-  "longest": 83
+  "longest": 83,
+  "unreported": "too minor"
  },
  "GI-891": {
   "file": "GI-891.html",
@@ -1281,7 +1406,8 @@
   },
   "matched_words": 1549,
   "runs": 70,
-  "longest": 44
+  "longest": 44,
+  "unreported": null
  },
  "GI-817": {
   "file": "GI-817.html",
@@ -1306,7 +1432,8 @@
   },
   "matched_words": 829,
   "runs": 32,
-  "longest": 74
+  "longest": 74,
+  "unreported": "too minor"
  },
  "GI-148": {
   "file": "GI-148.html",
@@ -1331,7 +1458,12 @@
   },
   "matched_words": 1293,
   "runs": 48,
-  "longest": 142
+  "longest": 142,
+  "unreported": null,
+  "reported_to": [
+   "Nepalese Journal of Cancer",
+   "B.P. Koirala Memorial Cancer Hospital"
+  ]
  },
  "GI-810": {
   "file": "GI-810.html",
@@ -1356,7 +1488,12 @@
   },
   "matched_words": 526,
   "runs": 30,
-  "longest": 51
+  "longest": 51,
+  "unreported": null,
+  "reported_to": [
+   "Saudi Journal of Biological Sciences",
+   "Xi'an Jiaotong University"
+  ]
  },
  "GI-962": {
   "file": "GI-962.html",
@@ -1381,7 +1518,8 @@
   },
   "matched_words": 438,
   "runs": 22,
-  "longest": 73
+  "longest": 73,
+  "unreported": "too minor"
  },
  "GI-145": {
   "file": "GI-145.html",
@@ -1406,7 +1544,15 @@
   },
   "matched_words": 1377,
   "runs": 33,
-  "longest": 124
+  "longest": 124,
+  "unreported": null,
+  "reported_to": [
+   "Medicine Today",
+   "Tangail Medical College",
+   "Noakhali Medical College",
+   "250 Bed General Hospital Tangail",
+   "Ad-din Women's Medical College"
+  ]
  },
  "GI-997": {
   "file": "GI-997.html",
@@ -1431,7 +1577,11 @@
   },
   "matched_words": 2838,
   "runs": 138,
-  "longest": 111
+  "longest": 111,
+  "unreported": null,
+  "reported_to": [
+   "Journal of Inequalities and Applications"
+  ]
  },
  "GI-08": {
   "file": "GI-08.html",
@@ -1456,7 +1606,13 @@
   },
   "matched_words": 1990,
   "runs": 54,
-  "longest": 164
+  "longest": 164,
+  "unreported": null,
+  "reported_to": [
+   "University Heart Journal",
+   "NICVD Dhaka",
+   "Dhaka Medical College"
+  ]
  },
  "GI-854": {
   "file": "GI-854.html",
@@ -1481,7 +1637,11 @@
   },
   "matched_words": 1023,
   "runs": 44,
-  "longest": 71
+  "longest": 71,
+  "unreported": null,
+  "reported_to": [
+   "Archives of Public Health"
+  ]
  },
  "GI-03": {
   "file": "GI-03.html",
@@ -1506,15 +1666,16 @@
   },
   "matched_words": 2845,
   "runs": 49,
-  "longest": 250
+  "longest": 250,
+  "unreported": "won't be acted on"
  },
  "GI-06": {
   "file": "GI-06.html",
   "reported": null,
   "published": "2026-10-30",
   "earlier_known": true,
-  "type": "cross-author copying",
-  "data": false,
+  "type": "data copying",
+  "data": true,
   "later": {
    "title": "Assessment of postoperative analgesia after intraperitoneal instillation of lornoxicam in laparoscopic appendectomy: a randomized study",
    "year": 2018,
@@ -1531,7 +1692,8 @@
   },
   "matched_words": 2616,
   "runs": 36,
-  "longest": 601
+  "longest": 601,
+  "unreported": "won't be acted on"
  },
  "GI-09": {
   "file": "GI-09.html",
@@ -1556,7 +1718,8 @@
   },
   "matched_words": 1952,
   "runs": 32,
-  "longest": 280
+  "longest": 280,
+  "unreported": "won't be acted on"
  },
  "GI-15": {
   "file": "GI-15.html",
@@ -1581,7 +1744,8 @@
   },
   "matched_words": 1400,
   "runs": 40,
-  "longest": 133
+  "longest": 133,
+  "unreported": "won't be acted on"
  },
  "GI-37": {
   "file": "GI-37.html",
@@ -1606,7 +1770,8 @@
   },
   "matched_words": 677,
   "runs": 20,
-  "longest": 188
+  "longest": 188,
+  "unreported": "too minor"
  },
  "GI-49": {
   "file": "GI-49.html",
@@ -1631,7 +1796,8 @@
   },
   "matched_words": 5727,
   "runs": 59,
-  "longest": 442
+  "longest": 442,
+  "unreported": "won't be acted on"
  },
  "GI-50": {
   "file": "GI-50.html",
@@ -1656,7 +1822,8 @@
   },
   "matched_words": 5675,
   "runs": 131,
-  "longest": 238
+  "longest": 238,
+  "unreported": null
  },
  "GI-52": {
   "file": "GI-52.html",
@@ -1681,7 +1848,8 @@
   },
   "matched_words": 5275,
   "runs": 75,
-  "longest": 505
+  "longest": 505,
+  "unreported": "won't be acted on"
  },
  "GI-54": {
   "file": "GI-54.html",
@@ -1706,7 +1874,8 @@
   },
   "matched_words": 4649,
   "runs": 69,
-  "longest": 348
+  "longest": 348,
+  "unreported": "won't be acted on"
  },
  "GI-59": {
   "file": "GI-59.html",
@@ -1731,7 +1900,8 @@
   },
   "matched_words": 3652,
   "runs": 73,
-  "longest": 157
+  "longest": 157,
+  "unreported": "won't be acted on"
  },
  "GI-60": {
   "file": "GI-60.html",
@@ -1756,15 +1926,16 @@
   },
   "matched_words": 3652,
   "runs": 73,
-  "longest": 157
+  "longest": 157,
+  "unreported": "won't be acted on"
  },
  "GI-64": {
   "file": "GI-64.html",
   "reported": null,
   "published": "2026-10-30",
   "earlier_known": true,
-  "type": "cross-author copying",
-  "data": false,
+  "type": "data copying",
+  "data": true,
   "later": {
    "title": "Teaching New Vocabulary to Young Learners: Using Two Methods Total Physical Response and Keyword Method",
    "year": 2017,
@@ -1781,15 +1952,16 @@
   },
   "matched_words": 3397,
   "runs": 48,
-  "longest": 414
+  "longest": 414,
+  "unreported": "won't be acted on"
  },
  "GI-76": {
   "file": "GI-76.html",
   "reported": null,
   "published": "2026-10-30",
   "earlier_known": true,
-  "type": "cross-author copying",
-  "data": false,
+  "type": "data copying",
+  "data": true,
   "later": {
    "title": "Bulletin of Electrical Engineering and Informatics Organic Semiconductor and Transistor Electrical Characteristic Based on Carbon Nanotubes 1",
    "year": 2016,
@@ -1806,7 +1978,8 @@
   },
   "matched_words": 2754,
   "runs": 46,
-  "longest": 277
+  "longest": 277,
+  "unreported": "won't be acted on"
  },
  "GI-80": {
   "file": "GI-80.html",
@@ -1831,7 +2004,8 @@
   },
   "matched_words": 2660,
   "runs": 19,
-  "longest": 454
+  "longest": 454,
+  "unreported": "won't be acted on"
  },
  "GI-89": {
   "file": "GI-89.html",
@@ -1856,7 +2030,8 @@
   },
   "matched_words": 2434,
   "runs": 39,
-  "longest": 242
+  "longest": 242,
+  "unreported": "won't be acted on"
  },
  "GI-97": {
   "file": "GI-97.html",
@@ -1881,7 +2056,8 @@
   },
   "matched_words": 2265,
   "runs": 13,
-  "longest": 422
+  "longest": 422,
+  "unreported": "won't be acted on"
  },
  "GI-101": {
   "file": "GI-101.html",
@@ -1906,7 +2082,8 @@
   },
   "matched_words": 2213,
   "runs": 54,
-  "longest": 132
+  "longest": 132,
+  "unreported": "won't be acted on"
  },
  "GI-119": {
   "file": "GI-119.html",
@@ -1931,7 +2108,8 @@
   },
   "matched_words": 1916,
   "runs": 29,
-  "longest": 196
+  "longest": 196,
+  "unreported": "won't be acted on"
  },
  "GI-128": {
   "file": "GI-128.html",
@@ -1956,7 +2134,8 @@
   },
   "matched_words": 1682,
   "runs": 16,
-  "longest": 234
+  "longest": 234,
+  "unreported": "won't be acted on"
  },
  "GI-129": {
   "file": "GI-129.html",
@@ -1981,7 +2160,8 @@
   },
   "matched_words": 1679,
   "runs": 22,
-  "longest": 294
+  "longest": 294,
+  "unreported": "won't be acted on"
  },
  "GI-144": {
   "file": "GI-144.html",
@@ -2006,7 +2186,8 @@
   },
   "matched_words": 1378,
   "runs": 46,
-  "longest": 160
+  "longest": 160,
+  "unreported": "won't be acted on"
  },
  "GI-227": {
   "file": "GI-227.html",
@@ -2031,7 +2212,8 @@
   },
   "matched_words": 2054,
   "runs": 15,
-  "longest": 346
+  "longest": 346,
+  "unreported": "won't be acted on"
  },
  "GI-647": {
   "file": "GI-647.html",
@@ -2056,7 +2238,8 @@
   },
   "matched_words": 412,
   "runs": 23,
-  "longest": 39
+  "longest": 39,
+  "unreported": "too minor"
  },
  "GI-949": {
   "file": "GI-949.html",
@@ -2084,7 +2267,8 @@
   "longest": 46,
   "sources": 2,
   "union_words": 993,
-  "union_pct": 17.8
+  "union_pct": 17.8,
+  "unreported": "too minor"
  },
  "GI-894": {
   "file": "GI-894.html",
@@ -2109,7 +2293,8 @@
   },
   "matched_words": 1362,
   "runs": 55,
-  "longest": 51
+  "longest": 51,
+  "unreported": "too minor"
  },
  "GI-266": {
   "file": "GI-266.html",
@@ -2134,7 +2319,11 @@
   },
   "matched_words": 1429,
   "runs": 58,
-  "longest": 244
+  "longest": 244,
+  "unreported": null,
+  "reported_to": [
+   "Journal of Process Management. New Technologies"
+  ]
  },
  "GI-142": {
   "file": "GI-142.html",
@@ -2159,7 +2348,13 @@
   },
   "matched_words": 1417,
   "runs": 43,
-  "longest": 131
+  "longest": 131,
+  "unreported": null,
+  "reported_to": [
+   "IOSR Journal of Applied Physics",
+   "NIT Durgapur",
+   "NIMS Japan"
+  ]
  },
  "GI-271": {
   "file": "GI-271.html",
@@ -2184,7 +2379,11 @@
   },
   "matched_words": 1372,
   "runs": 52,
-  "longest": 161
+  "longest": 161,
+  "unreported": null,
+  "reported_to": [
+   "Advances in Petroleum Exploration and Development"
+  ]
  },
  "GI-247": {
   "file": "GI-247.html",
@@ -2209,7 +2408,14 @@
   },
   "matched_words": 1627,
   "runs": 62,
-  "longest": 97
+  "longest": 97,
+  "unreported": null,
+  "reported_to": [
+   "Cardiovascular Journal",
+   "Chittagong Medical College",
+   "Bangladesh Medical University",
+   "NICVD Dhaka"
+  ]
  },
  "GI-895": {
   "file": "GI-895.html",
@@ -2234,7 +2440,11 @@
   },
   "matched_words": 1288,
   "runs": 53,
-  "longest": 73
+  "longest": 73,
+  "unreported": null,
+  "reported_to": [
+   "Infectious Diseases in Obstetrics and Gynecology"
+  ]
  },
  "GI-259": {
   "file": "GI-259.html",
@@ -2262,7 +2472,13 @@
   "longest": 72,
   "sources": 2,
   "union_words": 2238,
-  "union_pct": 34.3
+  "union_pct": 34.3,
+  "unreported": null,
+  "reported_to": [
+   "Frontiers in Oncology",
+   "Morehouse School of Medicine",
+   "University of Toledo"
+  ]
  },
  "GI-931": {
   "file": "GI-931.html",
@@ -2287,7 +2503,11 @@
   },
   "matched_words": 648,
   "runs": 29,
-  "longest": 61
+  "longest": 61,
+  "unreported": null,
+  "reported_to": [
+   "Advances in Bioscience and Biotechnology"
+  ]
  },
  "GI-327": {
   "file": "GI-327.html",
@@ -2312,7 +2532,15 @@
   },
   "matched_words": 906,
   "runs": 22,
-  "longest": 108
+  "longest": 108,
+  "unreported": null,
+  "reported_to": [
+   "Enam Medical College",
+   "National Institute of Neurosciences Dhaka",
+   "Khulna University of Engineering & Technology",
+   "University of Wollongong",
+   "Institute of Health & Management"
+  ]
  },
  "GI-1032": {
   "file": "GI-1032.html",
@@ -2337,7 +2565,11 @@
   },
   "matched_words": 703,
   "runs": 39,
-  "longest": 54
+  "longest": 54,
+  "unreported": null,
+  "reported_to": [
+   "Twin Research and Human Genetics"
+  ]
  },
  "GI-869": {
   "file": "GI-869.html",
@@ -2362,7 +2594,8 @@
   },
   "matched_words": 380,
   "runs": 23,
-  "longest": 56
+  "longest": 56,
+  "unreported": "too minor"
  },
  "GI-1029": {
   "file": "GI-1029.html",
@@ -2387,7 +2620,8 @@
   },
   "matched_words": 722,
   "runs": 41,
-  "longest": 50
+  "longest": 50,
+  "unreported": "too minor"
  },
  "GI-738": {
   "file": "GI-738.html",
@@ -2412,7 +2646,11 @@
   },
   "matched_words": 948,
   "runs": 34,
-  "longest": 91
+  "longest": 91,
+  "unreported": null,
+  "reported_to": [
+   "Bangladesh Medical University"
+  ]
  },
  "GI-947": {
   "file": "GI-947.html",
@@ -2440,7 +2678,14 @@
   "longest": 132,
   "sources": 4,
   "union_words": 1465,
-  "union_pct": 17.1
+  "union_pct": 17.1,
+  "unreported": null,
+  "reported_to": [
+   "Automation",
+   "University of Naples Federico II",
+   "CNR",
+   "University of Basilicata"
+  ]
  },
  "GI-62": {
   "file": "GI-62.html",
@@ -2465,7 +2710,12 @@
   },
   "matched_words": 3544,
   "runs": 63,
-  "longest": 209
+  "longest": 209,
+  "unreported": null,
+  "reported_to": [
+   "Baotou Medical College",
+   "Zhengzhou University of Light Industry"
+  ]
  },
  "GI-88": {
   "file": "GI-88.html",
@@ -2490,7 +2740,11 @@
   },
   "matched_words": 2461,
   "runs": 68,
-  "longest": 150
+  "longest": 150,
+  "unreported": null,
+  "reported_to": [
+   "R. G. Sapkal Institute of Pharmacy"
+  ]
  },
  "GI-94": {
   "file": "GI-94.html",
@@ -2515,7 +2769,11 @@
   },
   "matched_words": 2328,
   "runs": 46,
-  "longest": 251
+  "longest": 251,
+  "unreported": null,
+  "reported_to": [
+   "Rajarambapu Institute of Technology"
+  ]
  },
  "GI-109": {
   "file": "GI-109.html",
@@ -2540,7 +2798,11 @@
   },
   "matched_words": 2102,
   "runs": 53,
-  "longest": 152
+  "longest": 152,
+  "unreported": null,
+  "reported_to": [
+   "Khwaja Yunus Ali Medical College"
+  ]
  },
  "GI-121": {
   "file": "GI-121.html",
@@ -2565,7 +2827,11 @@
   },
   "matched_words": 1885,
   "runs": 60,
-  "longest": 141
+  "longest": 141,
+  "unreported": null,
+  "reported_to": [
+   "Gandhi Medical College"
+  ]
  },
  "GI-131": {
   "file": "GI-131.html",
@@ -2590,7 +2856,11 @@
   },
   "matched_words": 1648,
   "runs": 36,
-  "longest": 175
+  "longest": 175,
+  "unreported": null,
+  "reported_to": [
+   "Krishna Vishwa Vidyapeeth"
+  ]
  },
  "GI-137": {
   "file": "GI-137.html",
@@ -2615,7 +2885,11 @@
   },
   "matched_words": 1544,
   "runs": 157,
-  "longest": 216
+  "longest": 216,
+  "unreported": null,
+  "reported_to": [
+   "Government Medical College Amritsar"
+  ]
  },
  "GI-193": {
   "file": "GI-193.html",
@@ -2640,7 +2914,12 @@
   },
   "matched_words": 2726,
   "runs": 119,
-  "longest": 132
+  "longest": 132,
+  "unreported": null,
+  "reported_to": [
+   "Noakhali Science and Technology University",
+   "Jahangirnagar University"
+  ]
  },
  "GI-248": {
   "file": "GI-248.html",
@@ -2665,7 +2944,11 @@
   },
   "matched_words": 1575,
   "runs": 68,
-  "longest": 53
+  "longest": 53,
+  "unreported": null,
+  "reported_to": [
+   "Rajshahi University of Engineering & Technology"
+  ]
  },
  "GI-282": {
   "file": "GI-282.html",
@@ -2690,7 +2973,11 @@
   },
   "matched_words": 1255,
   "runs": 37,
-  "longest": 163
+  "longest": 163,
+  "unreported": null,
+  "reported_to": [
+   "Gajra Raja Medical College"
+  ]
  },
  "GI-303": {
   "file": "GI-303.html",
@@ -2715,7 +3002,11 @@
   },
   "matched_words": 1070,
   "runs": 25,
-  "longest": 123
+  "longest": 123,
+  "unreported": null,
+  "reported_to": [
+   "Kalinga University"
+  ]
  },
  "GI-877": {
   "file": "GI-877.html",
@@ -2740,7 +3031,8 @@
   },
   "matched_words": 526,
   "runs": 50,
-  "longest": 44
+  "longest": 44,
+  "unreported": "too minor"
  },
  "GI-573": {
   "file": "GI-573.html",
@@ -2768,7 +3060,11 @@
   "longest": 70,
   "sources": 2,
   "union_words": 773,
-  "union_pct": 18.0
+  "union_pct": 18.0,
+  "unreported": null,
+  "reported_to": [
+   "Journal of Geographic Information System"
+  ]
  },
  "GI-816": {
   "file": "GI-816.html",
@@ -2796,7 +3092,11 @@
   "longest": 60,
   "sources": 3,
   "union_words": 1192,
-  "union_pct": 29.3
+  "union_pct": 29.3,
+  "unreported": null,
+  "reported_to": [
+   "Archives of Public Health"
+  ]
  },
  "GI-300": {
   "file": "GI-300.html",
@@ -2821,7 +3121,11 @@
   },
   "matched_words": 1086,
   "runs": 54,
-  "longest": 67
+  "longest": 67,
+  "unreported": null,
+  "reported_to": [
+   "University of Waterloo"
+  ]
  },
  "GI-813": {
   "file": "GI-813.html",
@@ -2846,7 +3150,11 @@
   },
   "matched_words": 532,
   "runs": 27,
-  "longest": 53
+  "longest": 53,
+  "unreported": null,
+  "reported_to": [
+   "Gastroenterology Research and Practice"
+  ]
  },
  "GI-897": {
   "file": "GI-897.html",
@@ -2874,7 +3182,11 @@
   "longest": 146,
   "sources": 2,
   "union_words": 2352,
-  "union_pct": 59.7
+  "union_pct": 59.7,
+  "unreported": null,
+  "reported_to": [
+   "Université Moulay Ismaïl"
+  ]
  },
  "GI-793": {
   "file": "GI-793.html",
@@ -2899,7 +3211,8 @@
   },
   "matched_words": 1798,
   "runs": 74,
-  "longest": 164
+  "longest": 164,
+  "unreported": "won't be acted on"
  },
  "GI-922": {
   "file": "GI-922.html",
@@ -2924,7 +3237,8 @@
   },
   "matched_words": 707,
   "runs": 28,
-  "longest": 53
+  "longest": 53,
+  "unreported": "too minor"
  },
  "GI-927": {
   "file": "GI-927.html",
@@ -2949,7 +3263,13 @@
   },
   "matched_words": 675,
   "runs": 31,
-  "longest": 68
+  "longest": 68,
+  "unreported": null,
+  "reported_to": [
+   "Open Medicine",
+   "University of Niš",
+   "University Clinical Centre Niš"
+  ]
  },
  "GI-475": {
   "file": "GI-475.html",
@@ -2974,7 +3294,13 @@
   },
   "matched_words": 822,
   "runs": 19,
-  "longest": 213
+  "longest": 213,
+  "unreported": null,
+  "reported_to": [
+   "Image Fusion",
+   "Osaka Metropolitan University",
+   "University of Miyazaki"
+  ]
  },
  "GI-815": {
   "file": "GI-815.html",
@@ -2999,7 +3325,12 @@
   },
   "matched_words": 1284,
   "runs": 41,
-  "longest": 157
+  "longest": 157,
+  "unreported": null,
+  "reported_to": [
+   "Cancer therapy & Oncology International Journal",
+   "Florida State University"
+  ]
  },
  "GI-938": {
   "file": "GI-938.html",
@@ -3024,7 +3355,11 @@
   },
   "matched_words": 602,
   "runs": 20,
-  "longest": 75
+  "longest": 75,
+  "unreported": null,
+  "reported_to": [
+   "Technische Hochschule Wildau"
+  ]
  },
  "GI-1020": {
   "file": "GI-1020.html",
@@ -3049,7 +3384,8 @@
   },
   "matched_words": 878,
   "runs": 25,
-  "longest": 131
+  "longest": 131,
+  "unreported": "too minor"
  },
  "GI-1042": {
   "file": "GI-1042.html",
@@ -3074,7 +3410,11 @@
   },
   "matched_words": 534,
   "runs": 24,
-  "longest": 37
+  "longest": 37,
+  "unreported": null,
+  "reported_to": [
+   "Bangladesh Journal of Zoology"
+  ]
  },
  "GI-906": {
   "file": "GI-906.html",
@@ -3099,6 +3439,1948 @@
   },
   "matched_words": 923,
   "runs": 35,
-  "longest": 84
+  "longest": 84,
+  "unreported": null,
+  "reported_to": [
+   "BioMed Research International"
+  ]
+ },
+ "GI-873": {
+  "file": "GI-873.html",
+  "reported": "2026-11-09",
+  "published": "2026-11-09",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Breast Cancer - Recent Advances in Biology, Imaging and Therapeutics || Translational Research on Breast Cancer: miRNA, siRNA and Immunoconjugates in Conjugation with Nanotechnology for Clinical Studies",
+   "year": 2011,
+   "doi": "10.5772/21710",
+   "pct": 22.0,
+   "journal": "Breast Cancer - Recent Advances in Biology, Imaging and Therapeutics"
+  },
+  "earlier": {
+   "title": "MicroRNAs and their target gene networks in breast cancer",
+   "year": 2010,
+   "doi": "10.1186/bcr2484",
+   "pct": 23.0,
+   "journal": "Breast Cancer Research"
+  },
+  "matched_words": 1316,
+  "runs": 50,
+  "longest": 72,
+  "unreported": null,
+  "reported_to": [
+   "Breast Cancer - Recent Advances in Biology, Imaging and Therapeutics",
+   "Stanford University",
+   "Institute of Liver and Biliary Sciences",
+   "South Asian University"
+  ]
+ },
+ "GI-910": {
+  "file": "GI-910.html",
+  "reported": null,
+  "published": "2026-11-09",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Mind-Body Therapies for African-American Women at Risk for Cardiometabolic Disease: A Systematic Review",
+   "year": 2018,
+   "doi": "10.1155/2018/5123217",
+   "pct": 13.0,
+   "journal": "Evidence-Based Complementary and Alternative Medicine"
+  },
+  "earlier": {
+   "title": "The Metabolic Syndrome and Mind-Body Therapies: A Systematic Review",
+   "year": 2011,
+   "doi": "10.1155/2011/276419",
+   "pct": 22.0,
+   "journal": "Journal of Nutrition and Metabolism"
+  },
+  "matched_words": 852,
+  "runs": 38,
+  "longest": 83,
+  "unreported": "too minor"
+ },
+ "GI-867": {
+  "file": "GI-867.html",
+  "reported": null,
+  "published": "2026-11-09",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Activity-Based Costing System in the Service Sector: A Strategic Approach for Enhancing Managerial Decision Making and Competitiveness",
+   "year": 2011,
+   "doi": "10.5539/ijbm.v6n11p3",
+   "pct": 7.0,
+   "journal": "International Journal of Business and Management"
+  },
+  "earlier": {
+   "title": "Primary Research of the Advantages and the Cost Control of the ABC & EVA Integrated System",
+   "year": 2010,
+   "doi": "10.5539/ibr.v3n3p141",
+   "pct": 18.0,
+   "journal": "International Business Research"
+  },
+  "matched_words": 423,
+  "runs": 10,
+  "longest": 98,
+  "sources": 2,
+  "union_words": 1124,
+  "union_pct": 17.9,
+  "unreported": "too minor"
+ },
+ "GI-916": {
+  "file": "GI-916.html",
+  "reported": null,
+  "published": "2026-11-10",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Animal models on HTLV-1 and related viruses: what did we learn?",
+   "year": 2012,
+   "doi": "10.3389/fmicb.2012.00333",
+   "pct": 7.0,
+   "journal": "Frontiers in Microbiology"
+  },
+  "earlier": {
+   "title": "Mouse Models of Human T Lymphotropic Virus Type-1-Associated Adult T-Cell Leukemia/Lymphoma",
+   "year": 2010,
+   "doi": "10.1177/0300985810370009",
+   "pct": 15.0,
+   "journal": "Veterinary Pathology"
+  },
+  "matched_words": 769,
+  "runs": 34,
+  "longest": 39,
+  "unreported": "too minor"
+ },
+ "GI-898": {
+  "file": "GI-898.html",
+  "reported": "2026-11-10",
+  "published": "2026-11-10",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Current Evaluation of the Millennium Phytomedicine- Ginseng (II): Collected Chemical Entities, Modern Pharmacology, and Clinical Applications Emanated from Traditional Chinese Medicine",
+   "year": 2009,
+   "doi": "10.2174/092986709788803204",
+   "pct": 14.0,
+   "journal": "Current Medicinal Chemistry"
+  },
+  "earlier": {
+   "title": "Use of Ginseng in Medicine With Emphasis on Neurodegenerative Disorders",
+   "year": 2006,
+   "doi": "10.1254/jphs.crj05010x",
+   "pct": 25.0,
+   "journal": "Journal of Pharmacological Sciences"
+  },
+  "matched_words": 1142,
+  "runs": 46,
+  "longest": 70,
+  "sources": 3,
+  "union_words": 1433,
+  "union_pct": 17.1,
+  "unreported": null
+ },
+ "GI-1047": {
+  "file": "GI-1047.html",
+  "reported": null,
+  "published": "2026-11-10",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Effects of epidermal growth factor receptor fusion protein on the cytotoxic activity of SOCS1-silenced dendritic cells in vitro",
+   "year": 2017,
+   "doi": "10.3892/or.2017.6160",
+   "pct": 12.0,
+   "journal": "Oncology Reports"
+  },
+  "earlier": {
+   "title": "Silenced suppressor of cytokine signaling 1 (SOCS1) enhances the maturation and antifungal immunity of dendritic cells in response toCandida albicansin vitro",
+   "year": 2014,
+   "doi": "10.1007/s12026-014-8562-8",
+   "pct": 6.0,
+   "journal": "Immunologic Research"
+  },
+  "matched_words": 449,
+  "runs": 24,
+  "longest": 37,
+  "unreported": "too minor"
+ },
+ "GI-940": {
+  "file": "GI-940.html",
+  "reported": "2026-11-11",
+  "published": "2026-11-11",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Management of atrial fibrillation-flutter: uptodate guideline paper on the current evidence",
+   "year": 2018,
+   "doi": "10.1080/20009666.2018.1514932",
+   "pct": 16.0,
+   "journal": "Journal of Community Hospital Internal Medicine Perspectives"
+  },
+  "earlier": {
+   "title": "Atrial fibrillation: review of current treatment strategies",
+   "year": 2016,
+   "doi": "10.21037/jtd.2016.09.13",
+   "pct": 8.0,
+   "journal": "Journal of Thoracic Disease"
+  },
+  "matched_words": 569,
+  "runs": 30,
+  "longest": 67,
+  "sources": 2,
+  "union_words": 698,
+  "union_pct": 19.2,
+  "unreported": null,
+  "reported_to": [
+   "University of Central Florida"
+  ]
+ },
+ "GI-970": {
+  "file": "GI-970.html",
+  "reported": null,
+  "published": "2026-11-11",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Successful treatment of anti-NMDA receptor encephalitis with early teratoma removal and plasmapheresis",
+   "year": 2018,
+   "doi": "10.1097/MD.0000000000011325",
+   "pct": 15.0,
+   "journal": "Medicine"
+  },
+  "earlier": {
+   "title": "Successful treatment of anti-NMDA receptor encephalitis with a prompt ovarian tumour removal and prolonged course of plasmapheresis: A case report",
+   "year": 2016,
+   "doi": "10.3892/mco.2016.1054",
+   "pct": 15.0,
+   "journal": "Molecular and Clinical Oncology"
+  },
+  "matched_words": 412,
+  "runs": 21,
+  "longest": 66,
+  "unreported": "too minor"
+ },
+ "GI-889": {
+  "file": "GI-889.html",
+  "reported": "2026-11-11",
+  "published": "2026-11-11",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Atomic force microscopy probing in the measurement of cell mechanics",
+   "year": 2010,
+   "doi": "10.2147/ijn.s5787",
+   "pct": 44.0,
+   "journal": "International Journal of Nanomedicine"
+  },
+  "earlier": {
+   "title": "Single-Cell Elastography: Probing for Disease with the Atomic Force Microscope",
+   "year": 2004,
+   "doi": "10.1155/2004/482680",
+   "pct": 23.0,
+   "journal": "Disease Markers"
+  },
+  "matched_words": 1742,
+  "runs": 77,
+  "longest": 93,
+  "unreported": null,
+  "reported_to": [
+   "International Journal of Nanomedicine",
+   "Aristotle University of Thessaloniki",
+   "East Suffolk and North Essex NHS Foundation Trust"
+  ]
+ },
+ "GI-890": {
+  "file": "GI-890.html",
+  "reported": "2026-11-11",
+  "published": "2026-11-11",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Relationship of Anthropometric Measures with Cardiovascular Risk Factors in Children and Adolescents",
+   "year": 2014,
+   "doi": "10.5901/ajis.2014.v3n4p145",
+   "pct": 61.0,
+   "journal": "Academic Journal of Interdisciplinary Studies"
+  },
+  "earlier": {
+   "title": "Association of Anthropometric Measures with Cardiovascular Risk Factors and Metabolic Syndrome in Normal-Weight Children and Adolescents: The CASPIAN III Study",
+   "year": 2013,
+   "doi": "10.1159/000356011",
+   "pct": 35.0,
+   "journal": "Obesity Facts"
+  },
+  "matched_words": 1617,
+  "runs": 43,
+  "longest": 146,
+  "unreported": null,
+  "reported_to": [
+   "Academic Journal of Interdisciplinary Studies",
+   "University of Medicine Tirana",
+   "Mother Teresa University Hospital Centre"
+  ]
+ },
+ "GI-778": {
+  "file": "GI-778.html",
+  "reported": null,
+  "published": "2026-11-13",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Outcome of dual column fixation for intra articular distal humerus fracture",
+   "year": 2018,
+   "doi": "10.22271/ortho.2018.v4.i2k.103",
+   "pct": 24.0,
+   "journal": "International Journal of Orthopaedics Sciences"
+  },
+  "earlier": {
+   "title": "Study of clinical outcome in intra articular distal humerus fractures treated with dual plating",
+   "year": 2017,
+   "doi": "10.18203/2320-6012.ijrms20172425",
+   "pct": 23.0,
+   "journal": "International Journal of Research in Medical Sciences"
+  },
+  "matched_words": 498,
+  "runs": 12,
+  "longest": 231,
+  "unreported": "too minor"
+ },
+ "GI-662": {
+  "file": "GI-662.html",
+  "reported": null,
+  "published": "2026-11-13",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Surgical treatment of advanced endometrial carcinoma: multivisceral resection -literature review",
+   "year": 2015,
+   "doi": "10.21614/jtmr-20-1-25",
+   "pct": 22.0,
+   "journal": "Journal of Translational Medicine and Research"
+  },
+  "earlier": {
+   "title": "Total Pelvic Exenteration for Primary and Recurrent Malignancies",
+   "year": 2009,
+   "doi": "10.1007/s00268-009-0066-7",
+   "pct": 12.0,
+   "journal": "World Journal of Surgery"
+  },
+  "matched_words": 388,
+  "runs": 13,
+  "longest": 70,
+  "unreported": "won't be acted on"
+ },
+ "GI-776": {
+  "file": "GI-776.html",
+  "reported": "2026-11-13",
+  "published": "2026-11-13",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Etiological and Clinical Spectrum of Pancytopenia Based on Bone Marrow Examination",
+   "year": 2019,
+   "doi": "10.3329/jom.v20i2.42005",
+   "pct": 36.0,
+   "journal": "Journal of Medicine"
+  },
+  "earlier": {
+   "title": "Bone marrow examination in cases of pancytopenia",
+   "year": 2017,
+   "doi": "10.18203/2320-6012.ijrms20171253",
+   "pct": 35.0,
+   "journal": "International Journal of Research in Medical Sciences"
+  },
+  "matched_words": 737,
+  "runs": 18,
+  "longest": 114,
+  "unreported": null,
+  "reported_to": [
+   "Journal of Medicine",
+   "Bangladesh Medical University"
+  ]
+ },
+ "GI-975": {
+  "file": "GI-975.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The accuracy of clinical symptoms in detecting cauda equina syndrome in patients undergoing acute MRI of the spine",
+   "year": 2015,
+   "doi": "10.1177/1971400915598074",
+   "pct": 14.0,
+   "journal": "The Neuroradiology Journal"
+  },
+  "earlier": {
+   "title": "Today or tomorrow? A retrospective analysis of the clinical indications used to request urgent magnetic resonance imaging of the spine",
+   "year": 2010,
+   "doi": "10.1308/003588411X12851639107278",
+   "pct": 13.0,
+   "journal": "The Annals of The Royal College of Surgeons of England"
+  },
+  "matched_words": 391,
+  "runs": 20,
+  "longest": 60,
+  "unreported": "too minor"
+ },
+ "GI-952": {
+  "file": "GI-952.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Anal Fissure",
+   "year": 2016,
+   "doi": "10.1055/s-0035-1570390",
+   "pct": 11.0,
+   "journal": "Clinics in Colon and Rectal Surgery"
+  },
+  "earlier": {
+   "title": "Anal Fissure",
+   "year": 2011,
+   "doi": "10.1055/s-0031-1272820",
+   "pct": 11.0,
+   "journal": "Clinics in Colon and Rectal Surgery"
+  },
+  "matched_words": 523,
+  "runs": 26,
+  "longest": 46,
+  "unreported": "too minor"
+ },
+ "GI-986": {
+  "file": "GI-986.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Pyogenic brain abscess, ventriculitis and diffuse meningitis with fatal outcome in an adult: Radiologic–pathologic correlation ☆,#",
+   "year": 2018,
+   "doi": "10.1016/j.radcr.2018.04.019",
+   "pct": 11.0,
+   "journal": "Radiology Case Reports"
+  },
+  "earlier": {
+   "title": "Pyogenic brain abscess with atypical features resembling glioblastoma in advanced MRI imaging",
+   "year": 2017,
+   "doi": "10.1016/j.radcr.2016.12.007",
+   "pct": 10.0,
+   "journal": "Radiology Case Reports"
+  },
+  "matched_words": 321,
+  "runs": 16,
+  "longest": 43,
+  "unreported": "too minor"
+ },
+ "GI-325": {
+  "file": "GI-325.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "COMPARATIVE STUDY FOR THE USE OF DIFFERENT TECHNIQUES IN SEROUS FLUID CYTOLOGY",
+   "year": 2015,
+   "doi": "10.14260/jemds/2015/456",
+   "pct": 37.0,
+   "journal": "Journal of Evolution of Medical and Dental Sciences"
+  },
+  "earlier": {
+   "title": "Diagnostic utility of various techniques used in body fluid cytology",
+   "year": 2014,
+   "doi": "10.9790/0853-13151318",
+   "pct": 34.0,
+   "journal": "IOSR Journal of Dental and Medical Sciences"
+  },
+  "matched_words": 922,
+  "runs": 37,
+  "longest": 81,
+  "unreported": "won't be acted on"
+ },
+ "GI-885": {
+  "file": "GI-885.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Breast Cancer - Carcinogenesis, Cell Growth and Signalling Pathways || Signal Transduction Pathways in Breast Cancer – Drug Targets and Challenges",
+   "year": 2011,
+   "doi": "10.5772/23855",
+   "pct": 27.0,
+   "journal": "Breast Cancer - Carcinogenesis, Cell Growth and Signalling Pathways"
+  },
+  "earlier": {
+   "title": "Targeting Signal Transduction Pathways in Metastatic Breast Cancer: A Comprehensive Review",
+   "year": 2010,
+   "doi": "10.1634/theoncologist.2009-0145",
+   "pct": 34.0,
+   "journal": "The Oncologist"
+  },
+  "matched_words": 4123,
+  "runs": 187,
+  "longest": 71,
+  "unreported": "too minor"
+ },
+ "GI-807": {
+  "file": "GI-807.html",
+  "reported": "2026-11-14",
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Hepatitis C virus and hepatocarcinogenesis",
+   "year": 2012,
+   "doi": "10.3350/cmh.2012.18.4.347",
+   "pct": 16.0,
+   "journal": "Clinical and Molecular Hepatology"
+  },
+  "earlier": {
+   "title": "Molecular mechanisms of hepatocarcinogenesis in chronic hepatitis C virus infection",
+   "year": 2011,
+   "doi": "10.1111/j.1440-1746.2011.06723.x",
+   "pct": 29.0,
+   "journal": "Journal of Gastroenterology and Hepatology"
+  },
+  "matched_words": 546,
+  "runs": 32,
+  "longest": 52,
+  "sources": 2,
+  "union_words": 1225,
+  "union_pct": 33.2,
+  "unreported": null,
+  "reported_to": [
+   "Clinical and Molecular Hepatology",
+   "Massachusetts General Hospital",
+   "Harvard Medical School"
+  ]
+ },
+ "GI-1008": {
+  "file": "GI-1008.html",
+  "reported": "2026-11-14",
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Are Radiopharmaceuticals Safe? The Case of FDG-18",
+   "year": 2012,
+   "doi": "10.4172/2167-1052.1000102",
+   "pct": 32.0,
+   "journal": "Advances in Pharmacoepidemiology &amp; Drug Safety"
+  },
+  "earlier": {
+   "title": "Systematic reviews of adverse effects: framework for a structured approach",
+   "year": 2007,
+   "doi": "10.1186/1471-2288-7-32",
+   "pct": 23.0,
+   "journal": "BMC Medical Research Methodology"
+  },
+  "matched_words": 1279,
+  "runs": 45,
+  "longest": 168,
+  "sources": 2,
+  "union_words": 1436,
+  "union_pct": 36.4,
+  "unreported": null,
+  "reported_to": [
+   "Advances in Pharmacoepidemiology & Drug Safety"
+  ]
+ },
+ "GI-957": {
+  "file": "GI-957.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Cooperative Approaches to Bacterial Foraging Algorithm for Clustering",
+   "year": 2015,
+   "doi": "10.14257/ijdta.2015.8.4.09",
+   "pct": 16.0,
+   "journal": "International Journal of Database Theory and Application"
+  },
+  "earlier": {
+   "title": "Cooperative Bacterial Foraging Optimization",
+   "year": 2009,
+   "doi": "10.1155/2009/815247",
+   "pct": 9.0,
+   "journal": "Discrete Dynamics in Nature and Society"
+  },
+  "matched_words": 486,
+  "runs": 24,
+  "longest": 44,
+  "unreported": "too minor"
+ },
+ "GI-1018": {
+  "file": "GI-1018.html",
+  "reported": null,
+  "published": "2026-11-14",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "[ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements",
+   "year": 2015,
+   "doi": "10.18260/p.24338",
+   "pct": 27.0,
+   "journal": "2015 ASEE Annual Conference and Exposition Proceedings"
+  },
+  "earlier": {
+   "title": "Educating the Master Builder of the 21st Century Strategically",
+   "year": 2011,
+   "doi": "10.1061/(asce)lm.1943-5630.0000109",
+   "pct": 15.0,
+   "journal": "Leadership and Management in Engineering"
+  },
+  "matched_words": 948,
+  "runs": 33,
+  "longest": 69,
+  "sources": 2,
+  "union_words": 1165,
+  "union_pct": 34.4,
+  "unreported": "won't be acted on"
+ },
+ "GI-924": {
+  "file": "GI-924.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Role of probiotics, prebiotics and synbiotics in chemoprevention for colorectal cancer",
+   "year": 2008,
+   "doi": "10.3748/wjg.14.6453",
+   "pct": 24.0,
+   "journal": "World Journal of Gastroenterology"
+  },
+  "earlier": {
+   "title": "The effects of probiotics on colon cancer development",
+   "year": 2004,
+   "doi": "10.1079/nrr200484",
+   "pct": 15.0,
+   "journal": "Nutrition Research Reviews"
+  },
+  "matched_words": 685,
+  "runs": 35,
+  "longest": 53,
+  "sources": 2,
+  "union_words": 1187,
+  "union_pct": 42.5,
+  "unreported": null,
+  "reported_to": [
+   "World Journal of Gastroenterology",
+   "National and Kapodistrian University of Athens",
+   "Attikon University General Hospital"
+  ]
+ },
+ "GI-982": {
+  "file": "GI-982.html",
+  "reported": null,
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Pelvic Vascular Malformations",
+   "year": 2013,
+   "doi": "10.1055/s-0033-1359730",
+   "pct": 10.0,
+   "journal": "Seminars in Interventional Radiology"
+  },
+  "earlier": {
+   "title": "Vascular Malformations Involving the Female Pelvis",
+   "year": 2008,
+   "doi": "10.1055/s-0028-1102993",
+   "pct": 10.0,
+   "journal": "Seminars in Interventional Radiology"
+  },
+  "matched_words": 351,
+  "runs": 21,
+  "longest": 31,
+  "unreported": "too minor"
+ },
+ "GI-551": {
+  "file": "GI-551.html",
+  "reported": null,
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Autogenous Tooth Transplantation as a Treatment Option",
+   "year": 2012,
+   "doi": "10.5005/jp-journals-10005-1142",
+   "pct": 26.0,
+   "journal": "International Journal of Clinical Pediatric Dentistry"
+  },
+  "earlier": {
+   "title": "Autogenous Tooth Transplantation from Ectopic Position: A Case Report and Review of Literature",
+   "year": null,
+   "doi": "10.3329/jbcps.v24i2.153",
+   "pct": 30.0,
+   "journal": "Journal of Bangladesh College of Physicians and Surgeons"
+  },
+  "matched_words": 605,
+  "runs": 20,
+  "longest": 86,
+  "unreported": "too minor"
+ },
+ "GI-892": {
+  "file": "GI-892.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Membranous Nephropathy",
+   "year": 2011,
+   "doi": "10.5772/38946",
+   "pct": 16.0,
+   "journal": "An Update on Glomerulopathies - Clinical and Treatment Aspects"
+  },
+  "earlier": {
+   "title": "Controversies in the treatment of idiopathic membranous nephropathy",
+   "year": 2009,
+   "doi": "10.1038/nrneph.2009.101",
+   "pct": 27.0,
+   "journal": "Nature Reviews Nephrology"
+  },
+  "matched_words": 1503,
+  "runs": 46,
+  "longest": 91,
+  "sources": 2,
+  "union_words": 1794,
+  "union_pct": 18.9,
+  "unreported": null,
+  "reported_to": [
+   "An Update on Glomerulopathies - Clinical and Treatment Aspects"
+  ]
+ },
+ "GI-496": {
+  "file": "GI-496.html",
+  "reported": null,
+  "published": "2026-11-15",
+  "earlier_known": false,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Med One A Possible Risk Gene for B-Cell Chronic Lymphocytic Leukemia: NRIP1 Corresponding to",
+   "year": 2017,
+   "doi": "10.20900/mo.20170005",
+   "pct": 32.0,
+   "journal": "Med One"
+  },
+  "earlier": {
+   "title": "Three Potential Risk Genes for Bipolar Disorder: MT1E, MT1X and CX3CR1",
+   "year": 2017,
+   "doi": "10.20900/jpbs.20170004",
+   "pct": 31.0,
+   "journal": "Journal of Psychiatry and Brain Science"
+  },
+  "matched_words": 743,
+  "runs": 38,
+  "longest": 51,
+  "unreported": "won't be acted on"
+ },
+ "GI-487": {
+  "file": "GI-487.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": true,
+  "later": {
+   "title": "A Study of Evaluation for the Management of Diabetes in Bangladesh",
+   "year": 2013,
+   "doi": "10.4236/pp.2013.43051",
+   "pct": 19.0,
+   "journal": "Pharmacology & Pharmacy"
+  },
+  "earlier": {
+   "title": "Evaluation of management, control, complications and psychosocial aspects of diabetics in Bangladesh: DiabCare Bangladesh 2008",
+   "year": 2011,
+   "doi": "10.3329/bmrcb.v37i1.7793",
+   "pct": 21.0,
+   "journal": "Bangladesh Medical Research Council Bulletin"
+  },
+  "matched_words": 775,
+  "runs": 28,
+  "longest": 85,
+  "unreported": null,
+  "reported_to": [
+   "Pharmacology & Pharmacy",
+   "University of Rajshahi",
+   "Dhaka College",
+   "Macquarie University"
+  ]
+ },
+ "GI-1006": {
+  "file": "GI-1006.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "GIS based quantitative morphometric analysis and its consequences: a case study from Shanur River Basin, Maharashtra India",
+   "year": 2015,
+   "doi": "10.1007/s13201-015-0298-7",
+   "pct": 32.0,
+   "journal": "Applied Water Science"
+  },
+  "earlier": {
+   "title": "Geographical information system-based morphometric analysis of Bharathapuzha river basin, Kerala, India",
+   "year": 2013,
+   "doi": "10.1007/s13201-013-0095-0",
+   "pct": 28.0,
+   "journal": "Applied Water Science"
+  },
+  "matched_words": 1348,
+  "runs": 44,
+  "longest": 103,
+  "unreported": null,
+  "reported_to": [
+   "Applied Water Science",
+   "Shri Shivaji College Akola"
+  ]
+ },
+ "GI-866": {
+  "file": "GI-866.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "An Update on Glomerulopathies - Clinical and Treatment Aspects || Focal Segmental Glomerulosclerosis",
+   "year": 2011,
+   "doi": "10.5772/33110",
+   "pct": 6.0,
+   "journal": "An Update on Glomerulopathies - Clinical and Treatment Aspects"
+  },
+  "earlier": {
+   "title": "Pathophysiology of focal segmental glomerulosclerosis",
+   "year": 2007,
+   "doi": "10.1007/s00467-006-0357-2",
+   "pct": 21.0,
+   "journal": "Pediatric Nephrology"
+  },
+  "matched_words": 497,
+  "runs": 25,
+  "longest": 34,
+  "unreported": null
+ },
+ "GI-908": {
+  "file": "GI-908.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Robotic Liver Resection as a Bridge to Liver Transplantation",
+   "year": 2011,
+   "doi": "10.4293/108680811x13022985131417",
+   "pct": 45.0,
+   "journal": "JSLS : Journal of the Society of Laparoendoscopic Surgeons"
+  },
+  "earlier": {
+   "title": "Early Experiences of Robotic-assisted Laparoscopic Liver Resection",
+   "year": 2008,
+   "doi": "10.3349/ymj.2008.49.4.632",
+   "pct": 36.0,
+   "journal": "Yonsei Medical Journal"
+  },
+  "matched_words": 888,
+  "runs": 30,
+  "longest": 66,
+  "unreported": null,
+  "reported_to": [
+   "JSLS: Journal of the Society of Laparoendoscopic Surgeons",
+   "Université de Strasbourg",
+   "Hôpitaux Universitaires de Strasbourg"
+  ]
+ },
+ "GI-880": {
+  "file": "GI-880.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Interferon-γ and Colorectal Cancer: an up-to date",
+   "year": 2017,
+   "doi": "10.7150/jca.22962",
+   "pct": 14.0,
+   "journal": "Journal of Cancer"
+  },
+  "earlier": {
+   "title": "The Emerging Roles of Extracellular Vesicles As Communication Vehicles within the Tumor Microenvironment and Beyond",
+   "year": 2017,
+   "doi": "10.3389/fendo.2017.00194",
+   "pct": 8.0,
+   "journal": "Frontiers in Endocrinology"
+  },
+  "matched_words": 436,
+  "runs": 29,
+  "longest": 31,
+  "sources": 3,
+  "union_words": 768,
+  "union_pct": 24.7,
+  "unreported": null,
+  "reported_to": [
+   "Theageneio Anticancer Hospital",
+   "Aristotle University of Thessaloniki",
+   "University of Ioannina",
+   "Bon Secours Mercy Health",
+   "General Clinic of Thessaloniki",
+   "Cardiff and Vale University Health Board"
+  ]
+ },
+ "GI-963": {
+  "file": "GI-963.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Pancreatic Cancer: Molecular, Biochemical, Chemopreventive, and Therapeutic Aspects",
+   "year": 2010,
+   "doi": "10.1100/tsw.2010.184",
+   "pct": 19.0,
+   "journal": "The Scientific World JOURNAL"
+  },
+  "earlier": {
+   "title": "Pancreatic cancer: Pathogenesis, prevention and treatment",
+   "year": 2006,
+   "doi": "10.1016/j.taap.2006.11.007",
+   "pct": 7.0,
+   "journal": "Toxicology and Applied Pharmacology"
+  },
+  "matched_words": 437,
+  "runs": 24,
+  "longest": 33,
+  "sources": 2,
+  "union_words": 750,
+  "union_pct": 33.3,
+  "unreported": null,
+  "reported_to": [
+   "Inserm",
+   "Universidad Miguel Hernández",
+   "Universidad de Zaragoza"
+  ]
+ },
+ "GI-833": {
+  "file": "GI-833.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Major bioactive metabolites from marine fungi: A Review",
+   "year": 2015,
+   "doi": "10.6026/97320630011176",
+   "pct": 13.0,
+   "journal": "Bioinformation"
+  },
+  "earlier": {
+   "title": "Marine fungal metabolites as a rich source of bioactive compounds",
+   "year": 2013,
+   "doi": "10.5897/AJBR12.068",
+   "pct": 10.0,
+   "journal": "African Journal of Biochemistry Research"
+  },
+  "matched_words": 336,
+  "runs": 17,
+  "longest": 45,
+  "unreported": null,
+  "reported_to": [
+   "Bioinformation"
+  ]
+ },
+ "GI-809": {
+  "file": "GI-809.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Peri-Implantitis: A Review of the Disease and Report of a Case Treated with Allograft to Achieve Bone Regeneration Article History Citation",
+   "year": 2015,
+   "doi": "10.17140/doj-2-117",
+   "pct": 11.0,
+   "journal": "Dentistry - Open Journal"
+  },
+  "earlier": {
+   "title": "Biomaterial and antibiotic strategies for peri-implantitis: A review",
+   "year": 2008,
+   "doi": "10.1002/jbm.b.31152",
+   "pct": 6.0,
+   "journal": "Journal of Biomedical Materials Research Part B: Applied Biomaterials"
+  },
+  "matched_words": 439,
+  "runs": 26,
+  "longest": 33,
+  "unreported": null,
+  "reported_to": [
+   "Dentistry - Open Journal"
+  ]
+ },
+ "GI-905": {
+  "file": "GI-905.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Molecular analysis of early host cell infection by Trypanosoma cruzi",
+   "year": 2008,
+   "doi": "10.2741/2961",
+   "pct": 8.0,
+   "journal": "Frontiers in Bioscience"
+  },
+  "earlier": {
+   "title": "Molecular basis of mammalian cell invasion by Trypanosoma cruzi",
+   "year": 2006,
+   "doi": "10.1590/s0001-37652006000100010",
+   "pct": 10.0,
+   "journal": "Anais da Academia Brasileira de Ciências"
+  },
+  "matched_words": 932,
+  "runs": 51,
+  "longest": 48,
+  "unreported": null,
+  "reported_to": [
+   "Frontiers in Bioscience"
+  ]
+ },
+ "GI-33": {
+  "file": "GI-33.html",
+  "reported": null,
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Repair of Aorto-Right Ventricular Tunnel: A Case Report",
+   "year": null,
+   "doi": "10.3329/cardio.v3i1.6435",
+   "pct": 42.0,
+   "journal": "Cardiovascular Journal"
+  },
+  "earlier": {
+   "title": "Orphanet Journal of Rare Aorto-ventricular tunnel",
+   "year": 2007,
+   "doi": "10.1186/1750-1172-2-41",
+   "pct": 23.0,
+   "journal": "Orphanet Journal of Rare Diseases"
+  },
+  "matched_words": 749,
+  "runs": 34,
+  "longest": 62,
+  "unreported": "won't be acted on"
+ },
+ "GI-985": {
+  "file": "GI-985.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Press Idiopathic Azygos Vein Aneurysm Mimicking a Mediastinal Mass: Case Report and Review of Literature",
+   "year": 2013,
+   "doi": "10.4021/jmc1127w",
+   "pct": 22.0,
+   "journal": "Journal of Medical Cases"
+  },
+  "earlier": {
+   "title": "Idiopathic azygos vein aneurysm: a rare cause of mediastinal mass",
+   "year": 1999,
+   "doi": "10.1136/thx.54.7.653",
+   "pct": 5.0,
+   "journal": "Thorax"
+  },
+  "matched_words": 328,
+  "runs": 10,
+  "longest": 120,
+  "unreported": null,
+  "reported_to": [
+   "Journal of Medical Cases"
+  ]
+ },
+ "GI-946": {
+  "file": "GI-946.html",
+  "reported": "2026-11-15",
+  "published": "2026-11-15",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The Unappreciated Role of Extrarenal and Gut Sensors in Modulating Renal Potassium Handling: Implications for Diagnosis of Dyskalemias and Interpreting Clinical Trials",
+   "year": 2016,
+   "doi": "10.1016/j.ekir.2016.03.001",
+   "pct": 7.0,
+   "journal": "Kidney International Reports"
+  },
+  "earlier": {
+   "title": "Narrative Review: Evolving Concepts in Potassium Homeostasis and Hypokalemia",
+   "year": 2009,
+   "doi": "10.7326/0003-4819-150-9-200905050-00008",
+   "pct": 14.0,
+   "journal": "Annals of Internal Medicine"
+  },
+  "matched_words": 536,
+  "runs": 23,
+  "longest": 52,
+  "sources": 2,
+  "union_words": 1214,
+  "union_pct": 15.3,
+  "unreported": null
+ },
+ "GI-971": {
+  "file": "GI-971.html",
+  "reported": "2026-11-17",
+  "published": "2026-11-17",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": true,
+  "later": {
+   "title": "The Importance of the Treatment Strategy Changes in the Long-Term Evolution of Type 2 Diabetic Patients with Sub-Optimal Glycaemic Control After Acute Coronary Syndrome",
+   "year": 2015,
+   "doi": "10.1515/rjdnmd-2015-0004",
+   "pct": 14.0,
+   "journal": "Romanian Journal of Diabetes Nutrition and Metabolic Diseases"
+  },
+  "earlier": {
+   "title": "The Value of Admission HbA1c Level in Diabetic Patients With Acute Coronary Syndrome",
+   "year": 2011,
+   "doi": "10.1002/clc.20915",
+   "pct": 12.0,
+   "journal": "Clinical Cardiology"
+  },
+  "matched_words": 411,
+  "runs": 17,
+  "longest": 54,
+  "sources": 2,
+  "union_words": 465,
+  "union_pct": 15.4,
+  "unreported": null,
+  "reported_to": [
+   "Romanian Journal of Diabetes Nutrition and Metabolic Diseases",
+   "University of Oradea",
+   "Bihor County Emergency Clinical Hospital",
+   "Goethe University Frankfurt"
+  ]
+ },
+ "GI-1028": {
+  "file": "GI-1028.html",
+  "reported": null,
+  "published": "2026-11-18",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "STAT3-dependent transactivation of miRNA genes followingToxoplasma gondiiinfection in macrophage",
+   "year": 2013,
+   "doi": "10.1186/1756-3305-6-356",
+   "pct": 17.0,
+   "journal": "Parasites &amp; Vectors"
+  },
+  "earlier": {
+   "title": "NF-kappaB p65-Dependent Transactivation of miRNA Genes following Cryptosporidium parvum Infection Stimulates Epithelial Cell Immune Responses",
+   "year": 2009,
+   "doi": "10.1371/journal.ppat.1000681",
+   "pct": 9.0,
+   "journal": "PLoS Pathogens"
+  },
+  "matched_words": 753,
+  "runs": 46,
+  "longest": 57,
+  "unreported": "too minor"
+ },
+ "GI-827": {
+  "file": "GI-827.html",
+  "reported": "2026-11-18",
+  "published": "2026-11-18",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The role of laboratory medicine in healthcare: quality requirements of immunoassays, standardisation and data management in prospective medicine",
+   "year": 2010,
+   "doi": "10.1007/s13167-010-0053-y",
+   "pct": 12.0,
+   "journal": "EPMA Journal"
+  },
+  "earlier": {
+   "title": "Guidelines for the next 10 years of proteomics",
+   "year": 2006,
+   "doi": "10.1002/pmic.200500856",
+   "pct": 27.0,
+   "journal": "PROTEOMICS"
+  },
+  "matched_words": 500,
+  "runs": 23,
+  "longest": 49,
+  "unreported": null,
+  "reported_to": [
+   "EPMA Journal"
+  ]
+ },
+ "GI-907": {
+  "file": "GI-907.html",
+  "reported": null,
+  "published": "2026-11-18",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Noninvasive Prenatal Testing for Fetal Aneuploidy",
+   "year": 2013,
+   "doi": "10.5005/jp-journals-10009-1316",
+   "pct": 17.0,
+   "journal": "Donald School Journal of Ultrasound in Obstetrics and Gynecology"
+  },
+  "earlier": {
+   "title": "Noninvasive prenatal aneuploidy testing of chromosomes 13, 18, 21, X, and Y, using targeted sequencing of polymorphic loci",
+   "year": 2012,
+   "doi": "10.1002/pd.3993",
+   "pct": 21.0,
+   "journal": "Prenatal Diagnosis"
+  },
+  "matched_words": 900,
+  "runs": 42,
+  "longest": 62,
+  "sources": 2,
+  "union_words": 1307,
+  "union_pct": 23.7,
+  "unreported": "too minor"
+ },
+ "GI-1062": {
+  "file": "GI-1062.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Blogging: self presentation and privacy",
+   "year": 2008,
+   "doi": "10.1080/13600830801886984",
+   "pct": 10.0,
+   "journal": "Information &amp; Communications Technology Law"
+  },
+  "earlier": {
+   "title": "Virtual communities and the social dimension of privacy",
+   "year": 2003,
+   "doi": "10.11575/prism/19797",
+   "pct": 2.0,
+   "journal": null
+  },
+  "matched_words": 1050,
+  "runs": 53,
+  "longest": 89,
+  "sources": 2,
+  "union_words": 1960,
+  "union_pct": 18.1,
+  "unreported": null
+ },
+ "GI-1059": {
+  "file": "GI-1059.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "EXPLORING THE MAGNITUDE OF ARTIFICIAL INTELLIGENCE ON FAMILY COMMUNICATION",
+   "year": 2026,
+   "doi": "10.66104/7k305450",
+   "pct": 94.0,
+   "journal": "Journal International Review of Research Studies"
+  },
+  "earlier": {
+   "title": "Dimensions of artificial intelligence on family communication",
+   "year": 2024,
+   "doi": "10.3389/frai.2024.1398960",
+   "pct": 90.0,
+   "journal": "Frontiers in Artificial Intelligence"
+  },
+  "matched_words": 5884,
+  "runs": 67,
+  "longest": 464,
+  "unreported": null,
+  "reported_to": [
+   "Journal International Review of Research Studies",
+   "Texas Tech University"
+  ]
+ },
+ "GI-1061": {
+  "file": "GI-1061.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Ethical, Social and Legal Consequences of Genomic Medicine and Personalized Psychiatry",
+   "year": 2017,
+   "doi": "10.38020/gbe.5.3.2017.126-129",
+   "pct": 72.0,
+   "journal": "Global Bioethics Enquiry Journal"
+  },
+  "earlier": {
+   "title": "Ethical, Legal, and Social Implications of Genomic Medicine",
+   "year": 2003,
+   "doi": "10.1056/nejmra012577",
+   "pct": 36.0,
+   "journal": "New England Journal of Medicine"
+  },
+  "matched_words": 1380,
+  "runs": 34,
+  "longest": 118,
+  "sources": 2,
+  "union_words": 1522,
+  "union_pct": 79.7,
+  "unreported": null,
+  "reported_to": [
+   "Global Bioethics Enquiry Journal",
+   "International Chair in Bioethics"
+  ]
+ },
+ "GI-879": {
+  "file": "GI-879.html",
+  "reported": null,
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The roles of microRNAs in the pathogenesis and drug resistance of chronic myelogenous leukemiaï¿½(Review)",
+   "year": 2015,
+   "doi": "10.3892/or.2015.4456",
+   "pct": 8.0,
+   "journal": "Oncology Reports"
+  },
+  "earlier": {
+   "title": "Bcr-Abl tyrosine kinase inhibitors- current status",
+   "year": 2013,
+   "doi": "10.1186/1750-9378-8-23",
+   "pct": 38.0,
+   "journal": "Infectious Agents and Cancer"
+  },
+  "matched_words": 458,
+  "runs": 13,
+  "longest": 86,
+  "unreported": "too minor"
+ },
+ "GI-1007": {
+  "file": "GI-1007.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Comparative Study of Anthropometric Measurement and Body Composition between Junior Handball and Volleyball Players from Serbian National League",
+   "year": 2019,
+   "doi": "10.26773/smj.190202",
+   "pct": 35.0,
+   "journal": "Sport Mont"
+  },
+  "earlier": {
+   "title": "Comparative Study of Anthropometric Measurement and Body Composition between Elite Soccer and Volleyball Players",
+   "year": 2014,
+   "doi": "10.4067/S0717-95022014000100044",
+   "pct": 34.0,
+   "journal": "International Journal of Morphology"
+  },
+  "matched_words": 1340,
+  "runs": 64,
+  "longest": 79,
+  "unreported": null,
+  "reported_to": [
+   "Sport Mont",
+   "University of Split"
+  ]
+ },
+ "GI-887": {
+  "file": "GI-887.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Genetics of Vesicoureteral Reflux",
+   "year": 2015,
+   "doi": "10.2174/1389202916666151014223507",
+   "pct": 36.0,
+   "journal": "Current Genomics"
+  },
+  "earlier": {
+   "title": "Lower urinary tract development and disease",
+   "year": 2013,
+   "doi": "10.1002/wsbm.1212",
+   "pct": 19.0,
+   "journal": "WIREs Systems Biology and Medicine"
+  },
+  "matched_words": 2073,
+  "runs": 100,
+  "longest": 83,
+  "unreported": null,
+  "reported_to": [
+   "Università Politecnica delle Marche"
+  ]
+ },
+ "GI-1019": {
+  "file": "GI-1019.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "The consequences of shoulder pain intensity on quality of life and community participation in paraplegic wheelchair users",
+   "year": 2012,
+   "doi": "10.1051/shsconf/20120200033",
+   "pct": 34.0,
+   "journal": "SHS Web of Conferences"
+  },
+  "earlier": {
+   "title": "The Relationship of Shoulder Pain Intensity to Quality of Life, Physical Activity, and Community Participation in Persons With Paraplegia",
+   "year": 2007,
+   "doi": "10.1080/10790268.2007.11753933",
+   "pct": 30.0,
+   "journal": "The Journal of Spinal Cord Medicine"
+  },
+  "matched_words": 924,
+  "runs": 41,
+  "longest": 79,
+  "unreported": null,
+  "reported_to": [
+   "National Rehabilitation Centre Vaivari",
+   "Rīga Stradiņš University"
+  ]
+ },
+ "GI-1030": {
+  "file": "GI-1030.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Anthropometric measurements at birth as predictor of low birth weight",
+   "year": 2011,
+   "doi": "10.4236/health.2011.312125",
+   "pct": 26.0,
+   "journal": "Health"
+  },
+  "earlier": {
+   "title": "Anthropometric surrogates to identify low birth weight Nepalese newborns: a hospital-based study",
+   "year": 2008,
+   "doi": "10.1186/1471-2431-8-16",
+   "pct": 19.0,
+   "journal": "BMC Pediatrics"
+  },
+  "matched_words": 721,
+  "runs": 22,
+  "longest": 76,
+  "sources": 3,
+  "union_words": 989,
+  "union_pct": 35.9,
+  "unreported": null,
+  "reported_to": [
+   "Health",
+   "Tehran University of Medical Sciences",
+   "La Sierra University"
+  ]
+ },
+ "GI-920": {
+  "file": "GI-920.html",
+  "reported": "2026-11-22",
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Eosinophilic Gastrointestinal Diseases: Review and Update",
+   "year": 2012,
+   "doi": "10.5402/2012/463689",
+   "pct": 19.0,
+   "journal": "ISRN Gastroenterology"
+  },
+  "earlier": {
+   "title": "Immunomodulatory therapy of eosinophil-associated gastrointestinal diseases",
+   "year": 2008,
+   "doi": "10.1111/j.1365-2222.2008.03122.x",
+   "pct": 16.0,
+   "journal": "Clinical &amp; Experimental Allergy"
+  },
+  "matched_words": 731,
+  "runs": 25,
+  "longest": 88,
+  "unreported": null,
+  "reported_to": [
+   "ISRN Gastroenterology"
+  ]
+ },
+ "GI-987": {
+  "file": "GI-987.html",
+  "reported": null,
+  "published": "2026-11-22",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Case Report Articles Large Cecal Lipoma With Overlying Ulceration Simulating Malignancy: A Case Report and Review of Relevant Literature",
+   "year": 2013,
+   "doi": "10.4021/jcs34w",
+   "pct": 11.0,
+   "journal": "Journal of Current Surgery"
+  },
+  "earlier": {
+   "title": "Large ulcerated cecal lipoma mimicking malignancy",
+   "year": 2010,
+   "doi": "10.4251/wjgo.v2.i7.304",
+   "pct": 16.0,
+   "journal": "World Journal of Gastrointestinal Oncology"
+  },
+  "matched_words": 319,
+  "runs": 17,
+  "longest": 44,
+  "unreported": "too minor"
+ },
+ "GI-945": {
+  "file": "GI-945.html",
+  "reported": null,
+  "unreported": "too minor",
+  "published": "2026-11-24",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Association between the Dietary Inflammatory Index (DII) and telomere length and C-reactive protein from the National Health and Nutrition Examination Survey-1999-2002",
+   "year": 2016,
+   "doi": "10.1002/mnfr.201600630",
+   "pct": 15.0,
+   "journal": "Molecular Nutrition &amp; Food Research"
+  },
+  "earlier": {
+   "title": "Soda and Cell Aging: Associations Between Sugar-Sweetened Beverage Consumption and Leukocyte Telomere Length in Healthy Adults From the National Health and Nutrition Examination Surveys",
+   "year": 2014,
+   "doi": "10.2105/ajph.2014.302151",
+   "pct": 14.0,
+   "journal": "American Journal of Public Health"
+  },
+  "matched_words": 548,
+  "runs": 16,
+  "longest": 151
+ },
+ "GI-843": {
+  "file": "GI-843.html",
+  "reported": null,
+  "unreported": "too minor",
+  "published": "2026-11-24",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Knowledge-based adaptable scheduler for SaaS providers in cloud computing",
+   "year": 2015,
+   "doi": "10.1186/s13673-015-0031-4",
+   "pct": 12.0,
+   "journal": "Human-centric Computing and Information Sciences"
+  },
+  "earlier": {
+   "title": "MACHINE LEARNING APPROACHES IN IMPROVING SERVICE LEVEL AGREEMENT-BASED ADMISSION CONTROL FOR A SOFTWARE-AS-A-SERVICE PROVIDER IN CLOUD",
+   "year": 2013,
+   "doi": "10.3844/jcssp.2013.1283.1294",
+   "pct": 12.0,
+   "journal": "Journal of Computer Science"
+  },
+  "matched_words": 768,
+  "runs": 31,
+  "longest": 94
+ },
+ "GI-956": {
+  "file": "GI-956.html",
+  "reported": "2026-11-24",
+  "unreported": null,
+  "published": "2026-11-24",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Statins in patients with peripheral artery disease: A protocol for a systematic review and network meta-analysis",
+   "year": 2018,
+   "doi": "10.15761/cdm.1000185",
+   "pct": 17.0,
+   "journal": "Cardiovascular Disorders and Medicine"
+  },
+  "earlier": {
+   "title": "Pharmacological interventions for preventing post-operative atrial fibrillation in patients undergoing cardiac surgery: a network meta-analysis protocol",
+   "year": 2017,
+   "doi": "10.1136/bmjopen-2017-018544",
+   "pct": 20.0,
+   "journal": "BMJ Open"
+  },
+  "matched_words": 495,
+  "runs": 11,
+  "longest": 84,
+  "sources": 3,
+  "union_words": 1373,
+  "union_pct": 48.0,
+  "reported_to": [
+   "Cardiovascular Disorders and Medicine",
+   "Federal University of Uberlândia",
+   "University of São Paulo",
+   "Dante Pazzanese Institute of Cardiology",
+   "Federal University of Minas Gerais",
+   "University of Campinas",
+   "Duke University",
+   "Chinese University of Hong Kong",
+   "Sapienza University of Rome"
+  ]
+ },
+ "GI-660": {
+  "file": "GI-660.html",
+  "reported": "2026-11-25",
+  "unreported": null,
+  "published": "2026-11-25",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "The application value of MRI in the diagnosis of subclinical inflammation in patients with rheumatoid arthritis in remission",
+   "year": 2018,
+   "doi": "10.1186/s13018-018-0866-2",
+   "pct": 12.0,
+   "journal": "Journal of Orthopaedic Surgery and Research"
+  },
+  "earlier": {
+   "title": "Association of Bone Edema with the Progression of Bone Erosions Quantified by Hand Magnetic Resonance Imaging in Patients with Rheumatoid Arthritis in Remission",
+   "year": 2014,
+   "doi": "10.3899/jrheum.130902",
+   "pct": 9.0,
+   "journal": "The Journal of Rheumatology"
+  },
+  "matched_words": 393,
+  "runs": 25,
+  "longest": 57,
+  "reported_to": [
+   "Journal of Orthopaedic Surgery and Research",
+   "Huzhou Central Hospital"
+  ]
+ },
+ "GI-862": {
+  "file": "GI-862.html",
+  "reported": "2026-11-25",
+  "unreported": null,
+  "published": "2026-11-25",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Methods of estimation of mitral valve regurgitation for the cardiac surgeon",
+   "year": 2009,
+   "doi": "10.1186/1749-8090-4-34",
+   "pct": 15.0,
+   "journal": "Journal of Cardiothoracic Surgery"
+  },
+  "earlier": {
+   "title": "Mapping of mitral regurgitant defects by cardiovascular magnetic resonance in moderate or severe mitral regurgitation secondary to mitral valve prolapse",
+   "year": 2008,
+   "doi": "10.1186/1532-429x-10-16",
+   "pct": 19.0,
+   "journal": "Journal of Cardiovascular Magnetic Resonance"
+  },
+  "matched_words": 566,
+  "runs": 19,
+  "longest": 94,
+  "sources": 2,
+  "union_words": 1408,
+  "union_pct": 36.5,
+  "reported_to": [
+   "Journal of Cardiothoracic Surgery"
+  ]
+ },
+ "GI-835": {
+  "file": "GI-835.html",
+  "reported": null,
+  "unreported": null,
+  "published": "2026-11-25",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The etiology of idiopathic congenital talipes equinovarus: a systematic review",
+   "year": 2018,
+   "doi": "10.1186/s13018-018-0913-z",
+   "pct": 5.0,
+   "journal": "Journal of Orthopaedic Surgery and Research"
+  },
+  "earlier": {
+   "title": "A systematic review of association studies of common variants associated with idiopathic congenital talipes equinovarus (ICTEV) in humans in the past 30 years",
+   "year": 2016,
+   "doi": "10.1186/s40064-016-2353-8",
+   "pct": 9.0,
+   "journal": "SpringerPlus"
+  },
+  "matched_words": 334,
+  "runs": 15,
+  "longest": 52
+ },
+ "GI-1073": {
+  "file": "GI-1073.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Investigating the Correlation Between Income Inequality and Economic Growth",
+   "year": 2024,
+   "doi": "10.53469/jgebf.2024.06(12).09",
+   "pct": 96.0,
+   "journal": "Journal of Global Economy, Business and Finance"
+  },
+  "earlier": {
+   "title": "A Correlational Study on Income Inequality and Economic Growth",
+   "year": 2024,
+   "doi": "10.21275/sr24829132612",
+   "pct": 96.0,
+   "journal": "International Journal of Science and Research (IJSR)"
+  },
+  "matched_words": 7072,
+  "runs": 23,
+  "longest": 936,
+  "reported_to": [
+   "Journal of Global Economy, Business and Finance",
+   "Canadian International School Bangalore"
+  ]
+ },
+ "GI-1078": {
+  "file": "GI-1078.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The Causal Relationship between Savings and Investment in Jordan (A prospective study for the period 1980-2013)",
+   "year": 2015,
+   "doi": "gi:openalex:W1559052169",
+   "pct": 13.0,
+   "journal": null
+  },
+  "earlier": {
+   "title": "Investigating the Relationship between Aggregate Savings and Investment in Namibia: A Causality Analysis",
+   "year": 2014,
+   "doi": "gi:openalex:W1598117778",
+   "pct": 8.0,
+   "journal": null
+  },
+  "matched_words": 475,
+  "runs": 7,
+  "longest": 303,
+  "sources": 2,
+  "union_words": 1760,
+  "union_pct": 38.1,
+  "reported_to": [
+   "Jadara University",
+   "Jerash University"
+  ]
+ },
+ "GI-1064": {
+  "file": "GI-1064.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The Impact of Trade Deficit in Nepalese Economy",
+   "year": 2022,
+   "doi": "10.3126/jbkc.v10i1.42108",
+   "pct": 60.0,
+   "journal": "Journal of Balkumari College"
+  },
+  "earlier": {
+   "title": "Trade deficit impede Nepalese economic growth : an analysis from review perspective",
+   "year": 2020,
+   "doi": "10.47191/ijmra/v3-i10-01",
+   "pct": 55.0,
+   "journal": "INTERNATIONAL JOURNAL OF MULTIDISCIPLINARY RESEARCH AND ANALYSIS"
+  },
+  "matched_words": 4132,
+  "runs": 80,
+  "longest": 191,
+  "sources": 2,
+  "union_words": 4518,
+  "union_pct": 65.0,
+  "reported_to": [
+   "Journal of Balkumari College",
+   "Tribhuvan University"
+  ]
+ },
+ "GI-1074": {
+  "file": "GI-1074.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "POLÍTICA DA GOVERNAÇÃO ECONOMIA E DE CONTROLE DE PODER",
+   "year": 2023,
+   "doi": "10.47820/recima21.v4i2.2732",
+   "pct": 72.0,
+   "journal": "RECIMA21 - Revista Científica Multidisciplinar - ISSN 2675-6218"
+  },
+  "earlier": {
+   "title": "ECONOMIA POLÍTICA DA GOVERNAÇÃO: POLÍTICA ECONÓMICA DE CONTROLE, MANUTENÇÃO E REPRODUÇÃO DE PODER/ Political economy of governance: Economic policy of control, maintenance and reproduction of power/ La economía política de la governación: Control de la política económica, el mantenimiento y la reproducción del poder",
+   "year": 2017,
+   "doi": "10.47946/rnera.v0i38.5294",
+   "pct": 26.0,
+   "journal": "REVISTA NERA"
+  },
+  "matched_words": 2047,
+  "runs": 62,
+  "longest": 170,
+  "reported_to": [
+   "RECIMA21 - Revista Científica Multidisciplinar"
+  ]
+ },
+ "GI-1066": {
+  "file": "GI-1066.html",
+  "reported": "2026-11-29",
+  "unreported": null,
+  "published": "2026-11-29",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "External Reserves and Macroeconomic Stability: Evidence from Sub-Saharan African Countries",
+   "year": 2024,
+   "doi": "10.61455/sicopus.v2i02.188",
+   "pct": 42.0,
+   "journal": "Solo International Collaboration and Publication of Social Sciences and Humanities"
+  },
+  "earlier": {
+   "title": "FOREIGN RESERVE ACCUMULATION AND MACRO ECONOMIC VARIABLES OF SUB-SAHARAN AFRICAN COUNTRIES",
+   "year": 2021,
+   "doi": "10.57233/gujaf.v2i3.80",
+   "pct": 40.0,
+   "journal": "Gusau Journal of Accounting and Finance"
+  },
+  "matched_words": 1977,
+  "runs": 80,
+  "longest": 124,
+  "reported_to": [
+   "Solo International Collaboration and Publication of Social Sciences and Humanities",
+   "University of Maiduguri"
+  ]
+ },
+ "GI-1079": {
+  "file": "GI-1079.html",
+  "reported": "2026-12-02",
+  "unreported": null,
+  "published": "2026-12-02",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Energy Use Greenization, Carbon Dioxide Emissions, and Economic Growth: An Empirical Analysis Based in China",
+   "year": 2022,
+   "doi": "10.3389/fenvs.2022.871001",
+   "pct": 0.0,
+   "journal": "Frontiers in Environmental Science"
+  },
+  "earlier": {
+   "title": "Green Energy, Economic Growth and Environmental Quality Nexus in Saudi Arabia",
+   "year": 2021,
+   "doi": "10.3390/su13031264",
+   "pct": 0.0,
+   "journal": "Sustainability"
+  },
+  "matched_words": 14,
+  "runs": 1,
+  "longest": 14,
+  "reported_to": [
+   "Frontiers in Environmental Science",
+   "Wuxi University",
+   "SOAS University of London",
+   "RMIT University Vietnam"
+  ]
+ },
+ "GI-1080": {
+  "file": "GI-1080.html",
+  "reported": "2026-12-02",
+  "unreported": null,
+  "published": "2026-12-02",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Does intraarticular PRP injection improve function, pain and quality of life in patients with OA of knee? Case control study of 50 patients",
+   "year": 2018,
+   "doi": "10.1016/j.jajs.2018.06.001",
+   "pct": 56.0,
+   "journal": "Journal of Arthroscopy and Joint Surgery"
+  },
+  "earlier": {
+   "title": "Does intra articular platelet rich plasma injection improve function, pain and quality of life in patients with osteoarthritis of the knee? A randomized clinical trial",
+   "year": 2014,
+   "doi": "10.4081/or.2014.5405",
+   "pct": 36.0,
+   "journal": "Orthopedic Review"
+  },
+  "matched_words": 1574,
+  "runs": 24,
+  "longest": 249,
+  "reported_to": [
+   "Journal of Arthroscopy and Joint Surgery",
+   "University of Leeds"
+  ]
  }
 }

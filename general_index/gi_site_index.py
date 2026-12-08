@@ -5,18 +5,25 @@ Used by gi_report_case.py (general_index/index.html, rewritten whenever a case i
 deploy), so both show the same tables. Standard library only: the Pages workflow installs nothing but
 `markdown`.
 
-Three tables (INDEX_GROUPS): copied data, then the reported cases, then those not reported, each sorted by
-the larger of the two shared-text shares.
+Tables (INDEX_GROUPS): copied data, then the reported cases, then those not reported in two (nobody expected to act on
+it, or too minor: cases.json "unreported", gi_report_case.UNREPORTED_REASONS), then any not reported without a
+reason, each sorted by the larger of the two shared-text shares.
 """
 import html
 import json
 from pathlib import Path
 
 INDEX_GROUPS = (
-    ("data", "Copied data", "Results data shared (table values, patient numbers), not just text."),
-    ("reported", "Reported: copied text", "Reported to the journal."),
+    ("data", "Shared data", "Results data in common (table values, patient numbers), not just text."),
+    ("reported", "Reported: shared text", "Reported to the journal."),
+    ("unlikely", "Not reported: substantial overlap",
+     "Public, but not reported to the journal: a report was not expected to lead to any action."),
+    ("minor", "Not reported: limited overlap",
+     "Public, but not reported to the journal: the overlap is limited."),
     ("unreported", "Not reported", "Public, but not reported to the journal."),
 )
+# cases.json "unreported" -> its table (the values are gi_report_case.UNLIKELY / MINOR)
+UNREPORTED_GROUPS = {"won't be acted on": "unlikely", "too minor": "minor"}
 
 INTRO_HTML = """<p>Found by scanning the <a href="https://archive.org/details/GeneralIndex">General Index</a>
 (word n-grams from over 100 million articles), then checked against both articles' full text. Each page shows
@@ -55,6 +62,7 @@ table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
 td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.rep { min-width: 12em; font-variant-numeric: tabular-nums; }
 td.art { min-width: 18rem; }
 """
 
@@ -80,7 +88,11 @@ def load_cases(site_dir):
 
 def index_group(c):
     """Which INDEX_GROUPS table a cases.json entry goes in."""
-    return "data" if c.get("data") else "reported" if c.get("reported") else "unreported"
+    if c.get("data"):
+        return "data"
+    if c.get("reported"):
+        return "reported"
+    return UNREPORTED_GROUPS.get(c.get("unreported"), "unreported")
 
 
 def share_key(item):
@@ -115,12 +127,25 @@ def _words(c):
     return out
 
 
+def _reported(c):
+    """The Reported column: 'Reported to <publisher> and <institution> <date>' (cases.json "reported_to": who the
+    report emails went to, from Gmail Sent Mail, publisher first), the date alone when that isn't recorded, else
+    'not reported'."""
+    when, to = c.get("reported"), c.get("reported_to") or []
+    if not when:
+        return "not reported"
+    if not to:
+        return when
+    names = to[0] if len(to) == 1 else ", ".join(to[:-1]) + " and " + to[-1]
+    return f"Reported to {names} {when}"
+
+
 def _row(case, c, prefix=""):
     later, earlier = c["later"], c["earlier"]
     return f"""<tr><td class="num"><a href="{html.escape(prefix + c['file'])}">{html.escape(case)}</a></td>
 <td class="art">{_article(later)}</td><td class="art">{_article(earlier)}</td>
 <td class="num">{pct(later['pct'])} / {pct(earlier['pct'])}{_union(c)}</td>
-<td class="num">{_words(c)}</td><td class="num">{html.escape(c['reported'] or 'not reported')}</td></tr>"""
+<td class="num">{_words(c)}</td><td class="rep">{html.escape(_reported(c))}</td></tr>"""
 
 
 def tables_html(cases, prefix="", level=2):

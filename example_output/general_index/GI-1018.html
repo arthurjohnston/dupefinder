@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GI-1018: 2 sources</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede" id="overview" style="margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:2px solid rgba(127,127,127,0.3)">
+    <p class="eyebrow">Text-overlap comparison &middot; several sources</p>
+    <h1>[ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements (2015): text shared with 2 earlier works</h1>
+    <p>About <strong>34%</strong> of the later article&rsquo;s text (1,165 of its
+    3,383 words) is also found in 2 earlier works, 847 of those words are in more than one of them, counted once.</p>
+    <style>
+.sources-map { align-items: center; }
+.sources-map .source-stack { display: flex; flex-direction: column; gap: 0.7rem; }
+.sources-map .paper-card .share { font-size: 0.85rem; margin: 0.45rem 0 0; }
+.sources-map .paper-card .share a { color: var(--accent-strong); }
+@media (max-width: 640px) { .sources-map .connector { display: flex; transform: rotate(90deg); } }
+</style><div class="comparison sources-map"><div class="source-stack"><div class="paper-card"><p class="role ">EARLIER / SOURCE A</p><h2>Educating the Master Builder of the 21st Century Strategically</h2><p class="meta">Galloway, Patricia D. &middot; 2011</p><a class="doi" href="https://doi.org/10.1061/(asce)lm.1943-5630.0000109">doi.org/10.1061/(asce)lm.1943-5630.0000109</a><p class="share"><strong>27%</strong> of the later article &middot; <a href="#article-a">its passages</a></p></div><div class="paper-card"><p class="role ">EARLIER / SOURCE B</p><h2>The 21st Century Engineer</h2><p class="meta">Patricia Galloway &middot; 2008</p><a class="doi" href="https://doi.org/10.18260/1-2--3171">doi.org/10.18260/1-2--3171</a><p class="share"><strong>33%</strong> of the later article &middot; <a href="#article-b">its passages</a></p></div></div><div class="connector">&rarr;</div><div class="paper-card"><p class="role later">LATER / FLAGGED</p><h2> [ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements</h2><p class="meta">Banik, Gouranga &middot; 2015</p><a class="doi" href="https://doi.org/10.18260/p.24338">doi.org/10.18260/p.24338</a><p class="share"><strong>34%</strong> of its text is in these 2 earlier works</p></div></div>
+    <div style="overflow-x:auto">
+    <table style="border-collapse:collapse;width:100%;font-size:0.92rem;margin:0.6rem 0">
+      <thead><tr style="text-align:left;border-bottom:1px solid currentColor">
+        <th style="padding:0.35rem 0.5rem;vertical-align:top">Earlier work</th><th style="padding:0.35rem 0.5rem;vertical-align:top">What is shared</th><th style="padding:0.35rem 0.5rem;vertical-align:top">Cited by the later article</th>
+        <th style="padding:0.35rem 0.5rem;vertical-align:top">Share of the later article</th></tr></thead>
+      <tbody>
+      <tr style="border-bottom:1px solid rgba(127,127,127,0.3)"><td style="padding:0.35rem 0.5rem;vertical-align:top"><a href="#article-a">A.</a> Galloway, Patricia D., Educating the Master Builder of the 21st Century Strategically, <i>Leadership and Management in Engineering</i> (2011), <a href="https://doi.org/10.1061/(asce)lm.1943-5630.0000109">doi:10.1061/(asce)lm.1943-5630.0000109</a></td><td style="padding:0.35rem 0.5rem;vertical-align:top">909 words in 33 passages, the longest 69</td><td style="padding:0.35rem 0.5rem;vertical-align:top">no</td><td style="padding:0.35rem 0.5rem;vertical-align:top"><strong>27%</strong></td></tr><tr style="border-bottom:1px solid rgba(127,127,127,0.3)"><td style="padding:0.35rem 0.5rem;vertical-align:top"><a href="#article-b">B.</a> Patricia Galloway, The 21st Century Engineer, <i>2008 ASEE Annual Conference and Exposition (Pittsburgh), AC 2008-191</i> (2008), <a href="https://doi.org/10.18260/1-2--3171">doi:10.18260/1-2--3171</a></td><td style="padding:0.35rem 0.5rem;vertical-align:top">Common ancestor of both articles (it covers 75% of the 2011 article): about 34% of the later article, in its opening section, &#x27;Skill Sets Needed for the 21st Century Engineer&#x27;, &#x27;Is Engineering Accreditation the Answer?&#x27; and nine reference entries; cited twice in the later article&#x27;s opening section.. 1,103 words in 42 passages, the longest 78</td><td style="padding:0.35rem 0.5rem;vertical-align:top">yes</td><td style="padding:0.35rem 0.5rem;vertical-align:top"><strong>33%</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.88rem">A passage is a run of at least ten consecutive words in common, allowing isolated
+    single-word differences. The figures are minimums: reworded text and table cells aren&rsquo;t counted. A work
+    available only as a web page or text has its passages shown as text rather than as images. The passages from
+    each work follow: <a href="#article-a">A</a>, <a href="#article-b">B</a>.</p>
+    
+  </div>
+<div class="lede" id="article-a">
+    
+    <p class="eyebrow">Article A &middot; text-overlap comparison</p>
+    <h1>Educating the Master Builder of the 21st Century Strategically &harr;  [ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Educating the Master Builder of the 21st Century Strategically</h2><p class="meta">Galloway, Patricia D. &middot; 2011</p><a class="doi" href="https://doi.org/10.1061/(asce)lm.1943-5630.0000109">doi.org/10.1061/(asce)lm.1943-5630.0000109</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2> [ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements</h2><p class="meta">Banik, Gouranga &middot; 2015</p><a class="doi" href="https://doi.org/10.18260/p.24338">doi.org/10.18260/p.24338</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>27%</strong> of the later article (2015) &middot; <strong>15%</strong> of the earlier (2011)</span> <span>matched words <strong>948</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>33</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Longest shared passage of running text, as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1018/b2554c90a5a9b08f.jpg" alt="The longest shared passage in both PDFs, the shared words highlighted">
+</section>
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>33</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 1 of 16</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/9148bb9aeb717aba.jpg" width="461" height="190" style="width:59.9%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/a248931877129b07.jpg" width="644" height="94" style="width:83.7%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 2 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>64 words</b> matched, in passages of 86 words (earlier) and 80 (later)</span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 1</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/df339c16b7d7e946.jpg" width="462" height="189" style="width:59.9%" alt="EARLIER, PDF page 1"><p class="shot-break">&darr; continues in the next column</p><img loading="lazy" src="img/GI-1018/acb874b8e19bfe17.jpg" width="461" height="228" style="width:59.9%" alt="EARLIER, PDF page 1"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/c76bc630885b6808.jpg" width="644" height="160" style="width:83.7%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 3 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>55 words</b> matched, in passages of 67 words (earlier) and 67 (later)</span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 2</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/343f67a2d665c5cd.jpg" width="462" height="304" style="width:59.9%" alt="EARLIER, PDF page 2"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/f3479b5991af83b2.jpg" width="644" height="140" style="width:83.7%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 4 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>33 words</b></span><span>substitutions <b>3</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 2</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/a746b5c503b4adcc.jpg" width="462" height="211" style="width:59.9%" alt="EARLIER, PDF page 2"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/43d095db2c2fffc0.jpg" width="644" height="81" style="width:83.7%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 5 of 16</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 2</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/19f1599a11871dea.jpg" width="462" height="213" style="width:59.9%" alt="EARLIER, PDF page 2"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/c96744aa44388135.jpg" width="644" height="79" style="width:83.7%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 6 of 16</h3>
+    <div class="metrics"><span>5 runs, <b>106 words</b> matched, in passages of 130 words (earlier) and 116 (later)</span><span>substitutions <b>2</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 2</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/0b0e9b8b192fbef0.jpg" width="461" height="488" style="width:59.9%" alt="EARLIER, PDF page 2"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/443edc7557fb65a2.jpg" width="644" height="202" style="width:83.7%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 7 of 16</h3>
+    <div class="metrics"><span>5 runs, <b>91 words</b> matched, in passages of 101 words (earlier) and 109 (later)</span><span>substitutions <b>2</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/7a340fbf128b4825.jpg" width="461" height="424" style="width:59.9%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF pp. 3&ndash;4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/34d601a06082e74b.jpg" width="644" height="174" style="width:83.7%" alt="LATER, PDF page 3"><p class="shot-break">&darr; continues on PDF p. 4</p><img loading="lazy" src="img/GI-1018/76878fe86233241f.jpg" width="644" height="102" style="width:83.8%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 8 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>91 words</b> matched, in passages of 92 words (earlier) and 91 (later)</span><span>substitutions <b>5</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/0babff53b2f89076.jpg" width="462" height="376" style="width:59.9%" alt="EARLIER, PDF page 3"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/0e9fb165f545afc2.jpg" width="644" height="188" style="width:83.8%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 9 of 16</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 1</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/9ca9a8532097be1e.jpg" width="769" height="116" style="width:100.0%" alt="EARLIER, PDF page 1"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/e09fcc35c34ab948.jpg" width="601" height="79" style="width:78.1%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 10 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>191 words</b> matched, in passages of 215 words (earlier) and 208 (later)</span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/629931a8aaf0f3c4.jpg" width="462" height="777" style="width:59.9%" alt="EARLIER, PDF page 3"><p class="shot-break">&darr; continues in the next column</p><img loading="lazy" src="img/GI-1018/ee91f09224f15d80.jpg" width="461" height="120" style="width:59.9%" alt="EARLIER, PDF page 3"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/ab0bc201bc085df0.jpg" width="644" height="362" style="width:83.8%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 11 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>30 words</b></span><span>substitutions <b>3</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/b6662e60fe8a88f6.jpg" width="461" height="168" style="width:59.9%" alt="EARLIER, PDF page 5"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/b09128c5de1d9c01.jpg" width="644" height="104" style="width:83.8%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 12 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>99 words</b> matched, in passages of 146 words (earlier) and 122 (later)</span><span>substitutions <b>14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF pp. 5&ndash;6</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/5fcac7fe4d5a2633.jpg" width="461" height="171" style="width:59.9%" alt="EARLIER, PDF page 5"><p class="shot-break">&darr; continues on PDF p. 6</p><img loading="lazy" src="img/GI-1018/d91de6e17ec19edf.jpg" width="462" height="433" style="width:59.9%" alt="EARLIER, PDF page 6"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF pp. 4&ndash;5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/bf45b8926fc148e6.jpg" width="644" height="95" style="width:83.8%" alt="LATER, PDF page 4"><p class="shot-break">&darr; continues on PDF p. 5</p><img loading="lazy" src="img/GI-1018/9802d66bb1c24962.jpg" width="645" height="186" style="width:83.8%" alt="LATER, PDF page 5"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 13 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>17 words</b></span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 6</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/4d185ccb2395cf1d.jpg" width="462" height="163" style="width:59.9%" alt="EARLIER, PDF page 6"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/5edbaf63f0712a7a.jpg" width="645" height="92" style="width:83.8%" alt="LATER, PDF page 5"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 14 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>50 words</b> matched, in passages of 60 words (earlier) and 54 (later)</span><span>substitutions <b>3</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 6</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/e2a2898d8ca550a9.jpg" width="462" height="285" style="width:59.9%" alt="EARLIER, PDF page 6"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/a63ba488c2ed7f86.jpg" width="645" height="146" style="width:83.8%" alt="LATER, PDF page 5"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 15 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>35 words</b></span><span>substitutions <b>5</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 6</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/00255539e39f70ce.jpg" width="443" height="223" style="width:57.5%" alt="EARLIER, PDF page 6"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/2e7641505c2163ba.jpg" width="645" height="121" style="width:83.8%" alt="LATER, PDF page 5"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article A: shingle match 16 of 16</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE A (2011)</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/eb28e43a8b88507a.jpg" width="462" height="143" style="width:59.9%" alt="EARLIER, PDF page 5"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/66e17128086f6de7.jpg" width="709" height="100" style="width:92.1%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+  <hr style="margin:2.5rem 0;border:0;border-top:2px solid currentColor;opacity:0.3">
+<div class="lede" id="article-b">
+    
+    <p class="eyebrow">Article B &middot; text-overlap comparison</p>
+    <h1>The 21st Century Engineer &harr;  [ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>The 21st Century Engineer</h2><p class="meta">Patricia Galloway &middot; 2008</p><a class="doi" href="https://doi.org/10.18260/1-2--3171">doi.org/10.18260/1-2--3171</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2> [ASEE Conferences 2015 ASEE Annual Conference and Exposition - Seattle, Washington (2015.06.14-2015.06.17)] 2015 ASEE Annual Conference and Exposition Proceedings - Integration of Project Management Course to Satisfy ABETâs Requirements</h2><p class="meta">Banik, Gouranga &middot; 2015</p><a class="doi" href="https://doi.org/10.18260/p.24338">doi.org/10.18260/p.24338</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>33%</strong> of the later article (2015)</span> <span>matched words <strong>1,103</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>42</strong></span>
+    </div>
+    
+  </div>
+  
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>42</b> runs found (top 24 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 1 of 24</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 7</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/690a7c487f0a318c.jpg" width="769" height="92" style="width:100.0%" alt="EARLIER, PDF page 7"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/1e1b335f5b2e4625.jpg" width="584" height="84" style="width:76.0%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 2 of 24</h3>
+    <div class="metrics"><span>3 runs, <b>75 words</b> matched, in passages of 99 words (earlier) and 100 (later)</span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF pp. 3&ndash;4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/e0d4bd338e594170.jpg" width="769" height="108" style="width:100.0%" alt="EARLIER, PDF page 3"><p class="shot-break">&darr; continues on PDF p. 4</p><img loading="lazy" src="img/GI-1018/ec24c105424226f8.jpg" width="768" height="218" style="width:99.8%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/113ab5769b0cc338.jpg" width="584" height="180" style="width:76.0%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 3 of 24</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/969d6bd760668496.jpg" width="769" height="92" style="width:100.0%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/8f85466273ee5b41.jpg" width="585" height="53" style="width:76.1%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 4 of 24</h3>
+    <div class="metrics"><span>2 runs, <b>104 words</b> matched, in passages of 105 words (earlier) and 107 (later)</span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/f895a9d0c8d2b572.jpg" width="769" height="268" style="width:100.0%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/96a83b685143059b.jpg" width="585" height="180" style="width:76.1%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 5 of 24</h3>
+    <div class="metrics"><span>exact run <b>30 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/632a32686cc507dd.jpg" width="769" height="113" style="width:100.0%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/ba80ca5dd1a814d2.jpg" width="585" height="71" style="width:76.1%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 6 of 24</h3>
+    <div class="metrics"><span>5 runs, <b>109 words</b> matched, in passages of 129 words (earlier) and 116 (later)</span><span>substitutions <b>2</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/ffa0f223699eaf8c.jpg" width="769" height="290" style="width:100.0%" alt="EARLIER, PDF page 4"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/1474a7d6f8ad07f0.jpg" width="585" height="184" style="width:76.1%" alt="LATER, PDF page 3"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 7 of 24</h3>
+    <div class="metrics"><span>4 runs, <b>93 words</b> matched, in passages of 101 words (earlier) and 110 (later)</span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 7</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/8c439bf4b0d00716.jpg" width="769" height="245" style="width:100.0%" alt="EARLIER, PDF page 7"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF pp. 3&ndash;4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/81a7900325bbec51.jpg" width="584" height="159" style="width:76.0%" alt="LATER, PDF page 3"><p class="shot-break">&darr; continues on PDF p. 4</p><img loading="lazy" src="img/GI-1018/2eab48b33ad24f33.jpg" width="585" height="92" style="width:76.1%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 8 of 24</h3>
+    <div class="metrics"><span>2 runs, <b>90 words</b> matched, in passages of 91 words (earlier) and 90 (later)</span><span>substitutions <b>2</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/26a7f3bcb3841a99.jpg" width="769" height="218" style="width:100.0%" alt="EARLIER, PDF page 5"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/1fbe83526ab0853b.jpg" width="586" height="172" style="width:76.2%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 9 of 24</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/dd5723e228c94901.jpg" width="769" height="114" style="width:100.0%" alt="EARLIER, PDF page 3"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/fcd785a9a4f3a01b.jpg" width="585" height="94" style="width:76.0%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 10 of 24</h3>
+    <div class="metrics"><span>2 runs, <b>43 words</b> matched, in passages of 43 words (earlier) and 44 (later)</span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 3</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/c5e5708af8745b32.jpg" width="769" height="135" style="width:100.0%" alt="EARLIER, PDF page 3"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/c397c4e63a69f84a.jpg" width="585" height="96" style="width:76.0%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 11 of 24</h3>
+    <div class="metrics"><span>3 runs, <b>206 words</b> matched, in passages of 223 words (earlier) and 216 (later)</span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/5021b38d16a405ac.jpg" width="769" height="460" style="width:100.0%" alt="EARLIER, PDF page 5"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/c03b2d892f297ec8.jpg" width="586" height="330" style="width:76.2%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 12 of 24</h3>
+    <div class="metrics"><span>near-exact run <b>40 words</b></span><span>substitutions <b>1</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 8</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/91011864750fefb3.jpg" width="769" height="113" style="width:100.0%" alt="EARLIER, PDF page 8"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/49aa0d39d0e75d8a.jpg" width="585" height="94" style="width:76.1%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 13 of 24</h3>
+    <div class="metrics"><span>2 runs, <b>55 words</b> matched, in passages of 67 words (earlier) and 60 (later)</span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF pp. 8&ndash;9</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/6006a472c9dd70cb.jpg" width="769" height="86" style="width:100.0%" alt="EARLIER, PDF page 8"><p class="shot-break">&darr; continues on PDF p. 9</p><img loading="lazy" src="img/GI-1018/ef63bd336a9e566b.jpg" width="766" height="169" style="width:99.6%" alt="EARLIER, PDF page 9"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 4</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/b9f18704c9f9585e.jpg" width="585" height="122" style="width:76.1%" alt="LATER, PDF page 4"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 14 of 24</h3>
+    <div class="metrics"><span>4 runs, <b>114 words</b> matched, in passages of 144 words (earlier) and 151 (later)</span><span>substitutions <b>2</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 9</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/5d777c10a06b66d8.jpg" width="769" height="411" style="width:100.0%" alt="EARLIER, PDF page 9"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 5</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/62bed2628426ca90.jpg" width="588" height="318" style="width:76.4%" alt="LATER, PDF page 5"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 15 of 24</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 15</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/0182d6bb6c37064d.jpg" width="1019" height="121" style="width:62.3%" alt="EARLIER, PDF page 15"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/86c57ef9c1d39f48.jpg" width="762" height="107" style="width:46.5%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 16 of 24</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 15</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/2a89a4642b912ac5.jpg" width="1019" height="121" style="width:62.3%" alt="EARLIER, PDF page 15"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/e67e2bb14fa52a9f.jpg" width="709" height="100" style="width:43.3%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 17 of 24</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 8</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/e607db45a51bc08a.jpg" width="769" height="108" style="width:100.0%" alt="EARLIER, PDF page 8"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/fd94185e1a126115.jpg" width="645" height="91" style="width:83.8%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 18 of 24</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 15</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/00195043a27216a4.jpg" width="1019" height="122" style="width:62.3%" alt="EARLIER, PDF page 15"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/cac68206f0c11f20.jpg" width="756" height="101" style="width:46.2%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 19 of 24</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 15</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/42cfa505e026a8b5.jpg" width="1019" height="153" style="width:62.3%" alt="EARLIER, PDF page 15"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/ea506fe321c02595.jpg" width="695" height="100" style="width:42.5%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 20 of 24</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 16</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/4fcca503f1f3d6c1.jpg" width="1021" height="152" style="width:62.3%" alt="EARLIER, PDF page 16"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/9a195cee4b919256.jpg" width="680" height="96" style="width:41.5%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 21 of 24</h3>
+    <div class="metrics"><span>exact run <b>30 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 15</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/9a122e3655c39f41.jpg" width="1019" height="129" style="width:62.3%" alt="EARLIER, PDF page 15"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/20a3caf9d1a9b1f2.jpg" width="757" height="76" style="width:46.2%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 22 of 24</h3>
+    <div class="metrics"><span>exact run <b>30 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 16</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/24bff705bc3fb61a.jpg" width="1021" height="146" style="width:62.3%" alt="EARLIER, PDF page 16"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/20a3caf9d1a9b1f2.jpg" width="757" height="76" style="width:46.2%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 23 of 24</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 9</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/cae315d11a79d41c.jpg" width="769" height="70" style="width:100.0%" alt="EARLIER, PDF page 9"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/88a4d9926dd3ba6e.jpg" width="689" height="70" style="width:89.6%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Article B: shingle match 24 of 24</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span></div>
+  </div>
+  <div class="passage-pair stacked">
+    <div class="passage earlier"><p class="label"><span>ARTICLE B (2008)</span><span class="idx">PDF p. 15</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/6c9104afc2cfafeb.jpg" width="1019" height="101" style="width:62.3%" alt="EARLIER, PDF page 15"></div></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">PDF p. 11</span></p><div class="shots"><img loading="lazy" src="img/GI-1018/61dab0e5445136d7.jpg" width="749" height="76" style="width:45.8%" alt="LATER, PDF page 11"></div></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>
