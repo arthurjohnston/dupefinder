@@ -4,6 +4,23 @@ Handoff for the next session, written 2026-10-06 ~05:30 after the overnight run.
 (every measurement, each filter rule and why it exists, dead ends) is in `PILOT_FINDINGS.md`; this
 file is the short version.
 
+## In progress: score every lead without the PDFs (2026-12-10)
+
+Goal (the user): publish potential cases worth someone looking into even where the articles are paywalled.
+`gi_lead_score.py` is now a calibrated probability by publisher group and metadata source (its docstring has
+the measurements; top-7 pairs are ~3% hits, so a top-7 score of 0.3 is a rough figure). `gi_score_pool.py`
+runs it over the pool: `select` (tiers 2/4, GI share >= --min-pct, no full-text verdict) -> `works` (OpenAlex
+records, $0.94 for the 40% pool, $3 for every lead at 15%) -> `abstracts [--fill]` -> `score` -> `oa`. Files
+in data/score_pool/. Started on the 40% pool (~570k pairs) on 2026-12-10.
+
+Before publishing: (1) run full-text retrieval first on `oa_pairs_40.txt` (both papers open access) with
+`gi_verify.py select --pairs` + gi_verify.sh; a measured overlap beats a prediction. (2) Shared-author pairs
+(OpenAlex bylines) are excluded, never scored: the model has not seen one. (3) Publish as "text overlap
+measured by the index, not verified", without author names until both papers are read.
+
+The top-7 sheet the user asked for: data/top7_unobtained_scored_2026-12-10.xlsx (publisher, journal, subject,
+probability, hubs left out); it covers all top-7 unobtained pairs at any GI share, so scores_40.tsv is a subset.
+
 ## Done: funder-reporting check (2026-12-05)
 
 `gi_grants.py` + agent verification of the 46 flagged cases with Western agency funders: none reportable to a funder

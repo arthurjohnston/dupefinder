@@ -27,14 +27,15 @@ Publisher group and book (added 2026-12-10): without them the score was a probab
 but not for top publishers. On the top-7 training pairs the old model predicted 8.8% hits against 2.8% real,
 and its 0.5-0.7 band was 16% real: copying found in top-7 journals is mostly low severity (41 of 62 of your
 non-retracted top-7 'copying' verdicts), and many high-scoring top-7 pairs were protocol volumes and eBook
-chapters. With both features, by group (5-fold CV, 4,151 pairs, 724 hits; AUC 0.906, was 0.892): top-7
-predicted 3.2% vs 2.8% real, other major 4.5% vs 4.2%, neither 30.7% vs 31.4%, books 10.2% vs 11.1%. Within
-top-7 the bands are thin (26 hits): 0.2-0.4 held 2 of 17. Read a top-7 score as a rough probability.
+chapters. With both features (5-fold CV, 4,151 pairs, 724 hits): AUC 0.906, was 0.892; top-7 predicted 3.2%
+vs 2.8% real. Within top-7 the bands are thin (27 hits), so read a top-7 score as a rough probability. Current
+figures by group are below.
 
 The index features (added 2026-12-10, same day): each alone added 0.004-0.007 AUC; together 0.906 -> 0.921
-and top-300 precision 72% -> 78% (with hubs then left out: 4,075 pairs, AUC 0.920, top 100 84%, top 300 76%;
-by group, predicted vs real: top-7 3.4% vs 3.0%, other major 4.8% vs 4.4%, neither 31.2% vs 32.0%, 2022-update
-45.8% vs 46.6%, publisher metadata 7.4% vs 7.3%). Same-year pairs were 3.5% hits and pairs 11+ years apart 3.9%, against
+and top-300 precision 72% -> 78%. With hubs then left out and group() fixed to agree with pair_priority()
+(it had counted the 'debatable' publishers -- MDPI, Frontiers, Hindawi -- as major): 4,075 pairs, AUC 0.924,
+top 100 81%, top 300 78%; by group, predicted vs real: top-7 3.4% vs 3.0%, other major 0.7% vs 0.5% (3 hits in
+634), neither 26.8% vs 27.4%, books 11.3% vs 11.1%, 2022-update 45.7% vs 46.6%, publisher metadata 7.4% vs 7.3%. Same-year pairs were 3.5% hits and pairs 11+ years apart 3.9%, against
 ~8% between. The metadata source mattered for calibration: without it, publisher-metadata pairs scored 0.6+
 were 52% real against 72% predicted, and 2022-update pairs were under-predicted (47% real vs 41%). 63% of the
 40%-and-over pool has 2022-update metadata against 26% of training, so `cv` reports both groups.
@@ -112,9 +113,11 @@ def doc_info(db, dois):
 
 
 def group(doi):
-    """'top' (gi_preprints.TOP_PUBLISHERS), 'major' (another promoting major publisher) or ''."""
+    """'top' (gi_preprints.TOP_PUBLISHERS), 'major' (another promoting major publisher) or '' -- by
+    gi_preprints.pair_priority()'s rule: a venue excluded there (promote=no) or a 'debatable' publisher (MDPI,
+    Frontiers, Hindawi, ...: not in ENABLED_GROUPS) is neither."""
     pub = gi_preprints.major_publisher(doi)
-    if not pub or not pub.promote:
+    if not pub or not pub.promote or pub.group not in gi_preprints.ENABLED_GROUPS:
         return ""
     return "top" if pub.name in gi_preprints.TOP_PUBLISHERS else "major"
 

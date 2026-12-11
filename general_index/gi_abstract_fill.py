@@ -138,19 +138,17 @@ def semantic_scholar(dois):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("worklist", nargs="?", default=str(DEFAULT))
-    args = ap.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    db = gi_db.connect(str(gi_db.DB_PATH))
+def ensure_source_column(db):
     if "source" not in {r[1] for r in db.execute("pragma table_info(abstracts)")}:
         db.execute("alter table abstracts add column source text")   # where the text came from; null: OpenAlex
-    pairs = worklist_pairs(db, args.worklist)
-    dois = sorted({d for p in pairs for d in p})
-    log.info("%d 'not checked' pairs with two DOIs, %d DOIs", len(pairs), len(dois))
 
-    openalex(db, dois)
+
+def fill(db, dois, ask_openalex=True):
+    """Abstracts for the DOIs that have none long enough to compare: OpenAlex (DOIs never asked, unless
+    ask_openalex is off), then Europe PMC, Crossref and Semantic Scholar, each into the abstracts cache."""
+    ensure_source_column(db)
+    if ask_openalex:
+        openalex(db, dois)
     def missing():
         got = have(db, dois)
         return [d for d in dois if d not in got]
@@ -164,8 +162,11 @@ def main():
     store(db, from_cache(db, "crossref_works", "abstract", need), "crossref")
     store(db, semantic_scholar(missing()), "semanticscholar")
 
-    text = have(db, dois)
-    label = f"fill {datetime.now():%Y-%m-%d}"
+
+def check_pairs(db, pairs, label):
+    """gi_abstract_check.py's verdict for every (doi_a, doi_b) pair whose two abstracts are cached, into
+    abstract_checks (checked_in = label). Returns the tally."""
+    text = have(db, sorted({d for p in pairs for d in p}))
     rows, tally = [], {"shared text": 0, "no shared text": 0, "still missing": 0}
     for da, dbb in pairs:
         if da not in text or dbb not in text:
@@ -179,6 +180,20 @@ def main():
                      len(to.words(a)), len(to.words(b)), label))
     db.executemany("insert or replace into abstract_checks values (?,?,?,?,?,?,?,?,?,?)", rows)
     db.commit()
+    return tally
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("worklist", nargs="?", default=str(DEFAULT))
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    db = gi_db.connect(str(gi_db.DB_PATH))
+    pairs = worklist_pairs(db, args.worklist)
+    dois = sorted({d for p in pairs for d in p})
+    log.info("%d 'not checked' pairs with two DOIs, %d DOIs", len(pairs), len(dois))
+    fill(db, dois)
+    tally = check_pairs(db, pairs, f"fill {datetime.now():%Y-%m-%d}")
     print(f"{len(pairs)} pairs: " + ", ".join(f"{k} {v}" for k, v in tally.items()))
 
 
