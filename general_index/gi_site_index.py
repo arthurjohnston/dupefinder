@@ -9,6 +9,7 @@ Tables (INDEX_GROUPS): copied data, then the reported cases, then those not repo
 it, or too minor: cases.json "unreported", gi_report_case.UNREPORTED_REASONS), then any not reported without a
 reason, each sorted by the larger of the two shared-text shares.
 """
+import csv
 import html
 import json
 from pathlib import Path
@@ -26,13 +27,34 @@ INDEX_GROUPS = (
 UNREPORTED_GROUPS = {"won't be acted on": "unlikely", "too minor": "minor"}
 
 
-def leads_html(prefix=""):
-    """Pointer to gi_leads_page.py's list of pairs not yet read in full (leads.html/.csv) and gi_ai_leads_page.py's
-    agent-reviewed leads."""
+SITE_DIR = Path(__file__).resolve().parent.parent / "example_output" / "general_index"
+
+
+def leads_counts(site_dir=SITE_DIR):
+    """(agent-reviewed leads, leads not yet read in full), counted from the published files; None where missing."""
+    site_dir = Path(site_dir)
+    agent = site_dir / "agent_reviewed_leads.html"
+    leads = site_dir / "leads.csv"
+    n_agent = agent.read_text(encoding="utf-8").count('href="agent_reviewed/') if agent.exists() else None
+    if leads.exists():
+        with open(leads, newline="", encoding="utf-8") as f:
+            n_leads = sum(1 for _ in csv.DictReader(f))
+    else:
+        n_leads = None
+    return n_agent, n_leads
+
+
+def leads_html(prefix="", site_dir=SITE_DIR):
+    """Pointer to gi_ai_leads_page.py's agent-reviewed leads and gi_leads_page.py's list of pairs not yet read in
+    full (leads.html/.csv), with how many each lists."""
+    n_agent, n_leads = leads_counts(site_dir)
+    count = lambda n: f"{n:,} pairs" if n is not None else ""
     return (f'<p>Leads (not findings):</p>\n<ul>\n'
-            f'<li><a href="{prefix}agent_reviewed_leads.html">Agent-reviewed leads</a>: pairs whose full text an AI'
-            " reviewer judged to be copying, not yet reviewed by a person.</li>\n"
-            f'<li><a href="{prefix}leads.html">Leads not yet read in full</a> (<a href="{prefix}leads.csv">CSV</a>):'
+            f'<li><a href="{prefix}agent_reviewed_leads.html">Agent-reviewed leads</a>'
+            f'{" (" + count(n_agent) + ")" if n_agent is not None else ""}: pairs whose'
+            " full text an AI reviewer judged to be copying, not yet reviewed by a person.</li>\n"
+            f'<li><a href="{prefix}leads.html">Leads not yet read in full</a>'
+            f' ({count(n_leads) + "; " if n_leads is not None else ""}<a href="{prefix}leads.csv">CSV</a>):'
             " pairs the index shows sharing a large share of text that have not been checked against the articles,"
             " usually because one is paywalled.</li>\n</ul>")
 

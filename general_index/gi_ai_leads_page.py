@@ -42,9 +42,10 @@ Index</a> and both articles' PDFs were compared word by word; the AI reviewer th
 what kind of overlap it is and how serious. <strong>These are leads, not findings</strong>: the AI's verdict is a
 triage aid and can be wrong (it may miss a shared author under another name, a permitted reuse, or a citation).
 The comparison page for each pair shows the shared passages so you can judge for yourself.</p>
-<p>"Shared text" is the share of each article's words inside a run of 10+ matching words, later article first.
-"Cites earlier" is whether the later article's reference list appears to include the earlier one. Where the years
-are equal, the order means nothing. {count:,} pairs. See also <a href="leads.html">leads not yet read in full</a> and
+<p>"Shared text" is the share of each article's words inside a run of 10+ matching words, in column order.
+"Cites" is whether the first article's reference list appears to include the second. Pairs are in two tables: those
+whose publication years show which article came first ({n_known:,}), and those where they don't ({n_unknown:,}),
+labelled A and B with no direction implied. {count:,} pairs. See also <a href="leads.html">leads not yet read in full</a> and
 the <a href="index.html">checked cases</a>.</p>"""
 
 
@@ -64,6 +65,7 @@ def side_info(fd_side, rec):
 
 
 def row_html(o):
+    """A table row; o["later"] / o["earlier"] are A / B, in no particular order when o["known"] is false."""
     e = html.escape
     pct = lambda v: "?" if v is None else f"{v:.0f}%"
     verdict = " · ".join(x for x in (o["decision"], o["severity"], o["type"]) if x)
@@ -75,21 +77,34 @@ def row_html(o):
             f'<td>{o["cites"]}</td>{gi_leads_page.doi_cell(later["doi"])}{gi_leads_page.doi_cell(earlier["doi"])}</tr>')
 
 
-def index_page(rows):
+def table(rows, known):
+    a, b = ("Later", "Earlier") if known else ("Article A", "Article B")
+    art = " article" if known else ""
+    cites = "Later cites earlier" if known else "A cites B"
     body = "\n".join(row_html(o) for o in rows)
+    return f"""<div class="table-wrap"><table>
+<thead><tr><th>Pair</th><th>AI verdict</th><th>Shared text ({"later / earlier" if known else "A / B"})</th>
+<th>{a}{art}</th><th>{b}{art}</th><th>{cites}</th><th>{a} DOI</th><th>{b} DOI</th></tr></thead>
+<tbody>
+{body}
+</tbody></table></div>"""
+
+
+def index_page(rows):
+    known = [o for o in rows if o["known"]]
+    unknown = [o for o in rows if not o["known"]]
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>General Index: agent-reviewed leads</title><style>{gi_site_index.INDEX_STYLE}</style></head>
 <body><main>
 <p><a href="index.html">General Index cases</a></p>
 <h1>Agent-reviewed leads</h1>
-{INTRO.format(count=len(rows))}
-<div class="table-wrap"><table>
-<thead><tr><th>Pair</th><th>AI verdict</th><th>Shared text</th><th>Later article</th><th>Earlier article</th>
-<th>Cites earlier</th><th>Later DOI</th><th>Earlier DOI</th></tr></thead>
-<tbody>
-{body}
-</tbody></table></div>
+{INTRO.format(count=len(rows), n_known=len(known), n_unknown=len(unknown))}
+<h2>Order known from publication years ({len(known):,})</h2>
+{table(known, True)}
+<h2>Order unknown ({len(unknown):,})</h2>
+<p>The years are equal or missing, so which article came first isn't known: A and B are in no particular order.</p>
+{table(unknown, False)}
 </main></body></html>
 """
 
@@ -130,7 +145,7 @@ def main():
         words = {s: fd[s].get("words") or 0 for s in ("first", "second")}
         pct = {s: 100 * fd["matched_words"] / words[s] if words[s] else None for s in ("first", "second")}
         rows.append({"case": case, "decision": f["agent_decision"], "severity": f["agent_severity"],
-                     "type": f["agent_type"], "later": second, "earlier": first,
+                     "type": f["agent_type"], "later": second, "earlier": first, "known": bool(fd["earlier_known"]),
                      "pct_later": pct["second"], "pct_earlier": pct["first"],
                      "cites": {True: "yes", False: "no"}.get(fd.get("later_cites_earlier"), "?")})
     if not args.limit:   # a full run: drop pages of pairs no longer listed

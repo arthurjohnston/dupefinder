@@ -44,9 +44,14 @@ articles could both be downloaded, {real_pct}% showed real text overlap. Pairs w
 not listed. "Authors checked" is "no" for the {n_unchecked:,} pairs where one article's author list was not
 available, so the same authors reusing their own work can't be ruled out; check the bylines first. Authors are not
 named here.</p>
-<p>"Index share" is the larger of the two articles' shares of indexed n-grams found in the other. The later article is listed
-first; where the years are equal or missing, the order means nothing. {n_nodoi:,} pairs have an article with no
-DOI (the index found it as a PDF on the web); its title is as the index extracted it, so search for it by title. {count:,} pairs;
+<p>"Abstracts" is whether the two abstracts share a verbatim run of 20+ words ("not checked": one abstract
+wasn't available). "Index share" is the larger of the two articles' shares of indexed n-grams found in the other. Pairs are in two tables: those whose
+publication years show which article came first ({n_known:,}), and those where they don't (the years are equal or
+missing; {n_unknown:,}), whose articles are labelled A and B with no direction implied. In the CSV, "order" says
+which: "A later (by year)" or "unknown". {n_nodoi:,} pairs have an article with no
+DOI in the index (it found the article as a PDF on the web); its title is as the index extracted it. Where
+Crossref has a record with a closely matching title, its DOI is given, marked "found by title": check that it is the
+same article before relying on it. {count:,} pairs;
 <a href="leads.csv">CSV</a>.</p>"""
 
 
@@ -82,7 +87,9 @@ def measured(db, pair_ids):
 
 def select(scores, min_p):
     return [r for r in csv.DictReader(open(scores), delimiter="\t")
-            if not r["excluded"] and r["shared_author"] in ("no", "unknown") and float(r["probability"]) >= min_p]
+            if not r["excluded"] and r["shared_author"] in ("no", "unknown") and float(r["probability"]) >= min_p
+            # identical abstracts: OpenAlex gave one work's abstract to another, not copying
+            and not r["abstracts"].startswith("identical")]
 
 
 def gi_titles(db, pair_ids):
@@ -112,12 +119,42 @@ def same_work(doi_a, doi_b):
     return suffix(doi_a) is not None and suffix(doi_a) == suffix(doi_b)
 
 
+META_DB = gi_db.DATA / "gi_meta.sqlite3"
+# gi_resolve_titles.py's Crossref title match, accepted for display from this score (it stores anything >= 0.82;
+# spot-checks found the wrong answers at 0.88 and 0.90, a similar title by other authors; 14 of 15 at 0.9+ right,
+# 2026-12-12)
+MIN_TITLE_SCORE = 0.95
+
+
+def resolved_dois(keys, meta_db=META_DB):
+    """{gi: key: DOI} for documents gi_resolve_titles.py matched to a Crossref record by title."""
+    dkeys = sorted({k[3:] for k in keys if k.startswith("gi:")})
+    if not dkeys or not Path(meta_db).exists():
+        return {}
+    m = sqlite3.connect(f"file:{meta_db}?mode=ro", uri=True)
+    if "resolved_doi" not in {c[1] for c in m.execute("pragma table_info(meta_alt)")}:
+        return {}
+    out = {}
+    for i in range(0, len(dkeys), 500):
+        chunk = dkeys[i:i + 500]
+        for k, doi in m.execute(f"""select dkey, resolved_doi from meta_alt where resolved_score >= ?
+                                      and resolved_doi is not null and dkey in ({','.join('?' * len(chunk))})""",
+                                 (MIN_TITLE_SCORE, *chunk)):
+            out["gi:" + k] = doi
+    return out
+
+
 def rows_for(db, picked):
     recs = records(db, [r["doi_a"].lower() for r in picked] + [r["doi_b"].lower() for r in picked])
     gi = gi_titles(db, [int(r["pair_id"]) for r in picked])
+    found = resolved_dois([r["doi_a"] for r in picked] + [r["doi_b"] for r in picked])
     out = []
     for r in picked:
-        if same_work(r["doi_a"], r["doi_b"]):
+        # a DOI found by title for a document the index has only as a PDF; the same DOI on both sides is one work
+        ids = {s: found.get(r[f"doi_{s}"], r[f"doi_{s}"]) for s in ("a", "b")}
+        source = {s: ("title match" if r[f"doi_{s}"] in found else "index" if ids[s].startswith("10.") else "")
+                  for s in ("a", "b")}
+        if same_work(ids["a"], ids["b"]) or ids["a"].lower() == ids["b"].lower():
             continue
         a, b = info(recs.get(r["doi_a"].lower(), {})), info(recs.get(r["doi_b"].lower(), {}))
         for side, doi in ((a, r["doi_a"]), (b, r["doi_b"])):
@@ -131,13 +168,16 @@ def rows_for(db, picked):
         later = "a" if gp.earlier_by_year(a["year"], b["year"]) == "b" else "b"
         known = gp.earlier_by_year(a["year"], b["year"]) is not None
         L, E = (a, b) if later == "a" else (b, a)
-        dl, de = (r["doi_a"], r["doi_b"]) if later == "a" else (r["doi_b"], r["doi_a"])
-        out.append({"likelihood": round(float(r["probability"]), 2), "order_known": int(known),
-                    "later_doi": dl, "later_title": L["title"], "later_year": L["year"], "later_venue": L["venue"],
-                    "earlier_doi": de, "earlier_title": E["title"], "earlier_year": E["year"],
-                    "earlier_venue": E["venue"], "field": L["field"] or E["field"],
-                    "index_share": r["gi_pct"], "authors_checked": "yes" if r["shared_author"] == "no" else "no",
-                    "pair_id": r["pair_id"]})
+        dl, de = (ids["a"], ids["b"]) if later == "a" else (ids["b"], ids["a"])
+        sl, se = (source["a"], source["b"]) if later == "a" else (source["b"], source["a"])
+        # A is the later article when the years say so; otherwise A and B are in no particular order
+        out.append({"likelihood": round(float(r["probability"]), 2),
+                    "order": "A later (by year)" if known else "unknown",
+                    "a_doi": dl, "a_title": L["title"], "a_year": L["year"], "a_venue": L["venue"],
+                    "b_doi": de, "b_title": E["title"], "b_year": E["year"], "b_venue": E["venue"],
+                    "field": L["field"] or E["field"], "index_share": r["gi_pct"], "abstracts": r["abstracts"],
+                    "authors_checked": "yes" if r["shared_author"] == "no" else "no",
+                    "a_doi_source": sl, "b_doi_source": se, "pair_id": r["pair_id"]})
     out.sort(key=lambda o: -o["likelihood"])
     return out
 
@@ -150,19 +190,36 @@ def cell(title, doi, year, venue):
     return f'<td class="art">{link}<br><small>{meta}</small></td>'
 
 
-def doi_cell(doi):
+def doi_cell(doi, source=""):
     e = html.escape(doi)
-    return f'<td class="num"><a href="https://doi.org/{e}">{e}</a></td>' if doi.startswith("10.") else "<td>none</td>"
+    note = "<br><small>found by title</small>" if source == "title match" else ""
+    return (f'<td class="num"><a href="https://doi.org/{e}">{e}</a>{note}</td>' if doi.startswith("10.")
+            else "<td>none</td>")
+
+
+def table(rows, known):
+    """One table: order known (Later / Earlier) or unknown (Article A / Article B, no direction)."""
+    a, b = ("Later", "Earlier") if known else ("Article A", "Article B")
+    art = " article" if known else ""
+    body = "\n".join(
+        f'<tr><td class="num">{o["likelihood"]:.2f}</td>'
+        f'{cell(o["a_title"], o["a_doi"], o["a_year"], o["a_venue"])}'
+        f'{cell(o["b_title"], o["b_doi"], o["b_year"], o["b_venue"])}'
+        f'<td class="num">{html.escape(str(o["index_share"]))}%</td><td>{html.escape(o["field"])}</td>'
+        f'<td>{html.escape(o["abstracts"])}</td><td>{o["authors_checked"]}</td>'
+        f'{doi_cell(o["a_doi"], o["a_doi_source"])}{doi_cell(o["b_doi"], o["b_doi_source"])}</tr>'
+        for o in rows)
+    return f"""<div class="table-wrap"><table>
+<thead><tr><th>Likelihood</th><th>{a}{art}</th><th>{b}{art}</th><th>Index share</th><th>Field</th><th>Abstracts</th>
+<th>Authors checked</th><th>{a} DOI</th><th>{b} DOI</th></tr></thead>
+<tbody>
+{body}
+</tbody></table></div>"""
 
 
 def page(rows, intro):
-    body = "\n".join(
-        f'<tr><td class="num">{o["likelihood"]:.2f}</td>'
-        f'{cell(o["later_title"], o["later_doi"], o["later_year"], o["later_venue"])}'
-        f'{cell(o["earlier_title"], o["earlier_doi"], o["earlier_year"], o["earlier_venue"])}'
-        f'<td class="num">{html.escape(str(o["index_share"]))}%</td><td>{html.escape(o["field"])}</td>'
-        f'<td>{o["authors_checked"]}</td>{doi_cell(o["later_doi"])}{doi_cell(o["earlier_doi"])}</tr>'
-        for o in rows)
+    known = [o for o in rows if o["order"] != "unknown"]
+    unknown = [o for o in rows if o["order"] == "unknown"]
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>General Index: leads not yet read in full</title><style>{gi_site_index.INDEX_STYLE}</style></head>
@@ -170,12 +227,11 @@ def page(rows, intro):
 <p><a href="index.html">General Index cases</a></p>
 <h1>Leads not yet read in full</h1>
 {intro}
-<div class="table-wrap"><table>
-<thead><tr><th>Likelihood</th><th>Later article</th><th>Earlier article</th><th>Index share</th><th>Field</th><th>Authors checked</th>
-<th>Later DOI</th><th>Earlier DOI</th></tr></thead>
-<tbody>
-{body}
-</tbody></table></div>
+<h2>Order known from publication years ({len(known):,})</h2>
+{table(known, True)}
+<h2>Order unknown ({len(unknown):,})</h2>
+<p>The years are equal or missing, so which article came first isn't known: A and B are in no particular order.</p>
+{table(unknown, False)}
 </main></body></html>
 """
 
@@ -206,8 +262,9 @@ def main():
     intro = INTRO.format(n_train=args.n_train, n_check=len(checked), min_p=args.min_p,
                          real_pct=round(100 * real / len(checked)) if checked else "?", count=len(rows),
                          n_unchecked=sum(o["authors_checked"] == "no" for o in rows),
-                         n_nodoi=sum(not (o["later_doi"].startswith("10.") and o["earlier_doi"].startswith("10."))
-                                     for o in rows))
+                         n_nodoi=sum(o["a_doi_source"] != "index" or o["b_doi_source"] != "index" for o in rows),
+                         n_known=sum(o["order"] != "unknown" for o in rows),
+                         n_unknown=sum(o["order"] == "unknown" for o in rows))
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
