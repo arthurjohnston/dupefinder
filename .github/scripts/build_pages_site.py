@@ -109,6 +109,7 @@ def front_page(readme, cases):
 <strong>{proto}</strong> from the prototype</p>
 <h2 id="general-index">General Index ({gi})</h2>
 {gi_site_index.INTRO_HTML}
+{gi_site_index.leads_html(prefix="general_index/")}
 {gi_site_index.tables_html(cases, prefix="general_index/", level=3)}
 <h2 id="prototype">Results from Prototype ({proto})</h2>
 <section class="prototype">

@@ -25,6 +25,13 @@ INDEX_GROUPS = (
 # cases.json "unreported" -> its table (the values are gi_report_case.UNLIKELY / MINOR)
 UNREPORTED_GROUPS = {"won't be acted on": "unlikely", "too minor": "minor"}
 
+
+def leads_html(prefix=""):
+    """Pointer to gi_leads_page.py's list of pairs not yet read in full (leads.html/.csv), when it exists."""
+    return (f'<p>Also: <a href="{prefix}leads.html">leads not yet read in full</a> (<a href="{prefix}leads.csv">CSV</a>):'
+            " pairs the index shows sharing a large share of text that have not been checked against the articles,"
+            " usually because one is paywalled. Leads, not findings.</p>")
+
 INTRO_HTML = """<p>Found by scanning the <a href="https://archive.org/details/GeneralIndex">General Index</a>
 (word n-grams from over 100 million articles), then checked against both articles' full text. Each page shows
 the shared passages as printed in both articles. "Shared text" is the share of each article's words inside a
@@ -183,6 +190,7 @@ def index_page(cases):
 <main>
 <h1>General Index: checked pairs</h1>
 {INTRO_HTML}
+{leads_html()}
 {tables_html(cases)}
 <p><a href="../">All results</a></p>
 </main>
