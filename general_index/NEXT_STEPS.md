@@ -18,6 +18,14 @@ Before publishing: (1) run full-text retrieval first on `oa_pairs_40.txt` (both 
 (OpenAlex bylines) are excluded, never scored: the model has not seen one. (3) Publish as "text overlap
 measured by the index, not verified", without author names until both papers are read.
 
+Done 2026-12-11: 40% pool scored (512,861 leads, ~19k expected medium/high cases, 80% of them outside top-7/major
+publishers). Full-text run `pool40_p03` (961 likeliest both-OA pairs; 335 had already failed retrieval, 626 tried):
+both PDFs for only 175; 135 real overlap (74% / 80% / 86% at p 0.3-0.4 / 0.4-0.5 / 0.5+). 122 pages written for
+review (13 skipped as byline overlap, several of them misparsed bylines). Published `gi_leads_page.py` ->
+example_output/general_index/leads.html + leads.csv (3,973 pairs at p >= 0.5, unread; 2,672 marked 'authors
+checked: no'; same-work pairs dropped), linked from the GI index and front page. Next: review the 122; once
+reviewed, compare their verdicts with the scores (first out-of-sample calibration check).
+
 The top-7 sheet the user asked for: data/top7_unobtained_scored_2026-12-10.xlsx (publisher, journal, subject,
 probability, hubs left out); it covers all top-7 unobtained pairs at any GI share, so scores_40.tsv is a subset.
 
