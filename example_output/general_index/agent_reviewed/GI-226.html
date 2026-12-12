@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulated Drought and Salinity Modulates (48 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Simulated Drought and Salinity Modulates the Production of Phytochemicals in Acalypha wilkesiana &harr; Effects of salinity and drought on the phytochemical production in <i>Jatrophacurcas</i> L.</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Simulated Drought and Salinity Modulates the Production of Phytochemicals in Acalypha wilkesiana</h2><p class="meta">Odjegba, Victor Johwo, Alokolaro, Ayodeji A. &middot; 2013</p><a class="doi" href="https://doi.org/10.5539/jps.v2n2p105">doi.org/10.5539/jps.v2n2p105</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Effects of salinity and drought on the phytochemical production in <i>Jatrophacurcas</i> L.</h2><p class="meta">Iwuala, EN, Kanu, RN, Eze, CN &middot; 2016</p><a class="doi" href="https://doi.org/10.4314/bajopas.v8i2.14">doi.org/10.4314/bajopas.v8i2.14</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>71%</strong> of the later article (2016) &middot; <strong>65%</strong> of the earlier (2013)</span> <span>matched words <strong>2,061</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>48</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>48</b> runs found (top 26 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 26</h3>
+    <div class="metrics"><span>3 runs, <b>57 words</b> matched, in passages of 65 words (earlier) and 61 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>In this study, 3-month old Acalypha wilkesiana plants grown from stem cuttings were <mark class="match">exposed to simulated drought and salinity separately to assess the effects of such abiotic factors on the phytochemical production</mark> level in this plant. Preliminary study, <mark class="match">based on the qualitative analysis, showed the presence of alkaloids,</mark> cardial glycosides, <mark class="match">flavonoids, saponins,</mark> <mark class="match-diff">steroids,</mark> <mark class="match">and tannins in</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">leaves. Results of the quantitative analysis showed that plants under drought and salinity stresses produce lower quantity of alkaloids, flavonoids,</mark> and tannins while saponin production was increased.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>08036419124 ABSTRACT This study was carried out to evaluate Jatropha curcas plants grown from stem cuttings which was <mark class="match">exposed to simulated drought and salinity separately to assess the effects of such abiotic factors on the phytochemical production</mark> levelin this plant. Investigation, <mark class="match">based on the qualitative analysis, showed the presence of alkaloids,</mark> <mark class="match">flavonoids, saponins,</mark> <mark class="match-diff">steroid,</mark> <mark class="match">and tannins in</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">leaves. Results of the quantitative analysis showed that plants under drought and salinity stresses produce lower quantity of alkaloids, flavonoids,</mark> steroid and tannins while saponin production was increased. Jatropha curcas can be recommended for acute inflammatory disorders and diseases associated &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 26</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; an ornamental plant which is commonly used for hedging in many parts of the world (Jekayinfa et al., 1997). The <mark class="match">plant is known to have variety of ethnomedical uses such as treatments of</mark> skin rashes in babies and anti-bacterial effects (Gills, 1992; Spelman et al., 2006). The juice or boiled decoction of the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; commercial crop or on the boundaries as a hedge to protect fields from grazing animals and to prevent erosion (Gubitz,1997).The <mark class="match">plant is known to have variety of ethnomedical uses such as treatments of</mark> jaundice, applied by rectal injection (Okujagu et al., 2006). The root of the plant is used for the treatment of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>17 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; by pathogenic fungi such as Pityriasis versicolor, Impetigo contagiosa, Candida intetrigo, Tinea versicolor, Tinea corporis and Tinea pedis (Ogundaini, 2005). <mark class="match">In addition, the effectiveness of this plant in the management of</mark> <mark class="match-diff">hypertension</mark> <mark class="match">has been documented (Ikewuchi et</mark> al., 2008). The use of several plant species, having medicinal properties, to cure or prevent illness antedates civilization. The drugs &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; 2006). The oil burns with clear smoke free flame, tested successfully as fuel for simple diesel engine (Gubitz , 1997).. <mark class="match">In addition, the effectiveness of this plant in the management of</mark> <mark class="match-diff">rheumatism</mark> <mark class="match">has been documented (Ikewuchi et</mark> al .,2008).Traditionally it is used to cure diseases like cancer, piles, snakes bites, paralysis, dropsy (Okujagu et al., 2006). The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; Tinea pedis (Ogundaini, 2005). In addition, the effectiveness of this plant in the management of hypertension has been documented (Ikewuchi <mark class="match">et al.,</mark> <mark class="match-diff">2008).</mark> <mark class="match">The use of several plant species, having medicinal properties, to cure or prevent illness antedates civilization. The</mark> drugs used in modern societies are the fruits of research and development often performed by pharmaceutical companies. Almost all of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; been documented (Ikewuchi et al .,2008).Traditionally it is used to cure diseases like cancer, piles, snakes bites, paralysis, dropsy (Okujagu <mark class="match">et al.,</mark> <mark class="match-diff">2006).</mark> <mark class="match">The use of several plant species, having medicinal properties, to cure or prevent illness antedates civilization. The</mark> medicinal value of these plants is the attribute of some chemical substances that explicate specific physiological effects on humans. Among &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 26</h3>
+    <div class="metrics"><span>3 runs, <b>158 words</b> matched, in passages of 164 words (earlier) and 167 (later)</span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4-5</span></p>
+      <p>&hellip; in spite of technological developments in chemistry and related fields, plant-derived orthodox drugs still prevail compare to those of synthesis. <mark class="match">The medicinal value of these plants is the attribute of some chemical substances that explicate specific physiological effects on humans. Among the most important bioactive compounds, the role of alkaloids, tannins, flavonoids and phenolics has been widely known</mark> (Hills, 1952). Plants grown in <mark class="match">given habitat are exposed to various abiotic stresses that may have significant effects on their growth and productivity. Environmental factors such as light, water as well as salinity are important variables affecting phytochemical production in plants</mark> (Perez-Balibrea <mark class="match">et al., 2008). Drought and salinity rank high as environmental constraints limiting plant productivity and distribution. When plants are exposed to drought stress, they exhibit a wide range of responses in the entire plant, both at cellular and molecular levels (Chaves et al., 2003). More specifically, drought can lead to a series of morphological, physiological and biochemical changes in plants, which in turn adversely affect their growth and productivity. Concerning the salinity, the negative influences on plants via photosynthesis inhibition (Sharma et al., 2005),</mark> ion toxicity (Patel &amp; Pandey, 2008), and water deficit (Suarez &amp; Medina, 2008) have been demonstrated.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2-3</span></p>
+      <p>&hellip; (Okujagu et al., 2006). The use of several plant species, having medicinal properties, to cure or prevent illness antedates civilization. <mark class="match">The medicinal value of these plants is the attribute of some chemical substances that explicate specific physiological effects on humans. Among the most important bioactive compounds, the role of alkaloids, tannins, flavonoids and phenolics has been widely known</mark> ( Hills, 1952). Plants grown in a <mark class="match">given habitat are exposed to various abiotic stresses that may have significant effects on their growth and productivity. Environmental factors such as light, water as well as salinity are important variables affecting phytochemical production in plants</mark> (Perez Balibrea <mark class="match">et al., 2008). Drought and salinity rank high as environmental constraints limiting plant productivity and distribution. When plants are exposed to drought stress, they exhibit a wide range of responses in the entire plant, both at cellular and molecular levels (Chaves et al., 2003). More specifically, drought can lead to a series of morphological, physiological and biochemical changes in plants, which in turn adversely affect their growth and productivity. Concerning the salinity, the negative influences on plants via photosynthesis inhibition (Sharma et al., 2005),</mark> have been demonstrated. With the increase in the popularity of plant-based medicines including herbal products, phytopharmaceuticals and traditional pharmaceuticals derived &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 26</h3>
+    <div class="metrics"><span>exact run <b>38 words</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; Studies Vol. 2, No. 2; 2013 106 production. Nevertheless, optimized agricultural practices have not been developed for many medicinal plants <mark class="match">(Murch et al., 2003). It is a common knowledge that the products of these medicinal plants are often rated according to their efficacies, which in turn depends on the concentration of the bioactive compounds or the secondary metabolites.</mark> Since environmental factors have direct effects on plant growth and development, it could be validly argued that the synthesis of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; medicines including herbal products, phytopharmaceuticals and traditional pharmaceuticals derived from plants have opened up a new segment in horticultural crop. <mark class="match">(Murch et al., 2003). It is a common knowledge that the products of these medicinal plants are often rated according to their efficacies, which in turn depends on the concentration of the bioactive compounds or the secondary metabolites.</mark> It is therefore the aim of this study to assess the potential impact of two common abiotic stresses on the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 26</h3>
+    <div class="metrics"><span>2 runs, <b>56 words</b> matched, in passages of 63 words (earlier) and 70 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8-9</span></p>
+      <p>&hellip; yet to be ascertained, since most past works done on phytochemical production did not incorporate the influence of environmental factors. <mark class="match">It is therefore the aim of this study to assess the potential impact of two common abiotic stresses on the production of phytochemicals in</mark> Acalypha wilkesiana. 2. Materials and Methods 2.1 <mark class="match">Preliminary Screening of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">for</mark> <mark class="match-diff">Phytochemicals</mark> <mark class="match">Fresh leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">were collected from the Botanical Garden of University of Lagos, Akoka. Samples were rinsed in a running tap water and</mark> air dried at room temperature in the laboratory. The phytochemical screening was done according to methods described by Harbone (1973), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; rated according to their efficacies, which in turn depends on the concentration of the bioactive compounds or the secondary metabolites. <mark class="match">It is therefore the aim of this study to assess the potential impact of two common abiotic stresses on the production of phytochemicals in</mark> Jatropha curcas. http://dx.doi.org/10.4314/bajopas.v8i2.14 81 Bajopas Volume 8 Number 2 December, 2015 Materials and Methods <mark class="match">Preliminary Screening of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">for</mark> <mark class="match-diff">Phytochemicals.</mark> <mark class="match">Fresh leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">were collected from the Botanical Garden of University of Lagos, Akoka. Samples were rinsed in a running tap water and</mark> were air- dried until a constant weight was obtained. The dried leaves were pulverized to fine powder and extracted with &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 26</h3>
+    <div class="metrics"><span>6 runs, <b>613 words</b> matched, in passages of 644 words (earlier) and 628 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.78</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-14</span></p>
+      <p>2.2 <mark class="match">Plant Material and Treatments Stem cuttings of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">were collected from the Botanical Garden, University of Lagos in a single batch and enough for the study. Stems were cut into equal length of 15 cm before planting in nursery bags filled with loamy soil. The nursery material was maintained for 12 weeks to allow sprouting and growth of plants. After this growth period, plants were grouped into 3 and replicated 10 times before subjecting them to 4 weeks of treatments. Group 1 plants served as the control and received 300 ml of water every 3 days for the duration of the experiment. Group 2 plants were subjected to simulated drought for the same period; while group 3 plants received 300 ml of 0.1 M NaCl solution every 3 days for the 4 week period. At the end of the treatment period, plants were harvested and subjected to the quantification of phytochemical substances.</mark> 2.3 Quantitative Analyses of Phytochemicals 2.3.1 <mark class="match">Alkaloid Total alkaloid was quantified according to the method of</mark> <mark class="match-diff">Harborne</mark> <mark class="match">(1973). About 3 g of the sample was weighed into a beaker and 100 ml of 10% acetic acid in ethanol was added and allowed to stand for 3 h. This was filtered through Whatman no. 1 filter paper and the extract was heated for 1 h on a water bath. Thereafter, 1 M ammonium hydroxide was added drop by drop to the extract until the precipitation was completed. The precipitate, composed of alkaloid, was collected and washed with 0.1 M ammonium hydroxide. It was dried at room temperature and weighed.</mark> 2.3.2 <mark class="match">Total Flavonoid The total flavonoid content of the sample was determined using ammonium chloride colorimetric method as described by Chang et</mark> al. (2002) <mark class="match">with slight modifications. About 1 g of plant samples were extracted with 30 ml of 80% methanol. Extract (1 ml) was separately mixed with 1 ml of methanol, 0.1 ml of 10% aluminum chloride, 0.1 ml of 1 M potassium acetate and 1 ml of distilled water. The mixture was allowed to stand at room temperature for 45 min. The absorbance of the mixture was measured at 415 nm using a spectrophotometer. The calibration curve was prepared by using Quercetin as standard at final concentrations of 0.0 to 8.0 μg/ml.</mark> 2.3.3 <mark class="match">Saponin This was quantified according to the method described by Obadoni</mark> <mark class="match-diff">and Ochuko (2001)</mark> <mark class="match">with little modification. About 3 g of dried plant sample was extracted with 30 ml 20% ethanol after heating in a water bath for 3 h with continuous stirring at 60 oC. After filtration, the residue was re-extracted with another 30 ml 20% ethanol. The extracts from the 2 cycles were combined and heated for 2 h in a water bath at about 80 oC to reduce the volume to about 15 ml. The concentrate was transferred into a separating funnel and 10 ml of diethyl ether was added and shaken vigorously. The aqueous layer was recovered while the ether layer was discarded. About 20 ml of n-butanol was added and the mixture washed twice with 10 ml of 5% aqueous sodium chloride. After evaporation, the samples were dried in the oven at 65 oC to a constant weight; the saponin content was calculated</mark> www.ccsenet.org/jps Journal of Plant Studies Vol. 2, No. 2; 2013 107 as percentage. 2.3.4 Tannin Tannin was quantified according to Van-Burden <mark class="match">and Robinson (1981). About 0.5 g of the sample was weighed into a 50 ml plastic bottle. Subsequently, 50 ml of distilled water was added and the final volume was shaken for 1 h in a mechanical shaker. This was filtered into a 50 ml volumetric flask. Then, 5 ml of the filtrate was transferred into a test tube and mixed with 2 ml of 0.1 M FeCl3 in 0.1 N HCl and 0.008 M potassium ferrocyanide. The absorbance was read at 120 nm after 10 min of incubation.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4-5</span></p>
+      <p>&hellip; ,1998) by characteristic colour changes as described by (Sofowora,1993). The samples were screened for alkaloids, flavonoids, saponins, steroids, and tannins. <mark class="match">Plant Material and Treatments Stem cuttings of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">were collected from the Botanical Garden, University of Lagos in a single batch and enough for the study. Stems were cut into equal length of 15 cm before planting in nursery bags filled with loamy soil. The nursery material was maintained for 12 weeks to allow sprouting and growth of plants. After this growth period, plants were grouped into 3 and replicated 10 times before subjecting them to 4 weeks of treatments. Group 1 plants served as the control and received 300 ml of water every 3 days for the duration of the experiment. Group 2 plants were subjected to simulated drought for the same period; while group 3 plants received 300 ml of 0.1 M NaCl solution every 3 days for the 4 week period. At the end of the treatment period, plants were harvested and subjected to the quantification of phytochemical substances.</mark> Quantitative Analyses of Phytochemicals <mark class="match">Alkaloid Total alkaloid was quantified according to the method of</mark> <mark class="match-diff">Harborne,</mark> <mark class="match">(1973). About 3 g of the sample was weighed into a beaker and 100 ml of 10% acetic acid in ethanol was added and allowed to stand for 3 h. This was filtered through Whatman no. 1 filter paper and the extract was heated for 1 h on a water bath. Thereafter, 1 M ammonium hydroxide was added drop by drop to the extract until the precipitation was completed. The precipitate, composed of alkaloid, was collected and washed with 0.1 M ammonium hydroxide. It was dried at room temperature and weighed.</mark> <mark class="match">Total Flavonoid The total flavonoid content of the sample was determined using ammonium chloride colorimetric method as described by Chang et</mark> al.,(2002) <mark class="match">with slight modifications. About 1 g of plant samples were extracted with 30 ml of 80% methanol. Extract (1 ml) was separately mixed with 1 ml of methanol, 0.1 ml of 10% aluminum chloride, 0.1 ml of 1 M potassium acetate and 1 ml of distilled water. The mixture was allowed to stand at room temperature for 45 min. The absorbance of the mixture was measured at 415 nm using a spectrophotometer. The calibration curve was prepared by using Quercetin as standard at final concentrations of 0.0 to 8.0 μg/ml.</mark> <mark class="match">Saponin This was quantified according to the method described by Obadoni</mark> <mark class="match-diff">et al., (2009)</mark> <mark class="match">with little modification. About 3 g of dried plant sample was extracted with 30 ml 20% ethanol after heating in a water bath for 3 h with continuous stirring at 60 oC. After filtration, the residue was re-extracted with another 30 ml 20% ethanol. The extracts from the 2 cycles were combined and heated for 2 h in a water bath at about 80 oC to reduce the volume to about 15 ml. The concentrate was transferred into a separating funnel and 10 ml of diethyl ether was added and shaken vigorously. The aqueous layer was recovered while the ether layer was discarded. About 20 ml of n-butanol was added and the mixture washed twice with 10 ml of 5% aqueous sodium chloride. After evaporation, the samples were dried in the oven at 65 oC to a constant weight; the saponin content was calculated</mark> as percentage. Tannin Tannin was quantified according to Van Burden <mark class="match">and Robinson (1981). About 0.5 g of the sample was weighed into a 50 ml plastic bottle. Subsequently, 50 ml of distilled water was added and the final volume was shaken for 1 h in a mechanical shaker. This was filtered into a 50 ml volumetric flask. Then, 5 ml of the filtrate was transferred into a test tube and mixed with 2 ml of 0.1 M FeCl3 in 0.1 N HCl and 0.008 M potassium ferrocyanide. The absorbance was read at 120 nm after 10 min of incubation.</mark> Steroid The fat free sample was boiled with 50 ml of ether for the extraction of the phenolic component for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 26</h3>
+    <div class="metrics"><span>2 runs, <b>89 words</b> matched, in passages of 92 words (earlier) and 90 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15-16</span></p>
+      <p>2.4 <mark class="match">Statistical Analysis Each analysis was conducted three times. Numerical data were analyzed using one way analysis of variance (ANOVA) and the results presented as mean ± SE.</mark> 3. Results 3.1 <mark class="match">Qualitative Analysis The results of the preliminary screening of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">for the content of phytochemicals are shown in Table 1. The qualitative analysis revealed the presence of alkaloid, cardial glycosides, flavonoids, saponins,</mark> <mark class="match-diff">steroids</mark> <mark class="match">and tannins in the leaves of</mark> <mark class="match-diff">A. wilkesiana.</mark> <mark class="match">The results showed a high alkaloid content while those of cardial glycosides and steroids were present to a lesser extent.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; and left to react for 30 minute for colour development. This was measured at 505 nm. (Chang et al., 2002). <mark class="match">Statistical Analysis Each analysis was conducted three times. Numerical data were analyzed using one way Analysis of Variance (ANOVA) and the results presented as mean ± SE.</mark> RESULTS <mark class="match">Qualitative Analysis The results of the preliminary screening of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">for the content of phytochemicals are shown in Table 1. The qualitative analysis revealed the presence of alkaloid, cardial glycosides, flavonoids, saponins,</mark> <mark class="match-diff">phenol</mark> <mark class="match">and tannins in the leaves of</mark> <mark class="match-diff">J. curcas.</mark> <mark class="match">The results showed a high alkaloid content while those of cardial glycosides and steroids were present to a lesser extent.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 26</h3>
+    <div class="metrics"><span>2 runs, <b>99 words</b> matched, in passages of 103 words (earlier) and 101 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-19</span></p>
+      <p>3 Flavonoids Ammonia solution Test ++ 4 Saponin Frothing Test ++ 5 Steroids Liebermann-Burchard Reaction + 6 Tannins FeCl3 Test <mark class="match">++ +++ = high presence, ++ = moderate presence, + = low presence.</mark> 3.2 Quantitative Analysis 3.2.1 <mark class="match">Effects of Drought and Salinity on Alkaloid Production Data showing the effects of simulated drought and salinity on alkaloid production in</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">are presented in Figure 1. As shown in the figure, simulated drought as well as 0.1 M NaCl significantly reduced alkaloid production. The control plants had a mean alkaloid content of</mark> <mark class="match-diff">8.813</mark> <mark class="match">±</mark> <mark class="match-diff">0.054</mark> <mark class="match">mg g-1 dry weight. Plants that were exposed to drought and salinity respectively had</mark> <mark class="match-diff">3.355</mark> <mark class="match">±</mark> <mark class="match-diff">0.08</mark> <mark class="match">and</mark> <mark class="match-diff">2.644</mark> <mark class="match">±</mark> <mark class="match-diff">0.06</mark> <mark class="match">mg g-1 dry weight. The result showed that</mark> salinity had a more severe effect on alkaloid production compared to drought.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6-8</span></p>
+      <p>&hellip; analysis of phytochemicals in Jatropha curcas Phytochemical Status Alkaloid +++ Cardial glycosides + Flavonoid ++ Saponin ++ Steroid + Tannin <mark class="match">++ +++ = high presence, ++ = moderate presence, + = low presence.</mark> Quantitative Analysis <mark class="match">Effects of Drought and Salinity on Alkaloid Production Data showing the effects of simulated drought and salinity on alkaloid production in</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">are presented in Figure 1. As shown in the figure, simulated drought as well as 0.1 M NaCl significantly reduced alkaloid production. The control plants had a mean alkaloid content of</mark> <mark class="match-diff">46.41</mark> <mark class="match">±</mark> <mark class="match-diff">4.67</mark> <mark class="match">mg g-1 dry weight. Plants that were exposed to drought and salinity respectively had</mark> <mark class="match-diff">36.45</mark> <mark class="match">±</mark> <mark class="match-diff">0.83</mark> <mark class="match">and</mark> <mark class="match-diff">21.72</mark> <mark class="match">±</mark> <mark class="match-diff">0.74</mark> <mark class="match">mg g-1 dry weight. The result showed that</mark> a significant difference (P &lt; 0.05) exists salinity had a more severe effect on alkaloid production compared to drought.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; lower than the value observed for drought-stressed plants. While the control plants had a mean value of 2.0087 ± 0.081 <mark class="match">mg g-1 dry</mark> <mark class="match-diff">weight,</mark> <mark class="match">plants that were exposed to drought and salinity respectively had</mark> mean values of 1.141 ± 0.0441 and 0.5737 ± 0.0624 mg g-1 dry weight.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>production. The control plants had a mean alkaloid content of 46.41 ± 4.67 <mark class="match">mg g-1 dry</mark> <mark class="match-diff">weight.</mark> <mark class="match">Plants that were exposed to drought and salinity respectively had</mark> 36.45 ± 0.83 and 21.72 ± 0.74 mg g-1 dry weight. The result showed that a significant difference (P &lt; &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 26</h3>
+    <div class="metrics"><span>2 runs, <b>73 words</b> matched, in passages of 74 words (earlier) and 98 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-20</span></p>
+      <p>&hellip; drought and salinity respectively had 3.355 ± 0.08 and 2.644 ± 0.06 mg g-1 dry weight. The result showed that <mark class="match">salinity had a more severe effect on alkaloid production compared to drought.</mark> 3.2.2 <mark class="match">Effects of Drought and Salinity on Flavonoid Production The total flavonoid content in the leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">after drought and salinity treatments is shown in Figure 2. A significant difference (p &lt; 0.05) exists between the control and the treated plants as both drought and salinity severely affected the flavonoid synthesis. Plants exposed to drought had a mean value of</mark> 0.1497 ± 0.01 mg g-1 dry weight, while plants treated with 0.1 M NaCl had the least flavonoid content with &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8-11</span></p>
+      <p>&hellip; 0.83 and 21.72 ± 0.74 mg g-1 dry weight. The result showed that a significant difference (P &lt; 0.05) exists <mark class="match">salinity had a more severe effect on alkaloid production compared to drought.</mark> Figure 1: Total alkaloid content in the leaves of J. curcas after drought and salinity treatments. Mean and standard error of 3 replicates are presented. <mark class="match">Effects of Drought and Salinity on Flavonoid Production The total flavonoid content in the leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">after drought and salinity treatments is shown in Figure 2. A significant difference (P &lt; 0.05) exists between the control and the treated plants as both drought and salinity severely affected the flavonoid synthesis. Plants exposed to drought had a mean value of</mark> 19.17± 1.24mg g-1 dry weight, while plants treated with 0.1 M NaCl had the least flavonoid content with a mean &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21-22</span></p>
+      <p>www.ccsenet.org/jps Journal of Plant Studies Vol. 2, No. 2; 2013 108 Figure 1. <mark class="match">Total alkaloid content in the leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are</mark> presented Figure 2. Total flavonoids content in the leaves of A. wilkesiana after 4 weekexposure to drought and salinity.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>Figure 1: <mark class="match">Total alkaloid content in the leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are</mark> presented.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>43 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; and salinity severely affected the flavonoid synthesis. Plants exposed to drought had a mean value of 0.1497 ± 0.01 mg <mark class="match">g-1 dry weight, while plants treated with 0.1 M NaCl had the least flavonoid content with a mean value of</mark> <mark class="match-diff">0.103</mark> <mark class="match">±</mark> <mark class="match-diff">0.008</mark> <mark class="match">mg g-1 dry weight. The control plants however had a mean value of</mark> <mark class="match-diff">0.8307</mark> <mark class="match">±</mark> <mark class="match-diff">0.02</mark> <mark class="match">mg g-1 dry weight.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>exposed to drought had a mean value of 19.17± 1.24mg <mark class="match">g-1 dry weight, while plants treated with 0.1 M NaCl had the least flavonoid content with a mean value of</mark> <mark class="match-diff">18.51</mark> <mark class="match">±</mark> <mark class="match-diff">0.46</mark> <mark class="match">mg g-1 dry weight. The control plants however had a mean value of</mark> <mark class="match-diff">25.49</mark> <mark class="match">±</mark> <mark class="match-diff">1.-01</mark> <mark class="match">mg g-1 dry weight.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>65 words</b></span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>Mean and standard error of 3 replicates are presented 3.2.3 <mark class="match">Effects of Drought and Salinity on Saponin Production In this study, it was observed that drought and salinity treatments enhanced saponin production in</mark> <mark class="match-diff">A. wilkesiana.</mark> <mark class="match">While the control plants had a mean value of</mark> <mark class="match-diff">1.283</mark> <mark class="match">±</mark> <mark class="match-diff">0.0327</mark> <mark class="match">mg g-1 dry weight, plants exposed to drought and salinity had mean values of</mark> <mark class="match-diff">3.455</mark> <mark class="match">±</mark> <mark class="match-diff">0.325</mark> <mark class="match">and</mark> <mark class="match-diff">1.438</mark> <mark class="match">±</mark> <mark class="match-diff">0.0483</mark> <mark class="match">mg g-1 dry weight, respectively (Figure 3).</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-14</span></p>
+      <p><mark class="match">Effects of Drought and Salinity on Saponin Production In this study, it was observed that drought and salinity treatments enhanced saponin production in</mark> <mark class="match-diff">J. curcas.</mark> <mark class="match">While the control plants had a mean value of</mark> <mark class="match-diff">15.94</mark> <mark class="match">±</mark> <mark class="match-diff">0.39</mark> <mark class="match">mg g-1 dry weight, plants exposed to drought and salinity had mean values of</mark> <mark class="match-diff">20.11</mark> <mark class="match">±</mark> <mark class="match-diff">0.20</mark> <mark class="match">and</mark> <mark class="match-diff">13.92</mark> <mark class="match">±</mark> <mark class="match-diff">0.25</mark> <mark class="match">mg g-1 dry weight, respectively (Figure 3).</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21-22</span></p>
+      <p>www.ccsenet.org/jps Journal of Plant Studies Vol. 2, No. 2; 2013 108 Figure 1. Total alkaloid <mark class="match">content in the leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are</mark> presented Figure 2. Total flavonoids content in the leaves of A. wilkesiana after 4 weekexposure to drought and salinity.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>Figure 3: Total saponin <mark class="match">content in the leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are</mark> presented.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 26</h3>
+    <div class="metrics"><span>3 runs, <b>115 words</b> matched, in passages of 119 words (earlier) and 119 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-26</span></p>
+      <p>error of 3 replicates are presented 3.2.4 <mark class="match">Effects of Drought and Salinity on Tannin Production The effects of simulated drought and salinity treatments on tannin production in</mark> A. wilkesiana leaves <mark class="match">are reported in Figure 4. It was observed that stress treatments significantly reduced the tannin production. It is worth to note that salinity hindered tannin production to the higher extent than the drought. Indeed, the mean value of tannin in plants exposed to salinity stress was significantly</mark> lower <mark class="match">than the value observed for drought-stressed plants. While the control plants had a mean value of</mark> <mark class="match-diff">2.0087</mark> <mark class="match">±</mark> <mark class="match-diff">0.081</mark> <mark class="match">mg g-1 dry weight, plants that were exposed to drought and salinity respectively had mean values of</mark> <mark class="match-diff">1.141</mark> <mark class="match">±</mark> <mark class="match-diff">0.0441</mark> <mark class="match">and</mark> <mark class="match-diff">0.5737</mark> <mark class="match">±</mark> <mark class="match-diff">0.0624</mark> <mark class="match">mg g-1 dry weight. Figure</mark> 4. Effects of drought and salinity on the tannin production in A. wilkesiana leaves. Mean and standard error of 3 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16-18</span></p>
+      <p><mark class="match">Effects of Drought and Salinity on Tannin Production The effects of simulated drought and salinity treatments on tannin production in</mark> J.curcasleaves <mark class="match">are reported in Figure 4. It was observed that stress treatments significantly reduced the tannin production. It is worth to note that salinity hindered tannin production to the higher extent than the drought. Indeed, the mean value of tannin in plants exposed to salinity stress was significantly</mark> lower(p &lt; 0.05) <mark class="match">than the value observed for drought-stressed plants. While the control plants had a mean value of</mark> <mark class="match-diff">41.72</mark> <mark class="match">±</mark> <mark class="match-diff">1.03</mark> <mark class="match">mg g-1 dry weight, plants that were exposed to drought and salinity respectively had mean values of</mark> <mark class="match-diff">36.28</mark> <mark class="match">±</mark> <mark class="match-diff">0.26</mark> <mark class="match">and</mark> <mark class="match-diff">24.37</mark> <mark class="match">±</mark> <mark class="match-diff">0.83</mark> <mark class="match">mg g-1 dry weight. Figure</mark> 4: Total tannin content in the leaves of J. curcas after drought and salinity treatments. Mean and standard error of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; as 0.1 M NaCl significantly reduced alkaloid production. The control plants had a mean alkaloid content of 8.813 ± 0.054 <mark class="match">mg g-1 dry</mark> <mark class="match-diff">weight.</mark> <mark class="match">Plants that were exposed to drought and salinity respectively had</mark> 3.355 ± 0.08 and 2.644 ± 0.06 mg g-1 dry weight. The result showed that salinity had a more severe &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; 0.05) than the value observed for drought-stressed plants. While the control plants had a mean value of 41.72 ± 1.03 <mark class="match">mg g-1 dry</mark> <mark class="match-diff">weight,</mark> <mark class="match">plants that were exposed to drought and salinity respectively had</mark> mean values of 36.28 ± 0.26 and 24.37 ± 0.83 mg g-1 dry weight.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21-22</span></p>
+      <p>www.ccsenet.org/jps Journal of Plant Studies Vol. 2, No. 2; 2013 108 Figure 1. Total alkaloid <mark class="match">content in the leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are presented</mark> Figure 2. Total flavonoids content in the leaves of A. wilkesiana after 4 weekexposure to drought and salinity.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p>Figure 4: Total tannin <mark class="match">content in the leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are presented</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>108 words</b></span><span>substitutions <b>12</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>3.2.2 <mark class="match">Effects of Drought and Salinity on</mark> <mark class="match-diff">Flavonoid</mark> <mark class="match">Production The total</mark> <mark class="match-diff">flavonoid</mark> <mark class="match">content in the leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">after drought and salinity treatments is shown in Figure</mark> <mark class="match-diff">2.</mark> <mark class="match">A significant difference (p &lt; 0.05) exists between the control and the treated plants as both drought and salinity severely affected the</mark> <mark class="match-diff">flavonoid</mark> <mark class="match">synthesis. Plants exposed to drought had a mean value of</mark> <mark class="match-diff">0.1497</mark> <mark class="match">±</mark> <mark class="match-diff">0.01</mark> <mark class="match">mg g-1 dry weight, while plants treated with 0.1 M NaCl had the least flavonoid content with a mean value of</mark> <mark class="match-diff">0.103</mark> <mark class="match">±</mark> <mark class="match-diff">0.008</mark> <mark class="match">mg g-1 dry weight. The control plants however had a mean value of</mark> <mark class="match-diff">0.8307</mark> <mark class="match">±</mark> <mark class="match-diff">0.02</mark> <mark class="match">mg g-1 dry weight.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19-20</span></p>
+      <p><mark class="match">Effects of Drought and Salinity on</mark> <mark class="match-diff">steroid</mark> <mark class="match">Production The total</mark> <mark class="match-diff">steroid</mark> <mark class="match">content in the leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">after drought and salinity treatments is shown in Figure</mark> <mark class="match-diff">5.</mark> <mark class="match">A significant difference (P &lt; 0.05) exists between the control and the treated plants as both drought and salinity severely affected the</mark> <mark class="match-diff">phenol</mark> <mark class="match">synthesis. Plants exposed to drought had a mean value of</mark> <mark class="match-diff">19.17</mark> <mark class="match">±</mark> <mark class="match-diff">1.24</mark> <mark class="match">mg g-1 dry weight, while plants treated with 0.1 M NaCl had the least flavonoid content with a mean value of</mark> <mark class="match-diff">18.51</mark> <mark class="match">±</mark> <mark class="match-diff">0.46</mark> <mark class="match">mg g-1 dry weight. The control plants however had a mean value of</mark> <mark class="match-diff">25.49</mark> <mark class="match">±</mark> <mark class="match-diff">1.-01</mark> <mark class="match">mg g-1 dry weight.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 26</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21-22</span></p>
+      <p>www.ccsenet.org/jps Journal of Plant Studies Vol. 2, No. 2; 2013 108 Figure 1. Total alkaloid <mark class="match">content in the leaves of</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are presented</mark> Figure 2. Total flavonoids content in the leaves of A. wilkesiana after 4 weekexposure to drought and salinity.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>83 84 Bajopas Volume 8 Number 2 December, 2015 Figure 5: Total steroids <mark class="match">content in the leaves of</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">after drought and salinity treatments. Mean and standard error of 3 replicates are presented</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 26</h3>
+    <div class="metrics"><span>5 runs, <b>159 words</b> matched, in passages of 196 words (earlier) and 190 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27-28</span></p>
+      <p>&hellip; Discussion The phytochemical screening as well as the quantitative analysis revealed the presence of alkaloids, cardial glycosides, flavonoids, saponins, steroids <mark class="match">and tannins in the leaves of</mark> <mark class="match-diff">A. wilkesiana.</mark> <mark class="match">The results are in agreement with the findings reported by</mark> <mark class="match-diff">Madziga</mark> <mark class="match">et</mark> <mark class="match-diff">al. (2010).</mark> <mark class="match">Environmental stresses such as drought and salinity can induce generation of reactive oxygen species (ROS) due to the disruption of cellular homeostasis</mark> (Sharma &amp; Dubey, 2005; Tanou et al., 2009). The low levels of total alkaloids, flavonoids <mark class="match">and tannins observed in plants grown under drought and salinity treatments could be as a result of ROS effects on enzymes essential for the biosynthesis of these</mark> metabolites (Sharma et al., 2012). Similar result was reported by Murch et al. (2003) on Hypericum perforatum exposed to nickel. <mark class="match">When plants are subjected to drought, ROS production is induced in many ways. Inhibition of carbon dioxide (CO2) assimilation, together with the changes in photosystem activities and photosynthetic transport capacity under drought stress results in accelerated production of ROS via the chloroplast Mehler reaction</mark> (Asada, <mark class="match">1999). Salinity stress results in an excessive production of ROS (Tanou et</mark> al., <mark class="match">2009). High salt concentrations enhanced overproduction of ROS by impairment of cellular electron transport within different subcellular compartments such as chloroplasts and mitochondria, also from induction of metabolic pathways such as photorespiration.</mark> Salinity can also lead to stomatal closure, which reduces CO2 availability in the leaves and inhibits carbon fixation which subsequently &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>DISCUSSION The phytochemical analysis of the extract revealed the presence of alkaloids, steroid , flavonoids, saponins <mark class="match">and tannins in the leaves of</mark> <mark class="match-diff">J. curcas.</mark> <mark class="match">The results are in agreement with the findings reported by</mark> <mark class="match-diff">Okwu</mark> <mark class="match">et</mark> <mark class="match-diff">al., (2006).</mark> <mark class="match">Environmental stresses such as drought and salinity can induce generation of reactive oxygen species (ROS) due to the disruption of cellular homeostasis</mark> (Tanou et al ., 2009). As similar observation was recorded by Odjegba et al., (2012). The low levels of total alkaloids, flavonoids, steroids <mark class="match">and tannins observed in plants grown under drought and salinity treatments could be as a result of ROS effects on enzymes essential for the biosynthesis of these</mark> metabolites(Sharma et al., 2012). <mark class="match">When plants are subjected to drought, ROS production is induced in many ways. Inhibition of carbon dioxide (CO2) assimilation, together with the changes in photosystem activities and photosynthetic transport capacity under drought stress results in accelerated production of ROS via the chloroplast Mehler reaction</mark> (Asada , <mark class="match">1999). Salinity stress results in an excessive production of ROS (Tanou et</mark> al ., <mark class="match">2009). High salt concentrations enhanced overproduction of ROS by impairment of cellular electron transport within different subcellular compartments such as chloroplasts and mitochondria, also from induction of metabolic pathways such as photorespiration.</mark> Low chloroplastic CO2/O2 ratio also favors photorespiration leading to increased production of ROS such as hydrogen peroxide (Hernandez et al., &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 26</h3>
+    <div class="metrics"><span>2 runs, <b>79 words</b> matched, in passages of 96 words (earlier) and 79 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28-29</span></p>
+      <p>&hellip; excessive excitation energy and overreduction of photosynthetic electron transport system leading to enhanced production of ROS and induced oxidative stress. <mark class="match">Low chloroplastic CO2/O2 ratio also favors photorespiration leading to increased production of ROS such as hydrogen peroxide</mark> <mark class="match-diff">(Hernandeg</mark> <mark class="match">et al., 2000). It was observed in this study that drought and salinity increased saponin content in the plant. This observation agreed with the results reported by De Costa et</mark> <mark class="match-diff">al.</mark> <mark class="match">(2013) that saponin content in Quillaja brasiliensis leaves increased significantly when exposed to salinity.</mark> El-Sayed et al. (2008) also reported that saponin content in Trubulus increased when subjected to water stress. <mark class="match">This increase could be related to its protective role against oxidative stress (Lin et al., 2009).</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; electron transport within different subcellular compartments such as chloroplasts and mitochondria, also from induction of metabolic pathways such as photorespiration. <mark class="match">Low chloroplastic CO2/O2 ratio also favors photorespiration leading to increased production of ROS such as hydrogen peroxide</mark> <mark class="match-diff">(Hernandez</mark> <mark class="match">et al., 2000). It was observed in this study that drought and salinity increased saponin content in the plant. This observation agreed with the results reported by De Costa et</mark> <mark class="match-diff">al.,</mark> <mark class="match">(2013) that saponin content in Quillaja brasiliensis leaves increased significantly when exposed to salinity.</mark> <mark class="match">This increase could be related to its protective role against oxidative stress (Lin et al., 2009).</mark> The Qualitative analysis of phytochemicals showed that there was high presence of alkaloid in J. curcas leaves detected.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 26</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; Flavonoid has been implicated in a wide range of biological activities, such as anti-inflammatory, anti-angionic, anti-allergic, antimicrobial and antioxidant properties <mark class="match">(Hodek et al., 2002). The inhibitory effect of saponin on inflamed cells has been documented</mark> (Just et al., 1998). Saponin was found to be moderately present in A. wilkesiana, and usefulness of this plant in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; anti-inflammatory properties due to their inhibitory effects on enzymes involved in the production of the chemical mediator of inflammation . <mark class="match">(Hodek et al., 2002). The inhibitory effect of saponin on inflamed cells has been documented</mark> and could be related to the presence of this phytochemical (Just et al ., 1998). The presence of steroid in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 26</h3>
+    <div class="metrics"><span>3 runs, <b>130 words</b> matched, in passages of 186 words (earlier) and 150 (later)</span><span>substitutions <b>11</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30-31</span></p>
+      <p>&hellip; wilkesiana, and usefulness of this plant in managing inflammation could be related to the presence of this phytochemical (Gills, 1992). <mark class="match">The presence of steroid in</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">is of interest due to its implication in various anabolic hormones including sex hormones</mark> <mark class="match-diff">(Okwu, 2001).</mark> <mark class="match">Plants containing tannins as one of its main phytochemicals are astringent in nature</mark> <mark class="match-diff">and are</mark> <mark class="match">used to treat intestinal disorders</mark> (Dharmananda, 2003). This observation correlates positively with the use of A. wilkesiana in herbal medicine. It was observed by Li et al. (2003) that tannins also have anticancer activity and <mark class="match">can be used to</mark> <mark class="match-diff">prevent</mark> <mark class="match">cancer. This therefore suggests that</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">is a potential source of bioactive compounds for the treatment and prevention of</mark> cancer. The presence of these phytochemicals in high concentrations in A. wilkesiana qualifies it as a potential source of useful drugs in the future. The compounds <mark class="match">are known to be biologically active and thus aid antimicrobial activities of the plant (Sofowora, 1993). It was observed in this study that simulated drought as well as salinity treatments significantly reduced the production of the phytochemicals except saponins, suggesting that these environmental stresses may affect the quantity of phytochemicals in medicinal plants and that</mark> <mark class="match-diff">A. wilkesiana</mark> <mark class="match">is susceptible to these stresses.</mark> Considering the importance of medicinal plants in ethnomedicine as well as sources of modern day drugs in pharmaceutical companies, scientists &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; inflamed cells has been documented and could be related to the presence of this phytochemical (Just et al ., 1998). <mark class="match">The presence of steroid in</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">is of interest due to its implication in various anabolic hormones including sex hormones</mark> <mark class="match-diff">(Okwu ,2001).</mark> <mark class="match">Plants containing tannins as one of its main phytochemicals are astringent in nature</mark> <mark class="match-diff">which is</mark> <mark class="match">used to treat intestinal disorders</mark> and prevent cancer. It was observed by Li et al., (2001) that tannin <mark class="match">can be used to</mark> <mark class="match-diff">treat</mark> <mark class="match">cancer. This therefore suggests that</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">is a potential source of bioactive compounds for the treatment and prevention of</mark> several diseases. The presence of these phytochemicals <mark class="match">are known to be biologically active and thus aid antimicrobial activities of the plant (Sofowora, 1993). It was observed in this study that simulated drought as well as salinity treatments significantly reduced the production of the phytochemicals except saponins, suggesting that these environmental stresses may affect the quantity of phytochemicals in medicinal plants and that</mark> <mark class="match-diff">J. curcas</mark> <mark class="match">is susceptible to these stresses.</mark> CONCLUSION Finally, this study confirms the efficacy of Jatropha curcas in ethnomedicine as well as sourcesof modern day drugs in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 26</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; stresses. Considering the importance of medicinal plants in ethnomedicine as well as sources of modern day drugs in pharmaceutical companies, <mark class="match">scientists should begin to work towards fortifying medicinal plants genetically to enable them tolerate certain levels of drought and salinity which would ordinarily affect the synthesis of phytochemicals in these plants.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; analgesic and anti inflammatory agent, thus gives scientific bases for its traditional usage. RECOMMENDATION Further study should be encouraged ,as <mark class="match">scientists should begin to work towards fortifying medicinal plants genetically to enable them tolerate certain levels of drought and salinity which would ordinarily affect the synthesis of phytochemicals in these plants.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

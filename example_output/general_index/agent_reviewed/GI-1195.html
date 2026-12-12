@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menstrual hygiene among adolescent schoo (26 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Menstrual hygiene among adolescent school students: An in- depth cross-sectional study in an urban community of WestBengal, India &harr; KNOWLEDGE AND PRACTICES ABOUT MENSTRUAL HYGIENE AMONG SCHOOL ADOLESCENT GIRLS IN AGROHA VILLAGE OF HARYANA</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Menstrual hygiene among adolescent school students: An in- depth cross-sectional study in an urban community of WestBengal, India</h2><p class="meta">Shamima Yasmin, Nirmalya Manna, Sarmila Mallik, Ashfaque Ahmed, Baisakhi Paria &middot; 2013</p><a class="doi" href="https://doi.org/10.9790/0853-0562226">doi.org/10.9790/0853-0562226</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>KNOWLEDGE AND PRACTICES ABOUT MENSTRUAL HYGIENE AMONG SCHOOL ADOLESCENT GIRLS IN AGROHA VILLAGE OF HARYANA</h2><p class="meta">Seema Sharma, Seema Choudhary, Neelu Saluja, D R Gaur, Sneh Kumari, S M Pandey &middot; 2016</p><a class="doi" href="https://doi.org/10.14260/jemds/2016/89">doi.org/10.14260/jemds/2016/89</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>28%</strong> of the later article (2016) &middot; <strong>28%</strong> of the earlier (2013)</span> <span>matched words <strong>650</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>26</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>26</b> runs found (top 17 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 17</h3>
+    <div class="metrics"><span>exact run <b>41 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>Abstract: Menstrual hygiene is an issue that is insufficiently acknowledged. <mark class="match">Menstruation and menstrual practices are still clouded by taboos and socio-cultural restrictions resulting in adolescent girls remaining ignorant of the scientific facts and hygienic health practices, which sometimes result into adverse health outcomes. The present study was designed to assess the</mark> knowledge, beliefs, and source of information regarding menstruation among the adolescent school girls of the secondary school and also to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p><mark class="match">Menstruation and menstrual practices are still clouded by taboos and socio-cultural restrictions resulting in adolescent girls remaining ignorant of the scientific facts and hygienic health practices, which sometimes result into adverse health outcomes. The present study was designed to assess the</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 17</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; hygienic health practices, which sometimes result into adverse health outcomes. The present study was designed to assess the knowledge, beliefs, <mark class="match">and source of information regarding menstruation among the adolescent school girls of the secondary school and also to identify the status of menstrual hygiene among</mark> them. A descriptive, cross-sectional community based study was conducted among 147 adolescent girls of a secondary school situated in the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; J. Evolution Med. Dent. Sci./ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 5/ Issue 09/ Feb. 01, 2016 Page 390 knowledge, beliefs <mark class="match">and source of information regarding menstruation among the adolescent school girls of the secondary school and also to identify the status of menstrual hygiene among</mark> them.3</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 17</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; mitigating the suffering of millions of women. With this background the present study was undertaken to assess the knowledge, beliefs, <mark class="match">and source of information regarding menstruation among the adolescent school girls of the secondary school and also to identify the status of menstrual hygiene among</mark> them.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; J. Evolution Med. Dent. Sci./ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 5/ Issue 09/ Feb. 01, 2016 Page 390 knowledge, beliefs <mark class="match">and source of information regarding menstruation among the adolescent school girls of the secondary school and also to identify the status of menstrual hygiene among</mark> them.3</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 17</h3>
+    <div class="metrics"><span>2 runs, <b>42 words</b> matched, in passages of 43 words (earlier) and 45 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>I. Introduction <mark class="match">Menstrual hygiene is an issue that is insufficiently acknowledged and has not received adequate attention in the reproductive health</mark> and <mark class="match">Water, Sanitation and Hygiene (WASH) sectors in developing countries including</mark> <mark class="match-diff">India and</mark> <mark class="match">its relationship with and impact on achieving many Millennium Development Goals</mark> (MDGs) is rarely acknowledged. Studies that make the issue visible to the concerned policymakers and inform practical actions are very &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p><mark class="match">Menstrual hygiene is an issue that is insufficiently acknowledged and has not received adequate attention in the reproductive health</mark> as well as <mark class="match">Water, Sanitation and Hygiene (WASH) sectors in developing countries including</mark> <mark class="match-diff">India. Also,</mark> <mark class="match">its relationship with and impact on achieving many Millennium Development Goals</mark> (MDGs). Studies that make the issues visible to the concerned policymakers and informed practical actions are very much warranted.4 Menstruation &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 17</h3>
+    <div class="metrics"><span>near-exact run <b>91 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; unique to the females.1 The first menstruation (menarche) occurs between 11 and 15 years with a mean of 13 years.2 <mark class="match">Menstruation is still regarded as something unclean or dirty in Indian society. The reaction to menstruation depends upon awareness and knowledge about the subject. The manner in which a girl learns about menstruation and its associated changes may have an impact on her response to the event of</mark> <mark class="match-diff">menarche.3</mark> <mark class="match">Although menstruation is a natural process; it is linked with several misconceptions and practices, which sometimes result into adverse health outcomes. Hygiene related practices of women during menstruation are of considerable importance, especially in terms of increased vulnerability to reproductive tract infections</mark> (RTI).4 The interplay of socio-economic status, menstrual hygiene practices and RTI are noticeable. Women having better knowledge regarding menstrual hygiene &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-14</span></p>
+      <p>&hellip; Goals (MDGs). Studies that make the issues visible to the concerned policymakers and informed practical actions are very much warranted.4 <mark class="match">Menstruation is still regarded as something unclean or dirty in Indian society. The reaction to menstruation depends upon awareness and knowledge about the subject. The manner in which a girl learns about menstruation and its associated changes may have an impact on her response to the event of</mark> <mark class="match-diff">menarche.5</mark> <mark class="match">although menstruation is a natural process; it is linked with several misconceptions and practices, which sometimes result into adverse health outcomes. Hygiene related practices of women during menstruation are of considerable importance, especially in terms of increased vulnerability to Reproductive Tract Infections</mark> (RTI).6</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 17</h3>
+    <div class="metrics"><span>near-exact run <b>62 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.64</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; are noticeable. Women having better knowledge regarding menstrual hygiene and safe practices are less vulnerable to RTI and its consequences.5 <mark class="match">Therefore, increased knowledge about menstruation right from childhood may escalate safe practices and may help in mitigating the suffering of millions of women. With this background the present study was undertaken to assess the knowledge,</mark> <mark class="match-diff">beliefs,</mark> <mark class="match">and source of information regarding menstruation among the adolescent school girls of the secondary school and also to identify the status of menstrual hygiene among them.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">Therefore, increased knowledge about menstruation right from childhood may escalate safe practices and may help in mitigating the suffering of millions of women. With this background the present study was undertaken to assess the knowledge,</mark> <mark class="match-diff">beliefs</mark> <mark class="match">and source of information regarding menstruation among the adolescent school girls of the Secondary school and also to identify the status of menstrual hygiene among them.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 17</h3>
+    <div class="metrics"><span>near-exact run <b>36 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; in adolescent girls remaining ignorant of the scientific facts and hygienic health practices, which sometimes result into adverse health outcomes. <mark class="match">The present study was</mark> <mark class="match-diff">designed</mark> <mark class="match">to assess the knowledge,</mark> <mark class="match-diff">beliefs,</mark> <mark class="match">and source of information regarding menstruation among the adolescent school girls of the secondary school and also to identify the status of menstrual hygiene among them.</mark> A descriptive, cross-sectional community based study was conducted among 147 adolescent girls of a secondary school situated in the urban &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; from childhood may escalate safe practices and may help in mitigating the suffering of millions of women. With this background <mark class="match">the present study was</mark> <mark class="match-diff">undertaken</mark> <mark class="match">to assess the knowledge,</mark> <mark class="match-diff">beliefs</mark> <mark class="match">and source of information regarding menstruation among the adolescent school girls of the Secondary school and also to identify the status of menstrual hygiene among them.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 17</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; 23 | Page Adolescent girls who had attained menarche were only included in the study and constituted the study population. <mark class="match">Adolescents who were present in the schools during the days of survey constituted the sample size.</mark> From the previous studies it was revealed that mean age of menarche was 13.2 years.5 Hence students of only class &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; selected for the study. Total 150 adolescent girls (Aged 11-16 yrs.); who had attained menarche were included in this study. <mark class="match">Adolescents who were present in the schools during the days of survey constituted the sample size.</mark> A pre-designed and pre-tested semi-structured questionnaire was prepared for collection of data.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 17</h3>
+    <div class="metrics"><span>4 runs, <b>131 words</b> matched, in passages of 200 words (earlier) and 132 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; be included in the study. The study was approved by the Institutional Ethics Committee of Medical College Kolkata. A pre-designed <mark class="match">pre-tested semi-structured questionnaire was prepared for collection of data. The school authority was contacted and the purpose of the study was explained. After obtaining the permission from the school authorities, the school was visited as per</mark> <mark class="match-diff">pre-planned</mark> <mark class="match">schedule for getting information from the adolescent girls.</mark> Mutually suitable days of the week were fixed when the students had games classes or other non-academic classes. <mark class="match">A list of adolescent girls who had attained menarche was prepared beforehand with the help of the school teachers.</mark> On the appointed day the eligible students were gathered in a hall and were made to sit at a fair distance from each other to avoid peeping and discussion. <mark class="match">The adolescent girls were explained about the purpose of the study and were assured of confidentiality. A verbal consent was obtained from the girls before administering the</mark> questionnaire which included questions regarding the knowledge and awareness about menstruation, the source of information and practices followed to maintain menstrual hygiene. <mark class="match">They were instructed on how to fill the questionnaire. Adequate time was given to fill up the questionnaire. After completing the questionnaire, the students were asked to place their sheets in a box provided at the corner of the hall.</mark> This was followed by a session educating the girls about the normal physiology of menstruation, the importance of maintaining hygiene &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17-19</span></p>
+      <p>&hellip; study. Adolescents who were present in the schools during the days of survey constituted the sample size. A pre-designed and <mark class="match">pre-tested semi-structured questionnaire was prepared for collection of data. The school authority was contacted and the purpose of the study was explained. After obtaining the permission from the school authorities, the school was visited as per</mark> <mark class="match-diff">preplanned</mark> <mark class="match">schedule for getting information from the adolescent girls.</mark> <mark class="match">A list of adolescent girls who had attained menarche was prepared beforehand with the help of the school teachers.</mark> <mark class="match">The adolescent girls were explained about the purpose of the study and were assured of confidentiality. A verbal consent was obtained from the girls before administering the</mark> questionnaire. <mark class="match">They were instructed on how to fill the questionnaire. Adequate time was given to fill up the questionnaire. After completing the questionnaire, the students were asked to place their sheets in a box provided at the corner of the hall.</mark> After collection the whole data was compiled and analysed. Statistical analysis was done on the basis of mean and proportions.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 17</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; 2 1.4 Old washed cloth 22 15.0 Pad + old washed cloth 1 0.7 Pad + new cloth 1 0.7 <mark class="match">Problems faced while using old washed cloth during washing and drying</mark> (n=23)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>New cloths Old washed cloths 121 07 22 80.7 4.7 14.7 <mark class="match">Problems faced while using old washed cloth during washing and drying</mark> (n=22) Yes No 16 6 72.7 27.3 Different restrictions imposed to adolescent girls</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 17</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>Yes 16 70 No 7 30 Type of problem <mark class="match">faced while using old washed cloth during washing and drying</mark> (n=16)** Shortage of water 8 50 Scarcity of place 10 62.5 Lack of privacy 15 93.75 Different restriction among adolescent &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>New cloths Old washed cloths 121 07 22 80.7 4.7 14.7 Problems <mark class="match">faced while using old washed cloth during washing and drying</mark> (n=22) Yes No 16 6 72.7 27.3 Different restrictions imposed to adolescent girls</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 17</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>113 34 76.9 23.1 Cleaning of external Genitalia with Water Soap and water 109 38 74.1 25.9 <mark class="match">* Regular: hand washing every time after visit to the toilet during menstruation;</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; 113 37 75.3 24.7 Table 5: Distribution of school adolescent girls according to their hygiene related practices during menstruation (n=150) <mark class="match">* Regular: Hand washing every time after visit to the toilet during menstruation;</mark> ** Regular: Frequency of cleaning of external genitalia is ≥2/day;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 17</h3>
+    <div class="metrics"><span>exact run <b>33 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; menstrual hygiene, followed by mothers. Another study conducted by Deo et al.9 reported that 40 (42.5%) urban and 41 (55.4%) <mark class="match">rural girls were aware about menstruation prior to attainment of menarche. In urban girls, mother was the main source of information about menstruation (27.5%), whereas it was teacher in the rural counterparts (27.01%).</mark> Other sources of information were friends, relatives and books.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; main source of information followed by mothers. Another study conducted by Deo et al.10 reported that 42.5% urban and 55.4% <mark class="match">rural girls were aware about menstruation prior to attainment of menarche. In urban girls, mother was the main source of information about menstruation (27.5%), whereas it was teacher in the rural counterparts (27.01%).</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 17</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; Community Medicine Medical College Kolkata with the help of a pre-designed and pre-tested questionnaire. Out of 147 respondents, 62(42 %) <mark class="match">girls were aware about menstruation prior to attainment of menarche.</mark> Hand-washing was regular among 91.8% but 16.3% washed only with water. Similarly washing of private parts were regular among 76.9% &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; source of information followed by mothers. Another study conducted by Deo et al.10 reported that 42.5% urban and 55.4% rural <mark class="match">girls were aware about menstruation prior to attainment of menarche.</mark> In urban girls, mother was the main source of information about menstruation (27.5%), whereas it was teacher in the rural &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 17</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; were ignorant about menstruation before menarche in this study. But, each and every girl child should be aware about menstruation, <mark class="match">ideally a mother should be the main informant at this tender age.</mark> In a study conducted among 664 schoolgirls aged 14-18 in Mansoura, Egypt by El-Gilany et al.8 mass media</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; 4.7% girls were ignorant about menstruation before menarche, but each and every girl child should be aware about menstruation and <mark class="match">ideally a mother should be the main informant at this tender age.</mark> Present study also reported that 71.3% girls believed menstruation to be a physiological process, whereas in a similar study conducted &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 17</h3>
+    <div class="metrics"><span>6 runs, <b>140 words</b> matched, in passages of 163 words (earlier) and 218 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p>It was observed in this study that 72.8% <mark class="match">girls believed</mark> <mark class="match-diff">it</mark> <mark class="match">to be a physiological process, whereas in a similar study conducted in</mark> Rajasthan <mark class="match">by Khanna et al.7, nearly 70% believed that menstruation was not a natural process.</mark> Similar research done in Andhra Pradesh University by Drakshayani et al10 detected that around 78.5% <mark class="match">knew menstrual bleeding originated from the uterus. In this study</mark> it was 63.3% <mark class="match">A study by Dasgupta et</mark> <mark class="match-diff">al11</mark> <mark class="match">in a rural community showed that majority of the girls preferred cloth pieces rather than sanitary pads as menstrual absorbent. Only 11.25% girls used sanitary pads during menstruation. In a study conducted</mark> in Rajasthan <mark class="match">by Khanna et</mark> <mark class="match-diff">al7,</mark> <mark class="match">three-fourths of the girls used old cloth during their periods and only one-fifth reported using readymade sanitary pads.</mark> It was <mark class="match">observed that the usual practice was to wash the cloth with soap after use and keep it at some secret place till the next menstrual period. To maintain</mark> <mark class="match-diff">privacy</mark> <mark class="match">these are sometimes hidden in unhygienic places. In this study although only</mark> 23 (15.7%) used old washed cloth 30 % faced problem of lack of place, water , privacy while washing and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-32</span></p>
+      <p>&hellip; menstruation and ideally a mother should be the main informant at this tender age. Present study also reported that 71.3% <mark class="match">girls believed</mark> <mark class="match-diff">menstruation</mark> <mark class="match">to be a physiological process, whereas in a similar study conducted in</mark> <mark class="match">by Khanna et al.7, nearly 70% believed that menstruation was not a natural process.</mark> In this study 38.7% girls knew about the origin of menstrual bleeding. Whereas research done in Andhra Pradesh University by Drakshayani et al.11 reported that around 78.5% subjects <mark class="match">knew menstrual bleeding originated from the uterus. In this study</mark> 88 % girls knew that sanitary pads are better than cloths however only 80.7 % girls used the sanitary pad during menstruation. <mark class="match">A study by Dasgupta et</mark> <mark class="match-diff">al.12</mark> <mark class="match">in a rural community showed that majority of the girls preferred cloth pieces rather than sanitary pads as menstrual absorbent. Only 11.25% girls used sanitary pads during menstruation. In a study conducted</mark> <mark class="match">by Khanna et</mark> <mark class="match-diff">al.7,</mark> <mark class="match">three-fourths of the girls used old cloth during their periods and only one-fifth reported using readymade sanitary pads.</mark> In this study 14.7% girls used old cloth, while only 4.7% used new cloth during menstruation. These are due to differences in their sociocultural profile. It was also <mark class="match">observed that the usual practice was to wash the cloth with soap after use and keep it at some secret place till the next menstrual period. To maintain</mark> <mark class="match-diff">privacy,</mark> <mark class="match">these are sometimes hidden in unhygienic places. In this study although only</mark> 14.7% used old washed cloth and out of them 72.7% faced problems of lack of privacy while washing and drying &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 17</h3>
+    <div class="metrics"><span>exact run <b>33 words</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; Health education should be developed to empower young women with sufficient knowledge so that they shift to appropriate health-taking behaviors. <mark class="match">Educating young girls about the routine practice of taking a bath with warm water in the early days of menstrual period, would not only lead to the development of positive mental and social</mark> behaviors , but could also be effective in reducing hygiene problems in the community</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; their hands every times after visit to the toilet during menstruation. Also 75.3% of study subjects cleaned their genitalia regularly. <mark class="match">Educating young girls about the routine practice of taking a bath with warm water in the early days of menstrual period, would not only lead to the development of positive mental and social</mark> behaviours, but could also be effective in reducing hygiene related problems in the community.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

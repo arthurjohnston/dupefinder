@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review article: Use of ultrasound in the (64 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Review article: Use of ultrasound in the developing world &harr; Issue 10 Page 4230 International Journal of Research in Medical Sciences Vohra P et al</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Review article: Use of ultrasound in the developing world</h2><p class="meta">Stephanie Sippel, Krithika Muruganandan, Adam Levine, Sachita Shah &middot; 2011</p><a class="doi" href="https://doi.org/10.1186/1865-1380-4-72">doi.org/10.1186/1865-1380-4-72</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Issue 10 Page 4230 International Journal of Research in Medical Sciences Vohra P et al</h2><p class="meta">Poonam Vohra, Kusum Jasuja &middot; 2016</p><a class="doi" href="https://doi.org/10.18203/2320-6012.ijrms20163283">doi.org/10.18203/2320-6012.ijrms20163283</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>87%</strong> of the later article (2016) &middot; <strong>43%</strong> of the earlier (2011)</span> <span>matched words <strong>3,026</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>64</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>64</b> runs found (top 28 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 28</h3>
+    <div class="metrics"><span>4 runs, <b>198 words</b> matched, in passages of 223 words (earlier) and 226 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1-3</span></p>
+      <p>&hellip; remote areas of low- and middle-income countries (LMICs) diagnostic imaging is often insufficient, and in some instances completely lacking [1]. <mark class="match">Over the past decade, however, the use of</mark> <mark class="match-diff">clinician-performed,</mark> <mark class="match">hand-carried, bedside ultrasound has gained increasing popularity as a useful imaging modality worldwide, helping to boost the diagnostic capacity of rural district hospitals in resource-limited settings.</mark> <mark class="match">The increase in ultrasound services provided by nonradiologists is likely due to several factors, including the increased affordability, availability, portability and durability of ultrasound machines. In addition,</mark> machine design has become more user-friendly for novice users with fewer knobs and streamlined design for quick comprehension of key features. <mark class="match">Many new laptop-based machines are now in production. Improvements in battery life for hand-carried machines, and the lack of film, chemical developers and dedicated technicians, allow for use of ultrasound in health missions to remote areas of the developing world. Because of this evolution in technology and the growing body of literature to support its use, ultrasound has gained increasing recognition as a valuable diagnostic tool for</mark> <mark class="match-diff">resourcelimited</mark> <mark class="match">settings by the ministries of health in LMICs, several non-governmental organizations and the World Health Organization (WHO).</mark> Experience and prior study <mark class="match">There have been a multitude of small studies depicting novel uses of ultrasound in the developing world, but only a few studies have looked at the impact of ultrasound use on clinical management and patient outcomes, and whether ultrasound may be a sustainable modality for use in LMICs. In a study</mark> from Rwanda, ultrasound was introduced at two rural district hospitals, and the impact on patient care was assessed by asking &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-3</span></p>
+      <p>Review Article Applications of ultrasound in the low and middle income countries Poonam Vohra1*, Kusum Jasuja2 INTRODUCTION <mark class="match">Over the past decade, however, the use of</mark> <mark class="match-diff">clinicianperformed,</mark> <mark class="match">hand-carried, bedside ultrasound has gained increasing popularity as a useful imaging modality worldwide, helping to boost the diagnostic capacity of rural district hospitals in resource-limited settings.</mark> It is generally accepted that in rural and remote areas of lowand middle-income countries (LMICs) diagnostic imaging is often insufficient, and in some instances completely lacking.1 <mark class="match">The increase in ultrasound services provided by nonradiologists is likely due to several factors, including the increased affordability, availability, portability and durability of ultrasound machines. In addition,</mark> <mark class="match">many new laptop-based machines are now in production. Improvements in battery life for hand-carried machines, and the lack of film, chemical developers and dedicated technicians, allow for use of ultrasound in health missions to remote areas of the developing world. Because of this evolution in technology and the growing body of literature to support its use, ultrasound has gained increasing recognition as a valuable diagnostic tool for</mark> <mark class="match-diff">resource-limited</mark> <mark class="match">settings by the ministries of health in LMICs, several non-governmental organizations and the World Health Organization (WHO).</mark> PREVIOUS STUDIES <mark class="match">There have been a multitude of small studies depicting novel uses of ultrasound in the developing world, but only a few studies have looked at the impact of ultrasound use on clinical management and patient outcomes, and whether ultrasound may be a sustainable modality for use in LMICs. In a study</mark> of patients in the Amazon jungle, a group of American emergency physicians found that ultrasound examinations changed treatment in 28% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 28</h3>
+    <div class="metrics"><span>2 runs, <b>24 words</b> matched, in passages of 26 words (earlier) and 25 (later)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Background <mark class="match">It is generally accepted that in rural and remote areas of</mark> low- and <mark class="match">middle-income countries (LMICs) diagnostic imaging is often insufficient, and in some instances completely</mark> lacking [1]. Over the past decade, however, the use of clinician-performed, hand-carried, bedside ultrasound has gained increasing popularity as a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; popularity as a useful imaging modality worldwide, helping to boost the diagnostic capacity of rural district hospitals in resource-limited settings. <mark class="match">It is generally accepted that in rural and remote areas of</mark> lowand <mark class="match">middle-income countries (LMICs) diagnostic imaging is often insufficient, and in some instances completely</mark> lacking.1 The increase in ultrasound services provided by nonradiologists is likely due to several factors, including the increased affordability, availability, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 28</h3>
+    <div class="metrics"><span>2 runs, <b>48 words</b> matched, in passages of 50 words (earlier) and 49 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-8</span></p>
+      <p><mark class="match">patients, including appropriate referrals for more definitive care in some cases and avoiding a potentially dangerous 2-day evacuation for additional medical care in</mark> others [4]. <mark class="match">The consulting</mark> <mark class="match-diff">physician’s</mark> <mark class="match">differential diagnosis was narrowed after reviewing the ultrasound results in 72% of cases, with diagnostic certainty achieved in 68% of cases. In</mark> 2004, a study by radiologists sought to demonstrate that portable ultrasound could enhance the medical management and clinical outcomes of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; patients in the Amazon jungle, a group of American emergency physicians found that ultrasound examinations changed treatment in 28% of <mark class="match">patients, including appropriate referrals for more definitive care in some cases and avoiding a potentially dangerous 2-day evacuation for additional medical care in</mark> others.2 <mark class="match">The consulting</mark> <mark class="match-diff">physician&#x27;s</mark> <mark class="match">differential diagnosis was narrowed after reviewing the ultrasound results in 72% of cases, with diagnostic certainty achieved in 68% of cases. In</mark> a study from Rwanda, ultrasound was introduced at two rural district hospitals, and the impact on patient care was assessed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 28</h3>
+    <div class="metrics"><span>exact run <b>50 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.70</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p><mark class="match">In a study from Rwanda, ultrasound was introduced at two rural district hospitals, and the impact on patient care was assessed by asking providers to identify if ultrasound changed patient management plans. Of the first 345 ultrasounds performed, the majority of scans were performed for obstetrical purposes (102), followed by</mark> abdominal (94), cardiac (49), renal (40) and pulmonary (36), along with a few procedural usages, soft tissue and vascular exams. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p><mark class="match">In a study from Rwanda, ultrasound was introduced at two rural district hospitals, and the impact on patient care was assessed by asking providers to identify if ultrasound changed patient management plans. Of the first 345 ultrasounds performed, the majority of scans were performed for obstetrical purposes (102), followed by</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 28</h3>
+    <div class="metrics"><span>3 runs, <b>70 words</b> matched, in passages of 73 words (earlier) and 77 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Abstract As portability and durability improve, bedside, clinician-performed <mark class="match">ultrasound is seeing increasing use in rural, underdeveloped parts of the world. Physicians,</mark> nurses <mark class="match">and medical officers have demonstrated the ability to perform and interpret a large variety of ultrasound exams, and a growing body of literature supports the use of point-of-care ultrasound in developing nations. We review, by</mark> <mark class="match-diff">region,</mark> <mark class="match">the existing literature in support of ultrasound use in the</mark> developing world <mark class="match">and training guidelines currently in use, and highlight indications for emergency</mark> ultrasound in the developing world. We suggest future directions for bedside ultrasound use and research to improve diagnostic capacity and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>ABSTRACT With the easy availability, portability and durability of ultrasound, rapid improvement in bedside and Radiologistperformed <mark class="match">ultrasound is seeing increasing use in rural, underdeveloped parts of the world. Physicians,</mark> <mark class="match">and medical officers have demonstrated the ability to perform and interpret a large variety of ultrasound exams, and a growing body of literature supports the use of point-of-care ultrasound in developing nations. We review, by</mark> <mark class="match-diff">countries,</mark> <mark class="match">the existing literature in support of ultrasound use in the</mark> countries with low and middle income group <mark class="match">and training guidelines currently in use, and highlight indications for emergency</mark> ultrasound.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 28</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 29 words (earlier) and 30 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; International Journal of Emergency Medicine 2011, 4:72 http://www.intjem.com/content/4/1/72 © 2011 Sippel et al; licensee Springer. This is an Open Access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> <mark class="match-diff">License (http://creativecommons.org/licenses/by/2.0),</mark> <mark class="match">which permits unrestricted</mark> <mark class="match">use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; 2016 *Correspondence: Dr. Poonam Vohra, E-mail: pvohra03@hotmail.com Copyright: © the author(s), publisher and licensee Medip Academy. This is an open-access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> <mark class="match-diff">Non-Commercial License,</mark> <mark class="match">which permits unrestricted</mark> non-commercial <mark class="match">use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 28</h3>
+    <div class="metrics"><span>near-exact run <b>54 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.89</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; management plans. Of the first 345 ultrasounds performed, the majority of scans were performed for obstetrical purposes (102), followed by <mark class="match">abdominal (94), cardiac (49), renal (40) and pulmonary (36), along with a few procedural usages, soft tissue and vascular exams. In 43% of patient cases, ultrasound findings changed the initial patient management plan, with the most common changes cited as: performing a surgical procedure, medication changes, clinic referral and</mark> <mark class="match-diff">canceling</mark> <mark class="match">of a planned surgical</mark> procedure [2].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p><mark class="match">abdominal (94), cardiac (49), renal (40) and pulmonary (36), along with a few procedural usages, soft tissue and vascular exams. In 43% of patient cases, ultrasound findings changed the initial patient management plan, with the most common changes cited as: performing a surgical procedure, medication changes, clinic referral and</mark> <mark class="match-diff">cancelling</mark> <mark class="match">of a planned surgical</mark> procedure.3</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 28</h3>
+    <div class="metrics"><span>near-exact run <b>127 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.76</b></span><span>5-gram Jaccard <b>0.90</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p><mark class="match">In 2004, a study by radiologists sought to demonstrate that portable ultrasound could enhance the medical management and clinical outcomes of patient care in a variety of clinical settings</mark> <mark class="match-diff">(surgeon’s</mark> <mark class="match">office, hospital operating room and clinics) in the Sekondi-Takoradi area, Ghana. In clinic settings, the most frequent ultrasound examinations were musculoskeletal (46%), with the remainder being obstetric, pelvic and genitourinary. In the hospital setting, abdominal, pelvic and genitourinary ultrasounds were the most frequent exams done to assess bladder masses, prostate and uterine size, and kidney abnormalities. A total of 67 ultrasound examinations were performed with abnormal findings in 54 (81%). One hundred percent of these abnormal ultrasounds were thought to add to the clinical diagnosis, and 40% (27) influenced the outcome or decision regarding treatment for these</mark> patients [5].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">In 2004, a study by radiologists sought to demonstrate that portable ultrasound could enhance the medical management and clinical outcomes of patient care in a variety of clinical settings</mark> <mark class="match-diff">(surgeon&#x27;s</mark> <mark class="match">office, hospital operating room and clinics) in the Sekondi-Takoradi area, Ghana. In clinic settings, the most frequent ultrasound examinations were musculoskeletal (46%), with the remainder being obstetric, pelvic and genitourinary. In the hospital setting, abdominal, pelvic and genitourinary ultrasounds were the most frequent exams done to assess bladder masses, prostate and uterine size, and kidney abnormalities. A total of 67 ultrasound examinations were performed with abnormal findings in 54 (81%). One hundred percent of these abnormal ultrasounds were thought to add to the clinical diagnosis, and 40% (27) influenced the outcome or decision regarding treatment for these</mark> patients.4</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 28</h3>
+    <div class="metrics"><span>2 runs, <b>88 words</b> matched, in passages of 90 words (earlier) and 89 (later)</span>
+      <span>LCS <b>0.75</b></span><span>5-gram Jaccard <b>0.88</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">Despite its limitations, the impact of ultrasound is beginning to become clear, and this tool has become indispensable for the examination of cardiac, abdominal, obstetric, vascular, traumatic and musculoskeletal complaints in the developing world. Given the prevalence of poverty-related diseases, such as tuberculosis, malaria and dehydration due to diarrheal illness, in the developing world, it is no surprise that emerging uses for ultrasound in LMICs include these</mark> diseases [7-9]. <mark class="match">We summarize here, by region, some of the highlights of diagnostic ultrasound research for specific diseases in resource-limited settings in LMICs.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p><mark class="match">Despite its limitations, the impact of ultrasound is beginning to become clear, and this tool has become indispensable for the examination of cardiac, abdominal, obstetric, vascular, traumatic and musculoskeletal complaints in the developing world. Given the prevalence of poverty-related diseases, such as tuberculosis, malaria and dehydration due to diarrheal illness, in the developing world, it is no surprise that emerging uses for ultrasound in LMICs include these</mark> diseases.5 <mark class="match">We summarize here, by region, some of the highlights of diagnostic ultrasound research for specific diseases in resource-limited settings in LMICs.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 28</h3>
+    <div class="metrics"><span>3 runs, <b>349 words</b> matched, in passages of 369 words (earlier) and 352 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.86</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14-16</span></p>
+      <p><mark class="match">Asia: India The diagnosis of abdominal tuberculosis is often difficult in the developing world due it its vague clinical features, mimicry of other diseases, and expensive/time consuming workup with CT scan and laparotomy. In Uttar Pradesh, India, investigators sought to assess the accuracy of ultrasound for diagnosis of abdominal tuberculosis in symptomatic patients co-infected with HIV. A retrospective review of 2,543 patients evaluated ultrasound use in an antiretroviral clinic. Patients with persistent fever, change in bowel movements, diarrhea or abdominal distention received an ultrasound evaluating Tb-related pathology such as lymphadenopathy (nodes &gt;15 mm), organomegaly or multiple small abscesses/hypoechoic lesions in abdominal solid organs, bowel wall thickening, peritoneal nodules, mesenteric thickening or ascites as well as other abdominal pathologies. Of the 2,453 patients in an antiretroviral clinic, 373 were evaluated by ultrasound, of which 244 showed features suggestive of abdominal tuberculosis, with lymphadenopathy as the most common finding (64.8%), followed by splenomegaly (27.9%), hepatomegaly (20.1%) and bowel wall thickening (6.1%). Ultrasound was repeated at the end of antitubercular therapy, showing resolution of abnormal findings, which suggests this imaging modality may be useful in the diagnosing and monitoring of HIV-positive patients with abdominal</mark> tuberculosis [9]. North America: Mexico <mark class="match">In an attempt to characterize cardiac disease prevalence in the developing world, American cardiologists used</mark> <mark class="match-diff">handcarried</mark> <mark class="match">ultrasound in outpatient clinics in rural San Blas and El Fuerte, Mexico. They performed cardiac ultrasound exams on 126 patients referred to the clinic by their primary care doctors for hypertension, chest pain, dyspnea, edema, murmurs, suspected congenital abnormalities, palpitations and syncope, of which 68% (86) exams were abnormal. The most common abnormal findings included significant valvular disease, left ventricular hypertrophy, dilated aortic root/increased chamber size, congenital abnormalities (including bicuspid aortic valve, PDA, atrial and ventricular septal defects), ventricular systolic dysfunction and regional wall motion abnormalities. In 93% of patients, hand-held ultrasound provided useful</mark> Sippel et al. International Journal of Emergency Medicine 2011, 4:72 http://www.intjem.com/content/4/1/72 Page 3 of 11 <mark class="match">information that helped to clarify the clinical problem, in 63% of cases, ultrasound confirmed the cardiac origin of a symptom and in 90% of cases it made conventional echocardiography unnecessary. Hand-held ultrasound can provide useful diagnostic information in the evaluation of patients with potential cardiac disease in resource-limited</mark> settings [17].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12-14</span></p>
+      <p><mark class="match">ASIA: INDIA The diagnosis of abdominal tuberculosis is often difficult in the developing world due it its vague clinical features, mimicry of other diseases, and expensive/time consuming workup with CT scan and laparotomy. In Uttar Pradesh, India, investigators sought to assess the accuracy of ultrasound for diagnosis of abdominal tuberculosis in symptomatic patients co-infected with HIV. A retrospective review of 2,543 patients evaluated ultrasound use in an antiretroviral clinic. Patients with persistent fever, change in bowel movements, diarrhea or abdominal distention received an ultrasound evaluating Tb-related pathology such as lymphadenopathy (nodes &gt;15 mm), organomegaly or multiple small abscesses/hypoechoic lesions in abdominal solid organs, bowel wall thickening, peritoneal nodules, mesenteric thickening or ascites as well as other abdominal pathologies. Of the 2,453 patients in an antiretroviral clinic, 373 were evaluated by ultrasound, of which 244 showed features suggestive of abdominal tuberculosis, with lymphadenopathy as the most common finding (64.8%), followed by splenomegaly (27.9%), hepatomegaly (20.1%) and bowel wall thickening (6.1%). Ultrasound was repeated at the end of antitubercular therapy, showing resolution of abnormal findings, which suggests this imaging modality may be useful in the diagnosing and monitoring of HIV-positive patients with abdominal</mark> tuberculosis.6 NORTH AMERICA <mark class="match">In an attempt to characterize cardiac disease prevalence in the developing world, American cardiologists used</mark> <mark class="match-diff">hand-carried</mark> <mark class="match">ultrasound in outpatient clinics in rural San Blas and El Fuerte, Mexico. They performed cardiac ultrasound exams on 126 patients referred to the clinic by their primary care doctors for hypertension, chest pain, dyspnea, edema, murmurs, suspected congenital abnormalities, palpitations and syncope, of which 68% (86) exams were abnormal. The most common abnormal findings included significant valvular disease, left ventricular hypertrophy, dilated aortic root/increased chamber size, congenital abnormalities (including bicuspid aortic valve, PDA, atrial and ventricular septal defects), ventricular systolic dysfunction and regional wall motion abnormalities. In 93% of patients, hand-held ultrasound provided useful</mark> <mark class="match">information that helped to clarify the clinical problem, in 63% of cases, ultrasound confirmed the cardiac origin of a symptom and in 90% of cases it made conventional echocardiography unnecessary. Hand-held ultrasound can provide useful diagnostic information in the evaluation of patients with potential cardiac disease in resource-limited</mark> settings.7</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 28</h3>
+    <div class="metrics"><span>5 runs, <b>325 words</b> matched, in passages of 332 words (earlier) and 358 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.74</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>Africa Egypt <mark class="match">Intrauterine growth retardation (IUGR) is a major contributing factor to perinatal mortality and morbidity in developing countries, and ultrasound may play an important role in early identification of pregnant mothers at risk. In 1988, Mahran et al. demonstrated an 11.8% rate of neonatal growth retardation in 828 pregnant women in Cairo, Egypt. In this group, antenatal ultrasound was able to predict 89.7% of these cases, while only 34.7% were predicted by fundal</mark> palpation [10]. Gambia <mark class="match">In a 2004 study in Gambia, physicians used a hand-held ultrasound to identify high-risk patients with cardiovascular disease and hypertension. Of the 1,997 patients seen, 17% (342) were found to have elevated blood pressure, and all of these patients underwent echocardiography to identify left ventricular hypertrophy, as a marker for those at highest risk of a cardiovascular event. Sixty-five percent of this hypertensive population demonstrated left ventricular hypertrophy by ultrasound and were started on antihypertensive medications. Patients with borderline hypertension also underwent a cardiac ultrasound examination and were started on antihypertensive medications only if they had evidence of left ventricular hypertrophy. Through this screening and</mark> <mark class="match">the identification of high-risk hypertensive patients, ultrasound enabled a more effective use of limited healthcare</mark> resources [11]. Tanzania <mark class="match">In a district hospital in Karagwe, Tanzania, ultrasound services were studied to determine the impact on obstetric care. Nurse midwives, trained in basic obstetric ultrasound, were available to perform studies 24 h/day, whereas specialized ultrasonographers performing advanced ultrasound (including fetal biometrics) were only available during daytime hours. Five hundred</mark> <mark class="match-diff">forty-two</mark> <mark class="match">patients with suspected abnormal findings were scanned over 1 year. When evaluating for twins, fetal heart rate or fetal positioning, the basic exam performed by the midwives had 100% agreement with the sonographer. Overall, ultrasound aided in the diagnosis of 39% (212) of patients and changed management plans in 22% (121). This study demonstrated that</mark> 24-h <mark class="match">availability of basic obstetric ultrasonography performed by midlevel providers could be implemented in a rural hospital setting to lessen the workload of a specialist sonographer while improving patient</mark> care [12]. Zambia In rural Zambia, 21 midwives participated in a pilot program for focused obstetric ultrasound to determine whether &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-18</span></p>
+      <p>AFRICAN CONTINENT <mark class="match">Intrauterine growth retardation (IUGR) is a major contributing factor to perinatal mortality and morbidity in developing countries, and ultrasound may play an important role in early identification of pregnant mothers at risk. In 1988, Mahran et al. demonstrated an 11.8% rate of neonatal growth retardation in 828 pregnant women in Cairo, Egypt. In this group, antenatal ultrasound was able to predict 89.7% of these cases, while only 34.7% were predicted by fundal</mark> palpation.8 <mark class="match">In a 2004 study in Gambia, physicians used a hand-held ultrasound to identify high-risk patients with cardiovascular disease and hypertension. Of the 1,997 patients seen, 17% (342) were found to have elevated blood pressure, and all of these patients underwent echocardiography to identify left ventricular hypertrophy, as a marker for those at highest risk of a cardiovascular event. Sixty-five percent of this hypertensive population demonstrated left ventricular hypertrophy by ultrasound and were started on antihypertensive medications. Patients with borderline hypertension also underwent a cardiac ultrasound examination and were started on antihypertensive medications only if they had evidence of left ventricular hypertrophy. Through this screening and</mark> Vohra P et al. Int J Res Med Sci. 2016 Oct;4(10):4230-4235 International Journal of Research in Medical Sciences | October 2016 | Vol 4 | Issue 10 Page 4232 <mark class="match">the identification of high-risk hypertensive patients, ultrasound enabled a more effective use of limited healthcare</mark> resources.9 <mark class="match">In a district hospital in Karagwe, Tanzania, ultrasound services were studied to determine the impact on obstetric care. Nurse midwives, trained in basic obstetric ultrasound, were available to perform studies 24 h/day, whereas specialized ultrasonographers performing advanced ultrasound (including fetal biometrics) were only available during daytime hours. Five hundred</mark> <mark class="match-diff">fortytwo</mark> <mark class="match">patients with suspected abnormal findings were scanned over 1 year. When evaluating for twins, fetal heart rate or fetal positioning, the basic exam performed by the midwives had 100% agreement with the sonographer. Overall, ultrasound aided in the diagnosis of 39% (212) of patients and changed management plans in 22% (121). This study demonstrated that</mark> 24 hours <mark class="match">availability of basic obstetric ultrasonography performed by midlevel providers could be implemented in a rural hospital setting to lessen the workload of a specialist sonographer while improving patient</mark> care.10</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 28</h3>
+    <div class="metrics"><span>exact run <b>143 words</b></span>
+      <span>LCS <b>0.99</b></span><span>5-gram Jaccard <b>0.77</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; week per midwife, and 100% of the midwives reported that ultrasound helped their practice and changed their management [13]. Zambia/Congo <mark class="match">In a large retrospective study from the 1990s, abdominal ultrasound was used to define ultrasound findings of HIV through evaluation of 900 HIV-positive adults in the major tertiary referral hospitals of Lubumbashi, Congo, and Lusaka, Zambia. Ultrasound exams were performed by local practitioners for evaluation of various complaints, including pain, fever and organomegaly, and results of these ultrasounds were compared to age and sex-matched HIV-negative patients. Compared to HIVnegative patients, those with AIDS who underwent an ultrasound examination had significantly higher rates of splenomegaly (24% vs. 35%), hepatomegaly (22% vs. 35%), retroperitoneal and mesenteric lymphadenopathy (11% vs. 31%), biliary tract abnormalities, such as gallbladder wall thickening (12% vs. 25%), gut wall thickening (5% vs. 15%) and ascites (9% vs. 22%). The authors concluded that focused abdominal ultrasound in patients with HIV and AIDS can be a useful tool for diagnosing associated complex gastrointestinal</mark> pathology [14]. Malawi Uncertainties regarding accurate gestational age may contribute to the difficulty in accurately assessing the role preterm birth &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p><mark class="match">In a large retrospective study from the 1990s, abdominal ultrasound was used to define ultrasound findings of HIV through evaluation of 900 HIV-positive adults in the major tertiary referral hospitals of Lubumbashi, Congo, and Lusaka, Zambia. Ultrasound exams were performed by local practitioners for evaluation of various complaints, including pain, fever and organomegaly, and results of these ultrasounds were compared to age and sex-matched HIV-negative patients. Compared to HIVnegative patients, those with AIDS who underwent an ultrasound examination had significantly higher rates of splenomegaly (24% vs. 35%), hepatomegaly (22% vs. 35%), retroperitoneal and mesenteric lymphadenopathy (11% vs. 31%), biliary tract abnormalities, such as gallbladder wall thickening (12% vs. 25%), gut wall thickening (5% vs. 15%) and ascites (9% vs. 22%). The authors concluded that focused abdominal ultrasound in patients with HIV and AIDS can be a useful tool for diagnosing associated complex gastrointestinal</mark> pathology.11</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 28</h3>
+    <div class="metrics"><span>exact run <b>133 words</b></span>
+      <span>LCS <b>0.87</b></span><span>5-gram Jaccard <b>0.75</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p>&hellip; gestational age at the time of birth, thus demonstrating the true prevalence of preterm birth in the developing world [15]. <mark class="match">South Africa South African hospitals experience some of the highest trauma volumes in the world, and most have limited imaging capabilities, leading to significant diagnostic and therapeutic challenges. A study at the Ngwelezane Hospital, a busy referral center in rural KwaZulu-Natal, South Africa, examined the use of the FAST (focused assessment with sonography in trauma) exam on blunt and penetrating trauma victims. Over a 12-month period, 72 FAST scans were performed (52 for blunt trauma, 20 for penetrating trauma) with 15 positive scans (20.8%). The overall specificity of the FAST scan was 100%, with a sensitivity of 71.4%, but its sensitivity in penetrating trauma alone was much poorer at 62.5%. This study highlights the valuable role FAST scanning can play in the rapid assessment and timely transfer of appropriate trauma patients to referral</mark> hospitals [16].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20-21</span></p>
+      <p><mark class="match">SOUTH AFRICA South African hospitals experience some of the highest trauma volumes in the world, and most have limited imaging capabilities, leading to significant diagnostic and therapeutic challenges. A study at the Ngwelezane Hospital, a busy referral center in rural KwaZulu-Natal, South Africa, examined the use of the FAST (focused assessment with sonography in trauma) exam on blunt and penetrating trauma victims. Over a 12-month period, 72 FAST scans were performed (52 for blunt trauma, 20 for penetrating trauma) with 15 positive scans (20.8%). The overall specificity of the FAST scan was 100%, with a sensitivity of 71.4%, but its sensitivity in penetrating trauma alone was much poorer at 62.5%. This study highlights the valuable role FAST scanning can play in the rapid assessment and timely transfer of appropriate trauma patients to referral</mark> hospitals.12 ULTRASOUND TRAINING In 1998, the WHO established standards in ultrasound training and recommended that an appropriate curriculum be adopted &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 28</h3>
+    <div class="metrics"><span>2 runs, <b>53 words</b> matched, in passages of 55 words (earlier) and 54 (later)</span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p><mark class="match">In 1998, the WHO established standards in ultrasound training and recommended that an appropriate curriculum be adopted for the training of practitioners in the use of diagnostic</mark> ultrasound [18]. <mark class="match">However, there have been no standardized approaches to length of training, curriculum for general practitioners, qualifications of trainers or mechanism of training published in the literature.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>the rapid assessment and timely transfer of appropriate trauma patients to referral hospitals.12 ULTRASOUND TRAINING <mark class="match">In 1998, the WHO established standards in ultrasound training and recommended that an appropriate curriculum be adopted for the training of practitioners in the use of diagnostic</mark> ultrasound.13 <mark class="match">However, there have been no standardized approaches to length of training, curriculum for general practitioners, qualifications of trainers or mechanism of training published in the literature.</mark> As demonstrated in the studies highlighted above, ultrasound can significantly impact the diagnosis and management of patients in LMICs. However, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 28</h3>
+    <div class="metrics"><span>exact run <b>49 words</b></span>
+      <span>LCS <b>0.94</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>Training in ultrasound <mark class="match">As demonstrated in the studies highlighted above, ultrasound can significantly impact the diagnosis and management of patients in LMICs. However, ensuring the sustainability of ultrasound programs in resource-limited settings will also require the implementation of successful training programs for local practitioners and the development of markers for quality assurance.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; approaches to length of training, curriculum for general practitioners, qualifications of trainers or mechanism of training published in the literature. <mark class="match">As demonstrated in the studies highlighted above, ultrasound can significantly impact the diagnosis and management of patients in LMICs. However, ensuring the sustainability of ultrasound programs in resource-limited settings will also require the implementation of successful training programs for local practitioners and the development of markers for quality assurance.</mark> Overall, the available literature suggests that a short but intensive training period is sufficient for preparing clinical officers and physicians &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 28</h3>
+    <div class="metrics"><span>5 runs, <b>213 words</b> matched, in passages of 258 words (earlier) and 234 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23-26</span></p>
+      <p><mark class="match">Overall, the available literature suggests that a short but intensive training period is sufficient for preparing clinical</mark> officers, nurses <mark class="match">and physicians alike to perform basic ultrasound exams, especially if the training program includes both lecture and practical experience, and provides opportunity for continued upkeep of skills through review sessions and</mark> <mark class="match-diff">ongoing</mark> <mark class="match">quality assurance after the training period ends.</mark> Indications for ultrasound in resource-limited settings While a long list of potential indications for ultrasound in low resource settings exists and has filled a textbook [21], <mark class="match">we focus here on the main emergency ultrasound indications that may help reduce morbidity and mortality in the developing</mark> world. Emergency <mark class="match">obstetric ultrasound Ultrasound can be a valuable tool in all trimesters of pregnancy. In the first trimester of pregnancy, ectopic pregnancy is a leading cause of mortality in women in LMICs, requiring early identification and prompt intervention. Since clinical signs and symptoms are not reliable, ultrasound can play a pivotal role in its diagnosis. Early in their pregnancy, many women seek care for abdominal pain and/or vaginal bleeding. Bedside ultrasound by Emergency Physicians (EPs) in the United States has provided rapid exclusion of ectopic pregnancy by identifying intrauterine pregnancy (visualizing the yolk sac or fetal pole). In one study, instituting a protocol for bedside ultrasound by EPs</mark> Sippel et al. International Journal of Emergency Medicine 2011, 4:72 http://www.intjem.com/content/4/1/72 Page 4 of 11 <mark class="match">in evaluating patients with first trimester bleeding decreased the delay to diagnosis of ectopic pregnancy from 43% to 29% and decreased the rate of missed ruptured ectopic pregnancy from 50% to</mark> 9% [22]. Another study, evaluating EPs’ bedside ultrasound in 125 patients showed a 96% agreement with formal radiology department ultrasound, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21-23</span></p>
+      <p>&hellip; will also require the implementation of successful training programs for local practitioners and the development of markers for quality assurance. <mark class="match">Overall, the available literature suggests that a short but intensive training period is sufficient for preparing clinical</mark> officers <mark class="match">and physicians alike to perform basic ultrasound exams, especially if the training program includes both lecture and practical experience, and provides opportunity for continued upkeep of skills through review sessions and</mark> <mark class="match-diff">on-going</mark> <mark class="match">quality assurance after the training period ends.</mark> ULTRASOUND INDICATIONS IN AREAS LACKING RESOURCES There is long list of indications for ultrasound in low resource settings, but <mark class="match">we focus here on the main emergency ultrasound indications that may help reduce morbidity and mortality in the developing</mark> countries. <mark class="match">OBSTETRIC ULTRASOUND Ultrasound can be a valuable tool in all trimesters of pregnancy. In the first trimester of pregnancy, ectopic pregnancy is a leading cause of mortality in women in LMICs, requiring early identification and prompt intervention. Since clinical signs and symptoms are not reliable, ultrasound can play a pivotal role in its diagnosis. Early in their pregnancy, many women seek care for abdominal pain and/or vaginal bleeding. Bedside ultrasound by Emergency Physicians (EPs) in the United States has provided rapid exclusion of ectopic pregnancy by identifying intrauterine pregnancy (visualizing the yolk sac or fetal pole). In one study, instituting a protocol for bedside ultrasound by EPs</mark> <mark class="match">in evaluating patients with first trimester bleeding decreased the delay to diagnosis of ectopic pregnancy from 43% to 29% and decreased the rate of missed ruptured ectopic pregnancy from 50% to</mark> 9%.14</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 28</h3>
+    <div class="metrics"><span>2 runs, <b>75 words</b> matched, in passages of 77 words (earlier) and 76 (later)</span>
+      <span>LCS <b>0.64</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; helpful in the diagnosis and management of preterm labor and can be performed successfully by non-obstetric specialists with a high <mark class="match">degree of sensitivity. In one study, after a didactic session and a proctored exam, eight EPs evaluated a sample of pregnant patients (14-40 weeks) showing a high correlation of fetal biometrics obtained by EPs compared with the ultrasound technicians (correlation of 0.96 for biparietal diameter and 0.97 for femur</mark> length) [26]. <mark class="match">In this study, ultrasound was more accurate than fundal height measurement in determining fetal viability (fetal age &gt;24 weeks) with an accuracy of 96% versus 80%.</mark> Internationally, obstetric ultrasound has been used to train local healthcare workers and midwives. As previously discussed, focused maternal ultrasound training &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p><mark class="match">degree of sensitivity. In one study, after a didactic session and a proctored exam, eight EPs evaluated a sample of pregnant patients (14-40 weeks) showing a high correlation of fetal biometrics obtained by EPs compared with the ultrasound technicians (correlation of 0.96 for biparietal diameter and 0.97 for femur</mark> length).15 <mark class="match">In this study, ultrasound was more accurate than fundal height measurement in determining fetal viability (fetal age &gt;24 weeks) with an accuracy of 96% versus 80%.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 28</h3>
+    <div class="metrics"><span>3 runs, <b>148 words</b> matched, in passages of 152 words (earlier) and 150 (later)</span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.81</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>Trauma ultrasound <mark class="match">FAST (Focused Assessment with Sonography in Trauma) has been used routinely in the management of trauma patients worldwide as a rapid, noninvasive way to evaluate patients with thoracoabdominal trauma. The FAST scan can be performed within minutes at the bedside and can help in resource-limited settings with decisions regarding which patients require immediate operative care. The FAST exam has been shown to decrease the time to operative intervention in a randomized controlled trial as compared to a standard clinical evaluation. Patients that received FAST had a 64% decrease in the time to operative intervention, and decreased complication rates and hospital length of</mark> stay [30]. <mark class="match">The sensitivity of FAST scans in detecting intraperitoneal hemorrhage is 75-78% and its specificity is 98-100%, suggesting it is a useful tool to confirm the presence of hemoperitoneum and</mark> hemopericardium [31,32]. <mark class="match">Clinically, the FAST scan is particularly beneficial in the hypotensive trauma patient whose source of hypotension is</mark> unclear [33].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p>ULTRASOUND IN BLUNT TRAUMA ABDOMEN <mark class="match">FAST (Focused Assessment with Sonography in Trauma) has been used routinely in the management of trauma patients worldwide as a rapid, noninvasive way to evaluate patients with thoracoabdominal trauma. The FAST scan can be performed within minutes at the bedside and can help in resource-limited settings with decisions regarding which patients require immediate operative care. The FAST exam has been shown to decrease the time to operative intervention in a randomized controlled trial as compared to a standard clinical evaluation. Patients that received FAST had a 64% decrease in the time to operative intervention, and decreased complication rates and hospital length of</mark> stay.16 <mark class="match">The sensitivity of FAST scans in detecting intraperitoneal hemorrhage is 75-78% and its specificity is 98-100%, suggesting it is a useful tool to confirm the presence of hemoperitoneum and</mark> hemopericardium. <mark class="match">Clinically, the FAST scan is particularly beneficial in the hypotensive trauma patient whose source of hypotension is</mark> unclear.17</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 28</h3>
+    <div class="metrics"><span>3 runs, <b>144 words</b> matched, in passages of 148 words (earlier) and 146 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.65</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33-34</span></p>
+      <p><mark class="match">Despite the encouraging literature, it is important to remember that all ultrasound, including the FAST exam, is dependent on the training and experience of the clinician. A study evaluating non-radiologist physicians (surgeons and emergency medicine physicians) found that while the initial error rate for FAST scans was 17%, it fell to 5% after performing ten</mark> exams [43]. <mark class="match">Another study evaluating surgeons, radiologists and technicians found that the learning curve for FAST</mark> <mark class="match-diff">leveled</mark> <mark class="match">off after 30</mark> exams [44]. <mark class="match">Cardiac ultrasound Focused echocardiography has an important role in assessing patients with cardiovascular compromise. It is useful in diagnosing pericardial effusion, assessing left ventricular ejection fraction, assessing volume status in patients with shock and delineating the etiology of cardiovascular collapse. In one study in the US evaluating patients with dyspnea of unclear etiology (i.e., after ruling out congestive heart failure, pneumonia, COPD, pulmonary embolism), pericardial effusion was found in 13.6% of</mark> patients [45]. The incidence of such effusions may be higher in communities where HIV and tuberculosis are more prevalent. Research &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27-28</span></p>
+      <p><mark class="match">Despite the encouraging literature, it is important to remember that all ultrasound, including the FAST exam, is dependent on the training and experience of the clinician. A study evaluating non-radiologist physicians (surgeons and emergency medicine physicians) found that while the initial error rate for FAST scans was 17%, it fell to 5% after performing ten</mark> exams.18 <mark class="match">Another study evaluating surgeons, radiologists and technicians found that the learning curve for FAST</mark> <mark class="match-diff">levelled</mark> <mark class="match">off after 30</mark> exams.19 <mark class="match">CARDIAC ULTRASOUND Focused echocardiography has an important role in assessing patients with cardiovascular compromise. It is useful in diagnosing pericardial effusion, assessing left ventricular ejection fraction, assessing volume status in patients with shock and delineating the etiology of cardiovascular collapse. In one study in the US evaluating patients with dyspnea of unclear etiology (i.e., after ruling out congestive heart failure, pneumonia, COPD, pulmonary embolism), pericardial effusion was found in 13.6% of</mark> patients.20 In a large study evaluating 515 high risk patients with dyspnea, 103 had a pericardial effusion. EPs&#x27; bedside echocardiography &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 28</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; a pericardial effusion. EPs’ bedside echocardiography obtained the diagnosis with a sensitivity and specificity of 96% and 98%, respectively [46]. <mark class="match">In a hemodynamically unstable patient, early diagnosis of cardiac tamponade can expedite bedside ultrasound-guided</mark> pericardiocentesis [47,48].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-29</span></p>
+      <p>&hellip; 103 had a pericardial effusion. EPs&#x27; bedside echocardiography obtained the diagnosis with sensitivity and specificity of 96% and 98%, respectively.21 <mark class="match">In a hemodynamically unstable patient, early diagnosis of cardiac tamponade can expedite bedside ultrasound-guided</mark> pericardiocentesis. ULTRASOUND EVALUATION FOR DVT Ultrasound evaluation for DVT has been shown to be successful by nonvascular specialists ranging from &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 28</h3>
+    <div class="metrics"><span>4 runs, <b>111 words</b> matched, in passages of 117 words (earlier) and 114 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; the lack of routine prophylactic anticoagulation of hospitalized patients, bedside diagnosis of DVT is especially important in providing timely care. <mark class="match">Ultrasound evaluation for DVT has been shown to be successful by nonvascular specialists ranging from novice to advanced users of ultrasound, and can be performed in just a few minutes at the</mark> patient’s bedside [54,55]. <mark class="match">A study evaluating 56 emergency clinicians (attending physicians, residents and midlevel providers) after didactic training showed an initial sensitivity and specificity of 70% and 89%, respectively. The sensitivity improved to 100% for clinicians who performed three or more</mark> scans [56]. <mark class="match">A more recent study showed that physicians trained with a brief focused module could achieve sensitivity of 100% and specificity of 99% for detection of DVT with bedside ultrasound</mark> [57], <mark class="match">with similar studies supporting a high correlation with radiologically performed DVT evaluations.</mark> In addition, although echocardiography cannot effectively rule out pulmonary embolism, in the case of a massive or submassive pulmonary embolism, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>patient, early diagnosis of cardiac tamponade can expedite bedside ultrasound-guided pericardiocentesis. ULTRASOUND EVALUATION FOR DVT <mark class="match">Ultrasound evaluation for DVT has been shown to be successful by nonvascular specialists ranging from novice to advanced users of ultrasound, and can be performed in just a few minutes at the</mark> patient&#x27;s bedside. <mark class="match">A study evaluating 56 emergency clinicians (attending physicians, residents and midlevel providers) after didactic training showed an initial sensitivity and specificity of 70% and 89%, respectively. The sensitivity improved to 100% for clinicians who performed three or more</mark> scans.22 <mark class="match">A more recent study showed that physicians trained with a brief focused module could achieve sensitivity of 100% and specificity of 99% for detection of DVT with bedside ultrasound</mark> <mark class="match">with similar studies supporting a high correlation with radiologically performed DVT evaluations.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 28</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37</span></p>
+      <p>Ultrasound in surgical emergencies <mark class="match">In settings with limited access to surgical care and computed tomography, ultrasound</mark> can help to identify true surgical emergencies, allowing efficient use of resources. Given the burdens of patient transportation in the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>ULTRASOUND IN SURGICAL EMERGENCIES Access to specialized vascular surgery may be limited, <mark class="match">in settings with limited access to surgical care and computed tomography, ultrasound</mark> diagnosis of abdominal aortic aneurysm (AAA) as a cause for abdominal pain may allow for rapid identification of surgical candidates &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 28</h3>
+    <div class="metrics"><span>exact run <b>34 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>While access to specialized vascular surgery may be limited, <mark class="match">ultrasound diagnosis of abdominal aortic aneurysm (AAA) as a cause for abdominal pain may allow for rapid identification of surgical candidates and save resources for further diagnostic workup once a diagnosis has been reached.</mark> Testing for syphilis, a cause of AAA, can be initiated for the patient and their partners, and in cases where &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; EMERGENCIES Access to specialized vascular surgery may be limited, in settings with limited access to surgical care and computed tomography, <mark class="match">ultrasound diagnosis of abdominal aortic aneurysm (AAA) as a cause for abdominal pain may allow for rapid identification of surgical candidates and save resources for further diagnostic workup once a diagnosis has been reached.</mark> Prior studies of ultrasound for diagnosis of AAA have shown high rates of sensitivity and specificity.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 28</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; vascular surgery is not available, other risk factors such as hypertension can be controlled to reduce the risk of rupture. <mark class="match">Prior studies of ultrasound for diagnosis of AAA have shown high rates of sensitivity and</mark> specificity [60,61].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; allow for rapid identification of surgical candidates and save resources for further diagnostic workup once a diagnosis has been reached. <mark class="match">Prior studies of ultrasound for diagnosis of AAA have shown high rates of sensitivity and</mark> specificity.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 28</h3>
+    <div class="metrics"><span>5 runs, <b>131 words</b> matched, in passages of 163 words (earlier) and 134 (later)</span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40-41</span></p>
+      <p>Page 6 of 11 providers using ultrasound. <mark class="match">The emergency medicine literature suggests clinicians performing bedside ultrasound can attain a high sensitivity and specificity for detection of cholecystitis compared with formal ultrasound</mark> radiology [62,63]. <mark class="match">Ultrasound can also be used to diagnose liver abscesses with a sensitivity of 86%, to guide aspiration/percutaneous drainage and to follow resolution during</mark> treatment [64,65]. <mark class="match">While evaluation of appendicitis in the developed world relies heavily on computed tomography and surgical consultation, in resource-limited settings the diagnosis is often made by generalist clinicians based on history and physical exam alone.</mark> Ultrasound may be useful in these settings to improve diagnostic capacity, especially in pediatric patients or patients in whom a non-therapeutic appendectomy would be more risky. <mark class="match">In a meta-analysis comparing ultrasound and CT (pooling 9,356 children and 4,341 adults), ultrasound demonstrated a sensitivity and specificity of 88% and 94% in children and 83% and 93%, respectively, in</mark> adults [66]. <mark class="match">It is important to note that the diagnosis of appendicitis cannot be excluded unless a normal appendix is visualized.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-32</span></p>
+      <p><mark class="match">The emergency medicine literature suggests clinicians performing bedside ultrasound can attain a high sensitivity and specificity for detection of cholecystitis compared with formal ultrasound</mark> radiology. <mark class="match">Ultrasound can also be used to diagnose liver abscesses with a sensitivity of 86%, to guide aspiration/percutaneous drainage and to follow resolution during</mark> treatment. <mark class="match">While evaluation of appendicitis in the developed world relies heavily on computed tomography and surgical consultation, in resource-limited settings the diagnosis is often made by generalist clinicians based on history and physical exam alone.</mark> <mark class="match">In a meta-analysis comparing ultrasound and CT (pooling 9,356 children and 4,341 adults), ultrasound demonstrated a sensitivity and specificity of 88% and 94% in children and 83% and 93%, respectively, in</mark> adults.23 <mark class="match">It is important to note that the diagnosis of appendicitis cannot be excluded unless a normal appendix is visualized.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 28</h3>
+    <div class="metrics"><span>5 runs, <b>265 words</b> matched, in passages of 300 words (earlier) and 303 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.63</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43-46</span></p>
+      <p><mark class="match">Given the prevalence of tuberculosis-related pleural effusions and ascites in hospitalized patients in LMICs, ultrasound guidance for these procedures may improve safety and success. A study evaluating ultrasound-guided thoracentesis in 605 patients demonstrated a decreased</mark> <mark class="match">risk of pneumothorax with a rate of 2.5% compared with previously quoted rates of</mark> 4-30% [71]. <mark class="match">A study evaluating ultrasound-guided paracentesis demonstrated success in 95% of patients who had ultrasound compared with 61% of patients who did not receive ultrasound. Ultrasound was able to identify if patients had inadequate fluid for the procedure and provided an alternative diagnosis in two patients with abdominal swelling: a large cystic mass in one and ventral hernia in</mark> another [72]. A safe alternative to conscious sedation in settings where airway and anesthesia support may be limited is the use of ultrasound guidance for regional anesthesia. <mark class="match">Ultrasound-guided nerve blocks can be used to provide regional anesthesia in complex laceration repairs, orthopedic fracture/dislocation reductions and operative procedures. Ultrasound-guided nerve blocks improve success rates and reduce the number of needle passes, dosage of local anesthesia and complication</mark> rates [73]. Future directions While prior <mark class="match">research has clearly shown that the introduction of bedside ultrasound can have a significant impact on clinical management in resource-limited settings, and that providers in these settings can be rapidly trained to use ultrasound for basic diagnostic and procedural indications, many questions still remain for future investigation. In particular, various training models for emergency ultrasound in resource-limited settings should be directly compared through controlled studies to determine the most effective and least time- and</mark> <mark class="match-diff">cost-intensive</mark> <mark class="match">methods for training general providers in these settings. In addition, more research is needed to determine whether remote review of ultrasound images can aid in the upkeep of ultrasound skills by local practitioners while also providing quality assurance for images obtained in resource-limited settings.</mark> In order to create greater uniformity in the quality of bedside ultrasound performed in resource-limited settings, professional organizations and inter-governmental &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33-37</span></p>
+      <p>ULTRASOUND GUIDED PROCEDURES <mark class="match">Given the prevalence of tuberculosis-related pleural effusions and ascites in hospitalized patients in LMICs, ultrasound guidance for these procedures may improve safety and success. A study evaluating ultrasound-guided thoracentesis in 605 patients demonstrated a decreased</mark> Vohra P et al. Int J Res Med Sci. 2016 Oct;4(10):4230-4235 International Journal of Research in Medical Sciences | October 2016 | Vol 4 | Issue 10 Page 4234 <mark class="match">risk of pneumothorax with a rate of 2.5% compared with previously quoted rates of</mark> 4-30%.24 <mark class="match">A study evaluating ultrasound-guided paracentesis demonstrated success in 95% of patients who had ultrasound compared with 61% of patients who did not receive ultrasound. Ultrasound was able to identify if patients had inadequate fluid for the procedure and provided an alternative diagnosis in two patients with abdominal swelling: a large cystic mass in one and ventral hernia in</mark> another. <mark class="match">Ultrasound-guided nerve blocks can be used to provide regional anesthesia in complex laceration repairs, orthopedic fracture/dislocation reductions and operative procedures. Ultrasound-guided nerve blocks improve success rates and reduce the number of needle passes, dosage of local anesthesia and complication</mark> rates.25 GATEWAY TO FUTURE IMPLICATIONS The previous <mark class="match">research has clearly shown that the introduction of bedside ultrasound can have a significant impact on clinical management in resource-limited settings, and that providers in these settings can be rapidly trained to use ultrasound for basic diagnostic and procedural indications, many questions still remain for future investigation. In particular, various training models for emergency ultrasound in resource-limited settings should be directly compared through controlled studies to determine the most effective and least time- and</mark> <mark class="match-diff">costintensive</mark> <mark class="match">methods for training general providers in these settings. In addition, more research is needed to determine whether remote review of ultrasound images can aid in the upkeep of ultrasound skills by local practitioners while also providing quality assurance for images obtained in resource-limited settings.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 28</h3>
+    <div class="metrics"><span>exact run <b>39 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; ultrasound in these settings (i.e., does the introduction of ultrasound reduce morbidity and mortality while also helping reduce overall costs). <mark class="match">Finally, there are several areas where ultrasound may prove useful for particular indications in LMICs that have not been well studied in high-income countries, either because the disease process is not prevalent or better diagnostic tests are already available.</mark> Below is a list of several promising new indications for diagnostic ultrasound in LMICs.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p><mark class="match">Finally, there are several areas where ultrasound may prove useful for particular indications in LMICs that have not been well studied in high-income countries, either because the disease process is not prevalent or better diagnostic tests are already available.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 28</h3>
+    <div class="metrics"><span>exact run <b>87 words</b></span>
+      <span>LCS <b>0.96</b></span><span>5-gram Jaccard <b>0.89</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58-59</span></p>
+      <p>Conclusions Clinician-performed bedside ultrasonography <mark class="match">is emerging as a useful diagnostic tool for healthcare providers in resource-limited settings. Much of the research to date supports the use of this technology to guide management plans and procedures; however, comprehensive, long-term studies have not been performed. As further research emerges to evaluate the impact of ultrasound in resource-limited settings it will be possible to draw conclusions about the long-term sustainability of ultrasound programs in the developing world, target populations who may benefit most from ultrasound services, and further expand the indications for its use.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>CONCLUSION Bedside ultrasonography performed by Clinicians <mark class="match">is emerging as a useful diagnostic tool for healthcare providers in resource-limited settings. Much of the research to date supports the use of this technology to guide management plans and procedures; however, comprehensive, long-term studies have not been performed. As further research emerges to evaluate the impact of ultrasound in resource-limited settings it will be possible to draw conclusions about the long-term sustainability of ultrasound programs in the developing world, target populations who may benefit most from ultrasound services, and further expand the indications for its use.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

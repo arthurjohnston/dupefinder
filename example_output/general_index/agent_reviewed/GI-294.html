@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIFFERENT TYPES OF INSPIRATORY MUSCLE TR (68 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>DIFFERENT TYPES OF INSPIRATORY MUSCLE TRAINING PROVIDES BETTERMENT IN ALTERED PULMONARY FUNCTIONS IN UPPER THORACIC SPINAL CORD INJURIES &harr; A Study to Find the Effect of Inspiratory Muscle Training in Patients with Upper Thoracic Spinal Cord Injuries in Improving the Pulmonary Function</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>DIFFERENT TYPES OF INSPIRATORY MUSCLE TRAINING PROVIDES BETTERMENT IN ALTERED PULMONARY FUNCTIONS IN UPPER THORACIC SPINAL CORD INJURIES</h2><p class="meta">M Periyasamy, P Chandanshive, P V Rao &middot; 2016</p><a class="doi" href="https://doi.org/10.15621/ijphy/2016/v3i4/111053">doi.org/10.15621/ijphy/2016/v3i4/111053</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>A Study to Find the Effect of Inspiratory Muscle Training in Patients with Upper Thoracic Spinal Cord Injuries in Improving the Pulmonary Function</h2><p class="meta">V Kiran, M, Cardio Respirtory, A Kiran Kumar, Neuro, Hari Babu, Ortho, T Raviraj Kumar, K Subbiah &middot; 2017</p><a class="doi" href="https://doi.org/10.18535/jmscr/v5i6.67">doi.org/10.18535/jmscr/v5i6.67</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>52%</strong> of the later article (2017) &middot; <strong>47%</strong> of the earlier (2016)</span> <span>matched words <strong>1,180</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>68</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>68</b> runs found (top 43 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 43</h3>
+    <div class="metrics"><span>near-exact run <b>53 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>Int J Physiother 2016; 3(4) Page | 455 The statistical analysis <mark class="match">concluded that there</mark> <mark class="match-diff">were</mark> <mark class="match">significant changes in the patients treated with the above techniques Based on the obtained results it can be concluded that the combined effect of incentive</mark> <mark class="match-diff">spirometry,</mark> <mark class="match">diaphragmatic breathing exercises, and Active Cycle of Breathing</mark> <mark class="match-diff">techniques are</mark> <mark class="match">more effective in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; breathing technique and inspiratory muscle training for a period of one month Results: The statistical analysis by paired ‘t’ test <mark class="match">concluded that there</mark> <mark class="match-diff">was</mark> <mark class="match">significant changes in the patients treated with the above techniques Based on the obtained results it can be concluded that the combined effect of incentive</mark> <mark class="match-diff">spriometry,</mark> <mark class="match">diaphragmatic breathing exercises, and Active Cycle of Breathing</mark> <mark class="match-diff">technique is</mark> <mark class="match">more effective in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark> Conclusion: In order to find the effect of inspiratory muscle training in upper thoracic spinal cord injuries. Diaphragmatic breathing exercises, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 43</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.74</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>Conclusion: The present study conclude <mark class="match">that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and active cycle of breathing technique is more effective in improving the pulmonary functions in upper thoracic spinal cord</mark> injuries than single method efficiency.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; was significant changes in the patients treated with the above techniques Based on the obtained results it can be concluded <mark class="match">that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and Active Cycle of Breathing technique is more effective in improving the pulmonary functions in upper thoracic spinal cord</mark> injuries. Conclusion: In order to find the effect of inspiratory muscle training in upper thoracic spinal cord injuries. Diaphragmatic breathing &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; effect of incentive spirometry, active cycle of breathing technique, diaphragmatic breathing exercises and weight training plays a very important role <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark> CONCLUSION Complications of respiratory system are the very common complication in upper level thoracic spinal cord injuries when compared to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; concluded that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and Active Cycle of Breathing technique is more effective <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark> Conclusion: In order to find the effect of inspiratory muscle training in upper thoracic spinal cord injuries. Diaphragmatic breathing exercises, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>27 words</b> matched, in passages of 44 words (earlier) and 28 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; injuries when compared to Lower level thoracic spinal cord injuries. Chest physiotherapy plays a vital role in reducing the complications. <mark class="match">In order to find the effect of inspiratory muscle training in upper thoracic spinal cord</mark> injuries, this study was conducted with an experimental group consisting of 25 patients. They were treated with <mark class="match">diaphragmatic breathing exercises, incentive spirometry, Active Cycle of Breathing technique and weight</mark> training.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; Active Cycle of Breathing technique is more effective in improving the pulmonary functions in upper thoracic spinal cord injuries. Conclusion: <mark class="match">In order to find the effect of inspiratory muscle training in upper thoracic spinal cord</mark> injuries. <mark class="match">Diaphragmatic breathing exercises, incentive spirometry, Active Cycle of Breathing technique and weight</mark> training are more effective in this study.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; present study in order to assess the efficacy of the training. Several types of exercises were practiced including dia phragmatic <mark class="match">breathing exercises, incentive spirometry, active cycle of breathing technique and weight</mark> training. COPD Conditions, Chest wall deformities, Hypertensive patients, Cardio vascular problems were excluded in the study.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; cord injuries. Conclusion: In order to find the effect of inspiratory muscle training in upper thoracic spinal cord injuries. Diaphragmatic <mark class="match">breathing exercises, incentive spirometry, Active Cycle of Breathing technique and weight</mark> training are more effective in this study.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 43</h3>
+    <div class="metrics"><span>3 runs, <b>70 words</b> matched, in passages of 72 words (earlier) and 83 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; of the ventilation system. It is controlled by the respiratory muscles and neurological regulation [1]. A healthy respiratory system normally <mark class="match">depends upon the</mark> <mark class="match-diff">combined</mark> <mark class="match">activity of</mark> <mark class="match-diff">numerous</mark> <mark class="match">nerves and muscles to generate power to breathe. The respiratory system</mark> also <mark class="match">performs the critical functions of supplying oxygen to and removing carbon dioxide from the</mark> body[2]. <mark class="match">Any injury to the cortex affects the voluntary regulation of respiration. Damage of descending motor tracts, anterior horn cells or nerve roots leads to an impaired capacity to contract the skeletal muscles at or below the level of</mark> lesion[3]. Inability to breath mostly depends on the levels of lesions after spinal cord injury ventilator dysfunctions. The complications of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>INTRODUCTION A healthy respiratory system <mark class="match">depends upon the</mark> <mark class="match-diff">integrated</mark> <mark class="match">activity of</mark> <mark class="match-diff">many</mark> <mark class="match">nerves and muscles to generate power to breathe. The respiratory system</mark> <mark class="match">performs the critical functions of supplying oxygen to and removing carbon dioxide from the</mark> body. The higher centers play a major role in the regulation of respiration. <mark class="match">Any injury to the cortex affects the voluntary regulation of respiration. Damage of descending motor tracts, anterior horn cells or nerve roots leads to an impaired capacity to contract the skeletal muscles at or below the level of</mark> lesion. Depending on these levels of lesions following spinal cord injury ventilatory</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 30 words (earlier) and 31 (later)</span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; the inefficient breathing capacity including inspiratory and expiratory abilities[4]. Respiratory care is one of the important factors which are to <mark class="match">be initiated soon after spinal cord injury and continued throughout acute and</mark> post-acute rehabilitation[5]. <mark class="match">The process of weaning from ventilator is rapid if the respiratory program includes inspiratory muscle training.</mark> Inspiratory resistive training represents the simple imposition of additional workloads on the inspiratory muscle during breathing. Incentive spirometer provides immediate &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; result of reduction in both inspiratory and expiratory ability. These complications can be avoided with proper care. Respiratory care should <mark class="match">be initiated soon after spinal cord injury and continued throughout acute and</mark> post acute rehabilitation. <mark class="match">The process of weaning from ventilator is rapid if the respiratory program includes inspiratory muscle training.</mark> Skeletal muscles respond to training in well described ways which depend upon the characteristics of the training load. The extent &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 43</h3>
+    <div class="metrics"><span>near-exact run <b>39 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; includes inspiratory muscle training. Inspiratory resistive training represents the simple imposition of additional workloads on the inspiratory muscle during breathing. <mark class="match">Incentive spirometer provides immediate visual feedback regarding achievement of preset goals while they perform sustained maximal inspiratory</mark> <mark class="match-diff">maneuvers[6].</mark> <mark class="match">The visual input encourages the patient to continue to use the unit and to work toward increasing their maximal inspiratory effort.</mark> The study is focused in evaluating the enhancement of pulmonary function through training of inspiratory muscle in spinal cord injury &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; the inspiratory muscle during breathing. Later this increased work load should increase both the strength and endurance of these muscles. <mark class="match">Incentive spirometer provides immediate visual feedback regarding achievement of preset goals while they perform sustained maximal inspiratory</mark> <mark class="match-diff">manoeuvres.</mark> <mark class="match">The visual input encourages the patient to continue to use the unit and to work toward increasing their maximal inspiratory effort.</mark> Peak flow meter is a good tool for assessing the lung function test. The aim of this study is to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 43</h3>
+    <div class="metrics"><span>near-exact run <b>52 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; spinal cord injury at upper thoracic level patients. Motor cycle accidents (47.7%) are the major cause for spinal cord injury, <mark class="match">falling objects (20.8%), sports (14.2%), acts of violence (14.6%). Remaining 14.6% of spinal cord injuries</mark> <mark class="match-diff">come</mark> <mark class="match">from variety of causes. Most injuries of the vertebral column involve either a single level or a limited number of contiguous</mark> <mark class="match-diff">vertebrae[7].</mark> <mark class="match">Multiple, non-contiguous, vertebral injuries are associated with injuries of the upper and middle thoracic</mark> spine. Laboratory studies have demonstrated that forces applied in different directions lead to distinct patterns of bony and ligamentous damages[8]. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>INCIDENCE Motor vehicle accidents are the most common cause (47.7%) of spinal cord injury. Falls or <mark class="match">falling objects (20.8%), sports (14.2%), acts of violence (14.6%). Remaining 14.6% of spinal cord injuries</mark> <mark class="match-diff">comes</mark> <mark class="match">from variety of causes. Most injuries of the vertebral column involve either a single level or a limited number of contiguous</mark> <mark class="match-diff">vertebrae.</mark> <mark class="match">Multiple, non-contiguous, vertebral injuries are associated with injuries of the upper and middle thoracic</mark> spine .</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 43</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Int J Physiother 2016; 3(4) Page | 451 ORIGINAL ARTICLE IJPHY ABSTRACT Background: Respiratory problems are usual <mark class="match">in upper thoracic spinal cord injuries when compared to Lower thoracic spinal cord injuries.</mark> Generally there are frequent respiratory complications in the individuals with spinal cord injuries. The complications of the respiratory system are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>NEED FOR STUDY Respiratory complications are the most common <mark class="match">in upper thoracic spinal cord injuries when compared to Lower thoracic spinal cord injuries.</mark> Chest physiotherapy plays an important role in reducing the complications. Despite of the important advances that have occurred in the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 43</h3>
+    <div class="metrics"><span>exact run <b>57 words</b></span>
+      <span>LCS <b>0.74</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; was conducted by Winslow C et al., in that out of 413 patients 49 patients had an episode of pneumonia[10]. <mark class="match">Consequently none of the previous literatures have incorporated the following technique viz. diaphragmatic breathing exercise, Active Cycle of breathing Technique, incentive spirometry, inspiratory muscle training, in their study. So the intention of this study is to find the combined effects of all these techniques in order to improve the pulmonary function in upper thoracic spinal cord injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; studies of interventions should be aimed at reducing respiratory complications to decrease the morbidity and mortality associated with these injuries. <mark class="match">Consequently none of the previous literatures have incorporated the following technique viz. diaphragmatic breathing exercise, Active Cycle of breathing Technique, incentive spirometry, inspiratory muscle training, in their study. So the intention of this study is to find the combined effects of all these techniques in order to improve the pulmonary function in upper thoracic spinal cord injuries.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 43</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; with No motor or sensory functions is preserved in the sacral segments S4 to S5. The duration is Phase II <mark class="match">When the patient is able to sit out of the bed with the help of brace.</mark> The exclusive criteria are COPD Conditions, Chest wall deformities, Hypertensive patients, Cardio vascular problems. Four different types of methods used &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; selected, T1-T5 region and  No motor or sensory functions are preserved in the sacral segments S4 to S5 . <mark class="match">When the patient is able to sit out of the bed with the help of brace.</mark> EXCLUSIVE CRITERIA: COPD Conditions, Chest wall deformities, Hypertensive patients and Cardio vascular instability TECHNIQUES USED Techniques used in this are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>20 words</b> matched, in passages of 45 words (earlier) and 47 (later)</span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">The patient should be in a relaxed and comfortable position.</mark> Therapist hand is placed on the upper abdomen just below the sternum. Patient is asked to take breathe in through nose with slowly and deeply <mark class="match">with relaxed shoulders and ask the patient to hold for</mark> 3-5 seconds. Then the patient is asked to breathe out slowly through the mouth. Now ask the patient to place &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12-13</span></p>
+      <p> <mark class="match">The patient should be in a relaxed and comfortable position.</mark>  Therapist hand is placed on the rectus abdominals just below anterior costal margin.  Patient is asked to breathe in slowly and deeply through the nose <mark class="match">with relaxed shoulders and ask the patient to hold for</mark> 3- 5 seconds.  Then the patient is asked to slowly let out the air through the mouth using controlled &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 43</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; and asked to feel the movement. The patient is advised that the placed hand should synchronize with movement of abdomen. <mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per session INCENTIVE</mark> SPIROMETER The patient is relaxed and comfortable position. The patient is asked to take 3-4 slow easy breaths. Patient is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per session INCENTIVE</mark> SPRIOMETER  The patient should be in a relaxed and comfortable position.  The patient is asked to take 3-4 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; spirometer in mouth and ask the patient to maximally inhale through the spirometer and hold it for few seconds (Figure:1). <mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per</mark> sessions ACTIVE CYCLE OF BREATHING TECHNIQUE This technique involves three phases repeated in cycles. Controlled breathing, thoracic expansion exercise and</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per</mark> session INCENTIVE SPRIOMETER  The patient should be in a relaxed and comfortable position.  The patient is asked to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 43</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">The patient should be in a relaxed and comfortable position.</mark> Therapist hand is placed on the upper abdomen just below the sternum. Patient is asked to take breathe in through &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>Sessions - 3 sessions per day Repetitions - 10 repetitions per session INCENTIVE SPRIOMETER  <mark class="match">The patient should be in a relaxed and comfortable position.</mark>  The patient is asked to take 3-4 slow easy</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 43</h3>
+    <div class="metrics"><span>3 runs, <b>31 words</b> matched, in passages of 41 words (earlier) and 44 (later)</span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; - 3 sessions per day Repetitions - 10 repetitions per session INCENTIVE SPIROMETER The patient is relaxed and comfortable position. <mark class="match">The patient is asked to take 3-4 slow easy breaths.</mark> <mark class="match">Patient is asked to maximally exhale with the fourth breath.</mark> Place the incentive spirometer in mouth and ask the patient <mark class="match">to maximally inhale through the spirometer and hold it for few</mark> seconds (Figure:1). Sessions - 3 sessions per day Repetitions - 10 repetitions per sessions ACTIVE CYCLE OF BREATHING TECHNIQUE This &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-17</span></p>
+      <p>&hellip; Repetitions - 10 repetitions per session INCENTIVE SPRIOMETER  The patient should be in a relaxed and comfortable position.  <mark class="match">The patient is asked to take 3-4 slow easy breaths.</mark>  <mark class="match">Patient is asked to maximally exhale with the fourth breath.</mark>  Incentive spirometer is placed in the mouth and patient is asked <mark class="match">to maximally inhale through the spirometer and hold it for few</mark> seconds. Sessions - 3 sessions per day Repetitions - 10 repetitions per sessions ACTIVE CYCLE OF BREATHING TECHNIQUE The active &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 43</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; spirometer in mouth and ask the patient to maximally inhale through the spirometer and hold it for few seconds (Figure:1). <mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per sessions ACTIVE CYCLE OF BREATHING TECHNIQUE</mark> This technique involves three phases repeated in cycles. Controlled breathing, thoracic expansion exercise and</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>through the spirometer and hold it for few seconds. <mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per sessions ACTIVE CYCLE OF BREATHING TECHNIQUE</mark> The active cycle of breathing technique involves three phases repeated in cycles.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; and asked to feel the movement. The patient is advised that the placed hand should synchronize with movement of abdomen. <mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per</mark> session INCENTIVE SPIROMETER The patient is relaxed and comfortable position. The patient is asked to take 3-4 slow easy breaths. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>through the spirometer and hold it for few seconds. <mark class="match">Sessions - 3 sessions per day Repetitions - 10 repetitions per</mark> sessions ACTIVE CYCLE OF BREATHING TECHNIQUE The active cycle of breathing technique involves three phases repeated in cycles.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 43</h3>
+    <div class="metrics"><span>10 runs, <b>243 words</b> matched, in passages of 317 words (earlier) and 349 (later)</span><span>substitutions <b>9</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-16</span></p>
+      <p>&hellip; diaphragmatic breathing at normal tidal volume, 3-4 thoracic expansion exercises, deep inhalation with relaxed exhalation at vital capacity, breathing control, <mark class="match">forced expiratory technique - One to two huffs at mid to low lung volume - Abdominal muscle contraction to produce forced exhalation.</mark> TREATMENT ACTIVE CYCLE OF BREATHING TECHNIQUE CONTROLLED BREATHING <mark class="match">The patient is instructed to breath in a relaxed manner using normal tidal volume.</mark> <mark class="match">The upper chest and shoulders should remain relaxed and the lower chest and abdomen should be active. The phase of breathing control should last as long as the patient requires to relax and to prepare for the next phase 5 to 10 seconds. THORACIC EXPANSION</mark> <mark class="match">The patient</mark> <mark class="match-diff">was</mark> <mark class="match">instructed to take in a deep breath to inspiratory reserve.</mark> Expiration is passive and relaxed. <mark class="match">The care giver or the patient may place a hand over the area of the thorax being treated to further encourage increased chest wall movement.</mark> FET <mark class="match">This phase consist of huffing interspersed with breathing control. A huff is a rapid forced exhalation but not with maximal effort. EFFECTIVE HUFFING</mark> <mark class="match">The patient</mark> <mark class="match-diff">was</mark> <mark class="match">asked to keep the mouth open, (‘O’ shaped to keep glottis open).</mark> The patient was asked to expire forcefully by contracting his abdominals. <mark class="match">The patient must pause for breathing control after one or two huffs. Sessions - 3 sessions</mark> per day Repetitions - 5 repetitions per session INSPIRATORY MUSCLE TRAINING Position of the patient-supine i) A small weight (Sandbag) is placed over the epigastric region (Fig.2a). ii) <mark class="match">The patient is asked to inspire through nose and expire through mouth and simultaneously try to raise the weight during</mark> inspiration (Fig.2b, 2c). iii) The weight is increased gradually with the patient can withhold the diaphragmatic breathing pattern without using the <mark class="match">accessory muscles of inspiration for 15 minutes.</mark> <mark class="match-diff">iv)</mark> <mark class="match">De Lorme and</mark> <mark class="match-diff">Watkins[11] </mark> <mark class="match">10 lifts with 1⁄2 10 R.M.</mark> <mark class="match-diff"></mark> <mark class="match">10 lifts with 3⁄4 10 R.M.</mark> <mark class="match-diff"></mark> <mark class="match">10 lifts with 10 R.M.</mark> <mark class="match-diff"></mark> <mark class="match">30 lifts 4 times weekly</mark> <mark class="match-diff"></mark> <mark class="match">Progress 10 R.M. once weekly Sessions - 2 sessions per day</mark> A period of one month is taken for this study. INCENTIVE SPIROMETRY Figure 1: Breathing with incentive spirometer Figure 2 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19-27</span></p>
+      <p>vital capacity.  Breathing control  <mark class="match">Forced expiratory technique - One to two huffs at mid to low lung volume - Abdominal muscle contraction to produce forced exhalation.</mark>  Breathing control TREATMENT WITH THE ACTIVE CYCLE OF BREATHING TECHNIQUE BREATHING CONTROL  <mark class="match">The patient is instructed to breath in a relaxed manner using normal tidal volume.</mark>  <mark class="match">The upper chest and shoulders should remain relaxed and the lower chest and abdomen should be active. The phase of breathing control should last as long as the patient requires to relax and to prepare for the next phase 5 to 10 seconds. THORACIC EXPANSION</mark>  <mark class="match">The patient</mark> <mark class="match-diff">is</mark> <mark class="match">instructed to take in a deep breath to inspiratory reserve.</mark>  Expiration is passive and relaxed.  <mark class="match">The care giver or the patient may place a hand over the area of the thorax being treated to further encourage increased chest wall movement.</mark> Dr V.Kiran M.P.T et al JMSCR Volume 05 Issue 06 June 2017 Page 23204 JMSCR Vol||05||Issue||06||Page 23201-23207||June 2017 FET  <mark class="match">This phase consist of huffing interspersed with breathing control. A huff is a rapid forced exhalation but not with maximal effort. EFFECTIVE HUFFING</mark>  <mark class="match">The patient</mark> <mark class="match-diff">is</mark> <mark class="match">asked to keep the mouth open, (‘O’ shaped to keep glottis open).</mark>  The patient is asked to expire forcefully by contracting his abdominals.  <mark class="match">The patient must pause for breathing control after one or two huffs. Sessions - 3 sessions</mark> perday Repetitions - 5 repetitions per session INSPIRATORY MUSCLE TRAINING  Position of the patient-supine  A small weight (Sandbag) is placed over the epigastric region2, 22, 24, 25.  <mark class="match">The patient is asked to inspire through nose and expire through mouth and simultaneously try to raise the weight during</mark> inspiration.  The weight is increased gradually when the patient can sustain diaphragmatic breathing pattern without the use of <mark class="match">accessory muscles of inspiration for 15 minutes.</mark> <mark class="match-diff">i.</mark> <mark class="match">De Lorme and</mark> <mark class="match-diff">Watkins13 o</mark> <mark class="match">10 lifts with 1⁄2 10 R.M.</mark> <mark class="match-diff">o</mark> <mark class="match">10 lifts with 3⁄4 10 R.M.</mark> <mark class="match-diff">o</mark> <mark class="match">10 lifts with 10 R.M.</mark> <mark class="match-diff">o</mark> <mark class="match">30 lifts 4 times weekly</mark> <mark class="match-diff">o</mark> <mark class="match">Progress 10 R.M. once weekly Sessions - 2 sessions per day</mark> DURATION OF THE STUDY</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>84 words</b> matched, in passages of 86 words (earlier) and 84 (later)</span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.77</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-20</span></p>
+      <p>Table 1.0: <mark class="match">Chest Expansion LEVEL AXILLARY NIPPLE XIPHISTERNUM Mean Pre test Post test Pre test Post test Pre test Post test 1.5 2.11 1.9 2.59 2.31 3.17 ‘t’ value 7.06 10.8 13.2 P value and significance P&lt; 0.05 and significant P&lt; 0.05 and significant P&lt;0.05 and significant.</mark> Table 1.1: <mark class="match">Incentive Spirometry and Peak Flow Meter Mean INCENTIVE SPIROMETRY PEAK FLOW METER Pre test Post test Pre test Post test 1.52 5.05 261.36 499.54 ‘t’ value 9.4 18.6 P value and significance P&lt;0.5 and significant P&lt; 0.05 and significant</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-29</span></p>
+      <p> A period of one month DATA ANALYSIS <mark class="match">CHEST EXPANSION LEVEL AXILLARY NIPPLE XIPHISTERNUM Mean Pre test Post test Pre test Post test Pre test Post test 1.5 2.11 1.9 2.59 2.31 3.17 ‘t’ value 7.06 10.8 13.2 P value and significance P&lt; 0.05 and significant P&lt; 0.05 and significant P&lt;0.05 and significant.</mark> <mark class="match">INCENTIVE SPIROMETRY AND PEAK FLOW METER Mean INCENTIVE SPIROMETRY PEAK FLOW METER Pre test Post test Pre test Post test 1.52 5.05 261.36 499.54 ‘t’ value 9.4 18.6 P value and significance P&lt;0.5 and significant P&lt; 0.05 and significant</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>82 words</b> matched, in passages of 84 words (earlier) and 100 (later)</span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.67</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-20</span></p>
+      <p>Table 1.0: Chest Expansion <mark class="match">LEVEL AXILLARY NIPPLE XIPHISTERNUM Mean Pre test Post test Pre test Post test Pre test Post test 1.5 2.11 1.9 2.59 2.31 3.17 ‘t’ value 7.06 10.8 13.2 P value and significance P&lt; 0.05 and significant P&lt; 0.05 and significant P&lt;0.05 and significant.</mark> Table 1.1: <mark class="match">Incentive Spirometry and Peak Flow Meter Mean INCENTIVE SPIROMETRY PEAK FLOW METER Pre test Post test Pre test Post test 1.52 5.05 261.36 499.54 ‘t’ value 9.4 18.6 P value and significance P&lt;0.5 and significant P&lt; 0.05 and significant</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30-32</span></p>
+      <p><mark class="match">LEVEL AXILLARY NIPPLE XIPHISTERNUM Mean Pre test Post test Pre test Post test Pre test Post test 1.5 2.11 1.9 2.59 2.31 3.17 ‘t’ value 7.06 10.8 13.2 P value and significance P&lt; 0.05 and significant P&lt; 0.05 and significant P&lt;0.05 and significant.</mark> Dr V.Kiran M.P.T et al JMSCR Volume 05 Issue 06 June 2017 Page 23205 JMSCR Vol||05||Issue||06||Page 23201-23207||June 2017 <mark class="match">INCENTIVE SPIROMETRY AND PEAK FLOW METER Mean INCENTIVE SPIROMETRY PEAK FLOW METER Pre test Post test Pre test Post test 1.52 5.05 261.36 499.54 ‘t’ value 9.4 18.6 P value and significance P&lt;0.5 and significant P&lt; 0.05 and significant</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 43</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; of chest expansion and incentive spirometry and peak flow meter have been shown in the table 1.0 and 1.1 respectively. <mark class="match">Chest Expansion i) Axillary level The calculated ‘t’ value between the pretest and</mark> posttest values by paired‘t’ test is 7.06. The table‘t’ value for 21 degrees of freedom at 5% level of significance &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>GRAPHICAL REPRESENTATION CHEST EXPANSION RESULTS <mark class="match">CHEST EXPANSION i) AXILLARY LEVEL The calculated ‘t’ value between the pretest and</mark> post test values by paired ‘t’ test is 7.06. The table ‘t’ value for 21 degrees of freedom at 5% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 43</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; The results are formulated in table 1.1 v) Peak flow meter The calculated ‘t’ value between the pretest and posttest <mark class="match">values by paired ‘t’ test is</mark> <mark class="match-diff">18.6.</mark> <mark class="match">The table ‘t’ value for 21 degrees of freedom at 5% level of significance is</mark> 2.08 . As the calculated ‘t’ value is greater than the table value, alternate hypothesis is accepted. The results are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>GRAPHICAL REPRESENTATION CHEST EXPANSION RESULTS CHEST EXPANSION i) AXILLARY LEVEL The calculated ‘t’ value between the pretest and post test <mark class="match">values by paired ‘t’ test is</mark> <mark class="match-diff">7.06.</mark> <mark class="match">The table ‘t’ value for 21 degrees of freedom at 5% level of significance is</mark> 2.08. As the calculated ‘t’ value is greater than the table value, the alternate hypothesis is accepted. ii) NIPPLE LEVEL &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 43</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; i) Axillary level The calculated ‘t’ value between the pretest and posttest values by paired‘t’ test is 7.06. The table‘t’ <mark class="match">value for 21 degrees of freedom at 5% level of significance is 2.08. As the</mark> calculated’ value is greater than the table value, the alternate hypothesis is accepted. ii) Nipple level When the pre-test and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; The calculated ‘t’ value between the pretest and post test values by paired ‘t’ test is 7.06. The table ‘t’ <mark class="match">value for 21 degrees of freedom at 5% level of significance is 2.08. As the</mark> calculated ‘t’ value is greater than the table value, the alternate hypothesis is accepted. ii) NIPPLE LEVEL When the pre-test &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 43</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; are formulated in table 1.0 iii) Xiphisternum level The‘t’ value calculated between pretest and posttest by paired‘t’ test was 13.2. <mark class="match">For 21 degrees of freedom at 5% level of significance</mark> the table‘t’ value is 2.08. As the calculated’ value is greater than table value, the null hypothesis is rejected. The &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; calculated ‘t’ value between the pretest and post test values by paired ‘t’ test is 7.06. The table ‘t’ value <mark class="match">for 21 degrees of freedom at 5% level of significance</mark> is 2.08. As the calculated ‘t’ value is greater than the table value, the alternate hypothesis is accepted. ii) NIPPLE &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; test is 18.6. The table ‘t’ value for 21 degrees of freedom at 5% level of significance is 2.08 . <mark class="match">As the calculated ‘t’ value is greater than the table value,</mark> alternate hypothesis is accepted. The results are formulated in table 1.1</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; ‘t’ test is 7.06. The table ‘t’ value for 21 degrees of freedom at 5% level of significance is 2.08. <mark class="match">As the calculated ‘t’ value is greater than the table value,</mark> the alternate hypothesis is accepted. ii) NIPPLE LEVEL When the pre-test and post-test values of experiment group were analysed by &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 43</h3>
+    <div class="metrics"><span>3 runs, <b>62 words</b> matched, in passages of 84 words (earlier) and 81 (later)</span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; is 7.06. The table‘t’ value for 21 degrees of freedom at 5% level of significance is 2.08. As the calculated’ <mark class="match">value is greater than the table value, the alternate hypothesis is accepted. ii) Nipple level When the pre-test and post-test values of experiment group were analysed by paired ‘t’ test, the calculated value is 10.8. The</mark> table‘t’ <mark class="match">value at 21 degrees of freedom is 2.08. So the null hypothesis</mark> was rejected. The results are formulated in table 1.0 iii) Xiphisternum level The‘t’ value calculated between pretest and posttest by paired‘t’ <mark class="match">test was 13.2. For 21 degrees of freedom at 5% level of significance the</mark> table‘t’ value is 2.08. As the calculated’ value is greater than table value, the null hypothesis is rejected. The results &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33-34</span></p>
+      <p>&hellip; The table ‘t’ value for 21 degrees of freedom at 5% level of significance is 2.08. As the calculated ‘t’ <mark class="match">value is greater than the table value, the alternate hypothesis is accepted. ii) NIPPLE LEVEL When the pre-test and post-test values of experiment group were analysed by paired ‘t’ test, the calculated value is 10.8. The</mark> table ‘t’ <mark class="match">value at 21 degrees of freedom is 2.08. So the null hypothesis</mark> is rejected. iii) XIPHISTERNUM LEVEL The ‘t’ value calculated between pretest and post test by paired ‘t’ <mark class="match">test was 13.2. For 21 degrees of freedom at 5% level of significance the</mark> table ‘t’ value is 2.08. As the calculated ‘t’ value is greater than table value, the null hypothesis is rejected. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 43</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; Axillary level The calculated ‘t’ value between the pretest and posttest values by paired‘t’ test is 7.06. The table‘t’ value <mark class="match">for 21 degrees of freedom at 5% level of significance</mark> is 2.08. As the calculated’ value is greater than the table value, the alternate hypothesis is accepted. ii) Nipple level &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>The ‘t’ value calculated between pretest and post test by paired ‘t’ test was 13.2. <mark class="match">For 21 degrees of freedom at 5% level of significance</mark> the table ‘t’ value is 2.08. As the calculated ‘t’ value is greater than table value, the null hypothesis is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 43</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; The calculated ‘t’ value between the pretest and posttest values by paired ‘t’ test is 18.6. The table ‘t’ value <mark class="match">for 21 degrees of freedom at 5% level of significance</mark> is 2.08 . As the calculated ‘t’ value is greater than the table value, alternate hypothesis is accepted. The results &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>The ‘t’ value calculated between pretest and post test by paired ‘t’ test was 13.2. <mark class="match">For 21 degrees of freedom at 5% level of significance</mark> the table ‘t’ value is 2.08. As the calculated ‘t’ value is greater than table value, the null hypothesis is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 43</h3>
+    <div class="metrics"><span>4 runs, <b>90 words</b> matched, in passages of 105 words (earlier) and 92 (later)</span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; was 13.2. For 21 degrees of freedom at 5% level of significance the table‘t’ value is 2.08. As the calculated’ <mark class="match">value is greater than table value, the null hypothesis is rejected.</mark> The results are formulated in table 1.0 <mark class="match">iv) Incentive spirometry The ‘t’ test value for experimental group is 9.4 and the critical value is 2.08, which states that there is significant effect of inspiratory muscle training in improving pulmonary functions by using incentive spirometry.</mark> The results are formulated in table 1.1 <mark class="match">v) Peak flow meter The calculated ‘t’ value between the pretest and</mark> posttest <mark class="match">values by paired ‘t’ test is 18.6. The table ‘t’ value for 21 degrees of freedom at 5% level of significance is 2.08 . As the calculated ‘t’ value is</mark> greater than the table value, alternate hypothesis is accepted. The results are formulated in table 1.1</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; For 21 degrees of freedom at 5% level of significance the table ‘t’ value is 2.08. As the calculated ‘t’ <mark class="match">value is greater than table value, the null hypothesis is rejected.</mark> <mark class="match">iv) INCENTIVE SPIROMETRY The ‘t’ test value for experimental group is 9.4 and the critical value is 2.08, which states that there is significant effect of inspiratory muscle training in improving pulmonary functions by using incentive spirometry.</mark> <mark class="match">v) PEAK FLOW METER The calculated ‘t’ value between the pretest and</mark> post test <mark class="match">values by paired ‘t’ test is 18.6. The table ‘t’ value for 21 degrees of freedom at 5% level of significance is 2.08 . As the calculated ‘t’ value is</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 43</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; i) Axillary level The calculated ‘t’ value between the pretest and posttest values by paired‘t’ test is 7.06. The table‘t’ <mark class="match">value for 21 degrees of freedom at 5% level of significance is</mark> 2.08. As the calculated’ value is greater than the table value, the alternate hypothesis is accepted. ii) Nipple level When &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; The calculated ‘t’ value between the pretest and post test values by paired ‘t’ test is 18.6. The table ‘t’ <mark class="match">value for 21 degrees of freedom at 5% level of significance is</mark> 2.08 . As the calculated ‘t’ value is</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 43</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; are formulated in table 1.0 iii) Xiphisternum level The‘t’ value calculated between pretest and posttest by paired‘t’ test was 13.2. <mark class="match">For 21 degrees of freedom at 5% level of significance</mark> the table‘t’ value is 2.08. As the calculated’ value is greater than table value, the null hypothesis is rejected. The &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; calculated ‘t’ value between the pretest and post test values by paired ‘t’ test is 18.6. The table ‘t’ value <mark class="match">for 21 degrees of freedom at 5% level of significance</mark> is 2.08 . As the calculated ‘t’ value is</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>112 words</b> matched, in passages of 115 words (earlier) and 114 (later)</span><span>substitutions <b>9</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p><mark class="match">DISCUSSION Respiratory muscles must overcome principally resistive and elastic loads than inertial loads. They must contract regularly without prolonged rest for whole of our lives. Failure of the muscles to generate the required</mark> <mark class="match-diff">forces</mark> <mark class="match">results in respiratory failure.</mark> <mark class="match-diff">Pneumonia, respiratory failure</mark> <mark class="match">and atelectasis are the</mark> <mark class="match-diff">very</mark> <mark class="match">common pulmonary complications which</mark> <mark class="match-diff">lead</mark> <mark class="match">to</mark> <mark class="match-diff">mortality</mark> <mark class="match">and morbidity</mark> <mark class="match-diff">following</mark> <mark class="match">spinal cord</mark> injuries [12, 13]. <mark class="match">In order to decrease the morbidity and mortality due to respiratory complications, this study was conducted in 25 patients of upper thoracic spinal cord injuries, and were given a period of training of 30 days. Three patients are not able to continue their treatment. The patients</mark> <mark class="match-diff">were</mark> <mark class="match">tested in both pre training and post</mark> training and were found that there is an increase in chest expansion at axillary level, nipple level, and xiphisternum levels. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37</span></p>
+      <p>JMSCR Vol||05||Issue||06||Page 23201-23207||June 2017 greater than the table value, alternate hypothesis is accepted. <mark class="match">DISCUSSION Respiratory muscles must overcome principally resistive and elastic loads than inertial loads. They must contract regularly without prolonged rest for whole of our lives. Failure of the muscles to generate the required</mark> <mark class="match-diff">force</mark> <mark class="match">results in respiratory failure.</mark> <mark class="match-diff">Respiratory failure, pneumonia</mark> <mark class="match">and atelectasis are the</mark> <mark class="match-diff">most</mark> <mark class="match">common pulmonary complications which</mark> <mark class="match-diff">leads</mark> <mark class="match">to</mark> <mark class="match-diff">death</mark> <mark class="match">and morbidity</mark> <mark class="match-diff">in</mark> <mark class="match">spinal cord</mark> injury patients. <mark class="match">In order to decrease the morbidity and mortality due to respiratory complications, this study was conducted in 25 patients of upper thoracic spinal cord injuries, and were given a period of training of 30 days. Three patients are not able to continue their treatment. The patients</mark> <mark class="match-diff">are</mark> <mark class="match">tested in both pre training and post</mark> training. The results were analyzed using paired ‘t’ test. It was found that there is a increase in chest expansion &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 43</h3>
+    <div class="metrics"><span>2 runs, <b>46 words</b> matched, in passages of 46 words (earlier) and 47 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; sputum. The cost of using this technique for the long term is minimal. It helps to manage airway clearance independently. <mark class="match">Inspiratory muscle training improves the muscle strength and there by improves pulmonary function.</mark> <mark class="match">The combined effect of incentive spirometry, active cycle of breathing technique, diaphragmatic breathing exercises and weight training</mark> <mark class="match-diff">plays</mark> <mark class="match">a very important role in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark> CONCLUSION Complications of respiratory system are the very common complication in upper level thoracic spinal cord injuries when compared to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37</span></p>
+      <p>&hellip; test. It was found that there is a increase in chest expansion levels. Weight training:- it can be given by <mark class="match">Inspiratory muscle training improves the muscle strength and there by improves pulmonary function.</mark> So <mark class="match">the combined effect of incentive spirometry, Active Cycle of Breathing Technique, Diaphragmatic breathing exercises and weight training</mark> <mark class="match-diff">plays,</mark> <mark class="match">a very important role in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; concluded that the combined effect of incentive spirometry, diaphragmatic breathing exercises, and Active Cycle of Breathing techniques are more effective <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37</span></p>
+      <p>&hellip; effect of incentive spirometry, Active Cycle of Breathing Technique, Diaphragmatic breathing exercises and weight training plays, a very important role <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 43</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; conclude that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and active cycle of breathing technique is more effective <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord</mark> injuries than single method efficiency.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37</span></p>
+      <p>&hellip; effect of incentive spirometry, Active Cycle of Breathing Technique, Diaphragmatic breathing exercises and weight training plays, a very important role <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord</mark> injuries.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 43</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Int J Physiother 2016; 3(4) Page | 451 ORIGINAL ARTICLE IJPHY ABSTRACT Background: Respiratory problems are usual <mark class="match">in upper thoracic spinal cord injuries when compared to Lower thoracic spinal cord injuries.</mark> Generally there are frequent respiratory complications in the individuals with spinal cord injuries. The complications of the respiratory system are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>SUMMARY AND CONCLUSION Respiratory complications are the most common <mark class="match">in upper thoracic spinal cord injuries when compared to Lower thoracic spinal cord injuries.</mark> Chest physiotherapy plays an important role in reducing the complications. In order to find the effect of inspiratory muscle training &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 43</h3>
+    <div class="metrics"><span>near-exact run <b>59 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.64</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; of respiratory system are the very common complication in upper level thoracic spinal cord injuries when compared to Lower level <mark class="match">thoracic spinal cord injuries. Chest physiotherapy plays</mark> <mark class="match-diff">a vital</mark> <mark class="match">role in reducing the complications. In order to find the effect of inspiratory muscle training in upper thoracic spinal cord injuries, this study was conducted with an experimental group consisting of 25 patients. They were treated with diaphragmatic breathing exercises, incentive spirometry, Active Cycle of Breathing technique and weight training.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>SUMMARY AND CONCLUSION Respiratory complications are the most common in upper thoracic spinal cord injuries when compared to Lower <mark class="match">thoracic spinal cord injuries. Chest physiotherapy plays</mark> <mark class="match-diff">an important</mark> <mark class="match">role in reducing the complications. In order to find the effect of inspiratory muscle training in upper thoracic spinal cord injuries, this study was conducted with an experimental group consisting of 25 patients. They were treated with diaphragmatic breathing exercises, incentive spirometry, Active Cycle of Breathing technique and weight training.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 43</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; present study in order to assess the efficacy of the training. Several types of exercises were practiced including dia phragmatic <mark class="match">breathing exercises, incentive spirometry, active cycle of breathing technique and weight training.</mark> COPD Conditions, Chest wall deformities, Hypertensive patients, Cardio vascular problems were excluded in the study.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; spinal cord injuries, this study was conducted with an experimental group consisting of 25 patients. They were treated with diaphragmatic <mark class="match">breathing exercises, incentive spirometry, Active Cycle of Breathing technique and weight training.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 43</h3>
+    <div class="metrics"><span>near-exact run <b>53 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>Int J Physiother 2016; 3(4) Page | 455 The statistical analysis <mark class="match">concluded that there</mark> <mark class="match-diff">were</mark> <mark class="match">significant changes in the patients treated with the above techniques Based on the obtained results it can be concluded that the combined effect of incentive</mark> <mark class="match-diff">spirometry,</mark> <mark class="match">diaphragmatic breathing exercises, and Active Cycle of Breathing</mark> <mark class="match-diff">techniques are</mark> <mark class="match">more effective in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>The statistical analysis by paired ‘t’ test <mark class="match">concluded that there</mark> <mark class="match-diff">was</mark> <mark class="match">significant changes in the patients treated with the above techniques Based on the obtained results it can be concluded that the combined effect of incentive</mark> <mark class="match-diff">spriometry,</mark> <mark class="match">diaphragmatic breathing exercises, and Active Cycle of Breathing</mark> <mark class="match-diff">technique is</mark> <mark class="match">more effective in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 43</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.74</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>Conclusion: The present study conclude <mark class="match">that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and active cycle of breathing technique is more effective in improving the pulmonary functions in upper thoracic spinal cord</mark> injuries than single method efficiency.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; was significant changes in the patients treated with the above techniques Based on the obtained results it can be concluded <mark class="match">that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and Active Cycle of Breathing technique is more effective in improving the pulmonary functions in upper thoracic spinal cord</mark> injuries.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 43</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; effect of incentive spirometry, active cycle of breathing technique, diaphragmatic breathing exercises and weight training plays a very important role <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark> CONCLUSION Complications of respiratory system are the very common complication in upper level thoracic spinal cord injuries when compared to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; concluded that the combined effect of incentive spriometry, diaphragmatic breathing exercises, and Active Cycle of Breathing technique is more effective <mark class="match">in improving the pulmonary functions in upper thoracic spinal cord injuries.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stroke Epidemiology and Stroke Care Serv (17 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Stroke Epidemiology and Stroke Care Services in India &harr; Study of clinical profile of stroke patients in rural tertiary health care centre</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Stroke Epidemiology and Stroke Care Services in India</h2><p class="meta">Pandian, Jeyaraj Durai, Sudhan, Paulin &middot; 2013</p><a class="doi" href="https://doi.org/10.5853/jos.2013.15.3.128">doi.org/10.5853/jos.2013.15.3.128</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Study of clinical profile of stroke patients in rural tertiary health care centre</h2><p class="meta">Sanjay V Patne, Kailas N Chintale &middot; 2016</p><a class="doi" href="https://doi.org/10.18203/2349-3933.ijam20162514">doi.org/10.18203/2349-3933.ijam20162514</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>13%</strong> of the later article (2016) &middot; <strong>10%</strong> of the earlier (2013)</span> <span>matched words <strong>334</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>17</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>17</b> runs found (top 9 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>32 words</b> matched, in passages of 39 words (earlier) and 39 (later)</span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; no financial conflicts of interest. Developing countries like India are facing a double burden of communicable and non-com municable diseases. <mark class="match">Stroke is one of the leading causes of death and disability in India. The estimated adjusted prevalence rate of stroke</mark> range, 84-262/100,000 in rural and 334-424/ 100,000 <mark class="match">in urban areas. The incidence rate is 119-145/100,000 based on the recent</mark> popula tion based studies. There is also a wide variation in case fatality rates with the highest being 42% in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2-3</span></p>
+      <p>&hellip; function, lasting more than 24 hours or leading to death, with no apparent cause other than that of vascular origin.” <mark class="match">Stroke is one of the leading causes of death and disability in India. The estimated adjusted prevalence rate of stroke</mark> range from 84-262/100,000 in rural and 334-424/100,000 <mark class="match">in urban areas. The incidence rate is 119-145/100,000 based on the recent</mark> population based studies.1 Stroke is becoming an important cause of premature death and disability in low-income and middle-income countries like &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 9</h3>
+    <div class="metrics"><span>exact run <b>49 words</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>Introduction <mark class="match">Stroke is becoming an important cause of premature death and disability in low-income and middle-income countries like India, largely driven by demographic changes and enhanced by the increasing prevalence of the key modifiable risk factors. As a result developing countries are exposed to a double burden of both communicable</mark> and non-communicable diseases. The poor are increasingly affected by stroke, because of both the changing population exposures to risk factors &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; 84-262/100,000 in rural and 334-424/100,000 in urban areas. The incidence rate is 119-145/100,000 based on the recent population based studies.1 <mark class="match">Stroke is becoming an important cause of premature death and disability in low-income and middle-income countries like India, largely driven by demographic changes and enhanced by the increasing prevalence of the key modifiable risk factors. As a result developing countries are exposed to a double burden of both communicable</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>25 words</b> matched, in passages of 27 words (earlier) and 26 (later)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>The authors have no financial conflicts of interest. <mark class="match">Developing countries like India are facing a double burden of communicable and</mark> non-com municable <mark class="match">diseases. Stroke is one of the leading causes of death and disability in</mark> India. The estimated adjusted prevalence rate of stroke range, 84-262/100,000 in rural and 334-424/ 100,000 in urban areas. The incidence &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; factor smoking tobacco chewing and dyslipidemia were other risk factors for stroke and most common type of stroke was ischemic. <mark class="match">Developing countries like India are facing a double burden of communicable and</mark> non-communicable <mark class="match">diseases. Stroke is one of the leading causes of death and disability in</mark> India</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 31 words (earlier) and 30 (later)</span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>128 http://j-stroke.org Copyright © 2013 Korean Stroke Society This is an Open Access <mark class="match">article distributed under the terms of the Creative Commons Attribution Non-Commercial</mark> License (http://creativecommons.org/licenses/by-nc/3.0/) <mark class="match">which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; *Correspondence: Dr. Sanjay V. Patne, E-mail: patne.sanjay30@gmail.com Copyright: © the author(s), publisher and licensee Medip Academy. This is an open-access <mark class="match">article distributed under the terms of the Creative Commons Attribution Non-Commercial</mark> License, <mark class="match">which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 9</h3>
+    <div class="metrics"><span>4 runs, <b>101 words</b> matched, in passages of 107 words (earlier) and 104 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; of the key modifiable risk factors. As a result developing countries are exposed to a double burden of both communicable <mark class="match">and non-communicable diseases. The poor are increasingly affected by stroke, because of both the changing population exposures to risk factors and, most tragically, not</mark> be ing <mark class="match">able to afford the high cost for stroke care. Majority of stroke survivors continue to live with disabilities, and the costs of</mark> on- going <mark class="match">rehabilitation and long term-care are largely undertaken by family members, which impoverish their</mark> <mark class="match-diff">families.1,2</mark> <mark class="match">Studying the burden of stroke and the availability of health services will help the policy makers to tackle the rising burden of stroke. Recently there has been an increase in the</mark> epidemiol ogy <mark class="match">data on stroke from India. This review will address the</mark> chang ing burden of stroke and also the available stroke care services in India.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8-9</span></p>
+      <p><mark class="match">and non-communicable diseases. The poor are increasingly affected by stroke, because of both the changing population exposures to risk factors and, most tragically, not</mark> being <mark class="match">able to afford the high cost for stroke care. Majority of stroke survivors continue to live with disabilities, and the costs of</mark> on-going <mark class="match">rehabilitation and long term-care are largely undertaken by family members, which impoverish their</mark> <mark class="match-diff">families.1</mark> <mark class="match">Studying the burden of stroke and the availability of health services will help the policy makers to tackle the rising burden of stroke. Recently there has been an increase in the</mark> epidemiology <mark class="match">data on stroke from India. This review will address the</mark> changing burden of stroke. Without coordinated effort on the part of the international public health community; stroke will claim the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 9</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46</span></p>
+      <p><mark class="match">Conclusion India like other developing countries is in the midst of a stroke epidemic. There is a huge burden of stroke with significant</mark> re gional variations. Stroke units, thrombolysis, and rehabilitation are predominantly available in urban areas, particularly in pri vate sector hospitals. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p><mark class="match">CONCLUSION India like other developing countries is in the midst of a stroke epidemic. There is a huge burden of stroke with significant</mark> regional variations 0f stroke in our county. The occurrence rises with age with peak between 60 to 70 years. Young &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>31 words</b> matched, in passages of 33 words (earlier) and 32 (later)</span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; is in the midst of a stroke epidemic. There is a huge burden of stroke with significant re gional variations. <mark class="match">Stroke units, thrombolysis, and rehabilitation are predominantly available in urban areas, particularly in</mark> pri vate <mark class="match">sector hospitals. As a first step, the Government of India has started the National Programme for Prevention and</mark> Con trol of Cancer, Diabetes, Cardiovascular Diseases &amp; Stroke (NP CDCS). The government is focusing on early diagnosis, man agement, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p><mark class="match">Stroke units, thrombolysis, and rehabilitation are predominantly available in urban areas, particularly in</mark> private <mark class="match">sector hospitals. As a first step, the Government of India has started the National programme for prevention and</mark> control of cancer, diabetes, cardiovascular diseases and stroke (NPCDCS). The government is focusing on early diagnosis, management, infrastructure, public awareness, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>55 words</b> matched, in passages of 70 words (earlier) and 68 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; Even though India is a leading generic drugs producer still many people can’t afford the commonly used secondary prevention drugs. <mark class="match">As a first</mark> <mark class="match-diff">step</mark> <mark class="match">the Government of India has started the National Programme for Prevention and Control of Cancer, Diabetes,</mark> Cardiovas cular Diseases &amp; Stroke (NPCDCS). The government is focusing on early diagnosis, manage ment, <mark class="match">infrastructure, public</mark> <mark class="match-diff">awareness</mark> <mark class="match">and capacity building at different levels of health care for all the non-communicable diseases including stroke. An</mark> <mark class="match-diff">organised</mark> <mark class="match">effort from both the government and the private sector is needed to tackle the</mark> stroke epidemic in India.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>Stroke units, thrombolysis, and rehabilitation are predominantly available in urban areas, particularly in private sector hospitals. <mark class="match">As a first</mark> <mark class="match-diff">step,</mark> <mark class="match">the Government of India has started the National programme for prevention and control of cancer, diabetes,</mark> cardiovascular diseases and stroke (NPCDCS). The government is focusing on early diagnosis, management, <mark class="match">infrastructure, public</mark> <mark class="match-diff">awareness,</mark> <mark class="match">and capacity building at different levels of health care for all the non-communicable diseases including stroke. An</mark> <mark class="match-diff">organized</mark> <mark class="match">effort from both the government and the private sector is needed to tackle the</mark> rising stroke burden in India.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 9</h3>
+    <div class="metrics"><span>near-exact run <b>40 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; Con trol of Cancer, Diabetes, Cardiovascular Diseases &amp; Stroke (NP CDCS). The government is focusing on early diagnosis, man agement, <mark class="match">infrastructure, public awareness, and capacity building at different levels of health care for all the non-communicable diseases including stroke. An</mark> <mark class="match-diff">organised</mark> <mark class="match">effort from both the government and the private sector is needed to tackle the rising stroke burden in India.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; for prevention and control of cancer, diabetes, cardiovascular diseases and stroke (NPCDCS). The government is focusing on early diagnosis, management, <mark class="match">infrastructure, public awareness, and capacity building at different levels of health care for all the non-communicable diseases including stroke. An</mark> <mark class="match-diff">organized</mark> <mark class="match">effort from both the government and the private sector is needed to tackle the rising stroke burden in India.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

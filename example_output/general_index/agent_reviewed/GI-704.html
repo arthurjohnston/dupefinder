@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factors Influencing the Recurrence Poten (16 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Factors Influencing the Recurrence Potential of Benign Endometrial Polyps after Hysteroscopic Polypectomy &harr; The risk factors and preventive measures for the recurrence of endometrial polyps</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Factors Influencing the Recurrence Potential of Benign Endometrial Polyps after Hysteroscopic Polypectomy</h2><p class="meta">Yang, Jehn-Hsiahn, Chen, Chin-Der, Chen, Shee-Uan, Yang, Yu-Shih, Chen, Mei-Jou, Zhang, Lanjing &middot; 2015</p><a class="doi" href="https://doi.org/10.1371/journal.pone.0144857">doi.org/10.1371/journal.pone.0144857</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>The risk factors and preventive measures for the recurrence of endometrial polyps</h2><p class="meta">Doobaly, Nitisha, Wang, Xiuli, Lin, Minjuan, Zhu, Shu, Wang, Xia &middot; 2019</p><a class="doi" href="https://doi.org/10.18203/2320-1770.ijrcog20190327">doi.org/10.18203/2320-1770.ijrcog20190327</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>12%</strong> of the later article (2019) &middot; <strong>9%</strong> of the earlier (2015)</span> <span>matched words <strong>300</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>16</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>16</b> runs found (top 11 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 11</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>Competing Interests: The authors have declared that no competing interests exist. Introduction Endometrial polyps <mark class="match">are benign localized</mark> <mark class="match-diff">overgrowths</mark> <mark class="match">of endometrial tissue, composed of glands, stroma, and blood vessels covered by</mark> epithelium [1]. It is a frequently encountered gynecologic disease with abnormal uterine bleeding (AUB) being the most common presenting symptom. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>INTRODUCTION EPs <mark class="match">are benign localized</mark> <mark class="match-diff">overgrowth</mark> <mark class="match">of endometrial tissue, composed of glands, stroma, and blood vessels covered by</mark> epithelium.1 It is a common gynaecologic condition, with an incidence of up to 24%-41% in women with abnormal uterine bleeding &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 11</h3>
+    <div class="metrics"><span>4 runs, <b>60 words</b> matched, in passages of 78 words (earlier) and 106 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8-9</span></p>
+      <p>&hellip; It is a frequently encountered gynecologic disease with abnormal uterine bleeding (AUB) being the most common presenting symptom. Endometrial polyps <mark class="match">might also result in infertility by intracavitary bleeding or presenting an abnormal environment for embryo</mark> implantation [2]. Endometrial polyps <mark class="match">can be diagnosed by ultrasound,</mark> <mark class="match-diff">sonohysterography,</mark> <mark class="match">hysteroscopy and curettage. Among them, hysteroscopy is superior to the other three methods</mark> because <mark class="match">it is able to detect the number, type, and location of</mark> endometrial polyps. After diagnosis, hysteroscopic polypectomy is now the gold standard for treatment. <mark class="match">It is</mark> <mark class="match-diff">undertaken</mark> <mark class="match">under direct visualization to completely remove the polyps with adjacent endometrium left</mark> intact [3]. For infertile women with no other reason to explain their infertility, hysteroscopic polypectomy appears to improve fertility and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-3</span></p>
+      <p>&hellip; are multiple.3 In a variable proportion of cases (0- 12.9%) depending on the population studied can develop malignant transformation.1,4 EPs <mark class="match">might also result in infertility by intracavitary bleeding or presenting an abnormal environment for embryo</mark> implantation, and the presence of EPs is suggested to be the most common pathologic finding detected by office hysteroscopy in subjects with recurrent implantation failure.5,6 EPs <mark class="match">can be diagnosed by ultrasound,</mark> <mark class="match-diff">sono-hysterography,</mark> <mark class="match">hysteroscopy and curettage. Among them, hysteroscopy is superior to the other three methods</mark> due to the fact that <mark class="match">it is able to detect the number, type, and location of</mark> EPs. Hysteroscopic polypectomy is now the criterion standard for the diagnosis and treatment of EPs. <mark class="match">It is</mark> <mark class="match-diff">performed</mark> <mark class="match">under direct visualization to completely remove the polyps with adjacent endometrium left</mark> intact.7 Hysteroscopic polypectomy appears to enhance fertility and increase pregnancy rates for infertile women with no</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 11</h3>
+    <div class="metrics"><span>exact run <b>51 words</b></span>
+      <span>LCS <b>0.89</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Abstract Background An endometrial polyp is <mark class="match">a frequently encountered gynecologic disease with abnormal uterine bleeding and infertility being the two common presenting problems, and hysteroscopic polypectomy is an effective method to remove them. The postoperative polyp recurrence might result in reappearance of abnormal uterine bleeding or infertility, whereas factors influencing the postoperative recurrence potential have limited data.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>ABSTRACT Endometrial polyps (EPs) are <mark class="match">a frequently encountered gynecologic disease with abnormal uterine bleeding and infertility being the two common presenting problems, and hysteroscopic polypectomy is an effective method to remove them. The postoperative polyp recurrence might result in reappearance of abnormal uterine bleeding or infertility, whereas factors influencing the postoperative recurrence potential have limited data.</mark> Endometrial polyp recurrence remains a concern with recurrence rates of 2.5% to 43.6%. As such, it is critical to identify &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>20 words</b> matched, in passages of 24 words (earlier) and 26 (later)</span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>Published: December 11, 2015 Copyright: © 2015 Yang et al. This is an open access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> License, which permits unrestricted <mark class="match">use, distribution, and reproduction in any medium, provided the original</mark> author and source are credited.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; 2019 *Correspondence: Dr. Xiuli Wang, E-mail: xiuli_2266@163.com Copyright: © the author(s), publisher and licensee Medip Academy. This is an open-access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> Non-Commercial License, which permits unrestricted non-commercial <mark class="match">use, distribution, and reproduction in any medium, provided the original</mark> work is properly cited.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 11</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>Studies demonstrated the postoperative recurrence rates of endometrial polyps <mark class="match">to range from 2.5% to 43.6%, depending on the follow-up duration and</mark> the nature of polyps [3,8,9]. Hyperplastic polyp without atypia has a higher risk of postoperative recurrence than that of benign &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; cause to explain their infertility.5,8 However, although hysteroscopic resection effectively removes EPs, studies demonstrated the postoperative recurrence rates of EPs <mark class="match">to range from 2.5% to 43.6%, depending on the follow-up duration and</mark> nature of polyps.7-10 Therefore, it is important to attempt to identify risk factors associated with recurrence and to take measures &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 46 words (earlier) and 57 (later)</span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; polyps was also evaluated with hysteroscopy in this study, and results revealed that a higher number of endometrial polyps were <mark class="match">associated with an increased postoperative recurrence potential of polyps at the same</mark> location (Table 3). Although hysteroscopy is considered the gold standard for diagnosis of endometrial polyps [18], <mark class="match">it is difficult to determine retrospectively if recurrence develops in a location near or far from the previous</mark> polyp [3]. In addition, a high number of polyps make this judgment even harder during hysteroscopic examinations.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; 2-3 have similar recurrence to single endometrial polyp.12 In addition, it is reported that a high number of EPs are <mark class="match">associated with an increased postoperative recurrence potential of polyps at the same</mark> location.9 Resectoscopic surgery allows the complete removal of polyps leaving intact the adjacent endometrium. In this context, a recurrence should be considered as a ‘new’ polyp, although <mark class="match">it is difficult to determine retrospectively if recurrence develops in a location near or far from the previous</mark> polyp.7 However, ‘blind’ methods, as simple curettage, can fail in extracting the entire polyp also in 60-87% of the cases &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 11</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37</span></p>
+      <p>&hellip; rate is 21.5% postoperatively, whereas the 5-year recurrence rate is as high as 40–50% [17]. The type of endometrial polyps, <mark class="match">either pedunculated or sessile, does not play a role in the postoperative recurrence</mark> potential, whereas pedunculated polyps are strongly associated with the presentation of AUB. The uterine cavity is a potential but collapsed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>The type of EPs, <mark class="match">either pedunculated or sessile, does not play a role in the postoperative recurrence</mark> potential. The two types of EPs, pedunculated and sessile are determined based on the angle that is made between the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 11</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; of endometrial polyps was counted, and their types, either pedunculated or sessile, were observed. The type of endometrial polyps was <mark class="match">determined based on the angle that is made between the polyp and the adjacent</mark> uterine wall. Pedunculated type polyps were defined with the angle of polyp surface to endometrium &lt; 90 degrees (Fig 1A), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; sessile, does not play a role in the postoperative recurrence potential. The two types of EPs, pedunculated and sessile are <mark class="match">determined based on the angle that is made between the polyp and the adjacent</mark> wall. Pedunculated type polyps being defined with the angle of polyp surface to endometrium &lt;90 degrees, while sessile polyps are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 11</h3>
+    <div class="metrics"><span>exact run <b>40 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37</span></p>
+      <p>&hellip; significantly associated with the risk of postoperative polyp recurrence. Our study focuses on benign endometrial polyps, and their recurrence potential <mark class="match">increases as the follow-up duration is longer. This positive association between the recurrence rate and follow-up period is also found in endometriosis, in which the 2-year recurrence rate is 21.5% postoperatively, whereas the 5-year recurrence rate is as high as</mark> 40–50% [17]. The type of endometrial polyps, either pedunculated or sessile, does not play a role in the postoperative recurrence &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>In addition, follow-up duration plays an important role in the recurrence of polyps. The recurrence of potential of EPs <mark class="match">increases as the follow-up duration is longer. This positive association between the recurrence rate and follow-up period is also found in endometriosis, in which the 2-year recurrence rate is 21.5% postoperatively, whereas the 5-year recurrence rate is as high as</mark> 40-50%.9</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 11</h3>
+    <div class="metrics"><span>exact run <b>44 words</b></span>
+      <span>LCS <b>0.98</b></span><span>5-gram Jaccard <b>0.64</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;49</span></p>
+      <p>Conclusions <mark class="match">The number of endometrial polyps and follow-up duration, but not the type of polyps, are major factors that determine the recurrence potential after hysteroscopic polypectomy. A higher number of endometrial polyps and longer follow-up duration are associated with a greater potential of polyp recurrence.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>CONCLUSION <mark class="match">The number of endometrial polyps and follow-up duration, but not the type of polyps, are major factors that determine the recurrence potential after hysteroscopic polypectomy. A higher number of endometrial polyps and longer follow-up duration are associated with a greater potential of polyp recurrence.</mark> Nevertheless, the correlation between recurrence and hyperplastic appearance of the polyp cannot be underestimated, and therefore we must emphasize the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 11</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.78</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>Conclusions <mark class="match">A higher number of endometrial polyps and longer follow-up duration are associated with a greater potential of polyp</mark> recurrence after hysteroscopic polypectomy.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; and follow-up duration, but not the type of polyps, are major factors that determine the recurrence potential after hysteroscopic polypectomy. <mark class="match">A higher number of endometrial polyps and longer follow-up duration are associated with a greater potential of polyp</mark> recurrence. Nevertheless, the correlation between recurrence and hyperplastic appearance of the polyp cannot be underestimated, and therefore we must emphasize &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

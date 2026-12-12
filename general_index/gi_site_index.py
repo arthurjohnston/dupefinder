@@ -27,10 +27,13 @@ UNREPORTED_GROUPS = {"won't be acted on": "unlikely", "too minor": "minor"}
 
 
 def leads_html(prefix=""):
-    """Pointer to gi_leads_page.py's list of pairs not yet read in full (leads.html/.csv), when it exists."""
+    """Pointer to gi_leads_page.py's list of pairs not yet read in full (leads.html/.csv) and gi_ai_leads_page.py's
+    agent-reviewed leads."""
     return (f'<p>Also: <a href="{prefix}leads.html">leads not yet read in full</a> (<a href="{prefix}leads.csv">CSV</a>):'
             " pairs the index shows sharing a large share of text that have not been checked against the articles,"
-            " usually because one is paywalled. Leads, not findings.</p>")
+            f' usually because one is paywalled. And <a href="{prefix}agent_reviewed_leads.html">agent-reviewed leads</a>:'
+            " pairs whose full text an AI reviewer judged to be copying, not yet reviewed by a person."
+            " Leads, not findings.</p>")
 
 INTRO_HTML = """<p>Found by scanning the <a href="https://archive.org/details/GeneralIndex">General Index</a>
 (word n-grams from over 100 million articles), then checked against both articles' full text. Each page shows

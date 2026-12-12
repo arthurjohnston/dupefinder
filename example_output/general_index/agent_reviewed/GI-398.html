@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Burden of Gastrointestinal Anastomot (48 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>The Burden of Gastrointestinal Anastomotic Leaks: an Evaluation of Clinical and Economic Outcomes &harr; Morbidity Mortality Cost, In Survival Estimates of Gastrointestinal Anastamotic Leaks</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>The Burden of Gastrointestinal Anastomotic Leaks: an Evaluation of Clinical and Economic Outcomes</h2><p class="meta">Hammond, Jeffrey, Lim, Sangtaeck, Wan, Yin, Gao, Xin, Patkar, Anuprita &middot; 2014</p><a class="doi" href="https://doi.org/10.1007/s11605-014-2506-4">doi.org/10.1007/s11605-014-2506-4</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Morbidity Mortality Cost, In Survival Estimates of Gastrointestinal Anastamotic Leaks</h2><p class="meta">A Y Kshirsagar, Jmscr, Tanmay Mehta, Nitinchandra Khairnair, Rakshit R Rajath, Al Jmscr &middot; 2017</p><a class="doi" href="https://doi.org/10.18535/jmscr/v5i2.25">doi.org/10.18535/jmscr/v5i2.25</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>85%</strong> of the later article (2017) &middot; <strong>29%</strong> of the earlier (2014)</span> <span>matched words <strong>1,516</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>48</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>48</b> runs found (top 20 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>83 words</b> matched, in passages of 95 words (earlier) and 98 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Published online: 27 March 2014 # 2014 The Author(s). This article is published with open access at Springerlink.com Abstract Objective <mark class="match">To evaluate the clinical and economic burden associated with anastomotic leaks following</mark> <mark class="match-diff">colorectal surgery. Methods</mark> <mark class="match">Retrospective data (January</mark> <mark class="match-diff">2008</mark> <mark class="match">to December</mark> <mark class="match-diff">2010)</mark> <mark class="match">were analyzed from patients who had</mark> colorectal surgery with and without postoperative leaks, using the Premier PerspectiveTMdatabase. <mark class="match">Data on in-hospital mortality, length of stay (LOS),</mark> <mark class="match-diff">readmissions,</mark> <mark class="match">postoperative infection, and costs were analyzed using univariate and multivariate analyses, and the propensity score matching (PSM) and generalized linear models (GLM).</mark> <mark class="match-diff">Results</mark> <mark class="match">Of the</mark> <mark class="match-diff">patients,</mark> <mark class="match">6,174 (6.18 %) had anastomotic leaks within 30 days after</mark> colorectal <mark class="match">surgery. Patients with leaks had 1.3 times higher 30-day re-admission</mark> rates and 0.8–1.9 times higher postoperative infection rates as compared with patients without leaks (P&lt;0.001 for both). Anastomotic leaks incurred &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>Anastamotic Leaks Authors Dr A.Y.Kshirsagar, Dr Tanmay Mehta, Dr Nitinchandra Khairnair, Dr Rajath Rakshit R Abstract Objective: <mark class="match">to evaluate the clinical and economic burden associated with anastomotic leaks following</mark> <mark class="match-diff">intestinal anastamosis. Methods:</mark> <mark class="match">Retrospective data (January</mark> <mark class="match-diff">2014</mark> <mark class="match">to December</mark> <mark class="match-diff">2016)</mark> <mark class="match">were analyzed from patients who had</mark> undergone gastrointestinal anastamosis with and without postoperative leaks, using the Premier PerspectiveTM database. <mark class="match">Data on in-hospital mortality, length of stay (LOS),</mark> <mark class="match-diff">re-admissions,</mark> <mark class="match">postoperative infection, and costs were analyzed using univariate and multivariate analyses, and the propensity score matching (PSM) and generalized linear models (GLM).</mark> <mark class="match-diff">Results:</mark> <mark class="match">Of the</mark> <mark class="match-diff">patients</mark> <mark class="match">6,174 (6.18 %) had anastomotic leaks within 30 days after</mark> gastrointestinal anastamosis <mark class="match">surgery. Patients with leaks had 1.3 times higher 30-day re-admission</mark> rate Anastomotic leaks are one of the most serious complications that occur after gastrointestinal surgery. They add to potential postoperative &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 20</h3>
+    <div class="metrics"><span>2 runs, <b>178 words</b> matched, in passages of 179 words (earlier) and 180 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1-4</span></p>
+      <p>Keywords Postoperative anastomotic leak . Colorectal surgery . Health economics . Length of stay . Cost Introduction <mark class="match">Anastomotic leaks are one of the most serious complications that occur after gastrointestinal surgery. They add to potential postoperative patient morbidities and to overall costs of</mark> <mark class="match-diff">postoperative</mark> <mark class="match">patient care, including associated hospital readmissions. Further, reoperations and complications such as leaks are considered a quality indicator in colorectal surgery.1 Patients developing anastomotic leaks after undergoing</mark> <mark class="match-diff">colorectal resection</mark> <mark class="match">exhibit poorer long-term functional results; in the case of malignancy, increased local recurrence rates and reduced 5-year survival are</mark> <mark class="match-diff">seen.2–4</mark> <mark class="match">The clinical manifestations of anastomotic leaks will often warrant hospital re-admission, placing a considerable additional burden on patients and healthcare providers. Overall, anastomotic leaks after colorectal surgery have devastating implications, with significantly greater chances of wound infection and mortality rates of up to 32 %.5, 6 In addition to potential negative clinical outcomes, there is a significant economic and healthcare utilization burden to be considered. While postoperative complications have a dramatic impact on full in-hospital costs per case and are the</mark> strongest <mark class="match">indicator of costs,7 there remains a gap in the literature in pairing clinical sequelae of postoperative anastomotic leaks to economic outcomes.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-2</span></p>
+      <p>&hellip; had anastomotic leaks within 30 days after gastrointestinal anastamosis surgery. Patients with leaks had 1.3 times higher 30-day re-admission rate <mark class="match">Anastomotic leaks are one of the most serious complications that occur after gastrointestinal surgery. They add to potential postoperative patient morbidities and to overall costs of</mark> <mark class="match-diff">post-operative</mark> <mark class="match">patient care, including associated hospital readmissions. Further, reoperations and complications such as leaks are considered a quality indicator in colorectal surgery.1 Patients developing anastomotic leaks after undergoing</mark> <mark class="match-diff">gastrointestinal anastamosis</mark> <mark class="match">exhibit poorer long-term functional results; in the case of malignancy, increased local recurrence rates and reduced 5-year survival are</mark> <mark class="match-diff">seen.2-4</mark> <mark class="match">The clinical manifestations of anastomotic leaks will often warrant hospital re-admission, placing a considerable additional burden on patients and healthcare providers. Overall, anastomotic leaks after colorectal surgery have devastating implications, with significantly greater chances of wound infection and mortality rates of up to 32 %.5, 6 In addition to potential negative clinical outcomes, there is a significant economic and healthcare utilization burden to be considered. While postoperative complications have a dramatic impact on full in-hospital costs per case and are the</mark> stron- gest <mark class="match">indicator of costs,7 there remains a gap in the literature in pairing clinical sequelae of postoperative anastomotic leaks to economic outcomes.</mark> Reported leak rates for colorectal surgery range from 1.5 to 16 % globally; however, definitions of leaks differ between published &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>105 words</b> matched, in passages of 108 words (earlier) and 111 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>J Gastrointest Surg (2014) 18:1176–1185 DOI 10.1007/s11605-014-2506-4 <mark class="match">Reported leak rates for colorectal surgery range from 1.5 to 16 % globally; however, definitions of leaks differ between published studies.8 Furthermore, a review by Kingham and Pachter reported that experienced</mark> <mark class="match-diff">colorectal</mark> <mark class="match">surgeons often quote 3 to 6 % as a generally acknowledged overall leakage rate. They also compared the definitions across different</mark> studies <mark class="match">and concluded that there was no uniformly accepted set of criteria.9 They observed that definitions varied based on</mark> combinations <mark class="match">of clinical signs, biochemical markers, radiological findings, and intraoperative findings. Our focus was on</mark> clinical <mark class="match">leaks, as they affect morbidity and mortality. Nonclinical leaks diagnosed by radiology have no clinical effects and resolve without interventions.</mark> Our study was undertaken to quantify the incidence of anastomotic leaks in patients undergoing colorectal surgery and to assess the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; of costs,7 there remains a gap in the literature in pairing clinical sequelae of postoperative anastomotic leaks to economic outcomes. <mark class="match">Reported leak rates for colorectal surgery range from 1.5 to 16 % globally; however, definitions of leaks differ between published studies.8 Furthermore, a review by Kingham and Pachter reported that experienced</mark> <mark class="match-diff">gastro</mark> <mark class="match">surgeons often quote 3 to 6 % as a generally acknowledged overall leakage rate. They also compared the definitions across different</mark> stud- ies <mark class="match">and concluded that there was no uniformly accepted set of criteria.9 They observed that definitions varied based on</mark> com- binations <mark class="match">of clinical signs, biochemical markers, radiological findings, and intraoperative findings. Our focus was on</mark> clin- ical <mark class="match">leaks, as they affect morbidity and mortality. Nonclinical leaks diagnosed by radiology have no clinical effects and resolve without interventions.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 20</h3>
+    <div class="metrics"><span>2 runs, <b>73 words</b> matched, in passages of 74 words (earlier) and 75 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; leaks, as they affect morbidity and mortality. Nonclinical leaks diagnosed by radiology have no clinical effects and resolve without interventions. <mark class="match">Our study was undertaken to quantify the incidence of anastomotic leaks in patients</mark> undergoing <mark class="match">colorectal surgery and to assess the clinical and economic burden of anastomotic leaks in terms of extended hospital stay, re-admissions, in-hospital mortality, postoperative infection, and total costs following</mark> <mark class="match-diff">colorectal surgery.</mark> <mark class="match">Methods Study</mark> <mark class="match-diff">Design</mark> <mark class="match">This study was designed as a retrospective data analysis of hospital-based patients to analyze the health outcomes and medical resource utilization of patients with anastomotic leaks following</mark> colorectal surgery.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>Dr A.Y.Kshirsagar et al JMSCR Volume 05 Issue 02 February 2017 Page 17365 JMSCR Vol||05||Issue||02||Pages 17364-17368||February 2017 <mark class="match">Our study was undertaken to quantify the incidence of anastomotic leaks in patients</mark> under- going <mark class="match">colorectal surgery and to assess the clinical and economic burden of anastomotic leaks in terms of extended hospital stay, re-admissions, in-hospital mortality, postoperative infection, and total costs following</mark> <mark class="match-diff">gastrointestinal anastamosis.</mark> <mark class="match">Methods Study</mark> <mark class="match-diff">Design:</mark> <mark class="match">This study was designed as a retrospective data analysis of hospital-based patients to analyze the health outcomes and medical resource utilization of patients with anastomotic leaks following</mark> gastrointestinal surgery s and 0.8-1.9 times higher postoperative infection rates as compared with patients without leaks. Anastomotic leaks incurred additional &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>103 words</b> matched, in passages of 108 words (earlier) and 106 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; anastomotic leaks within 30 days after colorectal surgery. Patients with leaks had 1.3 times higher 30-day re-admission rates and 0.8–1.9 <mark class="match">times higher postoperative infection rates as compared with patients without</mark> leaks (P&lt;0.001 for both). <mark class="match">Anastomotic leaks incurred additional LOS and hospital costs of 7.3 days and</mark> $24,129, <mark class="match">respectively, only within the first hospitalization. Per 1,000 patients undergoing</mark> <mark class="match-diff">colorectal</mark> <mark class="match">surgery, the economic burden associated with anastomotic leaks—including hospitalization and re-admission—was established as 9,500 days in prolonged LOS and</mark> <mark class="match-diff">$28.6 million</mark> <mark class="match">in additional costs. Similar results were obtained from both the PSM and GLM for assessing total costs for hospitalization and re-admission.</mark> <mark class="match-diff">Conclusions</mark> <mark class="match">Anastomotic leaks in</mark> <mark class="match-diff">colorectal</mark> <mark class="match">surgery increase the total clinical and economic burden by a factor of</mark> <mark class="match-diff">0.6–1.9</mark> <mark class="match">for a 30-day re-admission, postoperative infection, LOS, and hospital costs.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; to analyze the health outcomes and medical resource utilization of patients with anastomotic leaks following gastrointestinal surgery s and 0.8-1.9 <mark class="match">times higher postoperative infection rates as compared with patients without</mark> leaks. <mark class="match">Anastomotic leaks incurred additional LOS and hospital costs of 7.3 days and</mark> rupees 24,129 <mark class="match">respectively, only within the first hospitalization. Per 1,000 patients undergoing</mark> <mark class="match-diff">gastrointestinal</mark> <mark class="match">surgery, the economic burden associated with anastomotic leaks—including hospitalization and re-admission—was established as 9,500 days in prolonged LOS and</mark> <mark class="match-diff">rupees 28,60,000</mark> <mark class="match">in additional costs. Similar results were obtained from both the PSM and GLM for assessing total costs for hospitalization and re-admission.</mark> <mark class="match-diff">Conclusions:</mark> <mark class="match">Anastomotic leaks in</mark> <mark class="match-diff">gastrointestinal</mark> <mark class="match">surgery increase the total clinical and economic burden by a factor of</mark> <mark class="match-diff">0.6-1.9</mark> <mark class="match">for a 30-day re-admission, postoperative infection, LOS, and hospital costs.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 20</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>&hellip; that we did not consider open versus laparoscopic procedure as a study variable. Conclusion In conclusion, anastomotic leaks following colorectal <mark class="match">surgery increase the total clinical and economic burden by a factor of</mark> 0.6–1.9 in terms of additional 30-day re-admission, postoperative infection, LOS, and hospital costs. The results of this study underscore the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; obtained from both the PSM and GLM for assessing total costs for hospitalization and re-admission. Conclusions: Anastomotic leaks in gastrointestinal <mark class="match">surgery increase the total clinical and economic burden by a factor of</mark> 0.6-1.9 for a 30-day re-admission, postoperative infection, LOS, and hospital costs.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>151 words</b> matched, in passages of 160 words (earlier) and 154 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; healthcare alliance is voluntary. The hospitals included are nationally representative based on bed size, geographic location, and teaching hospital status.11 <mark class="match">The database contains a date-stamped log of all billed items by the cost-accounting department, including medications; laboratory, diagnostic, and therapeutic services; and primary and secondary diagnoses for each patient’s hospitalization. Identifier-linked</mark> <mark class="match-diff">enrollment</mark> <mark class="match">files provide demographic and payer information. Detailed service-level information for each hospital day was recorded; this included details on medication received. The patient information collected included patient demographics (age, gender, race/ethnicity), clinical characteristics (All Patient Refined Diagnosis Related Groups [APR-DRG] severity, APR-DRG risk of mortality,</mark> Charlson Comorbidity Index [CCI]), <mark class="match">hospital and admitting characteristics (location and region of hospital, number of beds, teaching status, admission type), primary and secondary diagnoses, primary and secondary procedures, payer, length of stay (LOS), cost of care, drug utilization, department cost and charge details,</mark> dayof-stay <mark class="match">capture for some variables, and physician specialty. The APR-DRG, a widely accepted healthcare research</mark> methodology developed by 3M, <mark class="match">is an indicator of the severity degree of a disease; it is classified into four</mark> <mark class="match-diff">categories—</mark> <mark class="match">minor, moderate, major, and extreme.</mark> For the purpose of this study, Version 26 of the APR-DRG was used. The CCI is a tool used to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>Introduction Sample Selection <mark class="match">The database contains a date-stamped log of all billed items by the cost-accounting department, including medications; laboratory, diagnostic, and therapeutic services; and primary and secondary diagnoses for each patient’s hospitalization. Identifier-linked</mark> <mark class="match-diff">enroll-ment</mark> <mark class="match">files provide demographic and payer information. Detailed service-level information for each hospital day was recorded; this included details on medication received. The patient information collected included patient demographics (age, gender, race/ethnicity), clinical characteristics (All Patient Refined Diagnosis Related Groups [APR-DRG] severity, APR-DRG risk of mortality,</mark> <mark class="match">hospital and admitting characteristics (location and region of hospital, number of beds, teaching status, admission type), primary and secondary diagnoses, primary and secondary procedures, payer, length of stay (LOS), cost of care, drug utilization, department cost and charge details,</mark> day- of-stay <mark class="match">capture for some variables, and physician specialty. The APR-DRG, a widely accepted healthcare research</mark> methodology, <mark class="match">is an indicator of the severity degree of a disease; it is classified into four</mark> <mark class="match-diff">categories</mark> <mark class="match">minor, moderate, major, and extreme.</mark> Laboratory/culture data were not available for this study.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 20</h3>
+    <div class="metrics"><span>2 runs, <b>47 words</b> matched, in passages of 59 words (earlier) and 49 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-11</span></p>
+      <p>&hellip; 10-year mortality for a patient who may have a range of comorbid conditions. Data from all payer types were included. <mark class="match">Laboratory/culture data were not available for this study. Inclusion/Exclusion Criteria Data on patients ≥18 years of age, who had undergone</mark> surgery on the colon or rectum and with colon or rectal anastomosis, <mark class="match">were included in the study. All eligible patients underwent</mark> <mark class="match-diff">colorectal surgery,</mark> <mark class="match">first performed during the study period. The surgeries considered for inclusion were colectomy, hemicolectomy, or rectum</mark> resection, and were identified by International Classification of Diseases, version 9 (ICD-9) procedure codes, Current Procedural Terminology (CPT) codes, and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; an indicator of the severity degree of a disease; it is classified into four categories minor, moderate, major, and extreme. <mark class="match">Laboratory/culture data were not available for this study. Inclusion/Exclusion Criteria Data on patients ≥18 years of age, who had undergone</mark> gastrointestinal anastamosis, <mark class="match">were included in the study. All eligible patients underwent</mark> <mark class="match-diff">gastrointestinal anastamosis,</mark> <mark class="match">first performed during the study period. The surgeries considered for inclusion were colectomy, hemicolectomy, or rectum</mark> resection.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 20</h3>
+    <div class="metrics"><span>2 runs, <b>44 words</b> matched, in passages of 45 words (earlier) and 46 (later)</span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">Outcome Measures The primary objectives of this study were to examine the incidence of anastomotic leaks following colorectal surgery and to evaluate the associated clinical and economic burden. Anastomotic leaks were defined by</mark> re-operation, <mark class="match">reanastomosis, stent, colostomy, drainage, and/or abscess within a 30-day window following</mark> colorectal surgery, and were identified by ICD-9 procedure codes, CPT codes, and Perspective Standard Charge Master codes. These reintervention codes &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">Outcome Measures The primary objectives of this study were to examine the incidence of anastomotic leaks following colorectal surgery and to evaluate the associated clinical and economic burden. Anastomotic leaks were defined by</mark> re operation, <mark class="match">reanastomosis, stent, colostomy, drainage, and/or abscess within a 30-day window following</mark> gastrointestinal anastamosis. The total costs of hospitalization, including readmission, and by-department costs, were recorded and analyzed. The cost variable we &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>159 words</b> matched, in passages of 187 words (earlier) and 179 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-15</span></p>
+      <p>The total costs of hospitalization, including re-admission (if applicable), <mark class="match">and by-department costs, were recorded and analyzed. The cost variable we chose represented the actual cost to treat the patient and included all supplies, labor, and</mark> J Gastrointest Surg (2014) 18:1176–1185 1177 depreciation of equipment. The cost was calculated by adding the variable costs (direct) and the fixed costs (overhead) in the Premier PerspectiveTMdatabase. <mark class="match">In addition, data were analyzed on in-hospital mortality (hospitalization and readmission, individually and combined) and postoperative infection during hospitalization. The definitions used for postoperative infection were based on ICD-9 codes 998.5X and 998.6X, and on nonprophylactic</mark> <mark class="match">antibiotic usage as a proxy for postoperative infections, defined as postoperative exposure to the predefined antimicrobial drugs ≥2 days after surgery and with treatment duration ≥7 days.12 Data on discharge status were recorded, including whether patients were discharged to their home, a skilled nursing facility, other institutions, or to a short-term general hospital; unknown reasons and patients’ death were also recorded within the discharge data. Data concerning hospital LOS and readmission within 30 days after discharge were recorded individually and</mark> <mark class="match-diff">combined.</mark> <mark class="match">Covariates used for the analysis included anastomotic leaks (as defined previously); age; race; gender; admission type;</mark> CCI; type of colorectal index surgery (left colon/sigmoid, right colon, colorectal); APR-DRG severity level; APRDRG risk of mortality; and hospital &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7-9</span></p>
+      <p>&hellip; reanastomosis, stent, colostomy, drainage, and/or abscess within a 30-day window following gastrointestinal anastamosis. The total costs of hospitalization, including readmission, <mark class="match">and by-department costs, were recorded and analyzed. The cost variable we chose represented the actual cost to treat the patient and included all supplies, labor, and</mark> depreciation of equipment. <mark class="match">In addition, data were analyzed on in-hospital mortality (hospitalization and readmission, individually and combined) and postoperative infection during hospitalization. The definitions used for postoperative infection were based on ICD-9 codes 998.5X and 998.6X, and on nonprophylactic</mark> Dr A.Y.Kshirsagar et al JMSCR Volume 05 Issue 02 February 2017 Page 17366 JMSCR Vol||05||Issue||02||Pages 17364-17368||February 2017 <mark class="match">antibiotic usage as a proxy for postoperative infections, defined as postoperative exposure to the predefined antimicrobial drugs ≥2 days after surgery and with treatment duration ≥7 days.12 Data on discharge status were recorded, including whether patients were discharged to their home, a skilled nursing facility, other institutions, or to a short-term general hospital; unknown reasons and patients’ death were also recorded within the discharge data. Data concerning hospital LOS and readmission within 30 days after discharge were recorded individually and</mark> <mark class="match-diff">combined</mark> <mark class="match">Covariates used for the analysis included anastomotic leaks (as defined previously); age; race; gender; admission type;</mark> type of colorectal index surgery APR-DRG severity level; APR- DRG risk of mortality; and hospital region, location, type, and size.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 20</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>J Gastrointest Surg (2014) 18:1176–1185 1181 <mark class="match">usage as a proxy for postoperative infections, defined as postoperative exposure to</mark> predefined antimicrobial drugs 2 days after surgery and with treatment duration ≥7 days. Using prophylactic antibiotics as a proxy for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>Dr A.Y.Kshirsagar et al JMSCR Volume 05 Issue 02 February 2017 Page 17366 JMSCR Vol||05||Issue||02||Pages 17364-17368||February 2017 antibiotic <mark class="match">usage as a proxy for postoperative infections, defined as postoperative exposure to</mark> the predefined antimicrobial drugs ≥2 days after surgery and with treatment duration ≥7 days.12</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 20</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; age; race; gender; admission type; CCI; type of colorectal index surgery (left colon/sigmoid, right colon, colorectal); APR-DRG severity level; APRDRG <mark class="match">risk of mortality; and hospital region, location, type, and size.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; anastomotic leaks (as defined previously); age; race; gender; admission type; type of colorectal index surgery APR-DRG severity level; APR- DRG <mark class="match">risk of mortality; and hospital region, location, type, and size.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>122 words</b> matched, in passages of 131 words (earlier) and 123 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p><mark class="match">Results Baseline Characteristics Records of 101,929 patients who underwent colorectal surgery from</mark> <mark class="match-diff">2008</mark> <mark class="match">to</mark> <mark class="match-diff">2010</mark> <mark class="match">were screened. A total of 99,879 records fit the inclusion criteria (Fig. 1). The mean (SD) age of the patients was 63.1 (15.3) years, with 54 % female and 46 % male. Differences were noted in baseline demographic and clinical</mark> characteristics (Tables 1 and 2), <mark class="match">and in age, sex, race, and health plans between patients with and without anastomotic leaks</mark> (P&lt;0.001 for all). <mark class="match">Additionally, significant differences in clinical characteristics were observed between patients with and without leaks, including APR-DRG severity,</mark> CCI, <mark class="match">individual comorbidities, and surgery type. The overall incidence rate for 30-day postoperative anastomotic leaks was 6.18 % (6,174 patients). Annual mean leak rates for</mark> <mark class="match-diff">2008, 2009,</mark> <mark class="match">and</mark> <mark class="match-diff">2010</mark> <mark class="match">were 5.69, 6.46, and 6.48 %, respectively.</mark> The</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">Results Baseline Characteristics Records of 101,929 patients who underwent colorectal surgery from</mark> <mark class="match-diff">2014</mark> <mark class="match">to</mark> <mark class="match-diff">2016</mark> <mark class="match">were screened. A total of 99,879 records fit the inclusion criteria (Fig. 1). The mean (SD) age of the patients was 63.1 (15.3) years, with 54 % female and 46 % male. Differences were noted in baseline demographic and clinical</mark> characteristics, <mark class="match">and in age, sex, race, and health plans between patients with and without anastomotic leaks</mark> <mark class="match">Additionally, significant differences in clinical characteristics were observed between patients with and without leaks, including APR-DRG severity,</mark> <mark class="match">individual comorbidities, and surgery type. The overall incidence rate for 30-day postoperative anastomotic leaks was 6.18 % (6,174 patients). Annual mean leak rates for</mark> <mark class="match-diff">2014, 2015,</mark> <mark class="match">and</mark> <mark class="match-diff">2016</mark> <mark class="match">were 5.69, 6.46, and 6.48 %, respectively.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>117 words</b> matched, in passages of 124 words (earlier) and 122 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22-24</span></p>
+      <p>&hellip; Discharge Status Univariate analysis of clinical outcomes showed significant differences in in-hospital mortality for patients undergoing index hospitalization or re-admission; <mark class="match">when combined, mortality was reported in 12 % of patients with anastomotic leaks as compared to 4 % of patients without leaks</mark> (P&lt;0.001). <mark class="match">However, after PSM, there were no statistically significant differences in mortality between the two cohorts. The PSM analysis showed significant differences in the discharge status—the proportions of patients with and without anastomotic leaks with a discharge status of “home,” “home with nursing care,” and “nursing</mark> <mark class="match-diff">facility” were</mark> <mark class="match">31 and 40 %, 27 and 23 %, and 28 and 24 %,</mark> respectively (Table 3). <mark class="match">Postoperative Infection Postoperative infection was reported in 27 and 9 % of patients with and without leaks,</mark> respectively (Fig. 2). <mark class="match">Patients with leaks reported a postoperative infection rate that was</mark> <mark class="match-diff">0.8–1.9</mark> <mark class="match">times higher than that of patients without</mark> leaks (P&lt;0.001). The subsequent 30-day re-admission was reported in 29 % and 13 % of patients with and without leaks, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11-12</span></p>
+      <p>admission; <mark class="match">when combined, mortality was reported in 12 % of patients with anastomotic leaks as compared to 4 % of patients without leaks</mark> (P &lt; 0.001). <mark class="match">However, after PSM, there were no statistically significant differences in mortality between the two cohorts. The PSM analysis showed significant differences in the discharge status—the proportions of patients with and without anastomotic leaks with a discharge status of “home,” “home with nursing care,” and “nursing</mark> <mark class="match-diff">facility ”were</mark> <mark class="match">31 and 40 %, 27 and 23 %, and 28 and 24 %,</mark> respectively. <mark class="match">Postoperative Infection Postoperative infection was reported in 27 and 9 % of patients with and without leaks,</mark> respectively. <mark class="match">Patients with leaks reported a postoperative infection rate that was</mark> <mark class="match-diff">0.8-1.9</mark> <mark class="match">times higher than that of patients without</mark> leaks. The subsequent 30-day re-admission was reported in 29% and 13% of patients with and without leaks, respectively When defined &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 20</h3>
+    <div class="metrics"><span>2 runs, <b>107 words</b> matched, in passages of 109 words (earlier) and 108 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>Primary diagnoses Total (N=11,079) Patients without anastomotic leak (N=9,278) Patients with anastomotic leak (N=1,801) <mark class="match">Gastrointestinal complications, No. (%) 2,393 (22) 2,001 (22) 392 (22) Surgical site infection, No. (%) 1,380 (12) 935</mark> (10) 445 <mark class="match">(25) Genitourinary, No. (%) 767 (7) 671 (7) 96 (5) Cardiac/circulatory, No. (%) 524 (5) 486 (5) 38 (2) Venous thromboembolism, No. (%) 819 (7) 733 (8) 86 (5) Other infections, No. (%)a 769 (7) 661 (7) 108 (6) Neurologic/nervous system, No. (%) 210 (2) 192 (2) 18 (1) Aftercare and services for specific procedures, No. (%) 1,310 (12) 1,194 (13) 116 (6) Complication of surgical and medical care, not elsewhere classified,</mark> <mark class="match-diff">No.</mark> <mark class="match">(%) 1,528 (14) 1,172 (13) 356 (20) Others, No. (%)b 2,146 (19) 1,904 (21) 242 (13)</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; for Re-admission Primary diagnoses Total (N = 11,079) Patients without Patients with anastomotic leak anastomotic (N =9,278) leak (N =1,801) <mark class="match">Gastrointestinal complications, No. (%) 2,393 (22) 2,001 (22) 392 (22) Surgical site infection, No. (%) 1,380 (12) 935</mark> (10)445 <mark class="match">(25) Genitourinary, No. (%) 767 (7) 671 (7) 96 (5) Cardiac/circulatory, No. (%) 524 (5) 486 (5) 38 (2) Venous thromboembolism, No. (%) 819 (7) 733 (8) 86 (5) Other infections, No. (%)a 769 (7) 661 (7) 108 (6) Neurologic/nervous system, No. (%) 210 (2) 192 (2) 18 (1) Aftercare and services for specific procedures, No. (%) 1,310 (12) 1,194 (13) 116 (6) Complication of surgical and medical care, not elsewhere classified,</mark> <mark class="match-diff">No</mark> <mark class="match">(%) 1,528 (14) 1,172 (13) 356 (20) Others, No. (%)b 2,146 (19) 1,904 (21) 242 (13)</mark> The primary reasons for re-admission of patients with and without anastomotic leaks included surgical site infection (25 vs 10 %), &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>62 words</b> matched, in passages of 85 words (earlier) and 86 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-26</span></p>
+      <p>Reasons for Re-admission <mark class="match">The primary reasons for re-admission of patients with and without anastomotic leaks included surgical site infection (25 vs 10 %), and gastrointestinal (22 % in both groups) and</mark> genitourinary (5 vs 7 %) causes. Overall, 14 % <mark class="match">of readmissions were related to complications of surgical and medical care.</mark> Table 4 shows the primary reasons for readmission in patients with and without leaks. <mark class="match">Economic Outcomes and Hospitalization The unmatched univariate analysis showed significant differences in mean LOS between patients with and without leaks (23 vs 9.7</mark> days; P&lt;0.001). For all patients with and</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-15</span></p>
+      <p>&hellip; not elsewhere classified, No (%) 1,528 (14) 1,172 (13) 356 (20) Others, No. (%)b 2,146 (19) 1,904 (21) 242 (13) <mark class="match">The primary reasons for re-admission of patients with and without anastomotic leaks included surgical site infection (25 vs 10 %), and gastrointestinal (22 % in both groups) and</mark> Dr A.Y.Kshirsagar et al JMSCR Volume 05 Issue 02 February 2017 Page 17367 JMSCR Vol||05||Issue||02||Pages 17364-17368||February 2017 genitourinary (5 vs 7%) causes. Overall, 14% <mark class="match">of readmissions were related to complications of surgical and medical care.</mark> <mark class="match">Economic Outcomes and Hospitalization The unmatched univariate analysis showed significant differences in mean LOS between patients with and without leaks (23 vs 9.7</mark> days). For all patients with and After PSM, a number of significant differences were observed in economic outcomes between patients &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>68 words</b> matched, in passages of 73 words (earlier) and 73 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; defined by nonprophylactic antibiotic usage, No. (%) 25,079 (25) 20,949 (22) 4,130 (67) &lt;0.001 1180 J Gastrointest Surg (2014) 18:1176–1185 <mark class="match">After PSM, a number of significant differences were observed in economic outcomes between patients with and without</mark> leaks (Table 5). <mark class="match">For patients with leaks, additional average LOS increases of 7.3 days and hospital costs of</mark> $24,129 <mark class="match">were incurred for hospitalization alone. Patients with leaks had a</mark> 1.3-fold <mark class="match">greater chance of a 30-day re-admission. After factoring in re-admissions, the average incremental LOS and average incremental hospital cost increased by up to 9.5 days and</mark> $28,597, respectively. The total LOS per 1,000 patients was 26,300 and 16,800 days in patients with and without leaks, respectively &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; significant differences in mean LOS between patients with and without leaks (23 vs 9.7 days). For all patients with and <mark class="match">After PSM, a number of significant differences were observed in economic outcomes between patients with and without</mark> leaks. <mark class="match">For patients with leaks, additional average LOS increases of 7.3 days and hospital costs of</mark> rupees 24,129 <mark class="match">were incurred for hospitalization alone. Patients with leaks had a</mark> 1.3- fold <mark class="match">greater chance of a 30-day re-admission. After factoring in re-admissions, the average incremental LOS and average incremental hospital cost increased by up to 9.5 days and</mark> rupees 28,597, respectively.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 20</h3>
+    <div class="metrics"><span>near-exact run <b>38 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>potential limitation of this study is that we did not consider open versus laparoscopic procedure as a study variable. <mark class="match">Conclusion In conclusion, anastomotic leaks following colorectal surgery increase the total clinical and economic burden by a factor of</mark> <mark class="match-diff">0.6–1.9</mark> <mark class="match">in terms of additional 30-day re-admission, postoperative infection, LOS, and hospital costs. The results of this study underscore</mark> the potential advantages of cost reduction for patients and hospitals by preventing anastomotic leaks after colorectal surgery. The prevention of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p><mark class="match">Conclusion In conclusion, anastomotic leaks following colorectal surgery increase the total clinical and economic burden by a factor of</mark> <mark class="match-diff">0.6-1.9</mark> <mark class="match">in terms of additional 30-day re-admission, postoperative infection, LOS, and hospital costs. The results of this study underscore</mark> thepotential advantages of cost reduction for patients and hospitals by preventing anastomotic leaks after colorectal surgery. The prevention of postoperative &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 20</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; costs. Similar results were obtained from both the PSM and GLM for assessing total costs for hospitalization and re-admission. Conclusions <mark class="match">Anastomotic leaks</mark> <mark class="match-diff">in</mark> <mark class="match">colorectal surgery increase the total clinical and economic burden by a factor of</mark> 0.6–1.9 for a 30-day re-admission, postoperative infection, LOS, and hospital costs.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>Conclusion In conclusion, <mark class="match">anastomotic leaks</mark> <mark class="match-diff">following</mark> <mark class="match">colorectal surgery increase the total clinical and economic burden by a factor of</mark> 0.6-1.9 in terms of additional 30-day re-admission, postoperative infection, LOS, and hospital costs. The results of this study underscore thepotential &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 20</h3>
+    <div class="metrics"><span>exact run <b>37 words</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.80</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>&hellip; in terms of additional 30-day re-admission, postoperative infection, LOS, and hospital costs. The results of this study underscore the potential <mark class="match">advantages of cost reduction for patients and hospitals by preventing anastomotic leaks after colorectal surgery. The prevention of postoperative anastomotic leaks must remain a priority for healthcare providers; this will ease a significant clinical and economic burden.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; 0.6-1.9 in terms of additional 30-day re-admission, postoperative infection, LOS, and hospital costs. The results of this study underscore thepotential <mark class="match">advantages of cost reduction for patients and hospitals by preventing anastomotic leaks after colorectal surgery. The prevention of postoperative anastomotic leaks must remain a priority for healthcare providers; this will ease a significant clinical and economic burden.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

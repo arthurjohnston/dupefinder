@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intrauterine Fetal Growth Assesement and (100 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Intrauterine Fetal Growth Assesement and its Prognostic Significance &harr; ARC Journal of Gynecology and Obstetrics ARC Journal of Gynecology and Obstetrics Page |20 Radiology in IUGR: A Study</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Intrauterine Fetal Growth Assesement and its Prognostic Significance</h2><p class="meta">J S Sikarwar, Amit Jain, Ritu Ashok Sonnad &middot; 2015</p><a class="doi" href="https://doi.org/10.14260/jemds/2015/448">doi.org/10.14260/jemds/2015/448</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>ARC Journal of Gynecology and Obstetrics ARC Journal of Gynecology and Obstetrics Page |20 Radiology in IUGR: A Study</h2><p class="meta">Som Biswas, Srirupa Biswas &middot; 2017</p><a class="doi" href="https://doi.org/10.20431/2456-0561.0204005">doi.org/10.20431/2456-0561.0204005</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>42%</strong> of the later article (2017) &middot; <strong>69%</strong> of the earlier (2015)</span> <span>matched words <strong>2,588</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>100</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>100</b> runs found (top 75 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 75</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>ABSTRACT: AIMS: To evaluate the role of colour doppler in assessment of intrauterine fetal growth by studying vascular resistance patterns. <mark class="match">To evaluate the diagnostic accuracy of uterine artery and middle cerebral artery doppler indices as predictors of perinatal outcome in clinically suspected IUGR pregnancies</mark> to determine its role in timely management. MATERIALS AND METHODS: The study was conducted in department of radiodiagnosis in Gajra &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4-5</span></p>
+      <p>1. uteroplacental circulation which are maternal uterine arteries 2. fetal circulation which includes middle cerebral arteries  <mark class="match">to evaluate the diagnostic accuracy of uterine artery and middle cerebral artery doppler indices as predictors of perinatal outcome in clinically suspected IUGR pregnancies</mark>  to determine the role in its management Material and Method: This study was approved by the Ethical Committee of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>MATERIAL AND METHOD: <mark class="match">Data for the study was collected from patients attending the department of Radiodiagnosis, referred by Department of</mark> <mark class="match-diff">Obstetrics</mark> <mark class="match">and Gynecology at our</mark> college.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; determine the role in its management Material and Method: This study was approved by the Ethical Committee of our institution. <mark class="match">Data for the study was collected from patients attending the department of Radiodiagnosis, referred by Department of</mark> <mark class="match-diff">Obstetric</mark> <mark class="match">and Gynecology at our</mark> college</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal). The results were correlated with parameters of fetal outcome. CONCLUSION: <mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predictor</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> middle cerebral artery Doppler parameters. Best results are obtained when we use MCA PI, which is more sensitive in detecting &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p><mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predicter</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> umbilical artery and middle cerebral artery .</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>CONCLUSION:  <mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predictor</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> middle cerebral artery.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p><mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predicter</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> umbilical artery and middle cerebral artery .</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>50 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61-62</span></p>
+      <p>&hellip; artery PI proved to be a better predictor in early weeks of pregnancy than uterine artery RI and diastolic notch <mark class="match">and middle cerebral</mark> <mark class="match-diff">artery. </mark> <mark class="match">Best results are obtained when we use MCA PI, which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">gestation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8-9</span></p>
+      <p>&hellip; to be a better predicter in early weeks of pregnancy than uterine artery RI and diastolic notch and umbilical artery <mark class="match">and middle cerebral</mark> <mark class="match-diff">artery .</mark> <mark class="match">Best results are obtained when we use MCA PI, which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">geatation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>46 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; better predictor in early weeks of pregnancy than uterine artery RI and diastolic notch and middle cerebral artery Doppler parameters. <mark class="match">Best results are obtained when we use MCA PI, which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">gestation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery and the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks. KEYWORDS:</mark> Intrauterine growth retardation, pulsatility index, umbilical artery pulsatility index, middle cerebral artery pulsatility index, systolic to diastolic ratio.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-10</span></p>
+      <p><mark class="match">Best results are obtained when we use MCA PI, which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">geatation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks. Keywords:</mark> IUGR, Doppler. *Corresponding Author: Som Biswas, Resident, Dept of Radiodiagnosis, GRMC, Gwalior, India, Email: sombiswas4@gmail.com Radiology in Iugr: A Study</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 75</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>ABSTRACT: AIMS: <mark class="match">To evaluate the role of colour doppler in assessment of intrauterine fetal growth</mark> by studying vascular resistance patterns. To evaluate the diagnostic accuracy of uterine artery and middle cerebral artery doppler indices as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>2. AIMS AND OBJECTIVES  <mark class="match">to evaluate the role of colour doppler in assessment of intrauterine fetal growth</mark>  to assess in intrauterine growth retardation</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 75</h3>
+    <div class="metrics"><span>4 runs, <b>164 words</b> matched, in passages of 187 words (earlier) and 205 (later)</span><span>substitutions <b>14</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8-12</span></p>
+      <p>MATERIAL AND METHOD: <mark class="match">Data for the study was collected from patients attending the department of Radiodiagnosis, referred by Department of</mark> <mark class="match-diff">Obstetrics</mark> <mark class="match">and Gynecology at our</mark> <mark class="match-diff">college.</mark> <mark class="match">Study Design: Prospective study</mark> for one year. Work Plane: Department of Radiodiagnosis <mark class="match">G.R. Medical College &amp; Jayarogya Hospital, Gwalior. Inclusion</mark> <mark class="match-diff">criteria: i)</mark> <mark class="match">All singleton antenatal women (at 24</mark> <mark class="match-diff">weeks). ii)</mark> <mark class="match">Females with pregnancy confirmed by first trimester ultrasound by CRL or BPD or with known</mark> <mark class="match-diff">LMP.</mark> <mark class="match">Exclusion</mark> <mark class="match-diff">Criteria: i)</mark> <mark class="match">All antenatal women less than 24</mark> <mark class="match-diff">weeks. ii)</mark> <mark class="match">All subjects with history of fetuses with congenital</mark> anamolies, multiple <mark class="match">pregnancies rupture of membranes, active</mark> <mark class="match-diff">labour.</mark> <mark class="match">STUDY GROUP: All antenatal women at 24 weeks fulfilling inclusion criteria in department of radiodiagnosis,</mark> G.R. Medical College Gwalior for colour Doppler evaluation of intrauterine fetal growth assessment. <mark class="match">Doppler US evaluation was performed following a detailed clinical history and US biometry. Subject will be considered cases if fetus is diagnosed with intrauterine growth restriction based on grey scale ultrasound and subsequent Doppler ultrasound will be</mark> <mark class="match-diff">performed.</mark> <mark class="match">Follow up doppler at 30 weeks and at term will be done if clinically indicated to determine a</mark> <mark class="match-diff">favorable</mark> <mark class="match">or worsening trend in Doppler Indices.</mark> Prospective study of 90 antenatal patients was done after considering the inclusion and exclusion criteria. Out of these 90 patients &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18-23</span></p>
+      <p>&hellip; the role in its management 3. MATERIAL AND METHOD This study was approved by the Ethical Committee of our institution. <mark class="match">Data for the study was collected from patients attending the department of Radiodiagnosis, referred by Department of</mark> <mark class="match-diff">Obstetric</mark> <mark class="match">and Gynecology at our</mark> <mark class="match-diff">college</mark> <mark class="match">Study Design: Prospective study</mark> Study Period: September 2013 to September 2014 Work Plane: Department of Radio diagnosis <mark class="match">G.R. Medical College &amp; Jayarogya Hospital, Gwalior. Inclusion</mark> <mark class="match-diff">Criteria i.</mark> <mark class="match">All singleton antenatal women (at 24</mark> <mark class="match-diff">weeks) ii.</mark> <mark class="match">Females with pregnancy confirmed by first trimester ultrasound by CRL OR BPD or with known</mark> <mark class="match-diff">LMP</mark> <mark class="match">Exclusion</mark> <mark class="match-diff">Criteria i.</mark> <mark class="match">All antenatal women less than 24</mark> <mark class="match-diff">weeks ii.</mark> <mark class="match">All subjects with history of fetuses with congenital</mark> anamolies,multiple <mark class="match">pregnancies rupture of membranes, active</mark> <mark class="match-diff">labour</mark> <mark class="match">Study Group: All antenatal women at 24 weeks fulfilling inclusion criteria in department of radiodiagnosis,</mark> G.R.Medical College Gwalior For colour Doppler evaluation of intrauterine growth assesment and management Methodology 1. Colour Doppler Aloka Machine Ssd4000 2. Aloka Japan Model Prosound Alpha 6 <mark class="match">Doppler US evaluation was performed following a detailed clinical history and US biometry. Subject will be considered cases if fetus is diagnosed with intrauterine growth restriction based on grey scale ultrasound and subsequent Doppler ultrasound will be</mark> <mark class="match-diff">performed</mark> <mark class="match">Follow up doppler at 30 weeks and at term will be done if clinically indicated to determine a</mark> <mark class="match-diff">favourable</mark> <mark class="match">or worsening trend in Doppler Indices.</mark> However, only the results of the patients last Doppler ultrasound examination were used for analysis of perinatal outcome</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; waveforms of the uterine, umbilical, middle cerebral artery were obtained from all 156 total examinations in 90 patients and analyzed. <mark class="match">The uterine artery RI &gt; 0.7 and uterine artery PI value &gt;1.4 and presence of diastolic notch were considered abnormal. The</mark> <mark class="match-diff">MCA</mark> <mark class="match">pulsatility index</mark> was considered abnormal if the value was below the 5th percentile for the gestational age reference value PI &lt;1.45 and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28</span></p>
+      <p><mark class="match">The uterine artery RI &gt; 0.7 and uterine artery PI value &gt;1.4 and presence of diastolic notch were considered abnormal. The</mark> <mark class="match-diff">UmA</mark> <mark class="match">Pulsatility index</mark> ratios were considered abnormal if the value was above the 95th percentile for the gestational age (UMA PI value&gt;1.45). UMA &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 75</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; The uterine artery RI &gt; 0.7 and uterine artery PI value &gt;1.4 and presence of diastolic notch were considered abnormal. <mark class="match">The MCA pulsatility index was considered abnormal if the value was below the 5th percentile for the gestational age reference value PI &lt;1.45 and S/D ratio</mark> &lt;3. Data thus obtained was subjected to standard statistical analysis.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; were seen which showed normal forward diastolic flow velocity pattern and abnormal reduced, absent and reversed diastolic flow velocity pattern. <mark class="match">The MCA pulsatility index was considered abnormal if the value was below the 5th percentile for the gestational age reference value PI &lt;1.45 and S/D ratio</mark> &lt;3, according to reference values of D Gramellini et al.72</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>43 words</b> matched, in passages of 43 words (earlier) and 44 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; weeks and at term will be done if clinically indicated to determine a favorable or worsening trend in Doppler Indices. <mark class="match">Prospective study of 90 antenatal patients was done after considering the inclusion and exclusion criteria. Out of these 90 patients 44 patients were considered for</mark> <mark class="match">follow up out of which 23 patients were again followed up. Total ultrasound examination done</mark> <mark class="match-diff">was</mark> <mark class="match">156 in</mark> 90 patients out of whom 36 examinations were between 26-30 weeks and 120 examinations between 31-36 weeks, accordingly. Flow velocity &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34-35</span></p>
+      <p>&hellip; Word and Excel have been used to generate graphs, tables etc. SSPS 20 was used for statistical analysis. 4. RESULTS <mark class="match">Prospective study of 90 antenatal patients was done after considering the inclusion and exclusion criteria. Out of these 90 patients 44 patients were considered for</mark> subsequent <mark class="match">follow up out of which 23 patients were again followed up. Total ultrasound examination done</mark> <mark class="match-diff">were</mark> <mark class="match">156 in</mark> span of thesis study in 90 patients out of which 36 examination were between 26-30 weeks and 120 examination between &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; were considered for follow up out of which 23 patients were again followed up. Total ultrasound examination done was 156 <mark class="match">in 90 patients out of</mark> <mark class="match-diff">whom</mark> <mark class="match">36</mark> <mark class="match-diff">examinations</mark> <mark class="match">were between 26-30 weeks and 120</mark> <mark class="match-diff">examinations</mark> <mark class="match">between 31-36 weeks,</mark> <mark class="match-diff">accordingly.</mark> <mark class="match">Flow velocity waveforms of the uterine, umbilical, middle cerebral artery</mark> were obtained from all 156 total examinations in 90 patients and analyzed. The uterine artery RI &gt; 0.7 and uterine &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; out of which 23 patients were again followed up. Total ultrasound examination done were 156 in span of thesis study <mark class="match">in 90 patients out of</mark> <mark class="match-diff">which</mark> <mark class="match">36</mark> <mark class="match-diff">examination</mark> <mark class="match">were between 26-30 weeks and 120</mark> <mark class="match-diff">examination</mark> <mark class="match">between 31-36 weeks,</mark> <mark class="match-diff">accordingly</mark> <mark class="match">Flow velocity waveforms of the uterine, umbilical, middle cerebral artery</mark> &amp; ductus venosus were obtained from all 156 total examination in 90 patients and analyzed.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>40 words</b> matched, in passages of 42 words (earlier) and 41 (later)</span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>RESULTS: <mark class="match">All our patients ranged from 18 years to 35 years. Majority of the patients 56 were in</mark> 20- 25 <mark class="match">years age group. 30 were between 25-30 years and 2 patients were &gt; 30 years and only 1 patient was &lt; 18 years.</mark> This can be attributed probably for the increased pregnancy rate in these age groups. PIH is more common in primigravida &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-37</span></p>
+      <p>&hellip; Table1. Distribution of age of patients Age In Years Number &lt;20 1 20-25 56 26-30 30 &gt;30 2 Total 90 <mark class="match">All our patients ranged from 18 years to 35 years. Majority of the patients 56 were in</mark> 20-25 <mark class="match">years age group. 30 were between 25-30 years and 2 patients were &gt; 30 years and only 1 patient was &lt; 18 years.</mark> Graph1. Showing the distribution of age of patients Distribution of Doppler Examinations Done in Gestational Age</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 75</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24</span></p>
+      <p><mark class="match">ADVERSE OUTCOME NO. OF CASES INTRAUTERINE DEATHS 7 ADMISSION TO NICU 5 EMERGENCY CAESARIAN SECTION 16</mark> Table 3: Showing the distribution of adverse outcomes</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;79-80</span></p>
+      <p>Graph23. Analysis of perinatal outcome Table26. Showing the distribution of adverse outcomes <mark class="match">ADVERSE OUTCOME NO. OF CASES Intrauterine deaths 7 Admission to NICU 5 Emergency Caesarian section 16</mark> Graph24. Showing the distribution of adverse outcomes The cuff-off value for Doppler parameters in 28 adverse perinatal outcomes In uterine &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; deaths and out of 21 live babies 5 had to be admitted to NICU and 16 had emergency caesarian sections <mark class="match">The cuff-off value for Doppler parameters in 28 adverse perinatal</mark> <mark class="match-diff">outcomes:</mark> <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1(&gt;0.7 abnormal) whereas PI value at which maximum fetuses had adverse perinatal outcome was 1.9(&gt;1.4 abnormal)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;80</span></p>
+      <p>16 Graph24. Showing the distribution of adverse outcomes <mark class="match">The cuff-off value for Doppler parameters in 28 adverse perinatal</mark> <mark class="match-diff">outcomes</mark> <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1 (&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal) Table no &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 30 words (earlier) and 31 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;59</span></p>
+      <p>Cuff-off values were observed for the Doppler parameters below or above which these parameters were significantly associated with perinatal outcome. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1(&gt;0.7 <mark class="match">abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4</mark> abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;80</span></p>
+      <p>16 Graph24. Showing the distribution of adverse outcomes The cuff-off value for Doppler parameters in 28 adverse perinatal outcomes <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1 (&gt;0.7 <mark class="match">abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4</mark> abnormal) Table no 27 –showing the distribution of UMA PI value in adverse perinatal outcome fetuses</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 75</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; weeks. Total 28 had adverse perinatal outcome with 7 deaths and 21 live births and all had abnormal Doppler indices. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Adverse outcome including &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;80</span></p>
+      <p>16 Graph24. Showing the distribution of adverse outcomes The cuff-off value for Doppler parameters in 28 adverse perinatal outcomes <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1 (&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal) Table no &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 75</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; Cuff-off values were observed for the Doppler parameters below or above which these parameters were significantly associated with perinatal outcome. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1(&gt;0.7 abnormal) whereas PI value at which maximum fetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Adverse</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;80</span></p>
+      <p>16 Graph24. Showing the distribution of adverse outcomes The cuff-off value for Doppler parameters in 28 adverse perinatal outcomes <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near</mark> 1 (&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal) Table no &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 75</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; all had abnormal Doppler indices. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 <mark class="match">abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4</mark> abnormal). Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;80</span></p>
+      <p>&hellip; 28 adverse perinatal outcomes In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1 (&gt;0.7 <mark class="match">abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4</mark> abnormal) Table no 27 –showing the distribution of UMA PI value in adverse perinatal outcome fetuses</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>33 words</b> matched, in passages of 33 words (earlier) and 44 (later)</span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 Table 4: <mark class="match">Showing the distribution of MCA PI in adverse perinatal outcome fetuses</mark> <mark class="match">25 babies with adverse outcome including the deaths were observed in MCA PI value below 1.2 were as only 2 babies with</mark> MCA PI above 1.2 had adverse perinatal outcome which was below the normal value for MCA PI (&gt;1.45). And 1 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>Table30. <mark class="match">Showing the distribution of MCA PI in adverse perinatal outcome fetuses</mark> MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 <mark class="match">25 babies with adverse outcome including the deaths were observed in MCA PI value below 1.2 were as only 2 babies with</mark> adverse perinatal outcome had MCA PI above 1.2 but below the normal value for MCA PI (&gt;1.45). And 1 baby</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p><mark class="match">MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28</mark> Table 4: Showing the distribution of MCA PI in adverse perinatal outcome fetuses 25 babies with adverse outcome including the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>Table30. Showing the distribution of MCA PI in adverse perinatal outcome fetuses <mark class="match">MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28</mark> 25 babies with adverse outcome including the deaths were observed in MCA PI value below 1.2 were as only 2 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; 2.5-3 8 &gt;3(NORMAL) 4 Table 5: Showing the distribution of MCA S/D ratio value in adverse perinatal outcome fetuses 16 <mark class="match">babies with adverse outcome including the deaths were observed in MCA</mark> S/D ratio value between 2-2.5 maximum at value of 2.2 whereas 8 babies with adverse perinatal outcome had MCA S/D &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>&hellip; of MCA PI in adverse perinatal outcome fetuses MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 25 <mark class="match">babies with adverse outcome including the deaths were observed in MCA</mark> PI value below 1.2 were as only 2 babies with adverse perinatal outcome had MCA PI above 1.2 but below &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 75</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal). The results were correlated &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>&hellip; PI in adverse perinatal outcome fetuses MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 25 babies with <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> were as only 2 babies with adverse perinatal outcome had MCA PI above 1.2 but below the normal value for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 75</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;60</span></p>
+      <p>&hellip; 1.6 (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2 (&lt;3 abnormal)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>&hellip; PI in adverse perinatal outcome fetuses MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 25 babies with <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> were as only 2 babies with adverse perinatal outcome had MCA PI above 1.2 but below the normal value for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 75</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66</span></p>
+      <p> <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>&hellip; PI in adverse perinatal outcome fetuses MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 25 babies with <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> were as only 2 babies with adverse perinatal outcome had MCA PI above 1.2 but below the normal value for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 75</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;65</span></p>
+      <p><mark class="match">outcome including the deaths were observed in MCA PI value below 1.2</mark> whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85</span></p>
+      <p>&hellip; in adverse perinatal outcome fetuses MCA PI NUMBER &lt;1.2 25 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 25 babies with adverse <mark class="match">outcome including the deaths were observed in MCA PI value below 1.2</mark> were as only 2 babies with adverse perinatal outcome had MCA PI above 1.2 but below the normal value for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 75</h3>
+    <div class="metrics"><span>3 runs, <b>80 words</b> matched, in passages of 91 words (earlier) and 91 (later)</span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26-27</span></p>
+      <p>&hellip; PI value below 1.2 were as only 2 babies with MCA PI above 1.2 had adverse perinatal outcome which was <mark class="match">below the normal value for MCA PI (&gt;1.45). And 1 baby had adverse outcome though MCA PI was normal.</mark> MCA S/D ratio 2-2.5 16 2.5-3 8 &gt;3(NORMAL) 4 Table 5: <mark class="match">Showing the distribution of MCA S/D ratio value in adverse perinatal outcome fetuses</mark> <mark class="match">16 babies with adverse outcome including the deaths were observed in MCA S/D ratio value between 2-2.5 maximum at value of 2.2 whereas 8 babies with adverse perinatal outcome had MCA S/D ratio between 2.5-3 and 4 babies born with adverse perinatal outcome has normal MCA S/D ratio.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;85-87</span></p>
+      <p>&hellip; MCA PI value below 1.2 were as only 2 babies with adverse perinatal outcome had MCA PI above 1.2 but <mark class="match">below the normal value for MCA PI (&gt;1.45). And 1 baby had adverse outcome though MCA PI was normal.</mark> Table31. <mark class="match">Showing the distribution of MCA S/D ratio value in adverse perinatal outcome fetuses</mark> MCA S/D ratio Number 2-2.5 16 2.5-3 8 &gt;3(NORMAL) 4 <mark class="match">16 babies with adverse outcome including the deaths were observed in MCA S/D ratio value between 2-2.5 maximum at value of 2.2 whereas 8 babies with adverse perinatal outcome had MCA S/D ratio between 2.5-3 and 4 babies born with adverse perinatal outcome has normal MCA S/D ratio.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>&hellip; 1.2-1.45 1 &gt;1.45(NORMAL) 2 TOTAL 28 Table 4: Showing the distribution of MCA PI in adverse perinatal outcome fetuses 25 <mark class="match">babies with adverse outcome including the deaths were observed in MCA</mark> PI value below 1.2 were as only 2 babies with MCA PI above 1.2 had adverse perinatal outcome which was &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;87</span></p>
+      <p>16 <mark class="match">babies with adverse outcome including the deaths were observed in MCA</mark> S/D ratio value between 2-2.5 maximum at value of 2.2 whereas 8 babies with adverse perinatal outcome had MCA S/D &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>48 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16-17</span></p>
+      <p><mark class="match">DOPPLER INDEX TP TN FP FN SENSITIVITY SPECIFICITY PPV NPV</mark> <mark class="match-diff">DIAGNOSTIC</mark> <mark class="match">ACCURACY Uterine artery RI 11 12 10 3 78.57% 54.54% 52.38% 80% 63.8% Uterine artery PI 12 18 4 2 85.71% 81.81% 75% 90% 83.33% Uterine artery DN 11 20 3 2 84.6% 86.95% 78.57% 90% 86%</mark> Graph 1: Showing the distribution of age of patients</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;88-90</span></p>
+      <p>Table32. Showing the Copmparism of Doppler Indices with Adverse Perinatal Outcome 24-30 Weeks-Total 36 Examinations <mark class="match">DOPPLER INDEX TP TN FP FN SENSITIVITY SPECIFICITY PPV NPV</mark> <mark class="match-diff">DIAG.</mark> <mark class="match">ACCURACY Uterine artery RI 11 12 10 3 78.57% 54.54% 52.38% 80% 63.8% Uterine artery PI 12 18 4 2 85.71% 81.81% 75% 90% 83.33% Uterine artery DN 11 20 3 2 84.6% 86.95% 78.57% 90% 86%</mark> UMA PI 11 22 0 3 78.57% 88% 100% 88% 91.6% UMA S/D 11 22 0 3 78.57% 88% 78.5% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>125 words</b> matched, in passages of 125 words (earlier) and 141 (later)</span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.75</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-21</span></p>
+      <p><mark class="match">UMA PI 11 22 0 3 78.57% 88% 100% 88% 91.6% UMA S/D 11 22 0 3 78.57% 88% 78.5% 88% 91.6% MCA PI 6 21 2 7 46.15% 91% 75% 75% 75% MCA S/D 7 21 1 7 50% 93% 87.5% 75% 77.77%</mark> <mark class="match">ACCURACY Uterine artery RI 10 75 12 23 30.30% 86.2% 45.45% 76.5% 70.8% Uterine artery PI 10 73 16 21 32.2% 84.8% 38.4% 77.6% 70% Uterine artery DN 10 76 13 21 32.2% 87.3% 43.47% 84.6% 71.6% UMA PI 17 83 5 15 53.12% 94.3% 77.2% 84.69% 83.3% UMA S/D 17 71 7 15 53.12% 91% 70.8% 82.5% 73.3% MCA PI 27 73 17 3 90% 82% 61.36% 96% 84% MCA S/D 28 73 15 4 87.5% 83% 65% 94.8% 84.16%</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;90-92</span></p>
+      <p>Uterine artery DN 11 20 3 2 84.6% 86.95% 78.57% 90% 86% <mark class="match">UMA PI 11 22 0 3 78.57% 88% 100% 88% 91.6% UMA S/D 11 22 0 3 78.57% 88% 78.5% 88% 91.6% MCA PI 6 21 2 7 46.15% 91% 75% 75% 75% MCA S/D 7 21 1 7 50% 93% 87.5% 75% 77.77%</mark> Table33.Between 31-36 Weeks-Total 120 Examinations DOPPLER INDEX TP TN FP FN SENSITIVITY SPECIFICITY PPV NPV DIAG. <mark class="match">ACCURACY Uterine artery RI 10 75 12 23 30.30% 86.2% 45.45% 76.5% 70.8% Uterine artery PI 10 73 16 21 32.2% 84.8% 38.4% 77.6% 70% Uterine artery DN 10 76 13 21 32.2% 87.3% 43.47% 84.6% 71.6% UMA PI 17 83 5 15 53.12% 94.3% 77.2% 84.69% 83.3% UMA S/D 17 71 7 15 53.12% 91% 70.8% 82.5% 73.3% MCA PI 27 73 17 3 90% 82% 61.36% 96% 84% MCA S/D 28 73 15 4 87.5% 83% 65% 94.8% 84.16%</mark> 5. DISCUSSION</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>15 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p><mark class="match">DOPPLER INDEX TP TN FP FN SENSITIVITY SPECIFICITY PPV NPV</mark> <mark class="match-diff">DIAGNOSTIC</mark> <mark class="match">ACCURACY Uterine artery RI</mark> 11 12 10 3 78.57% 54.54% 52.38% 80% 63.8% Uterine artery</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;91</span></p>
+      <p>Table33.Between 31-36 Weeks-Total 120 Examinations <mark class="match">DOPPLER INDEX TP TN FP FN SENSITIVITY SPECIFICITY PPV NPV</mark> <mark class="match-diff">DIAG.</mark> <mark class="match">ACCURACY Uterine artery RI</mark> 10 75 12 23 30.30% 86.2% 45.45% 76.5% 70.8%</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 75</h3>
+    <div class="metrics"><span>6 runs, <b>643 words</b> matched, in passages of 700 words (earlier) and 664 (later)</span><span>substitutions <b>11</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.71</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28-41</span></p>
+      <p>DISCUSSION: <mark class="match">Intrauterine growth restriction does not imply a specific pathophysiology but merely a result of a series of events occurring along several possible pathways. Hence, accurate antenatal diagnosis must decide whether the fetus is constitutionally small for gestational age or small as a consequence of impaired placental perfusion. Doppler flow velocity analysis can be valuable in</mark> DOI: 10.14260/jemds/2015/448 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 18/ Mar 02, 2015 Page 3088 <mark class="match">solving this problem, by examining uterine arteries (Uteroplacental circulation), umbilical arteries (Feto-placental circulation) and middle cerebral artery (Fetal-circulation).</mark> <mark class="match">Our study was done in 90 pregnant women, who were diagnosed as having fetuses with intrauterine growth restriction based on clinical suspicion and grey scale ultrasound examination. Numerous studies with varying results have been published and difficult to compare. This controversy can partly be explained by small number of patients enrolled, varying sample sizes and techniques as well as different criteria used to define the adverse perinatal outcome. In addition some studies were performed in high risk and some in low risk population, similarly major and minor perinatal outcome. As can be seen yet no universally accepted standard for defining an abnormal Doppler flow velocity waveforms as well as the pregnancy outcome measure, so conflicting observations might continue to emerge. AGE</mark> <mark class="match-diff">INCIDENCE:</mark> <mark class="match">It is observed that the maximum number of pregnant women were in the age</mark> <mark class="match-diff">groups</mark> <mark class="match">of 21-25 years. This can be attributed probably for the increased pregnancy rate in these age groups. PIH is more common in primigravida due to first time exposure to chorionic villi. DISTRIBUTION OF GESTATIONAL</mark> <mark class="match-diff">AGE:</mark> <mark class="match">In this study all patients underwent Doppler study ranging from 24 weeks to 36 weeks onwards till the termination of pregnancy. Total 156 examinations were done among which 120 examinations were between 31-36 weeks. The earliest study was done at 24th week of gestation. Hence most pregnancies were monitored between 31-36weeks, when the fetus would have begun developing sufficient lung maturity to survive outside the uterus. Symmetrical IUGR accounts for 20-30% and asymmetrical IUGR accounts for 70-80%. In asymmetrical IUGR insult begins later than symmetrical IUGR, usually after 28 weeks of gestation. Hence 31-35 weeks of gestation probably could be more common. DISTRIBUTION OF CLINICAL PRESENTATION IN 90 ANTENATAL</mark> <mark class="match-diff">PATIENTS:</mark> <mark class="match">Among women where a cause for IUGR was identified. 28 had pregnancy induced hypertension (PIH), 3 had anemia complicating pregnancy. This can be attributed to asymetrical IUGR which accounts for 70-80% in which uteroplacental insufficiency (PIH) was the most common cause. Hypertensive disorders are present in 30% to 40% of pregnancies complicated with IUGR. Bad obstetric history as a cause is seen in 5</mark> patients, 3 <mark class="match">had pregnancy induced hypertension with anemia and only 1 had PIH with bad</mark> <mark class="match-diff">obstetric</mark> <mark class="match">history. 51 patients of the study group had no detectable cause for IUGR. DISTRIBUTION OF AMNIOTIC FLUID IN 90 ANTENATAL</mark> <mark class="match-diff">PATIENTS:</mark> <mark class="match">UTERINE</mark> <mark class="match-diff">ARTERY:</mark> <mark class="match">Total 150 examinations were done between</mark> 24-36 weeks in 90 patients.36 <mark class="match">examinations were between 24-30 weeks and 120 examinations between 31-36 weeks. The sensitivity of RI was 78.57% in our study between 24-30 weeks and sensitivity of RI between 31-36 weeks was 30.3 % which showed uterine artery to be a better</mark> <mark class="match-diff">predictor</mark> <mark class="match">of intrauterine fetal growth restriction in earlier periods of gestation than later weeks of pregnancy because of pregnancy induced hypertension which starts developing after 24 weeks and maximum examinations which had abnormal RI in between 24-30 weeks on follow up improved with time.</mark> DOI: 10.14260/jemds/2015/448 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 18/ Mar 02, 2015 Page 3089 <mark class="match">In comparison with that of Benson and Doubliet 73 which had overall 67% sensitivity between 24-36 weeks which is less than the sensitivity we found in our study between 24-30 weeks. This</mark> <mark class="match-diff">discrepancy</mark> <mark class="match">may be contributed to different cut of levels of resistive index, varying between 0.5 to 0.7. Best screening test is measuring placental site uterine artery RI. If the placenta is situated at the midline, the highest RI is best predictor. The following compares the results of the present study with other Studies: UTERINE ARTERY RI IN PREDICTING PERINATAL</mark> <mark class="match-diff">OUTCOME:</mark> <mark class="match">STUDY</mark> <mark class="match-diff">SENSITIVITY:</mark> <mark class="match">Benson and</mark> Doubliet 75 67%. Present study* 24-30weeks-78.57%. 31-36weeks-30.3%.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;93-96</span></p>
+      <p>&hellip; kind, which has aroused the interests of all clinicians for many years, since not all fetuses grow or develop equally. <mark class="match">Intrauterine growth restriction does not imply a specific pathophysiology but merely a result of a series of events occurring along several possible pathways. Hence, accurate antenatal diagnosis must decide whether the fetus is constitutionally small for gestational age or small as a consequence of impaired placental perfusion. Doppler flow velocity analysis can be valuable in</mark> <mark class="match">solving this problem, by examining uterine arteries (uteroplacental circulation), umbilical arteries (Feto-placental circulation) and middle cerebral artery (fetal-circulation).</mark> Radiology in Iugr: A Study ARC Journal of Gynecology and Obstetrics Page |31 <mark class="match">Our study was done in 90 pregnant women, who were diagnosed as having fetuses with intrauterine growth restriction based on clinical suspicion and grey scale ultrasound examination. Numerous studies with varying results have been published and difficult to compare. This controversy can partly be explained by small number of patients enrolled, varying sample sizes and techniques as well as different criteria used to define the adverse perinatal outcome. In addition some studies were performed in high risk and some in low risk population, similarly major and minor perinatal outcome. As can be seen yet no universally accepted standard for defining an abnormal Doppler flow velocity waveforms as well as the pregnancy outcome measure, so conflicting observations might continue to emerge. Age</mark> <mark class="match-diff">Incidence</mark> <mark class="match">It is observed that the maximum number of pregnant women were in the age</mark> <mark class="match-diff">group</mark> <mark class="match">of 21-25 years. This can be attributed probably for the increased pregnancy rate in these age groups. PIH is more common in primigravida due to first time exposure to chorionic villi. Distribution of Gestational</mark> <mark class="match-diff">Age</mark> <mark class="match">In this study all patients underwent Doppler study ranging from 24 weeks to 36 weeks onwards till the termination of pregnancy. Total 156 examinations were done among which 120 examinations were between 31-36 weeks. The earliest study was done at 24th week of gestation. Hence most pregnancies were monitored between 31-36weeks, when the fetus would have begun developing sufficient lung maturity to survive outside the uterus. Symmetrical IUGR accounts for 20-30% and asymmetrical IUGR accounts for 70-80%. In asymmetrical IUGR insult begins later than symmetrical IUGR, usually after 28 weeks of gestation. Hence 31-35 weeks of gestation probably could be more common. Distribution of Clinical Presentation in 90 Antenatal</mark> <mark class="match-diff">Patients</mark> <mark class="match">Among women where a cause for IUGR was identified. 28 had pregnancy induced hypertension (PIH), 3 had anemia complicating pregnancy. This can be attributed to asymetrical IUGR which accounts for 70-80% in which uteroplacental insufficiency (PIH) was the most common cause. Hypertensive disorders are present in 30% to 40% of pregnancies complicated with IUGR. Bad obstetric history as a cause is seen in 5</mark> patients,3 <mark class="match">had pregnancy induced hypertension with anemia and only 1 had PIH with bad</mark> <mark class="match-diff">obstretic</mark> <mark class="match">history. 51 patients of the study group had no detectable cause for IUGR. Distribution of Amniotic Fluid in 90 Antenatal</mark> <mark class="match-diff">Patients</mark> <mark class="match">Uterine</mark> <mark class="match-diff">Artery</mark> <mark class="match">Total 150 examinations were done between</mark> 24- 36 weeks in 90 patients .36 <mark class="match">examinations were between 24-30 weeks and 120 examinations between 31-36 weeks. The sensitivity of RI was 78.57% in our study between 24-30 weeks and sensitivity of RI between 31-36 weeks was 30.3 % which showed uterine artery to be a better</mark> <mark class="match-diff">predicter</mark> <mark class="match">of intrauterine fetal growth restriction in earlier periods of gestation than later weeks of pregnancy because of pregnancy induced hypertension which starts developing after 24 weeks and maximum examinations which had abnormal RI in between 24-30 weeks on follow up improved with time.</mark> <mark class="match">In comparison with that of Benson and Doubliet 73 which had overall 67% sensitivity between 24-36 weeks which is less than the sensitivity we found in our study between 24-30 weeks. This</mark> <mark class="match-diff">discripency</mark> <mark class="match">may be contributed to different cut of levels of resistive index, varying between 0.5 to 0.7. Best screening test is measuring placental site uterine artery RI. If the placenta is situated at the midline, the highest RI is best predictor. The following compares the results of the present study with other studies: Uterine Artery RI in Predicting Perinatal</mark> <mark class="match-diff">Outcome</mark> <mark class="match">Study</mark> <mark class="match-diff">Sensitivity</mark> <mark class="match">Benson and</mark> Doubliet75 67% Present study* 24-30weeks-78.57% 31-36weeks-30.3% Uterine Artery PI in Predicting Perinatal Outcome</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 75</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; group. 30 were between 25-30 years and 2 patients were &gt; 30 years and only 1 patient was &lt; 18 <mark class="match">years. This can be attributed probably for the increased pregnancy rate in these age groups. PIH is more common in primigravida due to first time exposure to chorionic villi.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;95</span></p>
+      <p>&hellip; emerge. Age Incidence It is observed that the maximum number of pregnant women were in the age group of 21-25 <mark class="match">years. This can be attributed probably for the increased pregnancy rate in these age groups. PIH is more common in primigravida due to first time exposure to chorionic villi.</mark> Distribution of Gestational Age In this study all patients underwent Doppler study ranging from 24 weeks to 36 weeks onwards &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 75</h3>
+    <div class="metrics"><span>exact run <b>41 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; of gestation. The earliest study was done at 29th week of gestation. Hence most pregnancies were monitored between 31-35 weeks, <mark class="match">when the fetus would have begun developing sufficient lung maturity to survive outside the uterus. Symmetrical IUGR accounts for 20-30% and asymmetrical IUGR accounts for 70-80%. In asymmetrical IUGR insult begins later than symmetrical IUGR, usually after 28 weeks of gestation.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;95</span></p>
+      <p>&hellip; between 31-36 weeks. The earliest study was done at 24th week of gestation. Hence most pregnancies were monitored between 31-36weeks, <mark class="match">when the fetus would have begun developing sufficient lung maturity to survive outside the uterus. Symmetrical IUGR accounts for 20-30% and asymmetrical IUGR accounts for 70-80%. In asymmetrical IUGR insult begins later than symmetrical IUGR, usually after 28 weeks of gestation.</mark> Hence 31-35 weeks of gestation probably could be more common. Distribution of Clinical Presentation in 90 Antenatal Patients Among women &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48-49</span></p>
+      <p>&hellip; studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. <mark class="match">The following compares the results of the present study with other</mark> <mark class="match-diff">studies. UMBILICAL</mark> <mark class="match">ARTERY</mark> <mark class="match-diff">PI</mark> <mark class="match">IN PREDICTING PERINATAL</mark> OUTCOME: STUDY SENSITIVITY: D Gramellini et al59 64%. K W Fong et al76 44.7%. BN Lakhkar et al77 50%. Present &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;96</span></p>
+      <p>&hellip; measuring placental site uterine artery RI. If the placenta is situated at the midline, the highest RI is best predictor. <mark class="match">The following compares the results of the present study with other</mark> <mark class="match-diff">studies: Uterine</mark> <mark class="match">Artery</mark> <mark class="match-diff">RI</mark> <mark class="match">in Predicting Perinatal</mark> Outcome Study Sensitivity Benson and Doubliet75 67% Present study* 24-30weeks-78.57% 31-36weeks-30.3% Uterine Artery PI in Predicting Perinatal Outcome</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 75</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. <mark class="match">The following compares the results of the present study with other studies: uterine artery</mark> PI appears to be more significantly superior to other parameters</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;96</span></p>
+      <p>&hellip; measuring placental site uterine artery RI. If the placenta is situated at the midline, the highest RI is best predictor. <mark class="match">The following compares the results of the present study with other studies: Uterine Artery</mark> RI in Predicting Perinatal Outcome Study Sensitivity Benson and Doubliet75 67% Present study* 24-30weeks-78.57% 31-36weeks-30.3% Uterine Artery PI in Predicting &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 75</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52</span></p>
+      <p>&hellip; to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty. 70 <mark class="match">the following compares the results of the present study with other studies:</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;96</span></p>
+      <p>&hellip; measuring placental site uterine artery RI. If the placenta is situated at the midline, the highest RI is best predictor. <mark class="match">The following compares the results of the present study with other studies:</mark> Uterine Artery RI in Predicting Perinatal Outcome Study Sensitivity Benson and Doubliet75 67% Present study* 24-30weeks-78.57% 31-36weeks-30.3% Uterine Artery PI &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>208 words</b> matched, in passages of 208 words (earlier) and 220 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;42-45</span></p>
+      <p><mark class="match">UTERINE ARTERY PI IN PREDICTING PERINATAL</mark> <mark class="match-diff">OUTCOME:</mark> <mark class="match">Jamal A and co-workers</mark> <mark class="match-diff">79-61.23%.</mark> <mark class="match">Present study* 24-30</mark> <mark class="match-diff">weeks-85.71%.</mark> <mark class="match">31-36</mark> <mark class="match-diff">weeks-31.2%.</mark> <mark class="match">In our present study sensitivity of uterine artery PI was 85.71% and between 31-36 weeks was 31.2% which is more than previous study done. Hence, present study concludes uterine artery PI to be a better</mark> <mark class="match-diff">predictor</mark> <mark class="match">and more significant than uterine artery RI in early weeks of gestation in</mark> <mark class="match">intrauterine fetal growth</mark> <mark class="match-diff">assessment</mark> <mark class="match">and in predicting perinatal outcome. In the present study, the persistent early diastolic notch beyond 24 weeks of gestation showed a sensitivity of 84.6%. This is much higher than the study by Colemann et al 74 who showed sensitivity of the uterine artery notch as 76% for adverse perinatal outcome. This may be because of the included women was with bilateral notches in Colemann study, whereas in present study presence of diastolic notch either left or right or both were included. However, the analysis done by Farrell et al 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. The following compares the results of the present study with other studies: uterine artery PI appears to be more significantly superior</mark> <mark class="match-diff">to</mark> <mark class="match">other parameters STUDY</mark> <mark class="match-diff">SENSITIVITY:</mark> <mark class="match">Colemann et</mark> al74 76%. Farrell et al75 88%. Present study* 84.6%-24-30 weeks. However, uterine artery diastolic notch according to our study showed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;96-98</span></p>
+      <p>&hellip; with other studies: Uterine Artery RI in Predicting Perinatal Outcome Study Sensitivity Benson and Doubliet75 67% Present study* 24-30weeks-78.57% 31-36weeks-30.3% <mark class="match">Uterine Artery PI in Predicting Perinatal</mark> <mark class="match-diff">Outcome</mark> <mark class="match">Jamal A and co-workers</mark> <mark class="match-diff">79-61.23%</mark> <mark class="match">Present study* 24-30</mark> <mark class="match-diff">weeks-85.71%</mark> <mark class="match">31-36</mark> <mark class="match-diff">weeks-31.2%</mark> <mark class="match">In our present study sensitivity of uterine artery PI was 85.71% and between 31-36 weeks was 31.2% which is more than previous study done. Hence, present study concludes uterine artery PI to be a better</mark> <mark class="match-diff">predicter</mark> <mark class="match">and more significant than uterine artery RI in early weeks of gestation in</mark> Radiology in Iugr: A Study ARC Journal of Gynecology and Obstetrics Page|32 <mark class="match">intrauterine fetal growth</mark> <mark class="match-diff">assesement</mark> <mark class="match">and in predicting perinatal outcome. In the present study, the persistent early diastolic notch beyond 24 weeks of gestation showed a sensitivity of 84.6%. This is much higher than the study by Colemann et al 74 who showed sensitivity of the uterine artery notch as 76% for adverse perinatal outcome. This may be because of the included women was with bilateral notches in Colemann study, whereas in present study presence of diastolic notch either left or right or both were included. However, the analysis done by Farrell et al 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. The following compares the results of the present study with other studies: uterine artery PI appears to be more significantly superior</mark> <mark class="match-diff">than</mark> <mark class="match">other parameters Study</mark> <mark class="match-diff">Sensitivity</mark> <mark class="match">Colemann et</mark> al 74 76% Farrell et al 75 88% Present study* 84.6%-24-30 weeks However, uterine artery diastolic notch according to our &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 75</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p><mark class="match">The following compares the results of the present study with other Studies: UTERINE ARTERY</mark> RI IN PREDICTING PERINATAL OUTCOME: STUDY SENSITIVITY: Benson and Doubliet 75 67%. Present study* 24-30weeks-78.57%. 31-36weeks-30.3%.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;98</span></p>
+      <p>&hellip; 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. <mark class="match">The following compares the results of the present study with other studies: uterine artery</mark> PI appears to be more significantly superior than other parameters Study Sensitivity Colemann et al 74 76% Farrell et al &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 75</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52</span></p>
+      <p>&hellip; to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty. 70 <mark class="match">the following compares the results of the present study with other studies:</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;98</span></p>
+      <p>&hellip; 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. <mark class="match">The following compares the results of the present study with other studies:</mark> uterine artery PI appears to be more significantly superior than other parameters Study Sensitivity Colemann et al 74 76% Farrell &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>&hellip; studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. <mark class="match">The following compares the results of the present study with other</mark> studies.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;98</span></p>
+      <p>&hellip; 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. <mark class="match">The following compares the results of the present study with other</mark> studies: uterine artery PI appears to be more significantly superior than other parameters Study Sensitivity Colemann et al 74 76% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 75</h3>
+    <div class="metrics"><span>3 runs, <b>187 words</b> matched, in passages of 213 words (earlier) and 218 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45-49</span></p>
+      <p>STUDY SENSITIVITY: Colemann et al74 76%. Farrell et al75 88%. <mark class="match">Present study* 84.6%-24-30</mark> <mark class="match-diff">weeks.</mark> <mark class="match">However, uterine artery diastolic notch according to our study showed sensitivity of only 32.2% in study between 31-36 weeks showing very less number of persistence of diastolic notch in later weeks of pregnancy.</mark> DOI: 10.14260/jemds/2015/448 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 18/ Mar 02, 2015 Page 3090 <mark class="match">follow up caused the disappearance of diastolic notch at follow ups and termination of pregnancy was</mark> <mark class="match-diff">uneventful.</mark> <mark class="match">UMBILICAL</mark> <mark class="match-diff">ARTERY:</mark> <mark class="match">In the present study the umbilical artery PI had a sensitivity of 78.57% in between 24-30 weeks and 53.12% between 31-36 weeks. According to D. Gramellini et</mark> al59, <mark class="match">the overall sensitivity of PI in the Umbilical artery in predicting perinatal outcome was 64%. Umbilical artery was the main vessel used for monitoring high risk pregnancies. This is because umbilical artery represents fetoplacental system and primarily reflects placental resistence. In present study as there is more number of PIH cases probably this can be attributed for difference in the studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. The following compares the results of the present study with other studies. UMBILICAL ARTERY PI IN PREDICTING PERINATAL</mark> <mark class="match-diff">OUTCOME:</mark> <mark class="match">STUDY</mark> <mark class="match-diff">SENSITIVITY:</mark> <mark class="match">D Gramellini et</mark> al59 64%. K W Fong et al76 44.7%. BN Lakhkar et al77 50%. Present study* 78.57% between 24-30 weeks. 53.12% &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;98-100</span></p>
+      <p>&hellip; to be more significantly superior than other parameters Study Sensitivity Colemann et al 74 76% Farrell et al 75 88% <mark class="match">Present study* 84.6%-24-30</mark> <mark class="match-diff">weeks</mark> <mark class="match">However, uterine artery diastolic notch according to our study showed sensitivity of only 32.2% in study between 31-36 weeks showing very less number of persistence of diastolic notch in later weeks of pregnancy.</mark> There were three cases who had been detected with diastolic notch in early weeks of pregnancy but timely interventional management at that time with bed rest and medications and <mark class="match">follow up caused the disappearance of diastolic notch at follow ups and termination of pregnancy was</mark> <mark class="match-diff">uneventful</mark> <mark class="match">Umbilical</mark> <mark class="match-diff">Artery</mark> <mark class="match">In the present study the umbilical artery PI had a sensitivity of 78.57% in between 24-30 weeks and 53.12% between 31-36 weeks. According to D. Gramellini et</mark> al 59, <mark class="match">the overall sensitivity of PI in the Umbilical artery in predicting perinatal outcome was 64%. Umbilical artery was the main vessel used for monitoring high risk pregnancies. This is because umbilical artery represents fetoplacental system and primarily reflects placental resistence. In present study as there is more number of PIH cases probably this can be attributed for difference in the studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. The following compares the results of the present study with other studies. Umbilical artery PI in predicting perinatal</mark> <mark class="match-diff">outcome</mark> <mark class="match">Study</mark> <mark class="match-diff">Sensitivity</mark> <mark class="match">D Gramellini et</mark> al 59 64% K W Fong et al 76 44.7% BN Lakhkar et al 77 50% Present study* 78.57% between &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p><mark class="match">The following compares the results of the present study with other</mark> <mark class="match-diff">Studies: UTERINE</mark> <mark class="match">ARTERY</mark> <mark class="match-diff">RI</mark> <mark class="match">IN PREDICTING PERINATAL</mark> OUTCOME: STUDY SENSITIVITY: Benson and Doubliet 75 67%. Present study* 24-30weeks-78.57%. 31-36weeks-30.3%.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;99-100</span></p>
+      <p>&hellip; studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. <mark class="match">The following compares the results of the present study with other</mark> <mark class="match-diff">studies. Umbilical</mark> <mark class="match">artery</mark> <mark class="match-diff">PI</mark> <mark class="match">in predicting perinatal</mark> outcome Study Sensitivity D Gramellini et al 59 64% K W Fong et al 76 44.7% BN Lakhkar et al &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 44 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. <mark class="match">The following compares the results of the present study with other</mark> studies: uterine artery PI appears to be more significantly superior to other parameters</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;99</span></p>
+      <p>&hellip; studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. <mark class="match">The following compares the results of the present study with other</mark> studies.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 45 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52</span></p>
+      <p>&hellip; to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty. 70 <mark class="match">the following compares the results of the present study with other</mark> studies:</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;99</span></p>
+      <p>&hellip; studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. <mark class="match">The following compares the results of the present study with other</mark> studies.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 46 of 75</h3>
+    <div class="metrics"><span>4 runs, <b>126 words</b> matched, in passages of 130 words (earlier) and 131 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;49-51</span></p>
+      <p>&hellip; PERINATAL OUTCOME: STUDY SENSITIVITY: D Gramellini et al59 64%. K W Fong et al76 44.7%. BN Lakhkar et al77 50%. <mark class="match">Present study* 78.57% between 24-30</mark> <mark class="match-diff">weeks.</mark> <mark class="match">53.12% between 31-36</mark> <mark class="match-diff">weeks.</mark> <mark class="match">Hence, our study concludes that umbilical artery PI showed more sensitivity in between</mark> 24- 30 <mark class="match">weeks than 31-36 weeks. In our present study umbilical artery S/D ratio between 24-30 weeks showed sensitivity of 78.57% and between 31-36 weeks 53.12% which was similar to the performance of the umbilical artery S/D ratio between 31-36</mark> <mark class="match-diff">weeks.</mark> <mark class="match">FETAL BLOOD CIRCULATION AND</mark> <mark class="match-diff">REDISTRIBUTION:</mark> <mark class="match">In the present study fetal middle cerebral artery PI had a sensitivity of 46.15% in between</mark> 24-30 <mark class="match">weeks of gestation whereas the sensitivity of the middle cerebral</mark> <mark class="match-diff">artery</mark> <mark class="match">PI in between the</mark> 31-36 <mark class="match">weeks gestation was found to be 90%.This outstanding performance of the middle cerebral artery PI in between 31-36 weeks of pregnancy is because changes of IUGR in the</mark> artery become prevalent in later weeks of pregnancy as in earlier weeks there is brain sparing effect which protects the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;100</span></p>
+      <p>&hellip; Sensitivity D Gramellini et al 59 64% K W Fong et al 76 44.7% BN Lakhkar et al 77 50% <mark class="match">Present study* 78.57% between 24-30</mark> <mark class="match-diff">weeks</mark> <mark class="match">53.12% between 31-36</mark> <mark class="match-diff">weeks</mark> <mark class="match">Hence, our study concludes that umbilical artery PI showed more sensitivity in between</mark> 24-30 <mark class="match">weeks than 31-36 weeks. In our present study umbilical artery S/D ratio between 24-30 weeks showed sensitivity of 78.57% and between 31-36 weeks 53.12% which was similar to the performance of the umbilical artery S/D ratio between 31-36</mark> <mark class="match-diff">weeks</mark> <mark class="match">Fetal Blood Circulation and</mark> <mark class="match-diff">Redistribution</mark> <mark class="match">In the present study fetal middle cerebral artery PI had a sensitivity of 46.15% in between</mark> 24- 30 <mark class="match">weeks of gestation whereas the sensitivity of the middle cerebral</mark> <mark class="match-diff">artey</mark> <mark class="match">PI in between the</mark> 31- 36 <mark class="match">weeks gestation was found to be 90%.This outstanding performance of the middle cerebral artery PI in between 31-36 weeks of pregnancy is because changes of IUGR in the</mark> the artery become prevalent in later weeks of pregnancy as in earliar weeks there is brain sparing effect which protects &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 47 of 75</h3>
+    <div class="metrics"><span>2 runs, <b>92 words</b> matched, in passages of 93 words (earlier) and 94 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.69</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;51-52</span></p>
+      <p>&hellip; outstanding performance of the middle cerebral artery PI in between 31-36 weeks of pregnancy is because changes of IUGR in <mark class="match">the artery become prevalent in later weeks of pregnancy as in</mark> <mark class="match-diff">earlier</mark> <mark class="match">weeks there is brain sparing effect which protects the fetal brain from the profound effects of</mark> hypoxia. <mark class="match">In Arduini and Rizzo78 study the sensitivity of MCA in predicting perinatal outcome was 68%. Obviously the present study cannot be compared with the above study in view of difference in considering the intra cranial artery as it is clearly established that PI varies in relation to the intra cranial artery considered. So it is important that the artery be identified precisely and with</mark> certainty. 70 the following compares the results of the present study with other studies:</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;100</span></p>
+      <p>&hellip; performance of the middle cerebral artery PI in between 31-36 weeks of pregnancy is because changes of IUGR in the <mark class="match">the artery become prevalent in later weeks of pregnancy as in</mark> <mark class="match-diff">earliar</mark> <mark class="match">weeks there is brain sparing effect which protects the fetal brain from the profound effects of</mark> hypoxia . <mark class="match">In Arduini and Rizzo78 study the sensitivity of MCA in predicting perinatal outcome was 68%. Obviously the present study cannot be compared with the above study in view of difference in considering the intra cranial artery as it is clearly established that PI varies in relation to the intra cranial artery considered. So it is important that the artery be identified precisely and with</mark> certainty.70 The following compares the results of the present study with other studies: Middle Cerebral Artery PI in Predicting Perinatal &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 48 of 75</h3>
+    <div class="metrics"><span>4 runs, <b>272 words</b> matched, in passages of 311 words (earlier) and 299 (later)</span><span>substitutions <b>12</b></span>
+      <span>LCS <b>0.12</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52-59</span></p>
+      <p>&hellip; to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty. 70 <mark class="match">the following compares the results of the present study with other studies: MIDDLE CEREBRAL ARTERY PI IN PREDICTING PERINATAL</mark> <mark class="match-diff">OUTCOME:</mark> <mark class="match">STUDY</mark> <mark class="match-diff">SENSITIVITY:</mark> <mark class="match">K.W Fong et al76</mark> <mark class="match-diff">72.4%.</mark> <mark class="match">Arduini and Rizzo78</mark> 68%. DOI: 10.14260/jemds/2015/448 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 18/ Mar 02, 2015 Page 3091 <mark class="match">BN Lakhkar et al 77</mark> <mark class="match-diff">41.6%.</mark> <mark class="match">Present study- 24-30 WEEKS-</mark> <mark class="match-diff">46.15%.</mark> <mark class="match">31-36</mark> <mark class="match-diff">WEEKS-90%.</mark> <mark class="match">PREDICTION OF PERINATAL</mark> <mark class="match-diff">OUTCOME:</mark> <mark class="match">Among those 28 fetuses there were 7 Intra uterine deaths and 21 live births. Out of 21 live births 5 were admitted to NICU, 16 were born</mark> <mark class="match">by emergency caesarian section. These results are slightly higher Gramellini et al59 This can be contributed to difference in perinatal mortality and</mark> <mark class="match-diff">morbidity</mark> <mark class="match">rates from western standards to Indian standards. By using Doppler ultrasound results for analysis, the MCA pulsatility index had a higher sensitivity and positive predictive value for predicting the adverse perinatal outcome than the Umb A pulsatility indices and uterine artery</mark> <mark class="match-diff">PI.</mark> <mark class="match">Our findings agree with the results of the studies that have shown MCA</mark> <mark class="match-diff">PI.</mark> <mark class="match">Doppler to be more useful than UmA PI or uterine artery in predicting the adverse outcome. Comparison between different studies would be meaningful if uniform of standardized criteria were used. COMPARISON OF DIAGNOSTIC ACCURACIES IN THOSE PARAMETERS SHOWING HIGHEST</mark> SENSITIVITY: 24-30 WEEKS 31-36 WEEKS UTERINE ARTERY PI - 83.33% 70% MCA PI75% <mark class="match">84% Hence, our study confirmed that the uterine artery PI has the best diagnostic</mark> <mark class="match-diff">accuracy</mark> <mark class="match">In between 24-30 weeks and MCA PI proved to have better diagnostic accuracy between 31-36 weeks. Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parameters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9</mark> (&gt;1.4 abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;100-102</span></p>
+      <p>&hellip; relation to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty.70 <mark class="match">The following compares the results of the present study with other studies: Middle Cerebral Artery PI in Predicting Perinatal</mark> <mark class="match-diff">Outcome</mark> <mark class="match">Study</mark> <mark class="match-diff">Sensitivity</mark> <mark class="match">K.W Fong et al76</mark> <mark class="match-diff">72.4%</mark> <mark class="match">Arduini and Rizzo78</mark> 68% <mark class="match">BN Lakhkar et al 77</mark> <mark class="match-diff">41.6%</mark> <mark class="match">Present study- 24-30 WEEKS-</mark> <mark class="match-diff">46.15%</mark> <mark class="match">31-36</mark> <mark class="match-diff">WEEKS-90%</mark> <mark class="match">Prediction of Perinatal</mark> <mark class="match-diff">Outcome</mark> <mark class="match">Among those 28 fetuses there were 7 Intra uterine deaths and 21 live births. Out of 21 live births 5 were admitted to NICU, 16 were born</mark> Radiology in Iugr: A Study ARC Journal of Gynecology and Obstetrics Page |33 <mark class="match">by emergency caesarian section. These results are slightly higher Gramellini et al59 This can be contributed to difference in perinatal mortality and</mark> <mark class="match-diff">mobidity</mark> <mark class="match">rates from western standards to Indian standards. By using Doppler ultrasound results for analysis, the MCA pulsatility index had a higher sensitivity and positive predictive value for predicting the adverse perinatal outcome than the Umb A pulsatility indices and uterine artery</mark> <mark class="match-diff">PI</mark> <mark class="match">Our findings agree with the results of the studies that have shown MCA</mark> <mark class="match-diff">PI</mark> <mark class="match">Doppler to be more useful than UmA PI or uterine artery in predicting the adverse outcome. Comparison between different studies would be meaningful if uniform of standardized criteria were used. Comparison of Diagnostic Accuracies in those Parameters Showing Highest</mark> Sensitivity WEEKS 24-30 31-36 UTERINE ARTERY PI - 83.33% 70% MCA PI- 75% <mark class="match">84% Hence, our study confirmed that the uterine artery PI has the best diagnostic</mark> <mark class="match-diff">accuracy.</mark> <mark class="match">In between 24-30 weeks and MCA PI proved to have better diagnostic accuracy between 31-36 weeks. Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parmeters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9</mark> ( &gt;1.4 abnormal). maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 49 of 75</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p><mark class="match">The following compares the results of the present study with other Studies:</mark> UTERINE ARTERY RI IN PREDICTING PERINATAL OUTCOME: STUDY SENSITIVITY: Benson and Doubliet 75 67%. Present study* 24-30weeks-78.57%. 31-36weeks-30.3%.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;100</span></p>
+      <p>&hellip; relation to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty.70 <mark class="match">The following compares the results of the present study with other studies:</mark> Middle Cerebral Artery PI in Predicting Perinatal Outcome Study Sensitivity K.W Fong et al76 72.4% Arduini and Rizzo78 68% BN &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 50 of 75</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; 75 for reliability of early diastolic notch in uterine artery as predictor for uteroplacental insufficiency revealed a sensitivity of 88%. <mark class="match">The following compares the results of the present study with other studies:</mark> uterine artery PI appears to be more significantly superior to other parameters</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;100</span></p>
+      <p>&hellip; relation to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty.70 <mark class="match">The following compares the results of the present study with other studies:</mark> Middle Cerebral Artery PI in Predicting Perinatal Outcome Study Sensitivity K.W Fong et al76 72.4% Arduini and Rizzo78 68% BN &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 51 of 75</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>&hellip; studies. Another study by K W Fong et al76 showed the sensitivity of PI in the umbilical artery as 58.3%. <mark class="match">The following compares the results of the present study with other</mark> studies.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;100</span></p>
+      <p>&hellip; relation to the intra cranial artery considered. So it is important that the artery be identified precisely and with certainty.70 <mark class="match">The following compares the results of the present study with other</mark> studies: Middle Cerebral Artery PI in Predicting Perinatal Outcome Study Sensitivity K.W Fong et al76 72.4% Arduini and Rizzo78 68% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 52 of 75</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; in the study and later followed. Total 36 examinations in between 24-30 weeks and 120 examinations in between 31-36 weeks. <mark class="match">Our study confirmed that the uterine artery PI has the best diagnostic</mark> accuracy of 83.33% in between 24-30 weeks and MCA PI had best diagnostic accuracy of 84% between 31-36 weeks. Total &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>WEEKS 24-30 31-36 UTERINE ARTERY PI - 83.33% 70% MCA PI- 75% 84% Hence, <mark class="match">our study confirmed that the uterine artery PI has the best diagnostic</mark> accuracy. In between 24-30 weeks and MCA PI proved to have better diagnostic accuracy between 31-36 weeks. Cuff-off values were &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 53 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>49 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p> <mark class="match">Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parameters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum</mark> <mark class="match-diff">fetuses</mark> <mark class="match">had adverse perinatal outcome was 1.9</mark> (&gt;1.4 abnormal). Adverse</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; the best diagnostic accuracy. In between 24-30 weeks and MCA PI proved to have better diagnostic accuracy between 31-36 weeks. <mark class="match">Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parmeters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum</mark> <mark class="match-diff">foetuses</mark> <mark class="match">had adverse perinatal outcome was 1.9</mark> ( &gt;1.4 abnormal). maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 54 of 75</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; weeks. Total 28 had adverse perinatal outcome with 7 deaths and 21 live births and all had abnormal Doppler indices. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9</mark> (&gt;1.4 abnormal). Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; Cuff-off values were observed for the Doppler parameters below or above which these parmeters were significantly associated with perinatal outcome. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9</mark> ( &gt;1.4 abnormal). maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 55 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>28 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; admitted to NICU and 16 had emergency caesarian sections The cuff-off value for Doppler parameters in 28 adverse perinatal outcomes: <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum</mark> <mark class="match-diff">fetuses</mark> <mark class="match">had adverse perinatal outcome was</mark> 1.9(&gt;1.4 abnormal)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; Cuff-off values were observed for the Doppler parameters below or above which these parmeters were significantly associated with perinatal outcome. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum</mark> <mark class="match-diff">foetuses</mark> <mark class="match">had adverse perinatal outcome was</mark> 1.9 ( &gt;1.4 abnormal). maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 56 of 75</h3>
+    <div class="metrics"><span>exact run <b>62 words</b></span>
+      <span>LCS <b>0.73</b></span><span>5-gram Jaccard <b>0.66</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;59-60</span></p>
+      <p>&hellip; adverse outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 <mark class="match">abnormal). Maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below</mark> 2.2 (&lt;3 abnormal)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 ( &gt;1.4 <mark class="match">abnormal). maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below</mark> 2.2(&lt;3 abnormal) 6. CONCLUSION The umbilical-placental and cerebral vascular beds are directly involved in the haemodynamic adjustments of fetal growth &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 57 of 75</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal). The results were correlated with parameters of fetal outcome. CONCLUSION: In suspected IUGR, uterine artery PI proved to be &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; 1.6 (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal) 6. CONCLUSION The umbilical-placental and cerebral vascular beds are directly involved in the haemodynamic adjustments of fetal growth restriction. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 58 of 75</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.93</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66</span></p>
+      <p> <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; 1.6 (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal) 6. CONCLUSION The umbilical-placental and cerebral vascular beds are directly involved in the haemodynamic adjustments of fetal growth restriction. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 59 of 75</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>&hellip; &gt;1.45(NORMAL) 2 TOTAL 28 Table 4: Showing the distribution of MCA PI in adverse perinatal outcome fetuses 25 babies with <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> were as only 2 babies with MCA PI above 1.2 had adverse perinatal outcome which was below the normal value &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; 1.6 (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal) 6. CONCLUSION The umbilical-placental &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 60 of 75</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.96</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;65</span></p>
+      <p><mark class="match">outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;102</span></p>
+      <p>&hellip; (&gt;1.45 abnormal) whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. adverse <mark class="match">outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal) 6. CONCLUSION The umbilical-placental and cerebral vascular beds are directly involved in the haemodynamic adjustments of fetal growth restriction. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 61 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal). The results were correlated with parameters of fetal outcome. CONCLUSION: <mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predictor</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> middle cerebral artery Doppler parameters. Best results are obtained when we use MCA PI, which is more sensitive in detecting &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>together is more sensitive to predict to perinatal outcome, than assessment of each alone. <mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predicter</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> umbilical artery and middle cerebral artery. Best results are obtained when we use MCA PI , which is more sensitive &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 62 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>CONCLUSION:  <mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predictor</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> middle cerebral artery.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>together is more sensitive to predict to perinatal outcome, than assessment of each alone. <mark class="match">In suspected IUGR, uterine artery PI proved to be a better</mark> <mark class="match-diff">predicter</mark> <mark class="match">in early weeks of pregnancy than uterine artery RI and diastolic notch and</mark> umbilical artery and middle cerebral artery. Best results are obtained when we use MCA PI , which is more sensitive &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 63 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>36 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; artery RI and diastolic notch and middle cerebral artery Doppler parameters. Best results are obtained when we use MCA PI, <mark class="match">which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">gestation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery and the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks.</mark> KEYWORDS: Intrauterine growth retardation, pulsatility index, umbilical artery pulsatility index, middle cerebral artery pulsatility index, systolic to diastolic ratio.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; and diastolic notch and umbilical artery and middle cerebral artery. Best results are obtained when we use MCA PI , <mark class="match">which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">geatation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks.</mark> Cuff-off values were observed for the Doppler parameters below or above which these parmeters were significantly associated with perinatal outcome. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 64 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>36 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;62</span></p>
+      <p> Best results are obtained when we use MCA PI, <mark class="match">which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">gestation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; and diastolic notch and umbilical artery and middle cerebral artery. Best results are obtained when we use MCA PI , <mark class="match">which is more sensitive in detecting IUGR in later weeks of</mark> <mark class="match-diff">geatation</mark> <mark class="match">from 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks.</mark> Cuff-off values were observed for the Doppler parameters below or above which these parmeters were significantly associated with perinatal outcome. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 65 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>39 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58-59</span></p>
+      <p>&hellip; artery PI has the best diagnostic accuracy In between 24-30 weeks and MCA PI proved to have better diagnostic accuracy <mark class="match">between 31-36 weeks. Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parameters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; 31-36 weeks rather than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum <mark class="match">between 31-36 weeks. Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parmeters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> where as PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Maximum adverse outcome was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 66 of 75</h3>
+    <div class="metrics"><span>near-exact run <b>36 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p> <mark class="match">Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parameters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> whereas PI value at which maximum fetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Adverse</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; than umbilical artery and uterine artery And the diagnostic accuracy of the middle cerebral artery is maximum between 31-36 weeks. <mark class="match">Cuff-off values were observed for the Doppler parameters below or above which these</mark> <mark class="match-diff">parmeters</mark> <mark class="match">were significantly associated with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> where as PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Maximum adverse outcome was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 67 of 75</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; weeks. Total 28 had adverse perinatal outcome with 7 deaths and 21 live births and all had abnormal Doppler indices. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Adverse outcome including the deaths &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; Cuff-off values were observed for the Doppler parameters below or above which these parmeters were significantly associated with perinatal outcome. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> where as PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Maximum adverse outcome was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 68 of 75</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; admitted to NICU and 16 had emergency caesarian sections The cuff-off value for Doppler parameters in 28 adverse perinatal outcomes: <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> whereas PI value at which maximum fetuses had adverse perinatal outcome was 1.9(&gt;1.4 abnormal)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; Cuff-off values were observed for the Doppler parameters below or above which these parmeters were significantly associated with perinatal outcome. <mark class="match">In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal)</mark> where as PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Maximum adverse outcome was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 69 of 75</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.68</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;59-60</span></p>
+      <p>&hellip; with perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas <mark class="match">PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal)</mark> whereas maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. Adverse outcome including &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) where as <mark class="match">PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). Maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal)</mark> where as maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. Adverse outcome &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 70 of 75</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; abnormal Doppler indices. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) whereas <mark class="match">PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal).</mark> Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; perinatal outcome. In uterine artery, RI value at which maximum fetuses had adverse outcome is near 1(&gt;0.7 abnormal) where as <mark class="match">PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal).</mark> Maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) where as maximum &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 71 of 75</h3>
+    <div class="metrics"><span>exact run <b>43 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;60</span></p>
+      <p>Maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) whereas <mark class="match">maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below</mark> 2.2 (&lt;3 abnormal)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; abnormal). Maximum adverse outcome was seen when UMA PI value was found to be near 1.6 (&gt;1.45 abnormal) where as <mark class="match">maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below</mark> 2.2(&lt;3 abnormal) presence of reversal of diastolic flow in Umbilical artery is an ominous sign since it carries a grave &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 72 of 75</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; outcome is near 1(&gt;0.7 abnormal) whereas PI value at which maximum foetuses had adverse perinatal outcome was 1.9 (&gt;1.4 abnormal). <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal). The results were correlated with parameters of fetal outcome. CONCLUSION: In suspected IUGR, uterine artery PI proved to be &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; (&gt;1.45 abnormal) where as maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal) presence of reversal of diastolic flow in Umbilical artery is an ominous sign since it carries a grave prognosis &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 73 of 75</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.93</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66</span></p>
+      <p> <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; (&gt;1.45 abnormal) where as maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal) presence of reversal of diastolic flow in Umbilical artery is an ominous sign since it carries a grave prognosis &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 74 of 75</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>&hellip; &gt;1.45(NORMAL) 2 TOTAL 28 Table 4: Showing the distribution of MCA PI in adverse perinatal outcome fetuses 25 babies with <mark class="match">adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> were as only 2 babies with MCA PI above 1.2 had adverse perinatal outcome which was below the normal value &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; (&gt;1.45 abnormal) where as maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. <mark class="match">Adverse outcome including the deaths were observed in MCA PI value below 1.2</mark> whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3 abnormal) presence of reversal of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 75 of 75</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.96</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;65</span></p>
+      <p><mark class="match">outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;103</span></p>
+      <p>&hellip; abnormal) where as maximum adverse outcome was seen when UMA S/D ratio value was found to be above 3.5. Adverse <mark class="match">outcome including the deaths were observed in MCA PI value below 1.2 whereas adverse outcome including deaths were observed in MCA S/D ratio at value below 2.2(&lt;3</mark> abnormal) presence of reversal of diastolic flow in Umbilical artery is an ominous sign since it carries a grave prognosis &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

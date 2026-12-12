@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventive effect of fluoridated orthodo (21 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Preventive effect of fluoridated orthodontic resins subjected to high cariogenic challenges &harr; In vitro Caries-Preventive Effect of Fluoridated Orthodontic Resins against Cariogenic Challenge Stimulation</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Preventive effect of fluoridated orthodontic resins subjected to high cariogenic challenges</h2><p class="meta">Passalini, Paula, Fidalgo, Tatiana Kelly da Silva, Caldeira, Erika Machado, Gleiser, Rogerio, Nojima, Matilde da Cunha Gonçalves, Maia, Lucianne Cople &middot; 2010</p><a class="doi" href="https://doi.org/10.1590/s0103-64402010000300006">doi.org/10.1590/s0103-64402010000300006</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>In vitro Caries-Preventive Effect of Fluoridated Orthodontic Resins against Cariogenic Challenge Stimulation</h2><p class="meta">Neeraj Patil, Bhushan Jawale, Rahul Redasani, Lalit Chaudhari, J B Garde, Vivek Singh Chauhan &middot; 2012</p><a class="doi" href="https://doi.org/10.5005/jp-journals-10024-1167">doi.org/10.5005/jp-journals-10024-1167</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>26%</strong> of the later article (2012) &middot; <strong>18%</strong> of the earlier (2010)</span> <span>matched words <strong>428</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>21</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>21</b> runs found (top 15 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 15</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.64</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Federal University of Rio de Janeiro, Rio de Janeiro, RJ, Brazil <mark class="match">The aim of the present study was to evaluate the in vitro caries preventive effect of fluoridated orthodontic resins under pH cycling with two types of acid demineralizing saliva.</mark> Brackets were bonded to 60 bovine incisors, using either Transbond Plus Color Change (n=30) or Orthodontic Fill Magic (n=30) orthodontic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>Neeraj Patil, Bhushan Jawale, Rahul Redasani, Lalit Chaudhari, JB Garde, Vivek Singh Chauhan 10.5005/jp-journals-10024-1167 ABSTRACT Aim: <mark class="match">The aim of the present study was to evaluate the in vitro caries preventive effect of fluoridated orthodontic resins under pH cycling with two types of acid demineralizing saliva.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; the real influence of simulating the oral environment in the caries preventive effect of these materials. Thus, this study investigated <mark class="match">the in vitro caries preventive effect of fluoridated orthodontic resins under</mark> conditions that simulate high cariogenic challenge with</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; Redasani, Lalit Chaudhari, JB Garde, Vivek Singh Chauhan 10.5005/jp-journals-10024-1167 ABSTRACT Aim: The aim of the present study was to evaluate <mark class="match">the in vitro caries preventive effect of fluoridated orthodontic resins under</mark> pH cycling with two types of acid demineralizing saliva.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 15</h3>
+    <div class="metrics"><span>4 runs, <b>84 words</b> matched, in passages of 111 words (earlier) and 111 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; immersion in remineralizing artificial saliva for 14 days, pH cycling with high cariogenic challenge in acid saliva with pH 5.5, <mark class="match">and acid saliva with pH</mark> <mark class="match-diff">4.5.</mark> <mark class="match">After 14 days of pH</mark> <mark class="match-diff">cycling,</mark> <mark class="match">the caries preventive effect on the development of white spot lesion was evaluated considering the presence of inhibition zones to white spot lesions using two scores:</mark> 0= absence and 1= presence. Kruskal Wallis and MannWhitney tests (α=0.05) were used. <mark class="match">Formation of white spot lesions was observed only under pH cycling using acid saliva with pH</mark> 4.5; with Transbond Plus Color Change being significantly more effective (p&lt;0.05) <mark class="match">in preventing the appearance of white spot lesions effect than</mark> Orthodontic Fill Magic. <mark class="match">The acidity of the demineralizing solution influenced the formation of white spot lesions around orthodontic brackets under highly cariogenic conditions.</mark> Transbond Plus Color Change resin presented higher caries preventive effect than Orthodontic Fill Magic.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-3</span></p>
+      <p>&hellip; Each group of resin was divided into 2 subgroups (n = 20): immersion in remineralizing artificial saliva for 14 days <mark class="match">and acid saliva with pH</mark> <mark class="match-diff">4.3.</mark> <mark class="match">After 14 days of pH</mark> <mark class="match-diff">cycling</mark> <mark class="match">the caries preventive effect on the development of white spot lesion was evaluated considering the presence of inhibition zones to white spot lesions using two scores:</mark> 0 = absence and 1 = presence. Kruskal-Wallis ANOVA and Mann-Whitney U tests were used. Results: <mark class="match">Formation of white spot lesions was observed only under pH cycling using acid saliva with pH</mark> 4.3; with Rely-a-bond and Tru-Bond being significantly more effective <mark class="match">in preventing the appearance of white spot lesions effect than</mark> Ortho-one. Conclusion: <mark class="match">The acidity of the demineralizing solution influenced the formation of white spot lesions around orthodontic brackets under highly cariogenic conditions.</mark> Rely-a-bond and Tru-bond presented higher caries-preventive effect than Orthoone.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>34 words</b> matched, in passages of 35 words (earlier) and 34 (later)</span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; of these materials on the teeth is also important, since orthodontic treatment should maintain the health of oral tissues (2). <mark class="match">Despite the worldwide decrease of dental caries prevalence, the development of white spot lesions</mark> (WSL) <mark class="match">around orthodontic brackets continues to be a problem, especially because orthodontic devices facilitate biofilm the retention of biofilm, frequently causing</mark> gingivitis (5). The prevalence of WSL is 50% among patients that undergo comprehensive orthodontic treatment. The unaesthetic aspect caused by &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; fixed orthodontic appliances are in place. Failure to manage plaque removal increases the risk of decalcification, caries and periodontal disease.2 <mark class="match">Despite the worldwide decrease of dental caries prevalence, the development of white spot lesions</mark> <mark class="match">around orthodontic brackets continues to be a problem, especially because orthodontic devices facilitate biofilm the retention of biofilm, frequently causing</mark> gingivitis.3</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 15</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Federal University of Rio de Janeiro, Rio de Janeiro, RJ, Brazil <mark class="match">The aim of the present study was to evaluate the in vitro caries preventive effect of fluoridated orthodontic resins under pH cycling with two types of acid demineralizing saliva.</mark> Brackets were bonded to 60 bovine incisors, using either Transbond Plus Color Change (n=30) or Orthodontic Fill Magic (n=30) orthodontic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">The aim of the present study was to evaluate the in vitro caries preventive effect of fluoridated orthodontic resins under pH cycling with two types of acid demineralizing saliva.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; the real influence of simulating the oral environment in the caries preventive effect of these materials. Thus, this study investigated <mark class="match">the in vitro caries preventive effect of fluoridated orthodontic resins under</mark> conditions that simulate high cariogenic challenge with</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>The aim of the present study was to evaluate <mark class="match">the in vitro caries preventive effect of fluoridated orthodontic resins under</mark> pH cycling with two types of acid demineralizing saliva.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>57 words</b> matched, in passages of 64 words (earlier) and 57 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; glass plate. Silicon carbide abrasive papers with successive grits (180, 400 and 600; 3M do Brasil Ltd, Sumaré, SP, Brazil) <mark class="match">were used to remove excess resin and to expose the bonding area. The coronal portion was subjected to prophylaxis with prophylactic rubber cups at low speed, and extra-thin pumice</mark> (S.S. White, Rio de Janeiro, RJ, Brazil) <mark class="match">for 5</mark> <mark class="match-diff">s.</mark> <mark class="match">Specimens were washed in deionized water for 15</mark> <mark class="match-diff">s,</mark> <mark class="match">and dried with an oil-free air jet and water vapor for the same period of time.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; surface available for bonding) with roots embedded in the fast-set polymethyl methacrylate resin. Silicon carbide abrasive papers with successive grits <mark class="match">were used to remove excess resin and to expose the bonding area. The coronal portion was subjected to prophylaxis with prophylactic rubber cups at low speed, and extra-thin pumice</mark> <mark class="match">for 5</mark> <mark class="match-diff">seconds.</mark> <mark class="match">Specimens were washed in deionized water for 15</mark> <mark class="match-diff">seconds,</mark> <mark class="match">and dried with an oil-free air jet and water vapor for the same period of time.</mark> Bonding procedure for each group was carried out by strictly adhering to the manufacturers’ instructions.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 45 words (earlier) and 50 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>pH Cycling Conditions (Cariogenic Challenge Simulation) Exactly 24 h after bonding, <mark class="match">all specimens were randomly allocated to control and experimental groups</mark> (Table 1). Groups of 10 specimens of each resin were formed according to the a) <mark class="match">immersion in artificial remineralizing saliva (negative control groups);</mark> <mark class="match-diff">b)</mark> <mark class="match">pH cycling with high cariogenic challenge in acid saliva with pH</mark> 5.5; c) pH cycling with high cariogenic challenge in acid saliva with pH 4.5.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-16</span></p>
+      <p>Group C: ‘Rely-a-bond,’ a fluoride-releasing, self-cured composite (Reliance Orthodontic Products Inc. USA). Cariogenic Challenge Simulation <mark class="match">All specimens were randomly allocated to control and experimental groups</mark> 24 hours after bonding. Subgroups of 20 specimens of each resin were immersed in one of the following solutions: a. <mark class="match">Immersion in artificial remineralizing saliva (negative control groups);</mark> <mark class="match-diff">b.</mark> <mark class="match">pH cycling with high cariogenic challenge in acid saliva with pH</mark> 4.3. The groups were subjected to modified cariogenic pH cycling according to Featherstone et al.6 In the pH-cycling system, the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 15</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; artificial remineralizing saliva (negative control groups); b) pH cycling with high cariogenic challenge in acid saliva with pH 5.5; c) <mark class="match">pH cycling with high cariogenic challenge in acid saliva with pH</mark> <mark class="match-diff">4.5.</mark> <mark class="match">The groups were subjected to modified cariogenic pH cycling according to</mark> Queiroz et al. (9). The pH cycling consisted in remained daily in demineralizing saliva (3 mmol/L calcium, 3 mmol phosphate, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>control groups); b. <mark class="match">pH cycling with high cariogenic challenge in acid saliva with pH</mark> <mark class="match-diff">4.3.</mark> <mark class="match">The groups were subjected to modified cariogenic pH cycling according to</mark> Featherstone et al.6 In the pH-cycling system, the specimens were immersed for 6 hours in a demineralizing solution (calcium 2.0 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; orthodontic resins. Each group of resin was divided into 3 subgroups (n=10): immersion in remineralizing artificial saliva for 14 days, <mark class="match">pH cycling with high cariogenic challenge in acid saliva with pH</mark> 5.5, and acid saliva with pH 4.5. After 14 days of pH cycling, the caries preventive effect on the development &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>control groups); b. <mark class="match">pH cycling with high cariogenic challenge in acid saliva with pH</mark> 4.3. The groups were subjected to modified cariogenic pH cycling according to Featherstone et al.6 In the pH-cycling system, the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 15</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; acid and 0.308 g ammonium acetate, adjusted to pH 7.0 with potassium hydroxide) (11), completing a cycle of 24 h. <mark class="match">During the period of pH cycling, the specimens were kept in an incubator</mark> (Fanem Ltd, São Paulo, SP, Brazil), at a constant temperature of 37oC in order to simulate the oral environment. This &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; 150 mmol L-1 and Tris buffer 20 mmol L- 1 pH 7.0), to simulate a situation of high caries challenge. <mark class="match">During the period of pH cycling, the specimens were kept in an incubator</mark> at a constant temperature of 37°C in order to simulate the oral environment. This procedure was repeated for 14 days &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 15</h3>
+    <div class="metrics"><span>near-exact run <b>43 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24</span></p>
+      <p>Fluoride incorporation into the <mark class="match">dental tissue reduces</mark> <mark class="match-diff">its</mark> <mark class="match">solubility in acidic environments. This property is based on the capacity of fluoride to be incorporated into</mark> <mark class="match-diff">the</mark> <mark class="match">crystalline lattice of the hydroxyapatite of</mark> <mark class="match-diff">dental hard</mark> <mark class="match">tissues, resulting in a mineral phase that is less soluble and more acid</mark> resistant (13). Nevertheless, the influence of fluoride release in orthodontic resins, under conditions simulating high cariogenic challenge, is not well &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>The incorporation of fluoride in <mark class="match">dental tissue reduces</mark> <mark class="match-diff">enamel</mark> <mark class="match">solubility in acidic environments. This property is based on the capacity of fluoride to be incorporated into</mark> <mark class="match-diff">a</mark> <mark class="match">crystalline lattice of the hydroxyapatite of</mark> <mark class="match-diff">hard dental</mark> <mark class="match">tissues, resulting in a mineral phase that is less soluble and more acid</mark> resistant.13</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 15</h3>
+    <div class="metrics"><span>exact run <b>34 words</b></span>
+      <span>LCS <b>0.63</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p><mark class="match">Despite the fact that fluoride acts in reduction of WSL during orthodontic treatment, other studies have shown that the fluoride release of composite resins is 5 to 20% lower than that of glass ionomer</mark> cements (16). Moreover, the amount of fluoride incorporated into resins is insufficient and the period of time of fluoride release &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p><mark class="match">Despite the fact that fluoride acts in reduction of WSL during orthodontic treatment, other studies have shown that the fluoride release of composite resins is 5 to 20% lower than that of glass ionomer</mark> cements.14 Fluoride-releasing materials present a ‘burst effect’ pattern of fluoride release, with the largest amount of fluoride being released within &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 15</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; of time of fluoride release is short (17). The literature shows that fluoridereleasing materials present a “burst-effect” pattern of fluoride-release, <mark class="match">the largest amount of fluoride being released within the first few days of testing, followed by a rapid decline to much lower</mark> levels, due to low levels of fluoride incorporated (18). However, generally studies that quantify fluoride release are conducted in water &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p>&hellip; to 20% lower than that of glass ionomer cements.14 Fluoride-releasing materials present a ‘burst effect’ pattern of fluoride release, with <mark class="match">the largest amount of fluoride being released within the first few days of testing, followed by a rapid decline to much lower</mark> levels as a result of the small amount of incorporated fluoride.15 The present study was conducted using artificial saliva, seeking &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 15</h3>
+    <div class="metrics"><span>exact run <b>41 words</b></span>
+      <span>LCS <b>0.66</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; fluoride release are conducted in water (19), which accelerates the release of fluoride, and do not simulate the oral environment. <mark class="match">The present study was conducted using artificial saliva, seeking an ionic balance and more similarity to the dynamics occurring in the oral cavity, particularly because it has been shown that fluoride release in artificial saliva is slower than it is in</mark> water (20). Nevertheless, it is suggested that not only fluoride, but also the calcium present in the artificial saliva was &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p>&hellip; testing, followed by a rapid decline to much lower levels as a result of the small amount of incorporated fluoride.15 <mark class="match">The present study was conducted using artificial saliva, seeking an ionic balance and more similarity to the dynamics occurring in the oral cavity, particularly because it has been shown that fluoride release in artificial saliva is slower than it is in</mark> water.16</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new ovarian response prediction index  (46 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>A new ovarian response prediction index (ORPI): implications for individualised controlled ovarian stimulation &harr; Modified ovarian response prediction index: a novel index for ovarian response prediction in GnRH agonist cycles</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>A new ovarian response prediction index (ORPI): implications for individualised controlled ovarian stimulation</h2><p class="meta">Oliveira, Joao Batista A, Baruffi, Ricardo LR, Petersen, Claudia G, Mauri, Ana L, Nascimento, Adriana M, Vagnini, Laura, Ricci, Juliana, Cavagna, Mario, Franco, Jose G &middot; 2012</p><a class="doi" href="https://doi.org/10.1186/1477-7827-10-94">doi.org/10.1186/1477-7827-10-94</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Modified ovarian response prediction index: a novel index for ovarian response prediction in GnRH agonist cycles</h2><p class="meta">Kalpana, B., Panda, Soumya Ranjan &middot; 2019</p><a class="doi" href="https://doi.org/10.18203/2320-1770.ijrcog20193015">doi.org/10.18203/2320-1770.ijrcog20193015</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>18%</strong> of the later article (2019) &middot; <strong>11%</strong> of the earlier (2012)</span> <span>matched words <strong>629</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>46</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>46</b> runs found (top 40 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; stimulation response. Methods: A total of 101 patients enrolled in the ICSI programme were included. The ORPI values were calculated <mark class="match">by multiplying the AMH</mark> <mark class="match-diff">level (ng/ml)</mark> <mark class="match">by the number of antral follicles</mark> <mark class="match-diff">(2–9</mark> <mark class="match">mm), and the result was divided by the age (years) of the patient</mark> (ORPI=(AMH x AFC)/Patient age).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; any previous ovarian surgery, presence of both ovaries and no evidence of any obvious endocrine disorders. We calculated MORPI values <mark class="match">by multiplying the AMH</mark> <mark class="match-diff">(ng/ml) level</mark> <mark class="match">by the number of antral follicles</mark> <mark class="match-diff">(2-9</mark> <mark class="match">mm), and the result was divided by the age (years) of the patient</mark> and the day- 3 serum FSH level. Results: At a cut-off value of 35 (AUC-0.952) for collection of ≥ 4 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>Calculation of ovarian response prediction index (ORPI) The ORPI values were calculated <mark class="match">by multiplying the AMH (ng/ml) level by the number of antral follicles</mark> <mark class="match-diff">(2–9</mark> <mark class="match">mm), and the result was divided by the age (years) of the</mark> patient. This definition of ORPI was based on previous evaluations that found that the ovarian response to stimulation had positive &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; any previous ovarian surgery, presence of both ovaries and no evidence of any obvious endocrine disorders. We calculated MORPI values <mark class="match">by multiplying the AMH (ng/ml) level by the number of antral follicles</mark> <mark class="match-diff">(2-9</mark> <mark class="match">mm), and the result was divided by the age (years) of the</mark> patient and the day- 3 serum FSH level. Results: At a cut-off value of 35 (AUC-0.952) for collection of ≥ &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 40</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; or equal to 4 MII oocytes, an excessive ovarian response and the occurrence of pregnancy in infertile women. The ORPI <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation</mark> regimens by guiding the selection of medications and by modulating the doses and regimens according to the actual needs of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; excessive ovarian response in infertile women. This index also has a good ability to predict the clinical pregnancy rate. This <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation</mark> regimens.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 40</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;75</span></p>
+      <p>&hellip; the collection of &gt;4 MII oocytes (AUC: 0.84) and an excessive ovarian response (AUC: 0.89) in infertile women. The ORPI <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation</mark> regimens by guiding the selection of medications and by tailoring the doses and regimens to the actual needs of patients.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; excessive ovarian response in infertile women. This index also has a good ability to predict the clinical pregnancy rate. This <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation</mark> regimens.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 40</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 29 words (earlier) and 30 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>© 2012 Oliveira et al.; licensee BioMed Central Ltd. This is an Open Access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> <mark class="match-diff">License (http://creativecommons.org/licenses/by/2.0),</mark> <mark class="match">which permits unrestricted</mark> <mark class="match">use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>Copyright: © the author(s), publisher and licensee Medip Academy. This is an open-access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> <mark class="match-diff">Non-Commercial License,</mark> <mark class="match">which permits unrestricted</mark> non-commercial <mark class="match">use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 40</h3>
+    <div class="metrics"><span>2 runs, <b>34 words</b> matched, in passages of 39 words (earlier) and 34 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>GnRH-a protocol [23-27]: The pituitary downregulation <mark class="match">began during the luteal phase of the previous menstrual cycle with the</mark> <mark class="match-diff">GnRH-a</mark> <mark class="match">leuprolide acetate</mark> (leuprolide acetate; LupronW; Abbott, Brazil) <mark class="match">at a dose of 1 mg/day for 14 days. The ovaries were then stimulated with a fixed dose of</mark> 150–225 IU of recombinant FSH (rFSH; Gonal FW; Serono, Brazil) and 75 IU/day of recombinant luteinising hormone (rLH; LuverisW; Serono, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>Figure 1: Patient selection. Ovarian stimulation protocol The pituitary down regulation <mark class="match">began during the luteal phase of the previous menstrual cycle with the</mark> <mark class="match-diff">GnRH-a,</mark> <mark class="match">leuprolide acetate</mark> <mark class="match">at a dose of 1 mg/day for 14 days. The ovaries were then stimulated with a fixed dose of</mark> 150- 225 IU of hMG for a period of 7 days. On day 8 of the ovarian stimulation, the follicular &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 40</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; Brazil) for a period of 7 days. The decision on the starting dose of FSH was based on patient’s age. <mark class="match">On day 8 of the ovarian stimulation, the follicular development was monitored by a transvaginal ultrasound</mark> at 7 MHz. The rFSH dose was modified according to the ovarian response, and the rLH supplementation was increased to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; ovaries were then stimulated with a fixed dose of 150- 225 IU of hMG for a period of 7 days. <mark class="match">On day 8 of the ovarian stimulation, the follicular development was monitored by a transvaginal ultrasound</mark> and accordingly the dose modified. A senior IVF consultant was involved in all the clinical decisions.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>63 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.69</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16-17</span></p>
+      <p>Calculation of ovarian response prediction index (ORPI) The ORPI values were calculated <mark class="match">by multiplying the AMH (ng/ml) level by the number of antral follicles</mark> <mark class="match-diff">(2–9</mark> <mark class="match">mm), and the result was divided by the age (years) of the patient. This definition of ORPI was based on previous evaluations that found that the ovarian response to stimulation had positive correlations with the AMH levels and number of antral follicles and was negatively correlated with the patient’s age.</mark> The derivation of ORPI was intuitive, based on the observed correlations and testing of different combinations. We sought a simple &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>They calculated ORPI values <mark class="match">by multiplying the AMH (ng/ml) level by the number of antral follicles</mark> <mark class="match-diff">(2-9</mark> <mark class="match">mm), and the result was divided by the age (years) of the patient. This definition of ORPI was based on previous evaluations that found that the ovarian response to stimulation had positive correlations with the AMH levels and number of antral follicles and was negatively correlated with the patient’s age.</mark> But in this definition of</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; stimulation response. Methods: A total of 101 patients enrolled in the ICSI programme were included. The ORPI values were calculated <mark class="match">by multiplying the AMH</mark> <mark class="match-diff">level (ng/ml)</mark> <mark class="match">by the number of antral follicles</mark> <mark class="match-diff">(2–9</mark> <mark class="match">mm), and the result was divided by the age (years) of the</mark> patient (ORPI=(AMH x AFC)/Patient age).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>They calculated ORPI values <mark class="match">by multiplying the AMH</mark> <mark class="match-diff">(ng/ml) level</mark> <mark class="match">by the number of antral follicles</mark> <mark class="match-diff">(2-9</mark> <mark class="match">mm), and the result was divided by the age (years) of the</mark> patient. This definition of ORPI was based on previous evaluations that found that the ovarian response to stimulation had positive &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 40</h3>
+    <div class="metrics"><span>2 runs, <b>42 words</b> matched, in passages of 44 words (earlier) and 43 (later)</span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-20</span></p>
+      <p>Endpoints <mark class="match">The primary endpoints were the total number of oocytes and the number of metaphase II (MII) oocytes retrieved. The secondary endpoints were the number of</mark> follicles ≥10 <mark class="match">mm, ≥16 mm and ≥18 mm on the day of HCG administration and clinical pregnancy. Statistical analysis</mark> The data management and univariate analysis were performed using the StatsDirect statistical software (Cheshire UK). The values for the ORPI, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; negate for the numbers beyond decimals (so that we can find the result in whole numbers instead of small fractions). <mark class="match">The primary endpoints were the total number of oocytes and the number of metaphase II (MII) oocytes retrieved. The secondary endpoints were the number of</mark> follicles≥10 <mark class="match">mm, ≥16 mm and ≥18 mm on the day of HCG administration and clinical pregnancy. Statistical analysis</mark> Receiver operating characteristic (ROC) curves were constructed to examine the performance of the MORPI and ORPI in predicting the retrieval &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 40</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; the ORPI, age, AMH, AFC, total number of oocytes retrieved, number of MII oocytes and the number of follicles ≥10 <mark class="match">mm, ≥16 mm and ≥18 mm on the day of hCG administration</mark> were treated as continuous variables for analysis.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; number of oocytes and the number of metaphase II (MII) oocytes retrieved. The secondary endpoints were the number of follicles≥10 <mark class="match">mm, ≥16 mm and ≥18 mm on the day of HCG administration</mark> and clinical pregnancy.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 40</h3>
+    <div class="metrics"><span>2 runs, <b>26 words</b> matched, in passages of 54 words (earlier) and 55 (later)</span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Receiver operating characteristic (ROC) curves were constructed to examine the performance of the</mark> ORPI in predicting clinical pregnancy and the retrieval of ≥4 oocytes, ≥4 MII oocytes and ≥15 oocytes. An optimised threshold was determined. The discriminative performance of the model <mark class="match">was assessed by the area under the curve (AUC) of the ROC curve.</mark> Sensitivity was defined as the fraction of cycles in which the expected outcome (clinical pregnancy and retrieval of ≥4 oocytes, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>Statistical analysis <mark class="match">Receiver operating characteristic (ROC) curves were constructed to examine the performance of the</mark> MORPI and ORPI in predicting the retrieval of ≥4oocytes, ≥4 MII oocytes and ≥15 oocytes and clinical pregnancy. An optimized cut-off point was obtained for each. The discriminative performance <mark class="match">was assessed by the area under the curve (AUC) of the ROC curve.</mark> All the statistical analysis was performed using statistical software SPSS version 20.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 40</h3>
+    <div class="metrics"><span>2 runs, <b>49 words</b> matched, in passages of 49 words (earlier) and 51 (later)</span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; number of follicles ≥10 mm (r=0.82), follicles ≥16 mm (r=0.67) and follicles ≥18 mm (r=0.56) on the hCG administration day. <mark class="match">Additionally, all the other markers of ovarian response showed statistically significant correlations with the variables analysed. However, the association provided by the</mark> <mark class="match">ORPI improved the correlation because the individual correlation coefficients of each marker of ovarian response (age, AMH and AFC) were always lower than that presented by the</mark> ORPI. When the analysis was performed considering only the GnRH-a protocol group, the regression analysis also demonstrated significant (P&lt;0.05) positive &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>0.787 for ORPI) and total number of MII oocytes (r=0.801 for MORPI versus 0.792 for ORPI). <mark class="match">Additionally, all the other markers of ovarian response showed statistically significant correlations with the variables analysed. However, the association provided by the</mark> MORPI and <mark class="match">ORPI improved the correlation because the individual correlation coefficients of each marker of ovarian response (age, AMH and AFC) were always lower than that presented by the</mark> MORPI.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 40</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; performance of the ORPI as a prognostic test was observed using ROC curves. Regarding the probability of collecting ≥4 oocytes, <mark class="match">the ROC curve showed an area under the curve of</mark> 0.91 (95% CI: 0.84-0.98), indicating that the ORPI had an excellent prognostic potency for this point. Setting the threshold at &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; prognostic test was observed using ROC curves (Table 3). Regarding the probability of collecting ≥4 oocytes (Table 3, Figure 2), <mark class="match">the ROC curve showed an area under the curve of</mark> 0.952, indicating that the MORPI had an excellent prognostic potency for this point. At the cut-off threshold of 35, it &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 40</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>Finally, regarding the probability of pregnancy occurrence, <mark class="match">the ROC curve showed an area under the curve of</mark> 0.74 (95% CI: 0.84-0.98), indicating that the ORPI had a</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; prognostic test was observed using ROC curves (Table 3). Regarding the probability of collecting ≥4 oocytes (Table 3, Figure 2), <mark class="match">the ROC curve showed an area under the curve of</mark> 0.952, indicating that the MORPI had an excellent prognostic potency for this point. At the cut-off threshold of 35, it &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 40</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; performance of the ORPI as a prognostic test was observed using ROC curves. Regarding the probability of collecting ≥4 oocytes, <mark class="match">the ROC curve showed an area under the curve of</mark> 0.91 (95% CI: 0.84-0.98), indicating that the ORPI had an excellent prognostic potency for this point. Setting the threshold at &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; between specificity (93%) and sensitivity (88%) and between positive predictive value (76%) and negative predictive value (96%). Similarly for ORPI <mark class="match">the ROC curve showed an area under the curve of</mark> 0.921. At the cut-off threshold of 0.25, it showed the optimal compromise between specificity (89%) and sensitivity (88%) and between &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 40</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>Finally, regarding the probability of pregnancy occurrence, <mark class="match">the ROC curve showed an area under the curve of</mark> 0.74 (95% CI: 0.84-0.98), indicating that the ORPI had a</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; between specificity (93%) and sensitivity (88%) and between positive predictive value (76%) and negative predictive value (96%). Similarly for ORPI <mark class="match">the ROC curve showed an area under the curve of</mark> 0.921. At the cut-off threshold of 0.25, it showed the optimal compromise between specificity (89%) and sensitivity (88%) and between &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 40</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting at least 4 oocytes was 88%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors</mark> (Age, AMH and AFC) analysed. However, the AUC presented by the ORPI was always higher than those presented by all &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; the optimal compromise between specificity (89%) and sensitivity (88%) and between positive predictive value (69%) and negative predictive value (96%). <mark class="match">The ROC curves also revealed good prognostic potency for all other factors</mark> (AMH and AFC) analysed. However, the AUC presented</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 40</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; (70%). At this cut-off level, the efficacy of the ORPI for retrieval of at least 4 MII oocytes was 81%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors</mark> (Age, AMH and AFC) analysed. However, the AUC presented by the ORPI was always higher than those presented by all &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; the optimal compromise between specificity (89%) and sensitivity (88%) and between positive predictive value (69%) and negative predictive value (96%). <mark class="match">The ROC curves also revealed good prognostic potency for all other factors</mark> (AMH and AFC) analysed. However, the AUC presented</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 40</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; and negative predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting ≥15 oocytes was 82%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors</mark> (Age, AMH and AFC) analysed. However, the AUC presented by the ORPI was always higher than those presented by all &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; the optimal compromise between specificity (89%) and sensitivity (88%) and between positive predictive value (69%) and negative predictive value (96%). <mark class="match">The ROC curves also revealed good prognostic potency for all other factors</mark> (AMH and AFC) analysed. However, the AUC presented</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; at least 4 oocytes was 88%. The ROC curves also revealed good prognostic potency for all other factors (Age, AMH <mark class="match">and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all others factors.</mark> Figure 2A1 shows these data. Despite small differences, considering the ROC curves for GnRH-a and GnRH-ant groups individually showed that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23-24</span></p>
+      <p>&hellip; value (69%) and negative predictive value (96%). The ROC curves also revealed good prognostic potency for all other factors (AMH <mark class="match">and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all others factors.</mark> Similarly, in regards to the probability of collecting ≥ 4MII oocytes (Table 3 and Figure 3), the ROC curve had &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 40</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>Similarly, in regards to the probability of collecting ≥4 MII oocytes (Figure 2B), <mark class="match">the ROC curve had an area under the curve of</mark> 0.84 (95% CI: 0.75-0.93), indicating that the ORPI also had a good prognostic potency for this issue. Setting the threshold &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; by all others factors. Similarly, in regards to the probability of collecting ≥ 4MII oocytes (Table 3 and Figure 3), <mark class="match">the ROC curve had an area under the curve of</mark> 0.953, for MORPI and 0.943 for ORPI indicating that both indices had an excellent prognostic potency for this issue. Setting &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>33 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; (70%). At this cut-off level, the efficacy of the ORPI for retrieval of at least 4 MII oocytes was 81%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all others.</mark> Again, the ROC curves demonstrate similar good results in the GnRH-a and GnRH-ant groups (Figure 2B2 and 2B3) in regards &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; the threshold at 108.33 for MORPI and at 0.475 for ORPI, we could obtain maximum sensitivity and specificity for each. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all others.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>33 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; and negative predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting ≥15 oocytes was 82%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all others.</mark> Regarding the probability of collecting ≥15 oocytes, the ROC curves for the</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; the threshold at 108.33 for MORPI and at 0.475 for ORPI, we could obtain maximum sensitivity and specificity for each. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all others.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>32 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting at least 4 oocytes was 88%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all</mark> others factors. Figure 2A1 shows these data. Despite small differences, considering the ROC curves for GnRH-a and GnRH-ant groups individually &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; the threshold at 108.33 for MORPI and at 0.475 for ORPI, we could obtain maximum sensitivity and specificity for each. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all</mark> others.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>27 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58</span></p>
+      <p><mark class="match">good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all</mark> other factors. Figure 2D1 shows these data. Considering the ROC curves for GnRH-a and GnRH-ant groups individually, the ORPI also &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; MORPI and at 0.475 for ORPI, we could obtain maximum sensitivity and specificity for each. The ROC curves also revealed <mark class="match">good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all</mark> others.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 40</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p><mark class="match">In the same way, the ROC curve for the probability of collecting ≥15 oocytes</mark> (Figure 2C) gave an area under the curve of 0.89 (95% CI: 0.83-0.95), indicating that the ORPI values in this &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p>International Journal of Reproduction, Contraception, Obstetrics and Gynecology Volume 8 · Issue 7 Page 2579 <mark class="match">In the same way, the ROC curve for the probability of collecting ≥15 oocytes</mark> (Table 3 and Figure 4) gave an area under the curve of 0.918 for MORPI while it was 0.928 for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 40</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting at least 4 oocytes was 88%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> ORPI was always higher than those presented by all others factors. Figure 2A1 shows these data. Despite small differences, considering &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p><mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> MORPI and ORPI were always higher than Finally regarding the pregnancy occurrence (Table 3 and Figure 5) ROC curve showed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 40</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; (70%). At this cut-off level, the efficacy of the ORPI for retrieval of at least 4 MII oocytes was 81%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> ORPI was always higher than those presented by all others. Again, the ROC curves demonstrate similar good results in the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p><mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> MORPI and ORPI were always higher than Finally regarding the pregnancy occurrence (Table 3 and Figure 5) ROC curve showed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 40</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; and negative predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting ≥15 oocytes was 82%. <mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> ORPI was always higher than those presented by all others. Regarding the probability of collecting ≥15 oocytes, the ROC curves &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p><mark class="match">The ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> MORPI and ORPI were always higher than Finally regarding the pregnancy occurrence (Table 3 and Figure 5) ROC curve showed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 40</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58</span></p>
+      <p><mark class="match">good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> ORPI was always higher than those presented by all other factors. Figure 2D1 shows these data. Considering the ROC curves &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>The ROC curves also revealed <mark class="match">good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> MORPI and ORPI were always higher than Finally regarding the pregnancy occurrence (Table 3 and Figure 5) ROC curve showed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; value (68%). At this cut-off level, the efficacy of the ORPI for collecting at least 4 oocytes was 88%. The <mark class="match">ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all</mark> others factors. Figure 2A1 shows these data. Despite small differences, considering the ROC curves for GnRH-a and GnRH-ant groups individually &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; between specificity and sensitivity. At a cut-off level of 0.365 for ORPI, we got optimal compromise between sensitivity and specificity. <mark class="match">ROC curves also revealed good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all</mark> other factors.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; At this cut-off level, the efficacy of the ORPI for retrieval of at least 4 MII oocytes was 81%. The <mark class="match">ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all</mark> others. Again, the ROC curves demonstrate similar good results in the GnRH-a and GnRH-ant groups (Figure 2B2 and 2B3) in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; between specificity and sensitivity. At a cut-off level of 0.365 for ORPI, we got optimal compromise between sensitivity and specificity. <mark class="match">ROC curves also revealed good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all</mark> other factors.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; negative predictive value (68%). At this cut-off level, the efficacy of the ORPI for collecting ≥15 oocytes was 82%. The <mark class="match">ROC curves also revealed good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all</mark> others. Regarding the probability of collecting ≥15 oocytes, the ROC curves for the</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; between specificity and sensitivity. At a cut-off level of 0.365 for ORPI, we got optimal compromise between sensitivity and specificity. <mark class="match">ROC curves also revealed good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all</mark> other factors.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58</span></p>
+      <p><mark class="match">good prognostic potency for all other factors (Age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">was always higher than those presented by all other factors.</mark> Figure 2D1 shows these data. Considering the ROC curves for GnRH-a and GnRH-ant groups individually, the ORPI also exhibited a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; At a cut-off level of 0.365 for ORPI, we got optimal compromise between sensitivity and specificity. ROC curves also revealed <mark class="match">good prognostic potency for all other factors (age, AMH and AFC) analysed. However, the AUC presented by the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">was always higher than those presented by all other factors.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;59</span></p>
+      <p>Discussion <mark class="match">A reliable indicator for</mark> <mark class="match-diff">supplying</mark> <mark class="match">more precise estimates of the patients’ ovarian response might facilitate the</mark> optimisation and individualisation of assisted reproductive treatment before the onset of a treatment cycle. The present study proposes a new &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; risk of poor ovarian response and excessive ovarian response following COS, have remained as a strong obstacle in many programs. <mark class="match">A reliable indicator for</mark> <mark class="match-diff">providing</mark> <mark class="match">more precise estimates of the patients’ ovarian response might facilitate the</mark> optimization and individualization of controlled ovarian stimulation (COS) protocol before the onset of a treatment cycle. The European Society of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;59-60</span></p>
+      <p>&hellip; of assisted reproductive treatment before the onset of a treatment cycle. The present study proposes a new index, the ORPI, <mark class="match">to identify the probable ovarian response to stimulation during the ART cycles. The combination of different variables in the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">resulted in a more precise index to predict the ovarian response.</mark> Indeed, the results showed significant correlations (P&lt;0.001) between the ORPI values and the number of obtained follicles and the number &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; and to predict the individual stimulation regimen. The present study proposes a new index, the Modified Ovarian Response Index (MORPI), <mark class="match">to identify the probable ovarian response to stimulation during the ART cycles. The combination of different variables in the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">resulted in a more precise index to predict the ovarian response.</mark> We also compared this new index with other markers of ovarian reserve and another index, the ORPI (ovarian response prediction &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 40</h3>
+    <div class="metrics"><span>2 runs, <b>56 words</b> matched, in passages of 57 words (earlier) and 58 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;60</span></p>
+      <p>the ovarian response. <mark class="match">Indeed, the results showed significant correlations (P&lt;0.001) between the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">values and the number of obtained follicles and the number and maturity of the collected oocytes. In addition, the results using the</mark> <mark class="match-diff">ORPI</mark> <mark class="match">were always better than those results obtained using other predictive factors (AFC,</mark> AMH <mark class="match">and age) separately. These findings support the use of this simple</mark> 3-variable index.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; In addition to above three factors we incorporate serum FSH level of the patient to develop the new index, MORPI. <mark class="match">Indeed, the results showed significant correlations (P&lt;0.001) between the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">values and the number of obtained follicles and the number and maturity of the collected oocytes. In addition, the results using the</mark> <mark class="match-diff">MORPI</mark> <mark class="match">were always better than those results obtained using other predictive factors (AFC,</mark> AMH, FSH <mark class="match">and age) separately. These findings support the use of this simple</mark> 4-variable index.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 40</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;75</span></p>
+      <p>&hellip; the collection of &gt;4 MII oocytes (AUC: 0.84) and an excessive ovarian response (AUC: 0.89) in infertile women. The ORPI <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation regimens by guiding the selection of medications and by tailoring the doses and regimens to the actual needs of patients.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; excessive ovarian response in infertile women. This index also has a good ability to predict the clinical pregnancy rate. This <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation regimens by guiding the selection of medications and by tailoring the doses and regimens to the actual needs of patients.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 40</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; or equal to 4 MII oocytes, an excessive ovarian response and the occurrence of pregnancy in infertile women. The ORPI <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation regimens by guiding the selection of medications and by</mark> <mark class="match-diff">modulating</mark> <mark class="match">the doses and regimens</mark> according to the actual needs of the patients.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; excessive ovarian response in infertile women. This index also has a good ability to predict the clinical pregnancy rate. This <mark class="match">might be used to improve the cost-benefit ratio of ovarian stimulation regimens by guiding the selection of medications and by</mark> <mark class="match-diff">tailoring</mark> <mark class="match">the doses and regimens</mark> to the actual needs of patients.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

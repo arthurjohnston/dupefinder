@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparative pharmacology of oral fluorop (24 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Comparative pharmacology of oral fluoropyrimidines: a focus on pharmacokinetics, pharmacodynamics and pharmacomodulation &harr; Pharmacokinetic and Metabolism Determinants of Fluoropyrimidines and Oxaliplatin Activity in Treatment of Colorectal Patients</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Comparative pharmacology of oral fluoropyrimidines: a focus on pharmacokinetics, pharmacodynamics and pharmacomodulation</h2><p class="meta">Milano, G, Ferrero, J-M, François, E &middot; 2004</p><a class="doi" href="https://doi.org/10.1038/sj.bjc.6601973">doi.org/10.1038/sj.bjc.6601973</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Pharmacokinetic and Metabolism Determinants of Fluoropyrimidines and Oxaliplatin Activity in Treatment of Colorectal Patients</h2><p class="meta">Gnoni, Antonio, Russo, Antonio, Silvestris, Nicola, Maiello, Evaristo, Vacca, Angelo, Marech, Ilaria, Numico, Gianmauro, Paradiso, Angelo, Lorusso, Vito, Azzariti, Amalia &middot; 2011</p><a class="doi" href="https://doi.org/10.2174/138920011798062300">doi.org/10.2174/138920011798062300</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>6%</strong> of the later article (2011) &middot; <strong>17%</strong> of the earlier (2004)</span> <span>matched words <strong>588</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>24</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>24</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 16</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Keywords: oral chemotherapy; UFT; capecitabine  5-Fluorouracil (5-FU) <mark class="match">remains one of the most commonly prescribed anticancer drugs with significant activity against</mark> cancers of the gastrointestinal tract, head and neck and breast. Repeated intravenous administrations or protracted infusions are heavy for patients. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>2.5. Oral Fluoropyrimidines: Pharmacology and Predictive Markers Even if 5-FU <mark class="match">remains one of the most commonly prescribed anticancer drugs with significant activity against</mark> CRC, repeated and protracted intravenous administrations are heavy for patients. In the last years new oral 5-FU prodrugs, with new &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>25 words</b> matched, in passages of 39 words (earlier) and 33 (later)</span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; Other oral 5-FU prodrugs, with new pharmacological characteristics, are now emerging in the clinical area in oncology (Diasio, 1999). These <mark class="match">5-FU prodrugs differ markedly in their mode of activation, their pharmacokinetic behaviour, particularly</mark> in terms of dihydropyrimidine dehydrogenase (DPD) inhibition, and their pharmacologic modulation. Table 1 describes <mark class="match">the 5-FU prodrugs currently at more or less advanced stage of clinical</mark> development. Previous reviews on oral fluoropyrimidines have provided extensive description of the different characteristics of these drugs (Diasio, 1999). The &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; oral 5-FU prodrugs, with new pharmacological characteristics, are emerging in the clinical area for the treatment in oncology [38]. New <mark class="match">5-FU prodrugs differ markedly in their mode of activation, their pharmacokinetic behaviour, particularly</mark> related to DPD inhibition, and their pharmacologic modulation. <mark class="match">The 5-FU prodrugs currently at more or less advanced stage of clinical</mark> development are Eniluracil (5-Ethynyluracil), UFT (Uracil + tegafur), S1 (5-Chloro-2, 4 dihydropyrimidine + tegafur + potassium oxonate) and the most &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>48 words</b> matched, in passages of 55 words (earlier) and 53 (later)</span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p><mark class="match">pharmacologic benefits conferred by the inhibition of 5-FU catabolism during gastrointestinal absorption and first pass in the</mark> liver. Furthermore, <mark class="match">DPD inhibition improves pharmacokinetic behaviour of delivered 5-FU by reducing interpatient variability and by increasing 5-FU</mark> half-life. This latter benefit is <mark class="match">particularly useful in limiting repeated oral administrations of the drug which is uncomfortable for patients.</mark> A large spectrum of DPD inhibitors are used in combination with 5-FU or 5-FU prodrugs. At one extreme, there is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; + tegafur + potassium oxonate) and the most used Capecitabine (N4-pentyloxycarbonyl-5’-deoxy5-fluorocytidine) [39] (Table 1). Their activity is related to the <mark class="match">pharmacologic benefits conferred by the inhibition of 5-FU catabolism during gastrointestinal absorption and first pass in the</mark> liver, by DPD inhibition. <mark class="match">DPD inhibition improves pharmacokinetic behaviour of delivered 5-FU by reducing interpatient variability and by increasing 5-FU</mark> half-life, <mark class="match">particularly useful in limiting repeated oral administrations of the drug which is uncomfortable for patients.</mark> At one extreme, eniluracil has no cytotoxic activity but constitutes the most efficacious DPD inhibitor, through the formation of a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 16</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; covalent reaction irreversibly inhibits DPD activity at its active site. At the other extreme is UFT including uracil (U) which <mark class="match">is a simple competitive inhibitor of DPD activity since it is the natural substrate of DPD. S-1 incorporates another DPD competitor,</mark> 5- chloro-2,4-dihydroxypyridine which is 200-fold more potent than U (Shimasaka et al, 1996). BOF-A2 is an oral prodrug of 5-FU &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; but constitutes the most efficacious DPD inhibitor, through the formation of a covalent bond with DPD. UFT, including uracil (U), <mark class="match">is a simple competitive inhibitor of DPD activity since it is the natural substrate of DPD. S-1 incorporates another DPD competitor,</mark> 5-chloro2,4-dihydroxypyridine which is 200-fold more potent than U [39]. At the other extreme, Capecitabine does not incorporate a DPD inhibitor &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 16</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; a competitive inhibitor of DPD with a potency of 2000 times greater than that of U (Tatsumi et al, 1993). <mark class="match">Capecitabine does not incorporate a DPD inhibitor and is converted to the cytotoxic moiety 5-FU in target tissue through a series of three metabolic steps</mark> (Diasio, 1999). The development of the compound RO0094889 which generates the DPD inhibitor 5-vinyluracil preferentially in tumours by the same &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; of DPD. S-1 incorporates another DPD competitor, 5-chloro2,4-dihydroxypyridine which is 200-fold more potent than U [39]. At the other extreme, <mark class="match">Capecitabine does not incorporate a DPD inhibitor and is converted to the cytotoxic moiety 5-FU in target tissue through a series of three metabolic steps</mark> [40].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 16</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>www.bjcancer.com <mark class="match">in a 10 : 1 ratio and produces 5-FU directly in the blood</mark> compartment. 5-FU pharmacokinetics during multiple oral dosing of eniluracil and 5-FU have been reported by Baker et al (2000). Elimination &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>Oral fluoropyrimidines differ particularly as concerns their pharmacokinetic profile. Eniluracil was initially administered with 5-FU <mark class="match">in a 10 : 1 ratio and produces 5-FU directly in the blood</mark> com-</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 16</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">The pharmacokinetics of 5-FU following the administration of S-1 at a standard dose of 80</mark> mg m2 day1 were first reported by Hirata et al (1999). This relative stability in the pharmacokinetics of 5-FU during &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; this DPD inactivator disappeared due to its high toxicity, as explained in subsequently clinical studies. Hirata et al first reported <mark class="match">the pharmacokinetics of 5-FU following the administration of S-1 at a standard dose of 80</mark> mg/m2 on day 1, with evidence of relative stability in the pharmacokinetics of 5-FU during S-1 treatment. Elimination half-life of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; AUC values. Urien et al (2003) recently examined intrapatient variations in the UFT pharmacokinetics on the first cycle of treatment. <mark class="match">A steady state was attained for</mark> <mark class="match-diff">FT</mark> <mark class="match">and 5-FU at least on day 8 and there was no further cumulative increase in the AUC of these compounds after 1 week of</mark> treatment. In contrast, Ho et al (2000) noted that repeated treatment with UFT led to more or less marked cumulative &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; the range of 1.9–2.9 hours [42]. Also the pharmacokinetic of UTF explain the stability of levels of 5-FU in plasma. <mark class="match">A steady state was attained for</mark> <mark class="match-diff">UTF</mark> <mark class="match">and 5-FU at least on day 8 and there was no further cumulative increase in the AUC of these compounds after 1 week of</mark> treatment [43]. In colorectal patients treated by UFT, Sadahiro et al (2001) examined the respective concentrations of 5-FU in serum, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 16</h3>
+    <div class="metrics"><span>exact run <b>75 words</b></span>
+      <span>LCS <b>0.77</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>Perhaps more relevant than plasma pharmacokinetics are data regarding the fate of anticancer drugs in tumours. <mark class="match">In colorectal patients treated by UFT, Sadahiro et al (2001) examined the respective concentrations of 5-FU in serum, tumour and normal mucosa at various intervals after the final dose of UFT. While the serum 5-FU concentration decreased to very low levels by 24 h following the UFT dose, the intratumour concentration of 5-FU had been lowered to only about half, and drug levels in normal mucosa were maintained at least 48 h after the final</mark> dose. Concentrations of 5-FU in the normal mucosa were approximately one-third of those measured in the tumour. Similar observations had &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; 8 and there was no further cumulative increase in the AUC of these compounds after 1 week of treatment [43]. <mark class="match">In colorectal patients treated by UFT, Sadahiro et al (2001) examined the respective concentrations of 5-FU in serum, tumour and normal mucosa at various intervals after the final dose of UFT. While the serum 5-FU concentration decreased to very low levels by 24 h following the UFT dose, the intratumour concentration of 5-FU had been lowered to only about half, and drug levels in normal mucosa were maintained at least 48 h after the final</mark> dose [44].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>69 words</b> matched, in passages of 78 words (earlier) and 72 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">The clinical pharmacokinetics of capecitabine</mark> <mark class="match-diff">have</mark> <mark class="match">been</mark> <mark class="match-diff">recently reviewed</mark> <mark class="match">by Reigner et al</mark> <mark class="match-diff">(2001).</mark> <mark class="match">The preferential delivery of 5-FU into the tissues through the intermediary of thymidine phosphorylase (TP) is responsible for its much lower presence (approximately 10 times lower) in plasma than its prodrugs capecitabine, 50DFCR, 50DFUR or its catabolites FUH2 and</mark> FBAL (Reigner et al, 2001). Reigner et al (2001) <mark class="match">noted that the AUC of capecitabine, 50-DFCR and 50-DFUR did not</mark> <mark class="match-diff">accumulate</mark> <mark class="match">in plasma after long-term</mark> administration. We recently conducted a phase I and pharmacokinetic study of the association of capecitabine– cisplatin in head and neck &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p><mark class="match">The clinical pharmacokinetics of capecitabine</mark> <mark class="match-diff">has</mark> <mark class="match">been</mark> <mark class="match-diff">initially studied</mark> <mark class="match">by Reigner et al</mark> <mark class="match-diff">.</mark> <mark class="match">The preferential delivery of 5-FU into the tissues through the intermediary of thymidine phosphorylase (TP) is responsible for its much lower presence (approximately 10 times lower) in plasma than its prodrugs capecitabine, 50DFCR, 50DFUR or its catabolites FUH2 and</mark> FBAL. The authors <mark class="match">noted that the AUC of capecitabine, 50-DFCR and 50-DFUR did not</mark> <mark class="match-diff">increase</mark> <mark class="match">in plasma after long-term</mark> administration [45]. The influence of various covariables including gender, biological functions, food intake and coadministration of other drugs has been &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>38 words</b> matched, in passages of 38 words (earlier) and 40 (later)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; no significant differences for the levels of capecitabine and its metabolites between healthy and malignant tissue (Mader et al, 2003). <mark class="match">The influence of various covariables including gender, biological functions, food intake and coadministration of other drugs has been examined for the pharmacokinetics of oral fluoropyrimidines.</mark> <mark class="match">Pharmacokinetic changes due to food have been particularly well studied for UFT and</mark> capecitabine. For this latter drug it was shown by Reigner et al (1998) that food had marked effects on the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; The authors noted that the AUC of capecitabine, 50-DFCR and 50-DFUR did not increase in plasma after long-term administration [45]. <mark class="match">The influence of various covariables including gender, biological functions, food intake and coadministration of other drugs has been examined for the pharmacokinetics of oral fluoropyrimidines.</mark> In particular, <mark class="match">pharmacokinetic changes due to food have been particularly well studied for UFT and</mark> capecitabine, with evidence that food had marked effects on the AUC of capecitabine, as 50% reduction. Consequently, it was recommended &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 16</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; UFT that food significantly decreased the maximal plasma concentrations and AUC values of uracil and 5-FU (Damle et al, 2001). <mark class="match">These observations led to the conclusion not to administer UFT simultaneously with</mark> food. The administration of food with oral 5-FU and eniluracil has also been considered (Shepard et al, 2002); the pharmacokinetic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; food [45]. In contrast, Damle et al. demonstrated that food significantly decreased the maximal plasma concentrations and UFT AUC values. <mark class="match">These observations led to the conclusion not to administer UFT simultaneously with</mark> food [46]. In patients with renal dysfunction and hepatic dysfunction, treated by capecitabine there was a significant increase in 50DFUR. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 16</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; in patients with renal dysfunction and treated by capecitabine there was a significant increase in 50DFUR (Poole et al, 2002); <mark class="match">this led to specifically recommend a dose modification of capecitabine for patients with very low creatinine</mark> clearance. More studies are needed to examine the possible influence of altered renal or hepatic function on the pharmacokinetics of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; food [46]. In patients with renal dysfunction and hepatic dysfunction, treated by capecitabine there was a significant increase in 50DFUR. <mark class="match">This led to specifically recommend a dose modification of capecitabine for patients with very low creatinine</mark> clearance and increase levels of liver failure markers [47].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>52 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>PREDICTIVE MARKERS <mark class="match">Whatever the oral fluoropyrimidine</mark> <mark class="match-diff">considered,</mark> <mark class="match">all release 5-FU which is the final cytotoxic prodrug. Consequently, our clinical knowledge of the predictive markers for 5-FU-based treatment efficacy should apply to oral fluoropyrimidines. Ichikawa et</mark> <mark class="match-diff">al (2003)</mark> <mark class="match">examined the relative tumoural expression of DPD and TS for advanced colorectal patients to be treated by</mark> UFT. The authors noted that no responding tumours had both high DPD and high TS and the response rate reached &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>Pharmacokinetic and Metabolism Determinants of Fluoropyrimidines Current Drug Metabolism, 2011, Vol. 12, No. 10 923 <mark class="match">Whatever the oral fluoropyrimidine</mark> <mark class="match-diff">considered</mark> <mark class="match">all release 5-FU which is the final cytotoxic prodrug. Consequently, our clinical knowledge of the predictive markers for 5-FU-based treatment efficacy should apply to oral fluoropyrimidines. Ichikawa et</mark> <mark class="match-diff">al. [19]</mark> <mark class="match">examined the relative tumoural expression of DPD and TS for advanced colorectal patients to be treated by</mark> UFT, as previously described. Capecitabine ultimately delivers 5-FU at the cellular level through the action of TP; for this reason, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>108 words</b> matched, in passages of 117 words (earlier) and 117 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; and high TS and the response rate reached a satisfactory 75% in tumours with both low DPD and low TS. <mark class="match">Capecitabine ultimately delivers 5-FU at the cellular level through the action of TP;</mark> in theory, the flux of 5- FU <mark class="match">production can be counterbalanced by a more or less marked opposite flux of 5-FU intracellular catabolism mediated by DPD. This view was</mark> recently <mark class="match">confirmed by Tsukamoto et al (2001), who measured, in vitro, the enzyme kinetic parameters of each of the enzymes involved in the activation of capecitabine to 5-FU and</mark> elimination. <mark class="match">The authors constructed a physiologically based pharmacokinetic model which revealed that the most important factors determining the selective production of 5-FU in tumour tissue after capecitabine administration were activation by TP, nonlinear elimination of 5-FU by DPD and the tumour blood flow rate. These data</mark> are in agreement with those reported by Ishikawa et al (1998) showing that the efficacy of capecitabine on a large &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; the relative tumoural expression of DPD and TS for advanced colorectal patients to be treated by UFT, as previously described. <mark class="match">Capecitabine ultimately delivers 5-FU at the cellular level through the action of TP;</mark> for this reason, the flux of 5-FU <mark class="match">production can be counterbalanced by a more or less marked opposite flux of 5-FU intracellular catabolism mediated by DPD. This view was</mark> <mark class="match">confirmed by Tsukamoto et al (2001), who measured, in vitro, the enzyme kinetic parameters of each of the enzymes involved in the activation of capecitabine to 5-FU and</mark> elimination [48]. <mark class="match">The authors constructed a physiologically based pharmacokinetic model which revealed that the most important factors determining the selective production of 5-FU in tumour tissue after capecitabine administration were activation by TP, nonlinear elimination of 5-FU by DPD and the tumour blood flow rate. These data</mark> confirmed those previously reported by Ishikawa et al. [20] showing the efficacy of capecitabine correlated to the tumour TP/DPD ratio.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 16</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; xenografts was significantly correlated to the tumour TP/DPD ratio. Clinical confirmation of these experimental data would be of great interest. <mark class="match">Overall, our current understanding of predictive markers for oral fluoropyrimidine treatment is limited and, with the exception of UFT, remains based on extrapolations from 5-FU clinical studies.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p><mark class="match">Overall, our current understanding of predictive markers for oral fluoropyrimidine treatment is limited and, with the exception of UFT, remains based on extrapolations from 5-FU clinical studies.</mark> Further studies are necessary in the future, in consideration of the widely use especially of capecitabine in adjuvant and first &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

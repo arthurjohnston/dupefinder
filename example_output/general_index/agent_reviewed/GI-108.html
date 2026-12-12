@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancing Cloud Computing Security using (24 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Enhancing Cloud Computing Security using AES Algorithm &harr; Cloud Computing Security Improvement using Diffie Hellman and AES</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Enhancing Cloud Computing Security using AES Algorithm</h2><p class="meta">Sachdev, Abha, Bhansali, Mohit &middot; 2013</p><a class="doi" href="https://doi.org/10.5120/11422-6766">doi.org/10.5120/11422-6766</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Cloud Computing Security Improvement using Diffie Hellman and AES</h2><p class="meta">Rameshwari Malik, M Tech Scholar, Pramod Kumar &middot; 2015</p><a class="doi" href="https://doi.org/10.5120/20711-3030">doi.org/10.5120/20711-3030</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>62%</strong> of the later article (2015) &middot; <strong>62%</strong> of the earlier (2013)</span> <span>matched words <strong>2,150</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>24</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>24</b> runs found (top 2 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 2</h3>
+    <div class="metrics"><span>18 runs, <b>2001 words</b> matched, in passages of 2064 words (earlier) and 2082 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.84</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1-31</span></p>
+      <p>&hellip; malicious activity in the cloud. More and more vulnerabilities are discovered, and nearly every day, new security advisories are published. <mark class="match">Millions of users are surfing the Cloud for various purposes, therefore they need highly safe and persistent services. The future of cloud, especially in expanding the range of applications, involves a much deeper degree of privacy, and authentication. We propose a simple data protection model where data is encrypted using</mark> Advanced Encryption Standard (AES) <mark class="match">before it is launched in the cloud, thus ensuring data confidentiality and security.</mark> General Terms Cloud Service Provider (CSP) Keywords Cloud Computing, Cloud Security, Cryptography, AES <mark class="match">1. INTRODUCTION Cloud computing is emerging as a key computing platform for sharing resources that include infrastructure, software, applications, and business processes. Gartner predicts by 2015, 10% of overall IT security enterprise capabilities will be delivered in the cloud, with focus on messaging, web security and remote vulnerability assessment. Other focus areas will include data-loss prevention, encryption, and authentication, as technologies aimed to support cloud computing mature [1]. The notion behind cloud computing is that work done on the client side can be moved to some unseen cluster of resources over the internet. Cloud Service Provider (CSP) maintains database and applications for the users on a remote server and</mark> <mark class="match-diff">provide</mark> <mark class="match">independence of accessing them from any place through a network. There are three major cloud service categories: software-as-a-service (SaaS), platform-as-aservice (PaaS) and infrastructure-as-a-service (IaaS).</mark> Cloud computing <mark class="match">is the broader concept of infrastructure convergence. This type of data</mark> <mark class="match-diff">centre</mark> <mark class="match">environment allows enterprises to get their applications up and running faster, with easier manageability, and less maintenance to meet business demands. For example, we can manage and store all smartphones or tablets apps at one location i.e. cloud. So we do not require any memory space at our end. This also gives the security of data and applications in case device is damaged or lost. Most of the large companies have promoted their own cloud computing platforms and infrastructures for users to deploy their web applications on these platforms. Within the cloud computing world, the virtual environment lets user access computing power that exceeds that contained within their own physical worlds. To enter this virtual environment requires them to transfer data on the cloud. Consequently, several data storage concerns can arise. Typically, users will know neither the exact location of their data nor the other sources of the data collectively stored with theirs. To ensure data confidentiality (prevention of unauthorized disclosure of information), integrity (change in data), availability (readiness of correct service at all times), reliability (continuity of correct service), and the service provider must offer capabilities that, at a minimum, include a tested encryption</mark> <mark class="match-diff">schema.</mark> <mark class="match">2. SECURITY ISSUES Cyber crime’s effects are felt throughout the Internet, and cloud computing is an enticing target for many reasons. Providers such as Google, Microsoft, and Amazon have the existing infrastructure to deflect and survive cyber-attacks, but not every cloud has such capability. If a cyber-criminal can identify the provider whose vulnerabilities are the easiest to exploit, then this entity becomes a highly visible target. If not all cloud providers supply adequate security measures, then these clouds will become high-priority targets for cyber criminals. By their architecture’s inherent nature, clouds offer the opportunity for simultaneous attacks to numerous websites, and without proper security, hundreds of websites could be compromised through a single malicious activity. Cloud computing security includes a number of issues like multi tenancy, data loss and leakage, easy accessibility of cloud, identity management, unsafe API’s, service level agreement inconsistencies, patch management, internal threats etc. [2]. It is not easy to enforce all the security measures that meet the security needs of all the users, because different users may have different security demands based upon their objective of using the cloud services. 2.1 Multi Tenancy Cloud services work on multi-tenancy model where the same resources are shared by multiple independent cloud users. Many times this would lead to a situation where competitors co-exist on the same cloud. Such an environment opens up a whole lot of possibility of data stealth.</mark> <mark class="match">2.2 Data Loss and Leakage Data can be compromised in multiple ways. Access of sensitive data to unauthorized entities can expose it. Removal or modification of data without having backup can lead to its</mark> International Journal of Computer Applications (0975 – 8887) Volume 67– No.9, April 2013 20 <mark class="match">loss. Storing data on unreliable media can make it susceptible to multiple attacks, thereby compromising its</mark> <mark class="match-diff">integrity.</mark> <mark class="match">2.3 Easy Accessibility of Cloud Cloud services can be used by one and all. A simple registration model where anybody with a valid credit card can register and become a cloud user. This opens a world of opportunity for the wily minds. 2.4 Identity Management Cloud computing is uniting of multiple technologies coming together to satisfy the needs of diversified users through a labyrinth of services and software’s. This requires Identity Management (IDM) for different technologies to inter-operate and function as a single entity in a shared landscape. 2.5 Unsafe API’s Application program interface is a set of routines and protocols describing how software components will communicate with each other. API is user manual. Every CSP publishes its API for reference of cloud users while they are deploying their data on cloud. The architectural and design specification details mentioned in the API are accessible by attackers also who can study them and then design targeted attacks. 2.6 Service Level Agreement Service Level Agreement is the legal document signed by CSP and cloud user defining their business relationship. It enlists the services to be delivered by the CSP, their evaluation criteria, tracking and compliance of offered services and legal measures to be taken in case of unsatisfactory performance. 2.7 Patch Management A patch is a piece of code written to fix bugs, or update/enhance an existing computer program. This includes fixing security vulnerabilities and other errors, and improving its usability and performance. Patch management is the process of planning which patches should be applied where and how. 2.8 Internal Threats Internal security is as important as external security. A cloud user has placed his confidential data on the cloud, with little or no control over it. A malicious mind in disguise of an employee can lead to accessing of confidential data, stealing it and passing it on to user’s</mark> <mark class="match-diff">competitors.</mark> <mark class="match">3.</mark> <mark class="match-diff">PROPOSED</mark> <mark class="match">WORK Cloud computing is likely to suffer from a number of known vulnerabilities, enabling attackers to either obtain computing services for free or steal information from cloud users. In the world of computing, security and privacy issues are a major concern and cloud computing is no exception to these issues. A study ascertains that securing outsourced data and computation against mistrusted clouds is indeed costlier than the associated savings, with outsourcing mechanisms up to several orders of magnitudes costlier than their</mark> nonoutsourced <mark class="match">locally run alternatives [3]. From the view of a broad class of potential users, using cloud is much like trusting the telephone company–or Gmail, or even the post office–to keep communications private. People frequently place confidential information into the hands of common carriers and other commercial enterprises. There is another class of users who would not use the telephone without taking security precautions beyond trusting the common carrier. For procuring storage from the cloud, same thing applies-never send anything but encrypted data to cloud storage [4]. Affirming this notion we provide a mechanism for achieving maximum security by leveraging the capabilities of cryptography. We provide architecture and guidelines to increase the security as well as the privacy of the data owner by transferring the process of encryption and decryption from the cloud to self. For maximizing the security of data, user segments and encrypts the data using a secured co-processor. It may be argued that such encryption on user’s end raises issues as user controlled keys may be inconsistent with portions of CSP’s business model. Also this architecture can limit a cloud provider’s ability to data mine or otherwise exploit the users’ data [5]. So, to fully exploit potential of cloud computing there should be limited restrictions on processing and computation. This is possible when CSP can enable search on encrypted data. A model for this exists where CSP’s can partially access the data without having to decrypt it. Sharing, updating and querying a dataset without leaking any information to the cloud provider is possible [6]. 4.</mark> <mark class="match">SECURITY IMPLEMENTION ON CLOUD 4.1 Data Security Model User’s data can be made secure in the cloud using encryption. But the question arises that is user’s data actually encrypted when it is stored in the cloud? For example, EMC’s MozyEnterprise does encrypt user’s data whereas AWS S3 does not encrypt user’s data [7]. If CSP does provide encryption, what encryption algorithm is being used? What is the key length? Not all encryption algorithms are created equal. Cryptographically, many algorithms provide insufficient security; especially proprietary algorithms should not be trusted. Most secure data encryption solutions must support all of the major business use cases: full disk encryption, database encryption, file system encryption, distributed storage encryption and even row or column encryption. CSP cannot provide such encryption granularity to each user at each level. So we need encryption solution between user applications and database servers in the cloud initiated by the user himself. We choose symmetric cryptosystem as solution as it has the speed and computational efficiency to handle encryption of large volumes of data. In symmetric cryptosystems, the longer the key length, the stronger the encryption. Also, although long key lengths provide more protection, they are more computationally intensive, and may strain the capabilities of computer processors. A performance evaluation reveals that going from 128 bits key to 192 bits key causes increase in power and time consumption by 8% and 256 bits key causes an increase of 16% [8]. So we propose use of</mark> industrystandard <mark class="match">high grade Advanced Encryption Standard (AES) symmetric encryption algorithm with key length of 128-bits</mark> <mark class="match">for this purpose.  The user decides to use cloud services and migrate his data on the cloud.  User submits his service requirements with CSP’s and chooses provider offering best specified services.</mark> <mark class="match"> When migration of data to the chosen CSP happens and in future whenever an application uploads any data on the cloud, the data is encrypted and then sent.  The encryption process is done using AES algorithm.  Once encrypted, data is uploaded on the</mark> cloud. International Journal of Computer Applications (0975 – 8887) Volume 67– No.9, April 2013 21 <mark class="match"> Any requests to read the data will happen after it is decrypted on the users end and then plain text data can be read by the requesting application.</mark> <mark class="match">The plain text data is never written anywhere on cloud. This includes all types of data. This encryption solution is transparent to the application and can be integrated quickly and easily without any application changes at all. The key is never stored next to the encrypted data, since it may compromise the key also. To store the keys, a physical key management server can be installed in the user’s premises. This encryption solution protects data and encryption keys and guarantees they remain under user’s control, and are never exposed in storage or in transit.</mark> 4.2 Implementing AES Algorithm AES <mark class="match">is a block cipher with a block length of 128 bits. It allows three different key lengths: 128, 192, or 256 bits. We propose AES with 128 bit key length. The encryption process consists of 10 rounds of processing for 128-bit keys. Except for the last round in each case, all other rounds are identical. 16 byte encryption key, in the form of 4-byte words is expanded into a key schedule consisting of 44 4-byte words. The 4 x 4 matrix of bytes made from 128-bit input block is referred to as the state array. Before any round-based processing for encryption can begin, input state is XORed with the first four words of the schedule. For encryption, each round consists of the following four steps:</mark>  SubBytes <mark class="match">– a non-linear substitution step where each byte is replaced with another according to a lookup table (S-box).</mark>  ShiftRows <mark class="match">– a transposition step where each row of the state is shifted cyclically a certain number of times</mark>  MixColumns <mark class="match">– a mixing operation which operates on the columns of the state, combining the four bytes in each column.</mark>  AddRoundKey <mark class="match">– each byte of the state is combined with the round key; each round key is derived from the cipher key using a key</mark> schedule. Fig 1: AES Encryption</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2-22</span></p>
+      <p>&hellip; the applications and operating systems are homogenized to a few images restricting the variations of products used within the Cloud. <mark class="match">Millions of users are surfing the Cloud for various purposes, therefore they need highly safe and persistent services. The future of cloud, especially in expanding the range of applications, involves a much deeper degree of privacy, and authentication. We propose a simple data protection model where data is encrypted using</mark> AES and Authenticated by Diffie Hellman algorithm <mark class="match">before it is launched in the cloud, thus ensuring data confidentiality and security.</mark> Keywords Cloud computing, AES, D-H Algorithm, Security. <mark class="match">1. INTRODUCTION Cloud computing is emerging as a key computing platform for sharing resources that include infrastructure, software, applications, and business processes. Gartner predicts by 2015, 10% of overall IT security enterprise capabilities will be delivered in the cloud, with focus on messaging, web security and remote vulnerability assessment. Other focus areas will include data-loss prevention, encryption, and authentication, as technologies aimed to support cloud computing mature [1]. The notion behind cloud computing is that work done on the client side can be moved to some unseen cluster of resources over the internet. Cloud Service Provider (CSP) maintains database and applications for the users on a remote server and</mark> <mark class="match-diff">provides</mark> <mark class="match">independence of accessing them from any place through a network. There are three major cloud service categories: software-as-a-service (SaaS), platform-as-aservice (PaaS) and infrastructure-as-a-service (IaaS).</mark> Fig1: Cloud Services Cloud computing [10] <mark class="match">is the broader concept of infrastructure convergence. This type of data</mark> <mark class="match-diff">center</mark> <mark class="match">environment allows enterprises to get their applications up and running faster, with easier manageability, and less maintenance to meet business demands. For example, we can manage and store all smartphones or tablets apps at one location i.e. cloud. So we do not require any memory space at our end. This also gives the security of data and applications in case device is damaged or lost. Most of the large companies have promoted their own cloud computing platforms and infrastructures for users to deploy their web applications on these platforms. Within the cloud computing world, the virtual environment lets user access computing power that exceeds that contained within their own physical worlds. To enter this virtual environment requires them to transfer data on the cloud. Consequently, several data storage concerns can arise. Typically, users will know neither the exact location of their data nor the other sources of the data collectively stored with theirs. To ensure data confidentiality (prevention of unauthorized disclosure of information), integrity (change in data), availability (readiness of correct service at all times), reliability (continuity of correct service), and the service provider must offer capabilities that, at a minimum, include a tested encryption</mark> <mark class="match-diff">schema</mark> <mark class="match">2. SECURITY ISSUES Cyber crime’s effects are felt throughout the Internet, and cloud computing is an enticing target for many reasons. Providers such as Google, Microsoft, and Amazon have the existing infrastructure to deflect and survive cyber-attacks, but not every cloud has such capability. If a cyber-criminal can identify the provider whose vulnerabilities are the easiest to exploit, then this entity becomes a highly visible target. If not all cloud providers supply adequate security measures, then these clouds will become high-priority targets for cyber criminals. By their architecture’s inherent nature, clouds offer the opportunity for simultaneous attacks to numerous websites, and without proper security, hundreds of websites could be compromised through a single malicious activity. Cloud computing security includes a number of issues like multi tenancy, data loss and leakage, easy accessibility of cloud, identity management, unsafe API’s, service level agreement inconsistencies, patch management, internal threats etc. [2]. It is not easy to enforce all the security measures that meet the security needs of all the users, because different users may have different security demands based upon their objective of using the cloud services. 2.1 Multi Tenancy Cloud services work on multi-tenancy model where the same resources are shared by multiple independent cloud users. Many times this would lead to a situation where competitors co-exist on the same cloud. Such an environment opens up a whole lot of possibility of data stealth.</mark> International Journal of Computer Applications (0975 – 8887) Volume 118 – No. 1, May 2015 26 <mark class="match">2.2 Data Loss and Leakage Data can be compromised in multiple ways. Access of sensitive data to unauthorized entities can expose it. Removal or modification of data without having backup can lead to its</mark> <mark class="match">loss. Storing data on unreliable media can make it susceptible to multiple attacks, thereby compromising its</mark> <mark class="match-diff">integrity</mark> <mark class="match">2.3 Easy Accessibility of Cloud Cloud services can be used by one and all. A simple registration model where anybody with a valid credit card can register and become a cloud user. This opens a world of opportunity for the wily minds. 2.4 Identity Management Cloud computing is uniting of multiple technologies coming together to satisfy the needs of diversified users through a labyrinth of services and software’s. This requires Identity Management (IDM) for different technologies to inter-operate and function as a single entity in a shared landscape. 2.5 Unsafe API’s Application program interface is a set of routines and protocols describing how software components will communicate with each other. API is user manual. Every CSP publishes its API for reference of cloud users while they are deploying their data on cloud. The architectural and design specification details mentioned in the API are accessible by attackers also who can study them and then design targeted attacks. 2.6 Service Level Agreement Service Level Agreement is the legal document signed by CSP and cloud user defining their business relationship. It enlists the services to be delivered by the CSP, their evaluation criteria, tracking and compliance of offered services and legal measures to be taken in case of unsatisfactory performance. 2.7 Patch Management A patch is a piece of code written to fix bugs, or update/enhance an existing computer program. This includes fixing security vulnerabilities and other errors, and improving its usability and performance. Patch management is the process of planning which patches should be applied where and how. 2.8 Internal Threats Internal security is as important as external security. A cloud user has placed his confidential data on the cloud, with little or no control over it. A malicious mind in disguise of an employee can lead to accessing of confidential data, stealing it and passing it on to user’s</mark> <mark class="match-diff">competitors</mark> <mark class="match">3.</mark> <mark class="match-diff">RELATED</mark> <mark class="match">WORK Cloud computing is likely to suffer from a number of known vulnerabilities, enabling attackers to either obtain computing services for free or steal information from cloud users. In the world of computing, security and privacy issues are a major concern and cloud computing is no exception to these issues. A study ascertains that securing outsourced data and computation against mistrusted clouds is indeed costlier than the associated savings, with outsourcing mechanisms up to several orders of magnitudes costlier than their</mark> no outsourced <mark class="match">locally run alternatives [3]. From the view of a broad class of potential users, using cloud is much like trusting the telephone company–or Gmail, or even the post office–to keep communications private. People frequently place confidential information into the hands of common carriers and other commercial enterprises. There is another class of users who would not use the telephone without taking security precautions beyond trusting the common carrier. For procuring storage from the cloud, same thing applies-never send anything but encrypted data to cloud storage [4]. Affirming this notion we provide a mechanism for achieving maximum security by leveraging the capabilities of cryptography. We provide architecture and guidelines to increase the security as well as the privacy of the data owner by transferring the process of encryption and decryption from the cloud to self. For maximizing the security of data, user segments and encrypts the data using a secured co-processor. It may be argued that such encryption on user’s end raises issues as user controlled keys may be inconsistent with portions of CSP’s business model. Also this architecture can limit a cloud provider’s ability to data mine or otherwise exploit the users’ data [5]. So, to fully exploit potential of cloud computing there should be limited restrictions on processing and computation. This is possible when CSP can enable search on encrypted data. A model for this exists where CSP’s can partially access the data without having to decrypt it. Sharing, updating and querying a dataset without leaking any information to the cloud provider is possible [6]. 4.</mark> PROPOSED <mark class="match">SECURITY IMPLEMENTION ON CLOUD 4.1 Data Security Model User’s data can be made secure in the cloud using encryption. But the question arises that is user’s data actually encrypted when it is stored in the cloud? For example, EMC’s MozyEnterprise does encrypt user’s data whereas AWS S3 does not encrypt user’s data [7]. If CSP does provide encryption, what encryption algorithm is being used? What is the key length? Not all encryption algorithms are created equal. Cryptographically, many algorithms provide insufficient security; especially proprietary algorithms should not be trusted. Most secure data encryption solutions must support all of the major business use cases: full disk encryption, database encryption, file system encryption, distributed storage encryption and even row or column encryption. CSP cannot provide such encryption granularity to each user at each level. So we need encryption solution between user applications and database servers in the cloud initiated by the user himself. We choose symmetric cryptosystem as solution as it has the speed and computational efficiency to handle encryption of large volumes of data. In symmetric cryptosystems, the longer the key length, the stronger the encryption. Also, although long key lengths provide more protection, they are more computationally intensive, and may strain the capabilities of computer processors. A performance evaluation reveals that going from 128 bits key to 192 bits key causes increase in power and time consumption by 8% and 256 bits key causes an increase of 16% [8]. So we propose use of</mark> industry standard <mark class="match">high grade Advanced Encryption Standard (AES) symmetric encryption algorithm with key length of 128-bits</mark> and Diffie Hellman Algorithm <mark class="match">for this purpose.  The user decides to use cloud services and migrate his data on the cloud.  User submits his service requirements with CSP’s and chooses provider offering best specified services.</mark> International Journal of Computer Applications (0975 – 8887) Volume 118 – No. 1, May 2015 27 <mark class="match"> When migration of data to the chosen CSP happens and in future whenever an application uploads any data on the cloud, the data is encrypted and then sent.  The encryption process is done using AES algorithm.  Once encrypted, data is uploaded on the</mark> cloud <mark class="match"> Any requests to read the data will happen after it is decrypted on the users end and then plain text data can be read by the requesting application.</mark> Fig2: Proposed System <mark class="match">The plain text data is never written anywhere on cloud. This includes all types of data. This encryption solution is transparent to the application and can be integrated quickly and easily without any application changes at all. The key is never stored next to the encrypted data, since it may compromise the key also. To store the keys, a physical key management server can be installed in the user’s premises. This encryption solution protects data and encryption keys and guarantees they remain under user’s control, and are never exposed in storage or in transit.</mark> For authentication we use Diffie Hellman algorithm 4.2AES Algorithm for Encryption AES[9] <mark class="match">is a block cipher with a block length of 128 bits. It allows three different key lengths: 128, 192, or 256 bits. We propose AES with 128 bit key length. The encryption process consists of 10 rounds of processing for 128-bit keys. Except for the last round in each case, all other rounds are identical. 16 byte encryption key, in the form of 4-byte words is expanded into a key schedule consisting of 44 4-byte words. The 4 x 4 matrix of bytes made from 128-bit input block is referred to as the state array. Before any round-based processing for encryption can begin, input state is XORed with the first four words of the schedule. For encryption, each round consists of the following four steps:</mark> SubBytes <mark class="match">– a non-linear substitution step where each byte is replaced with another according to a lookup table (S-box).</mark> ShiftRows <mark class="match">– a transposition step where each row of the state is shifted cyclically a certain number of times</mark> MixColumns <mark class="match">– a mixing operation which operates on the columns of the state, combining the four bytes in each column.</mark> AddRoundKey <mark class="match">– each byte of the state is combined with the round key; each round key is derived from the cipher key using a key</mark> schedule</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 2</h3>
+    <div class="metrics"><span>6 runs, <b>149 words</b> matched, in passages of 229 words (earlier) and 211 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47-55</span></p>
+      <p>8. REFERENCES [1] Ellen Messmer (2012). Gartner: <mark class="match">Growth in Cloud Computing to shape 2013 security trends, Network World [Online]. Available: http://www.networkworld.com/news/2012/120612- gartner-cloud-security-264873.html [2]</mark> Sachdev Abha Thakral, and Mohit Bhansali. &quot;Addressing <mark class="match">the Cloud Computing Security Menace.&quot; IJRET, Volume 2, Issue 2, pp. 126-130, Feb 2013. [3] Chen, Yao, and</mark> <mark class="match-diff">Radu Sion.</mark> <mark class="match">&quot;On securing untrusted clouds with cryptography. “Proceedings of the 9th annual ACM workshop on Privacy in the electronic</mark> society. ACM, 2010. [4] Talbot, David (2009). “How Secure Is Cloud Computing?” Technology Review [Online]. Available: http://www.technologyreview.com/computing/23951/ [5] Agudo, Isaac and Nuez, David and Giammatteo, <mark class="match">Gabriele and Rizomiliotis, Panagiotis and Lambrinoudakis, Costas. Cryptography Goes to the Cloud. In Lee, Changhoon and Seigneur, Jean-Marc and Park, James J. and Wagner, Roland R., editors, Secure and Trust Computing, Data Management, and Applications, pages 190–197, Springer Berlin Heidelberg, 2011. [6]</mark> Op-ed: <mark class="match">Encryption, not restriction, is the key to safe cloud computing. Available Online:</mark> http://www.nextgov.com/cloud-computing/2012/10/oped-encryption-not-restriction-key-safe-cloudcomputing/58608/ [7] “Cloud Security and Privacy”, Tim Mather, Subra Kumaraswamy, and Shahed Latif – O’Reilly Book. [8] Elminaam, Diaa Salama <mark class="match">Abdul, Hatem Mohamed Abdul Kader, and Mohie Mohamed Hadhoud. &quot;Performance Evaluation of Symmetric Encryption Algorithms.&quot; IJCSNS International Journal of Computer Science and Network Security 8.12 (2008): 280-286. [9]</mark> Sanchez-Avila, C., and R. Sanchez-Reillol. &quot;The Rijndael block cipher (AES proposal): a comparison with DES.&quot; Security Technology, 2001 IEEE 35th International Carnahan Conference on. IEEE, 2001. [10] <mark class="match">NIST, FIPS PUB 197, “Advanced Encryption Standard (AES),” November 2001 [Online]. Available: http://csrc.nist.gov/publications/fips/fips197/fips197.pdf.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-44</span></p>
+      <p>8. REFERENCES [1] Ellen Messmer ( 2012 ). Gartner : <mark class="match">Growth in Cloud Computing to shape 2013 security trends, Network World [Online]. Available: http://www.networkworld.com/news/2012/120612- gartner-cloud-security-264873.html [2]</mark> SachdevAbhaThakral, and MohitBhansali.&quot;Addressing <mark class="match">the Cloud Computing Security Menace.&quot; IJRET, Volume 2, Issue 2, pp. 126-130, Feb 2013. [3] Chen, Yao, and</mark> <mark class="match-diff">RaduSion .</mark> <mark class="match">&quot;On securing untrusted clouds with cryptography. “Proceedings of the 9th annual ACM workshop on Privacy in the electronic</mark> society.ACM, 2010. [4] Talbot, David ( 2009 ). “ How Secure Is Cloud Computing?” Technology Review [Online].Available: http://www.technologyreview.com/computing/23951/ [5] Agudo , Isaac and Nuez , David and Giammatteo , <mark class="match">Gabriele and Rizomiliotis, Panagiotis and Lambrinoudakis, Costas. Cryptography Goes to the Cloud. In Lee, Changhoon and Seigneur, Jean-Marc and Park, James J. and Wagner, Roland R., editors, Secure and Trust Computing, Data Management, and Applications, pages 190–197, Springer Berlin Heidelberg, 2011. [6]</mark> Op – ed : <mark class="match">Encryption, not restriction, is the key to safe cloud computing. Available Online:</mark> http : / / www. nextgov.com/cloud-computing/2012/10/oped-encryption-not-restriction-key-safe-cloudcomputing/58608/ [7] “ Cloud Security and Privacy ” , Tim Mather, Subra Kumaraswamy, and ShahedLatif – O’Reilly Book. [8] Elminaam, DiaaSalama <mark class="match">Abdul, Hatem Mohamed Abdul Kader, and Mohie Mohamed Hadhoud. &quot;Performance Evaluation of Symmetric Encryption Algorithms.&quot; IJCSNS International Journal of Computer Science and Network Security 8.12 (2008): 280-286. [9]</mark> <mark class="match">NIST, FIPS PUB 197, “Advanced Encryption Standard (AES),” November 2001 [Online]. Available: http://csrc.nist.gov/publications/fips/fips197/fips197.pdf.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

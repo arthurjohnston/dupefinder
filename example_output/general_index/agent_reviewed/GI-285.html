@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutrophil to Lymphocyte Ratio Predicts  (37 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Neutrophil to Lymphocyte Ratio Predicts SYNTAX Score in Patients With Non-ST Segment Elevation Myocardial Infarction &harr; Neutrophil to lymphocyte ratio correlate with syntax score in patients with non st elevation acute coronary syndrome</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Neutrophil to Lymphocyte Ratio Predicts SYNTAX Score in Patients With Non-ST Segment Elevation Myocardial Infarction</h2><p class="meta">Kurtul, Serkan, Sarli, Bahadir, Baktir, Ahmet Oguz, Demirbas, Melih, Saglam, Hayrettin, Doğan, Yasemin, Sahin, Omer, Akpek, Mahmut, Odabas, Huseyin, Arinc, Huseyin, Kaya, Mehmet G &middot; 2014</p><a class="doi" href="https://doi.org/10.1536/ihj.14-175">doi.org/10.1536/ihj.14-175</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Neutrophil to lymphocyte ratio correlate with syntax score in patients with non st elevation acute coronary syndrome</h2><p class="meta">Abyaneh, Sh. M., Jalalyazdi, M &middot; 2016</p><a class="doi" href="https://doi.org/10.4314/jfas.v8i3s.283">doi.org/10.4314/jfas.v8i3s.283</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>51%</strong> of the later article (2016) &middot; <strong>48%</strong> of the earlier (2014)</span> <span>matched words <strong>1,225</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>37</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>37</b> runs found (top 29 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>46 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0-1</span></p>
+      <p>&hellip; severity of coronary artery disease (CAD) in patients with non-ST segment elevation myocardial infarction (NSTEMI) using the SYNTAX score (SXscore). <mark class="match">A total of</mark> <mark class="match-diff">414</mark> <mark class="match">patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">who underwent coronary angiography were enrolled in the study. NLR was measured for all patients at presentation. The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results. 1)</mark> <mark class="match">The low syntax group (n =</mark> 329) was defined as those with an SXscore ≤ 22, the intermediate syntax group (n = 58) was defined as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-2</span></p>
+      <p>elevation acute Coronary Syndrome (NSTE-ACS) using the SYNTAX score (SXscore). Method: <mark class="match">A total of</mark> <mark class="match-diff">150</mark> <mark class="match">patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">who underwent coronary angiography were enrolled in the study. NLR was measured for all patients at presentation. The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results (1).</mark> <mark class="match">The low syntax group (n =</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>13,14) <mark class="match">The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results. 1)</mark> <mark class="match">The low syntax group (n =</mark> 329) was defined as those with a SXscore ≤ 22, the intermediate syntax group (n = 58) as a SXscore &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>enrolled in the study. NLR was measured for all patients at presentation. <mark class="match">The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results (1).</mark> <mark class="match">The low syntax group (n =</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>40 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; ≥ 23 and &lt; 33, and the high syntax group (n = 27) as those with an SXscore ≥ 33. <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate SXscore or high SXscore</mark> <mark class="match-diff">(3.7</mark> <mark class="match">±</mark> <mark class="match-diff">4</mark> <mark class="match">to</mark> <mark class="match-diff">4.6</mark> <mark class="match">± 2 and</mark> <mark class="match-diff">7.9</mark> <mark class="match">±</mark> <mark class="match-diff">4,</mark> <mark class="match">P &lt; 0.001). Linear regression analysis revealed that NLR</mark> (coefficientβ = 0.380, 95%CI: 1.165-1.917, P &lt; 0.001) was significantly associated with the SXscore in patients with NSTEMI. Our results &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>SXscore ≥ 33. Result: <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate SXscore or high SXscore</mark> <mark class="match-diff">(2.4</mark> <mark class="match">±</mark> <mark class="match-diff">2</mark> <mark class="match">to</mark> <mark class="match-diff">4.8</mark> <mark class="match">± 2 and</mark> <mark class="match-diff">6.9</mark> <mark class="match">±</mark> <mark class="match-diff">3,</mark> <mark class="match">P &lt; 0.001). Linear regression analysis revealed that NLR</mark> (coefficient β = 0.470, 95%CI: 1.273-1.935, P &lt; 0.001) was significantly associated with the SXscore in patients with NSTE-ACS.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 29</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; patients with an intermediate SXscore (9.1 ± 1.3 fl to 9.6 ± 1.4 fl, P = 0.032) in post-hoc analysis. <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate</mark> or high SXscore (3.7 ± 4 to 4.6 ± 2 and 7.9 ± 4, P &lt; 0.001, Supplemental Figure 1, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>SXscore ≥ 33. Result: <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate</mark> SXscore or high SXscore (2.4 ± 2 to 4.8 ± 2 and 6.9 ± 3, P &lt; 0.001). Linear</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 29</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; and 34 ± 36 mg/L, P = 0.003) compared to patients with an intermediate or high SXscore. Also, MPV was <mark class="match">lower in patients with a low SXscore compared to patients with an intermediate SXscore</mark> (9.1 ± 1.3 fl to 9.6 ± 1.4 fl, P = 0.032) in post-hoc analysis. NLR was significantly lower in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>SXscore ≥ 33. Result: NLR was significantly <mark class="match">lower in patients with a low SXscore compared to patients with an intermediate SXscore</mark> or high SXscore (2.4 ± 2 to 4.8 ± 2 and 6.9 ± 3, P &lt; 0.001). Linear</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 29</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; ± 2 and 7.9 ± 4, P &lt; 0.001). Linear regression analysis revealed that NLR (coefficientβ = 0.380, 95%CI: 1.165-1.917, <mark class="match">P &lt; 0.001) was significantly associated with the SXscore in patients with</mark> NSTEMI. Our results indicate that NLR is independently associated with the severity of CAD in patients with NSTEMI. (Int Heart &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>regression analysis revealed that NLR (coefficient β = 0.470, 95%CI: 1.273-1.935, <mark class="match">P &lt; 0.001) was significantly associated with the SXscore in patients with</mark> NSTE-ACS.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 29</h3>
+    <div class="metrics"><span>3 runs, <b>224 words</b> matched, in passages of 265 words (earlier) and 253 (later)</span><span>substitutions <b>12</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1-8</span></p>
+      <p>&hellip; that NLR (coefficientβ = 0.380, 95%CI: 1.165-1.917, P &lt; 0.001) was significantly associated with the SXscore in patients with NSTEMI. <mark class="match">Our results indicate that NLR is independently associated with the severity of CAD in patients with</mark> NSTEMI. (Int Heart J 2015; 56: 18-21) Key words: Inflammation, Plaque burden, Acute coronary syndrome N on-ST segment elevation myocardial infarction (NSTEMI) <mark class="match">is one of the leading causes of death in patients with coronary artery disease</mark> (CAD). 2,3) Patients with NSTEMI tend to have multivessel CAD and similar cardiovascular mortality compared to patients with STEMI. <mark class="match">Several treatment strategies including intensive medical treatment and invasive procedures have been successful in decreasing the morbidity and mortality of</mark> <mark class="match-diff">NSTEMI. 4)</mark> <mark class="match">However, the severity of CAD in coronary angiography is the leading factor in determining the most useful treatment strategy. The SYNTAX score (SXscore) is an anatomic scoring system which quantifies the properties of a lesion including complexity, morphology, and location in the coronary</mark> <mark class="match-diff">vasculature. 5)</mark> <mark class="match">It has been shown that the SXscore may predict short and long-term mortality in patients with CAD</mark> <mark class="match-diff">intervention. 6)</mark> <mark class="match">The role of inflammation in the initiation and progression of coronary atherosclerosis is well</mark> <mark class="match-diff">described. 7-10)</mark> <mark class="match">Increased levels of inflammatory markers have been found in association with the severity of coronary atherosclerosis and prognosis in acute coronary</mark> <mark class="match-diff">syndromes. 11,12)</mark> <mark class="match">The neutrophil to lymphocyte ratio (NLR) is an indicator of baseline inflammatory response. Although the predictive value of NLR on the severity of CAD in patients with STEMI and stable CAD is well known, its role in</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">is less clear. Therefore, the aim of the present study was to investigate whether there is an association between NLR and severity of CAD in patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">using the SXscore.</mark> Methods Patient selection: A total of 414 patients (292 males, mean age, 63.8 ± 12 years) were consecutively selected from &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7-16</span></p>
+      <p>M. Jalalyazdi et al. J Fundam Appl Sci. 2016, 8(3S), 1366-1373 1367 Conclusion: <mark class="match">Our results indicate that NLR is independently associated with the severity of CAD in patients with</mark> NSTE-ACS. 1. INTRODUCTION Non ST elevation acute coronary syndrome (NSTE-ACS) <mark class="match">is one of the leading causes of death in patients with coronary artery disease</mark> (CAD) (2,3). Patients with NSTE-ACS include patients with non ST elevation elevation myocardial infarction and patient with unstable angina. <mark class="match">Several treatment strategies including intensive medical treatment and invasive procedures have been successful in decreasing the morbidity and mortality of</mark> <mark class="match-diff">NSTE-ACS (4).</mark> <mark class="match">However, the severity of CAD in coronary angiography is the leading factor in determining the most useful treatment strategy. The SYNTAX score (SXscore) is an anatomic scoring system which quantifies the properties of a lesion including complexity, morphology, and location in the coronary</mark> <mark class="match-diff">vasculature (5).</mark> <mark class="match">It has been shown that the SXscore may predict short and long-term mortality in patients with CAD</mark> <mark class="match-diff">intervention (6).</mark> <mark class="match">The role of inflammation in the initiation and progression of coronary atherosclerosis is well</mark> <mark class="match-diff">described (7-10).</mark> <mark class="match">Increased levels of inflammatory markers have been found in association with the severity of coronary atherosclerosis and prognosis in acute coronary</mark> <mark class="match-diff">syndromes (11,12).</mark> <mark class="match">The neutrophil to lymphocyte ratio (NLR) is an indicator of baseline inflammatory response. Although the predictive value of NLR on the severity of CAD in patients with STEMI and stable CAD is well known, its role in</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">is less clear. Therefore, the aim of the present study was to investigate whether there is an association between NLR and severity of CAD in patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">using the SXscore.</mark> 2. METHODS Patient selection: A total of 150 patients (100 males, mean age, 61 ± 8 years) were consecutively selected &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p><mark class="match">The role of inflammation in the initiation and progression of coronary atherosclerosis is well</mark> <mark class="match-diff">described. 7,9,10) High</mark> <mark class="match">levels of inflammatory markers have been found in association with the severity of coronary</mark> atherosclerosis, prognosis in acute coronary syndromes, and prognosis after coronary interventions.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12-13</span></p>
+      <p>(5). It has been shown that the SXscore may predict short and long-term mortality in patients with CAD intervention (6). <mark class="match">The role of inflammation in the initiation and progression of coronary atherosclerosis is well</mark> <mark class="match-diff">described (7-10). Increased</mark> <mark class="match">levels of inflammatory markers have been found in association with the severity of coronary</mark> atherosclerosis and prognosis in acute coronary syndromes (11,12). The</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 29</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; our knowledge the present study is the largest study investigating the role of NLR on SXscore in patients with NSTEMI. <mark class="match">The role of inflammation in the initiation and progression of</mark> atherosclerosis is well established. During the early stages of atherosclerotic plaque development, inflammatory monocytes are provoked to move into the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>(5). It has been shown that the SXscore may predict short and long-term mortality in patients with CAD intervention (6). <mark class="match">The role of inflammation in the initiation and progression of</mark> coronary atherosclerosis is well</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 29</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; indicates low density lipoprotein cholesterol; and NLR, neutrophil to lymphocyte ratio. 20 Int Heart J January 2015 KURTUL, ET AL <mark class="match">association between NLR and severity of CAD in patients with</mark> NSTEMI. In this study we showed that patients with a high SXscore had higher NLR compared to those with a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; role in NSTE-ACS is less clear. Therefore, the aim of the present study was to investigate whether there is an <mark class="match">association between NLR and severity of CAD in patients with</mark> NSTE-ACS using the SXscore. 2. METHODS Patient selection: A total of 150 patients (100 males, mean age, 61 ± 8 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>34 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>between NLR and severity of CAD in patients with NSTEMI using the SXscore. <mark class="match">Methods Patient selection: A total of</mark> <mark class="match-diff">414</mark> <mark class="match">patients</mark> <mark class="match-diff">(292</mark> <mark class="match">males, mean age,</mark> <mark class="match-diff">63.8</mark> <mark class="match">±</mark> <mark class="match-diff">12</mark> <mark class="match">years) were consecutively selected from among patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">who underwent coronary angiography in the catheterization laboratory of the</mark> Kayseri Education and Research Hospital between July 2012 and November 2013. The control group consisted of 35 patients (22 males, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16-17</span></p>
+      <p>with NSTE-ACS using the SXscore. 2. <mark class="match">METHODS Patient selection: A total of</mark> <mark class="match-diff">150</mark> <mark class="match">patients</mark> <mark class="match-diff">(100</mark> <mark class="match">males, mean age,</mark> <mark class="match-diff">61</mark> <mark class="match">±</mark> <mark class="match-diff">8</mark> <mark class="match">years) were consecutively selected from among patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">who underwent coronary angiography in the catheterization laboratory of the</mark> Emam Reza Education and Research Hospital between June 2014 and July 2015. NSTE-ACS defined as any group of clinical symptoms &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 29</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; SCORE IN NSTEMI Biochemical analysis: Fasting blood samples (12 hours) were collected on the day of admission to the hospital. <mark class="match">All measurements were performed within 30 minutes after blood collection. Complete blood</mark> count (Cell-Dyn 3700 System; Abbot, Abbott Park, Illinois), fasting blood glucose, creatinine levels, and lipid profile were analyzed for all &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>hour next day. <mark class="match">All measurements were performed within 30 minutes after blood collection. Complete blood</mark> count, fasting blood glucose, creatinine levels, lipid profile and were analyzed</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>132 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.70</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11-12</span></p>
+      <p>&hellip; Pty Ltd, Sydney, Australia). High-sensitivity C-reactive protein (hsCRP) level was analyzed using a BN-II nephelometer (Siemens, Marburg, Germany). Coronary angiography: <mark class="match">Quantitative coronary angiography was performed using the Judkins technique by 2 experienced interventional cardiologists unaware of the clinic and laboratory results of the patients. Significant CAD was defined as &gt; 50% stenosis in at least 1 coronary artery. Each coronary lesion producing a ≥ 50% luminal obstruction in vessels ≥ 1.5 mm was separately scored and added to provide the vessel SXscore. The SXscore was calculated using dedicated software that integrates the number of lesions with their specific weighting factors based on the amount of myocardium distal to the lesion according to the score of Leaman, et al and the morphologic features of each single lesion, as previously</mark> <mark class="match-diff">reported. 13,14)</mark> <mark class="match">The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results. 1)</mark> <mark class="match">The low syntax group (n =</mark> 329) was defined as those with a SXscore ≤ 22, the intermediate syntax group (n = 58) as a SXscore &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22-26</span></p>
+      <p>for all patients. <mark class="match">Quantitative coronary angiography was performed using the Judkins technique by 2 experienced interventional cardiologists unaware of the clinic and laboratory results of the patients. Significant CAD was defined as &gt; 50% stenosis in at least 1 coronary artery. Each coronary lesion producing a ≥ 50% luminal obstruction in vessels ≥ 1.5 mm was separately scored and added to provide the vessel SXscore. The SXscore was calculated using dedicated software that integrates the number of lesions with their specific weighting factors based on the amount of myocardium distal to the lesion according to the score of Leaman, et al and the morphologic features of each single lesion, as previously</mark> <mark class="match-diff">reported (13,14).</mark> <mark class="match">The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results (1).</mark> <mark class="match">The low syntax group (n =</mark> 25)was defined as those with a SXscore ≤ 22, the intermediatesyntax group (n = 78) as a SXscore ≥ 23</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0-1</span></p>
+      <p>&hellip; patients with NSTEMI who underwent coronary angiography were enrolled in the study. NLR was measured for all patients at presentation. <mark class="match">The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results. 1)</mark> <mark class="match">The low syntax group (n =</mark> 329) was defined as those with an SXscore ≤ 22, the intermediate syntax group (n = 58) was defined as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25-26</span></p>
+      <p>&hellip; according to the score of Leaman, et al and the morphologic features of each single lesion, as previously reported (13,14). <mark class="match">The study population was then divided into 3 tertiles based on the SYNTAX trial</mark> <mark class="match-diff">results (1).</mark> <mark class="match">The low syntax group (n =</mark> 25)was defined as those with a SXscore ≤ 22, the intermediatesyntax group (n = 78) as a SXscore ≥ 23</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; 1) The low syntax group (n = 329) was defined as those with a SXscore ≤ 22, the intermediate syntax <mark class="match">group (n =</mark> <mark class="match-diff">58)</mark> <mark class="match">as a SXscore ≥ 23 and &lt; 33, and the</mark> high syntax group (n = 27) as those with an SXscore ≥ 33. An inhospital major adverse cardiac event (MACE) &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26-27</span></p>
+      <p>&hellip; trial results (1). The low syntax group (n = 25)was defined as those with a SXscore ≤ 22, the intermediatesyntax <mark class="match">group (n =</mark> <mark class="match-diff">78)</mark> <mark class="match">as a SXscore ≥ 23 and &lt; 33, and the</mark> highsyntax group (n = 47) as those with an SXscore ≥ 33. Statistical analysis was performed using the SPSS software &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 29</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; mortality during hospitalization. Statistical analysis: Statistical analysis was performed using the SPSS software version 15 (SPSS Inc., Chicago, Illinois, USA). <mark class="match">Continuous variables are presented as the mean ± standard deviation and categorical variables as a percentage.</mark> The variables were investigated using the Kolmogorov-Smirnov test to determine whether or not they were normally distributed. Continuous variables were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27-28</span></p>
+      <p>&hellip; (n = 47) as those with an SXscore ≥ 33. Statistical analysis was performed using the SPSS software version 15. <mark class="match">Continuous variables are presented as the mean ± standard deviation and categorical variables as a percentage.</mark> Linear regression analysis was performed to identify the significance of the relation between the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 29</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; of variance and the post hoc Tukey test. The chisquare test was used for univariate analysis of the categorical variables. <mark class="match">Linear regression analysis was performed to identify the significance of the relation between the SXscore and several variables.</mark> The effects of different variables on in-hospital MACE were calculated using univariate analyses for each variable. The variables for which &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-29</span></p>
+      <p>presented as the mean ± standard deviation and categorical variables as a percentage. <mark class="match">Linear regression analysis was performed to identify the significance of the relation between the SXscore and several variables.</mark> 3. RESULTS The clinical characteristics and laboratory parameters of the patients with NSTE-ACS are listed in Table 1. NLR was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 29</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>significant. <mark class="match">Results The clinical characteristics and laboratory parameters of the patients with</mark> NSTEMI and controls are listed in Supplemental Table I. Left ventricular ejection fraction (49 ± 8% to 61 ± 3.5%, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>SXscore and several variables. 3. <mark class="match">RESULTS The clinical characteristics and laboratory parameters of the patients with</mark> NSTE-ACS are listed in Table 1. NLR was significantly lower in patients with a low SXscore compared to patients</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>32 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; patients with an intermediate SXscore (9.1 ± 1.3 fl to 9.6 ± 1.4 fl, P = 0.032) in post-hoc analysis. <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate or high SXscore</mark> <mark class="match-diff">(3.7</mark> <mark class="match">±</mark> <mark class="match-diff">4</mark> <mark class="match">to</mark> <mark class="match-diff">4.6</mark> <mark class="match">± 2 and</mark> <mark class="match-diff">7.9</mark> <mark class="match">±</mark> <mark class="match-diff">4,</mark> <mark class="match">P &lt;</mark> 0.001, Supplemental Figure 1, Supplemental Table II). In addition, when the patients were divided into 3 tertiles according to NLR &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29-30</span></p>
+      <p>&hellip; several variables. 3. RESULTS The clinical characteristics and laboratory parameters of the patients with NSTE-ACS are listed in Table 1. <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate or high SXscore</mark> <mark class="match-diff">(2.4</mark> <mark class="match">±</mark> <mark class="match-diff">2</mark> <mark class="match">to</mark> <mark class="match-diff">4.8</mark> <mark class="match">± 2 and</mark> <mark class="match-diff">6.9</mark> <mark class="match">±</mark> <mark class="match-diff">3,</mark> <mark class="match">P &lt;</mark> 0.001). Linear regression analysis revealed that NLR (coefficient β = 0.470, 95%CI: 1.273-1.935, P &lt; 0.001),</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 29</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; ≥ 23 and &lt; 33, and the high syntax group (n = 27) as those with an SXscore ≥ 33. <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate</mark> SXscore or high SXscore (3.7 ± 4 to 4.6 ± 2 and 7.9 ± 4, P &lt; 0.001). Linear regression &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29-30</span></p>
+      <p>&hellip; several variables. 3. RESULTS The clinical characteristics and laboratory parameters of the patients with NSTE-ACS are listed in Table 1. <mark class="match">NLR was significantly lower in patients with a low SXscore compared to patients with an intermediate</mark> or high SXscore (2.4 ± 2 to 4.8 ± 2 and 6.9 ± 3, P &lt; 0.001). Linear regression analysis &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 29</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; and 34 ± 36 mg/L, P = 0.003) compared to patients with an intermediate or high SXscore. Also, MPV was <mark class="match">lower in patients with a low SXscore compared to patients with an intermediate</mark> SXscore (9.1 ± 1.3 fl to 9.6 ± 1.4 fl, P = 0.032) in post-hoc analysis. NLR was significantly lower &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29-30</span></p>
+      <p>&hellip; RESULTS The clinical characteristics and laboratory parameters of the patients with NSTE-ACS are listed in Table 1. NLR was significantly <mark class="match">lower in patients with a low SXscore compared to patients with an intermediate</mark> or high SXscore (2.4 ± 2 to 4.8 ± 2 and 6.9 ± 3, P &lt; 0.001). Linear regression analysis &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 29</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; = 0.380, 95%CI: 1.165-1.917, P &lt; 0.001), age (coefficientβ = 0.222, 95%CI: 0.100-0.245, P &lt; 0.001) and LDL cholesterol level <mark class="match">(coefficientβ = 0.104, 95%CI: 0.004-0.052, P = 0.024, Table I) were significantly associated with SXscore in patients with</mark> NSTEMI. Supplemental Figure 2 shows the association between NLR and SXscore. Multivariate logistic regression analysis revealed age, SXscore, and NLR &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p><mark class="match">(coefficientβ = 0.104, 95%CI: 0.004-0.052, P = 0.024, Table I) were significantly associated with SXscore in patients with</mark> NSTE-ACS (Table 1). Table 1. Clinical and laboratory parameters of the patients</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 29</h3>
+    <div class="metrics"><span>3 runs, <b>127 words</b> matched, in passages of 130 words (earlier) and 130 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-21</span></p>
+      <p>&hellip; indicates low density lipoprotein cholesterol; and NLR, neutrophil to lymphocyte ratio. 20 Int Heart J January 2015 KURTUL, ET AL <mark class="match">association between NLR and severity of CAD in patients with</mark> <mark class="match-diff">NSTEMI.</mark> <mark class="match">In this study we showed that patients with a high SXscore had higher NLR compared to those with a low or intermediate SXscore in</mark> <mark class="match-diff">NSTEMI.</mark> <mark class="match">Non-ST segment elevation</mark> myocardial infarction <mark class="match">is one of the most frequent presentations of patients with CAD. Although in-hospital mortality in patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">is lower than those with ST segment elevation, 6-month mortality is similar. Moreover, 4-year mortality in patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">is two-fold higher than patients with ST segment myocardial</mark> <mark class="match-diff">infarction. 3,4,15)</mark> <mark class="match">Therefore, risk stratification, management of patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">in the acute phase, and long-term</mark> follow-up <mark class="match">are crucial to prevent increased mortality and morbidity in these patients. The SXscore, a lesion-based angiographic scoring system, has been introduced to grade the complexity of</mark> coronary artery disease. Since the initial trial, several trials have demonstrated that the SXscore can be used to risk-stratify patients &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35-40</span></p>
+      <p>&hellip; Our results clearly demonstrate that patients with NSTE-ACS had high NLR. Our results also show that there is a significant <mark class="match">association between NLR and severity of CAD in patients with</mark> <mark class="match-diff">NSTE-ACS.</mark> <mark class="match">In this study we showed that patients with a high SXscore had higher NLR compared to those with a low or intermediate SXscore in</mark> <mark class="match-diff">NSTE-ACS.</mark> <mark class="match">Non-ST segment elevation</mark> ACS <mark class="match">is one of the most frequent presentations of patients with CAD. Although in-hospital mortality in patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">is lower than those with ST segment elevation, 6-month mortality is similar. Moreover, 4-year mortality in patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">is two-fold higher than patients with ST segment myocardial</mark> <mark class="match-diff">infarction (3,4,15).</mark> <mark class="match">Therefore, risk stratification, management of patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">in the acute phase, and long-term</mark> follow- up <mark class="match">are crucial to prevent increased mortality and morbidity in these patients. The SXscore, a lesion-based angiographic scoring system, has been introduced to grade the complexity of</mark> coronaryartery disease. Since the initial trial, several trials have demonstratedthat the SXscore can be used to risk-stratify patientswith complex coronary &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 29</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; role in NSTEMI is less clear. Therefore, the aim of the present study was to investigate whether there is an <mark class="match">association between NLR and severity of CAD in patients with</mark> NSTEMI using the SXscore. Methods Patient selection: A total of 414 patients (292 males, mean age, 63.8 ± 12 years) &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; Our results clearly demonstrate that patients with NSTE-ACS had high NLR. Our results also show that there is a significant <mark class="match">association between NLR and severity of CAD in patients with</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 29</h3>
+    <div class="metrics"><span>2 runs, <b>189 words</b> matched, in passages of 191 words (earlier) and 190 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.64</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24-28</span></p>
+      <p>12) <mark class="match">NLR has been proposed as a prognostic marker and shown to be related with a pro-inflammatory state and resultant worse clinical outcomes in cardiovascular disease. NLR has been evaluated as a prognostic marker for several cardiovascular diseases including coronary artery ectasia, stable CAD, NSTEMI, and</mark> <mark class="match-diff">STEMI. 7,19-21)</mark> <mark class="match">NLR has also been shown in association with complexity of CAD in patients with stable CAD and acute coronary syndromes. In a recent study, Sahin, et al showed that NLR was significantly associated with severity of CAD in patients with STEMI. They also showed that NLR was an independent predictor for SXscore in patients with</mark> <mark class="match-diff">STEMI. 22)</mark> <mark class="match">Another study conducted by Kaya, et al showed that NLR was significantly associated with both the presence and severity of CAD in patients with stable</mark> <mark class="match-diff">CAD. 23)</mark> <mark class="match">In a more recent study, Altun, et al. showed that in patients with acute coronary syndrome, high sensitive troponin T and NLR were</mark> significantly correlated <mark class="match">with the severity of CAD. Similar to previous investigations, our study demonstrates that NLR, an indicator of systemic inflammatory response, is significantly associated with severity of CAD and may predict the SXscore in patients with</mark> NSTEMI. To our knowledge the present study is the largest study investigating the role of NLR on SXscore in patients &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43-49</span></p>
+      <p>patients at highest risk of adverseevents following PCI. <mark class="match">NLR has been proposed as a prognostic marker and shown to be related with a pro-inflammatory state and resultant worse clinical outcomes in cardiovascular disease. NLR has been evaluated as a prognostic marker for several cardiovascular diseases including coronary artery ectasia, stable CAD, NSTEMI, and</mark> <mark class="match-diff">STEMI (7,19-21).</mark> <mark class="match">NLR has also been shown in association with complexity of CAD in patients with stable CAD and acute coronary syndromes. In a recent study, Sahin, et al showed that NLR was significantly associated with severity of CAD in patients with STEMI. They also showed that NLR was an independent predictor for SXscore in patients with</mark> <mark class="match-diff">STEMI (16).</mark> <mark class="match">Another study conducted by Kaya, et al showed that NLR was significantly associated with both the presence and severity of CAD in patients with stable</mark> <mark class="match-diff">CAD (17).</mark> <mark class="match">In a more recent study, Altun, et al. showed that in patients with acute coronary syndrome, high sensitive troponin T and NLR were</mark> significantlycorrelated <mark class="match">with the severity of CAD. Similar to previous investigations, our study demonstrates that NLR, an indicator of systemic inflammatory response, is significantly associated with severity of CAD and may predict the SXscore in patients with</mark> NSTE-ACS. The role of inflammation in the initiation and progression</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 29</h3>
+    <div class="metrics"><span>near-exact run <b>135 words</b></span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28-31</span></p>
+      <p>&hellip; in patients with NSTEMI. To our knowledge the present study is the largest study investigating the role of NLR on <mark class="match">SXscore in patients with</mark> <mark class="match-diff">NSTEMI.</mark> <mark class="match">The role of inflammation in the initiation and progression of atherosclerosis is well established. During the early stages of atherosclerotic plaque development, inflammatory monocytes are provoked to move into the vascular wall by several adhesion and chemoattractant molecules released from endothelial</mark> <mark class="match-diff">cells. 24)</mark> <mark class="match">These monocytes differentiate to macrophages to contribute to the formation of the lipid core in advanced stages of atherosclerotic plaque development. In mature atherosclerotic plaque, various inflammatory mediators play a role in the expression of proteolytic enzymes which may weaken the fibrous cap and result in plaque</mark> <mark class="match-diff">rupture. 25,26)</mark> <mark class="match">With this background in mind, we suggest that the inflammatory state, represented by NLR, contributes to the formation of coronary atherosclerosis in patients with</mark> <mark class="match-diff">NSTEMI.</mark> <mark class="match">Our study has several limitations. First, this is an observational, single-institution, cross-sectional study.</mark> However, our study is the first to evaluate the relation between SXscore and NLR in homogenous unselected NSTEMI patients, therefore &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49-54</span></p>
+      <p>inflammatory response, is significantly associated with severity of CAD and may predict the <mark class="match">SXscore in patients with</mark> <mark class="match-diff">NSTE-ACS.</mark> <mark class="match">The role of inflammation in the initiation and progression of atherosclerosis is well established. During the early stages of atherosclerotic plaque development, inflammatory monocytes are provoked to move into the vascular wall by several adhesion and chemoattractant molecules released from endothelial</mark> <mark class="match-diff">cells (18).</mark> <mark class="match">These monocytes differentiate to macrophages to contribute to the formation of the lipid core in advanced stages of atherosclerotic plaque development. In mature atherosclerotic plaque, various inflammatory mediators play a role in the expression of proteolytic enzymes which may weaken the fibrous cap and result in plaque</mark> <mark class="match-diff">rupture (19,20).</mark> <mark class="match">With this background in mind, we suggest that the inflammatory state, represented by NLR, contributes to the formation of coronary atherosclerosis in patients with</mark> <mark class="match-diff">NSTE-ACS.</mark> <mark class="match">Our study has several limitations. First, this is an observational, single-institution, cross-sectional study.</mark> second additional markers of inflammation were not assessed in our study. Also, the lack</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 29</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>5) It has been shown that the SXscore may predict short and long-term mortality in patients with CAD intervention. 6) <mark class="match">The role of inflammation in the initiation and progression of</mark> coronary atherosclerosis is well described.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49-50</span></p>
+      <p>inflammatory response, is significantly associated with severity of CAD and may predict the SXscore in patients with NSTE-ACS. <mark class="match">The role of inflammation in the initiation and progression of</mark> atherosclerosis is well established. During the early stages of atherosclerotic plaque development, inflammatory monocytes are provoked to move into the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 29</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p><mark class="match">The role of inflammation in the initiation and progression of</mark> coronary atherosclerosis is well described. 7,9,10) High levels of inflammatory markers have been found in association with the severity of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49-50</span></p>
+      <p>inflammatory response, is significantly associated with severity of CAD and may predict the SXscore in patients with NSTE-ACS. <mark class="match">The role of inflammation in the initiation and progression of</mark> atherosclerosis is well established. During the early stages of atherosclerotic plaque development, inflammatory monocytes are provoked to move into the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 29</h3>
+    <div class="metrics"><span>4 runs, <b>120 words</b> matched, in passages of 150 words (earlier) and 134 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31-32</span></p>
+      <p>&hellip; to evaluate the relation between SXscore and NLR in homogenous unselected NSTEMI patients, therefore mirroring a real world scenario. Second, <mark class="match">additional markers of inflammation were not assessed in our study. Also, the lack of longitudinal data regarding the association of NLR and prognosis of</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">is another limitation of the study.</mark> <mark class="match">In conclusion, NLR is a widely available parameter around the world. In patients with</mark> NSTEMI, <mark class="match">NLR was higher in the high-SXscore group than in the low-SXscore group and was independently associated with SXscore. Also, there was a significant correlation between the SXscore and NLR ratio. Thus, we suggest that patients with</mark> <mark class="match-diff">NSTEMI</mark> <mark class="match">who have more</mark> atherosclerotic involvement also have a higher NLR and we also suggest that a preprocedural NLR, which is an inexpensive and universally available marker, can be used for the risk <mark class="match">stratification of patients with</mark> <mark class="match-diff">NSTEMI.</mark> <mark class="match">Additionally, these results might play an important role in better understanding the role of inflammation in the pathogenesis of atherosclerosis and may lead to improved treatment strategies in patients with</mark> NSTEMI.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;54-59</span></p>
+      <p>in patients with NSTE-ACS. Our study has several limitations. First, this is an observational, single-institution, cross-sectional study. second <mark class="match">additional markers of inflammation were not assessed in our study. Also, the lack of longitudinal data regarding the association of NLR and prognosis of</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">is another limitation of the study.</mark> M. Jalalyazdi et al. J Fundam Appl Sci. 2016, 8(3S), 1366-1373 1371 <mark class="match">In conclusion, NLR is a widely available parameter around the world. In patients with</mark> NSTE- ACS, <mark class="match">NLR was higher in the high-SXscore group than in the low-SXscore group and was independently associated with SXscore. Also, there was a significant correlation between the SXscore and NLR ratio. Thus, we suggest that patients with</mark> <mark class="match-diff">NSTE-ACS</mark> <mark class="match">who have more</mark> <mark class="match">stratification of patients with</mark> <mark class="match-diff">NSTE-ACS.</mark> <mark class="match">Additionally, these results might play an important role in better understanding the role of inflammation in the pathogenesis of atherosclerosis and may lead to improved treatment strategies in patients with</mark> NSTE-ACS. 5. REFERENCES 1. Mohr FW, Morice MC, Kappetein AP, et al. Coronary artery bypassgraft surgery versus</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

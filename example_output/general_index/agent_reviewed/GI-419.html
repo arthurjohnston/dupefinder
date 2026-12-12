@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Toughness and Tensile Properties  (36 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Impact Toughness and Tensile Properties Improvement through Microstructure Control in Hot Forged Nb-V Microalloyed Steel &harr; Effect of thermo-mechanical parameters on microstructure and mechanical properties of microalloyed steels</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Impact Toughness and Tensile Properties Improvement through Microstructure Control in Hot Forged Nb-V Microalloyed Steel</h2><p class="meta">KHODABANDEH, Ali Reza, JAHAZI, Mohammad, YUE, Steve, BOCHER, Philippe &middot; 2005</p><a class="doi" href="https://doi.org/10.2355/isijinternational.45.272">doi.org/10.2355/isijinternational.45.272</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Effect of thermo-mechanical parameters on microstructure and mechanical properties of microalloyed steels</h2><p class="meta">Ebrahimi, G.R., Javdani, M., Arabshahi, H. &middot; 2010</p><a class="doi" href="https://doi.org/10.1590/s0103-97332010000400017">doi.org/10.1590/s0103-97332010000400017</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>44%</strong> of the later article (2010) &middot; <strong>25%</strong> of the earlier (2005)</span> <span>matched words <strong>1,105</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>36</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>36</b> runs found (top 18 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 18</h3>
+    <div class="metrics"><span>3 runs, <b>90 words</b> matched, in passages of 121 words (earlier) and 109 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; parts in automotive applications. 15 mm long and 65 mm diameter billets were forged using a 20 MN mechanical press. <mark class="match">Tensile and Charpy impact tests specimens were machined out of the central part of the</mark> <mark class="match-diff">forged</mark> <mark class="match">billets. The microstructure of the specimens was examined for each experimental condition using optical microscopy.</mark> Phase identification and distribution was studied using X-ray diffraction and orientation image microscopy techniques. The results indicate that, increasing the reheating temperature above the dissolution temperature of (Nb)(C, <mark class="match">N) improved the impact energy values. By increasing the cooling rate from</mark> 0.3 to 3°C/s <mark class="match">both tensile strength and impact toughness were improved. High elongation percent was also observed on samples reheated at higher temperature and/or cooled with the higher cooling rates. The obtained mechanical properties were related to the characteristics of microstructural components including acicular ferrite, retained austenite, pearlite and ferrite.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; continuous casting, rolling process are done. Then, laboratory investigations such as microstructure, mechanical properties and grain size analysis were performed <mark class="match">Tensile and Charpy impact tests specimens were machined out of the central part of the</mark> <mark class="match-diff">rolled</mark> <mark class="match">billets. The microstructure of the specimens was examined for each experimental condition using optical microscopy.</mark> The results indicate that increasing the reheating temperature above the dissolution temperature of Nb (C, <mark class="match">N) improved the impact energy values. By increasing the cooling rate from</mark> 0.5 to 1.5 ◦C/s <mark class="match">both tensile strength and impact toughness were improved. High elongation percent was also observed on samples reheated at higher temperature and/or cooled with the higher cooling rates. The obtained mechanical properties were related to the characteristics of microstructural components including acicular ferrite, retained austenite, pearlite and ferrite.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 18</h3>
+    <div class="metrics"><span>2 runs, <b>34 words</b> matched, in passages of 38 words (earlier) and 35 (later)</span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>2. Material and Experimental Procedures The material used in this investigation was a Nb–V microalloyed steel <mark class="match">produced in an electric arc furnace equipped with semi-automatic charging</mark> system and oxy-gas burners. <mark class="match">Secondary steelmaking operations were performed in a ladle furnace with vacuum degassing units to eliminate oxygen and nitrogen as well as inclusion modification capabilities.</mark> Continuous cast blooms were produced and then hot rolled to 65 mm diameter bars out of which the specimens used &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>∗Electronic address: arabshahi@um.ac.ir 2. EXPERIMENTAL EQUIPMENT, MATERIAL AND PROCEDURE The material used in this investigation was <mark class="match">produced in an electric arc furnace equipped with semi-automatic charging</mark> system. <mark class="match">Secondary steelmaking operations were performed in a ladle furnace with vacuum degassing units to eliminate oxygen and nitrogen as well as inclusion modification capabilities.</mark> For improving mechanical properties of structural steels, quantitative amount of Niobium would be added to general composition of these steel. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 18</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; then hot rolled to 65 mm diameter bars out of which the specimens used in this investigation were machined out. <mark class="match">Steel bars were inspected by magnetic particles inspection method to identify and remove any possible surface cracks.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; cross section of 125×125 mm2 billets. Finally in light section mill the billets hot rolled to 65 mm diameter bars. <mark class="match">Steel bars were inspected by magnetic particles inspection method to identify and remove any possible surface cracks.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 18</h3>
+    <div class="metrics"><span>5 runs, <b>157 words</b> matched, in passages of 179 words (earlier) and 160 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11-13</span></p>
+      <p><mark class="match">To reveal prior austenite grain boundaries and to determine the effect of reheating temperature on austenite grain size, specimens with</mark> <mark class="match-diff">8</mark> <mark class="match">mm diameter and</mark> <mark class="match-diff">12</mark> <mark class="match">mm height with their axis parallel to the axis of the bar were prepared from the</mark> as received <mark class="match">material. They were then heated in an electrical furnace with SiC heating elements between</mark> <mark class="match-diff">900</mark> <mark class="match">to</mark> <mark class="match-diff">1 250°C</mark> <mark class="match">for</mark> <mark class="match-diff">10</mark> <mark class="match">min followed by water quenching. The specimens were then tempered at</mark> 550°C <mark class="match">for 4 h to improve grain boundary etching. After usual grinding and polishing operations</mark> (240 to 1 200 grit SiC paper followed by 1 mm diamond paste) <mark class="match">they were etched in a supersaturated solution of warm picric acid and water with the addition of cupric chloride. Digital pictures were prepared by using optical microscopy and average austenite grain sizes were measured using the linear intercept</mark> method according to ASTM E112 standard. <mark class="match">An extensive number of relationships have been proposed for the dissolution temperature of Nb carbonitrides in microalloyed</mark> <mark class="match-diff">steels.26–31)</mark> <mark class="match">In the present study, the above temperature was estimated using the following relationships proposed by</mark> Johansen (1), Hudd (2) and Narita (3) whose steel compositions are the closest to the one used in this work.26–28)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5-6</span></p>
+      <p><mark class="match">To reveal prior austenite grain boundaries and to determine the effect of reheating temperature on austenite grain size, specimens with</mark> <mark class="match-diff">15</mark> <mark class="match">mm diameter and</mark> <mark class="match-diff">25</mark> <mark class="match">mm height with their axis parallel to the axis of the bar were prepared from the</mark> <mark class="match">material. They were then heated in an electrical furnace with SiC heating elements between</mark> <mark class="match-diff">1000</mark> <mark class="match">to</mark> <mark class="match-diff">1250 ◦C</mark> <mark class="match">for</mark> <mark class="match-diff">25</mark> <mark class="match">min followed by water quenching. The specimens were then tempered at</mark> 450 ◦C <mark class="match">for 4 h to improve grain boundary etching. After usual grinding and polishing operations</mark> <mark class="match">they were etched in a supersaturated solution of warm picric acid and water with the addition of cupric chloride. Digital pictures were prepared by using optical microscopy and average austenite grain sizes were measured using the linear intercept</mark> method. <mark class="match">An extensive number of relationships have been proposed for the dissolution temperature of Nb carbonitrides in microalloyed</mark> <mark class="match-diff">steels.</mark> <mark class="match">In the present study, the above temperature was estimated using the following relationships proposed by</mark> Tamura et al. [4] whose steel compositions are the same as</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 18</h3>
+    <div class="metrics"><span>2 runs, <b>63 words</b> matched, in passages of 65 words (earlier) and 64 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; from the as received rolled bars. The specimens were reheated to 1 200°C or 1 250°C in a continuous induction <mark class="match">furnace for</mark> <mark class="match-diff">5</mark> <mark class="match">min. The selection of the reheating temperature was made with the objective to study the effect of smaller austenite grain size and larger carbonitrides (reheating at</mark> 1 200°C) <mark class="match">versus large austenite grain sizes and very fine carbonitrides (upon cooling from</mark> <mark class="match-diff">1 250°C)</mark> <mark class="match">on final mechanical properties.</mark> <mark class="match-diff">Optical pyrometry</mark> <mark class="match">was used to measure the temperature of the billets at the exit of the</mark> induction coil. The specimens were then immediately deformed (for tests at 1 200 and 1 250°C) or cooled at a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; both of compositions [5- 6]. The billets were reheated to 1180 ◦C or 1240 ◦C in a continuous walking beam <mark class="match">furnace for</mark> <mark class="match-diff">60</mark> <mark class="match">min. The selection of the reheating temperature was made with the objective to study the effect of smaller austenite grain size and larger carbonitrides (reheating at</mark> 1180◦C) <mark class="match">versus large austenite grain sizes and very fine carbonitrides (upon cooling from</mark> <mark class="match-diff">1240 ◦C)</mark> <mark class="match">on final mechanical properties.</mark> <mark class="match-diff">Special pyrometer</mark> <mark class="match">was used to measure the temperature of the billets at the exit of the</mark> walking beam furnace. The specimens were then immediately started to deform as shown schematically in figure 1a. After 17 passed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 18</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">Tensile and impact test specimens were prepared from the center of the deformed</mark> <mark class="match-diff">billets</mark> <mark class="match">according to ASTM E8 and E23 standards, respectively.</mark> An instrumented tensile testing system (Shenk) and an automatic impact testing machine (Wolpert) were used for evaluating mechanical properties.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; temperature with different cooling rates. These were approximately air cooled (0.5 ◦C/s), and water-spray with forced air cooled (1.5 ◦C/s). <mark class="match">Tensile and impact test specimens were prepared from the center of the deformed</mark> <mark class="match-diff">bars</mark> <mark class="match">according to ASTM E8 and E23 standards, respectively.</mark> Metallography samples, perpendicular to the rolling direction, were extracted from the extremities of the impact test specimens. They were then &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 18</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>273 © 2005 ISIJ Table 1. Chemical composition of steel investigated (wt%). <mark class="match">test specimens. They were then cold mounted in bakelite, polished, and etched with 5% nital. An optical microscope instrumented by image analysis software was used for microstructure examination.</mark> The volume percent of phases was measured by point counting method according to ASTM E562 and color etching using sodium &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; E8 and E23 standards, respectively. Metallography samples, perpendicular to the rolling direction, were extracted from the extremities of the impact <mark class="match">test specimens. They were then cold mounted in bakelite, polished, and etched with 5% nital. An optical microscope instrumented by image analysis software was used for microstructure examination.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 18</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 41 words (earlier) and 36 (later)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>3. Results 3.1. Mechanical Properties <mark class="match">Figures 2 and 3 show the variation of Charpy impact energy and elongation percent with</mark> cooling rate, reheating and deformation temperatures as well as percent height reduction. <mark class="match">The results indicate that, impact energy increases with increasing cooling rate, reheating temperature and</mark> per-</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>3. RESULTS AND DISCUSSION <mark class="match">Figures 2 and 3 show the variation of charpy impact energy and elongation percent with</mark> chemical composition, cooling rate and reheating temperatures. <mark class="match">The results indicate that, impact energy increases with increasing cooling rate, reheating temperature and</mark> with modification of chemical composition. As indicated in figure 2 impact energy increases from 73 to 85 J when cooling &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 18</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; when cooling rate increases from 0.3 to 3°C/s for billets reheated at 1 250°C and deformed 75% at 1 150°C. <mark class="match">It is interesting to note that, for the latter cooling condition (i.e.</mark> 3°C/s) the elongation percent during tensile testing approaches 28%, which represents very good ductility. A similar behavior to impact energy &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; 85 J when cooling rate increases from 0.5 to 1.5 ◦C/s for billets with 0.041 Nb reheated at 1240 ◦C. <mark class="match">It is interesting to note that, for the latter cooling condition (i.e.</mark> 1.5 ◦C/s) the elongation percent during tensile testing approaches 24.5%, which represents very good ductility. However the specimen without Nb &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 18</h3>
+    <div class="metrics"><span>2 runs, <b>70 words</b> matched, in passages of 100 words (earlier) and 72 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-27</span></p>
+      <p><mark class="match">The influence of thermomechanical processing parameters on yield and tensile strengths are illustrated in</mark> <mark class="match-diff">Figs. 6</mark> <mark class="match">and</mark> <mark class="match-diff">7.</mark> <mark class="match">The results indicate that, yield strength decreases with increasing cooling rate for both reheating temperatures while increasing cooling rate and reheating temperature</mark> <mark class="match-diff">results</mark> <mark class="match">to higher tensile strength values.</mark> By contrast, as the deformation temperature is increased and/or the percent height reduction decreased both yield and tensile strengths are reduced to lower levels (Fig. 7). 3.2. Microstructure Figure 8 <mark class="match">shows the variation of mean austenite grain size with reheating temperature. As indicated, for reheating temperatures between</mark> <mark class="match-diff">900</mark> <mark class="match">and</mark> <mark class="match-diff">1 150°C</mark> <mark class="match">the average austenite</mark> grain size increases slightly, passing from 9 mm at 900°C to 53 mm at 1 150°C. However, a sudden increase &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14-15</span></p>
+      <p><mark class="match">The influence of thermomechanical processing parameters on yield and tensile strengths are illustrated in</mark> <mark class="match-diff">figures 4</mark> <mark class="match">and</mark> <mark class="match-diff">5.</mark> <mark class="match">The results indicate that, yield strength decreases with increasing cooling rate for both reheating temperatures while increasing cooling rate and reheating temperature</mark> <mark class="match-diff">result</mark> <mark class="match">to higher tensile strength values.</mark> Figure 6 <mark class="match">shows the variation of mean austenite grain size with reheating temperature. As indicated, for reheating temperatures between</mark> <mark class="match-diff">1000</mark> <mark class="match">and</mark> <mark class="match-diff">1150 ◦C</mark> <mark class="match">the average austenite</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 18</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; observed at 1 200°C, which becomes even more important at 1 250°C where the average grain size reaches 171 mm. <mark class="match">This clearly indicates that, the lower end dissolution temperature of</mark> (Nb)(C, N) precipitates is in the vicinity of 1 200°C and the upper end close to 1 250°C. The obtained &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; is observed after 1200 ◦C, which becomes even more important at 1250 ◦C where the average grain size reaches 145μm. <mark class="match">This clearly indicates that, the lower end dissolution temperature of</mark> Nb (C, N) precipitates is in the vicinity of 1200 ◦C. The obtained results confirm that the dissolution temperature of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 18</h3>
+    <div class="metrics"><span>exact run <b>20 words</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; size variations with reheating temperature. ferrite for both reheating temperatures (Figs. 9(b) and 9(e)). Increasing the cooling rate to 3°C/s <mark class="match">eliminates almost all the pearlite and granular ferrite and replaces them by acicular ferrite as can be observed in Figs.</mark> 9(c) and 9(f). Figures 11(a) and 11(b) show an illustrative example of the presence and distribution of retained austenite revealed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; percent of pearlite and granular ferrite decreases and acicular ferrite increased (Fig. 7d). Increasing the cooling rate to 1.5 ◦C/s <mark class="match">eliminates almost all the pearlite and granular ferrite and replaces them by acicular ferrite as can be observed in Figs.</mark> 7f.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 18</h3>
+    <div class="metrics"><span>near-exact run <b>36 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>4. Discussion 4.1. Microstructure 4.1.1. Influence of Reheating Temperature At the <mark class="match">higher reheating temperature, the increase in the amount of acicular ferrite (Fig.</mark> <mark class="match-diff">10)</mark> <mark class="match">can be related to significantly higher austenite grain sizes of the specimen. Reheating at</mark> <mark class="match-diff">1 200°C</mark> <mark class="match">and</mark> <mark class="match-diff">1 250°C,</mark> <mark class="match">produces mean austenite grain</mark> sizes of 86 mm and 171 mm, respectively. With respect to transformation, austenite grain boundaries are preferred sites for the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p>At <mark class="match">higher reheating temperature, the increase in the amount of acicular ferrite (Fig.</mark> <mark class="match-diff">7f)</mark> <mark class="match">can be related to significantly higher austenite grain sizes of the specimen. Reheating at</mark> <mark class="match-diff">1180 ◦C</mark> <mark class="match">and</mark> <mark class="match-diff">1240 ◦C</mark> <mark class="match">produces mean austenite grain</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 18</h3>
+    <div class="metrics"><span>near-exact run <b>141 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.68</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; the specimen. Reheating at 1 200°C and 1 250°C, produces mean austenite grain sizes of 86 mm and 171 mm, <mark class="match">respectively. With respect to transformation, austenite grain boundaries are preferred sites for the nucleation of proeutectoid ferrite, pearlite and bainite. Therefore, with larger austenite grains, fewer nucleation sites will be available for the above phases and the diffusion controlled transformation process becomes</mark> <mark class="match-diff">limited.31,32)</mark> <mark class="match">As a result, upon transformation, intragranular nucleation will be promoted in expense of grain boundary transformation products. It is well known that, acicular ferrite nucleates on inclusions located at the interior of austenite grains, by a combination of displacive and reconstructive mechanisms with less need to diffusion than products, such as ferrite and pearlite, that are diffusion controlled. Finally, because in hypoeutectoid steels, pearlite nucleates also at the interior of austenite grains, by initially increasing austenite grain size, the nucleation of acicular ferrite is promoted and the amount of pearlite is reduced as can be observed by comparing</mark> Figs. 9(a), 9(b) and 9(d), 9(e).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>sizes of 85 and 145μm, <mark class="match">respectively. With respect to transformation, austenite grain boundaries are preferred sites for the nucleation of proeutectoid ferrite, pearlite and bainite. Therefore, with larger austenite grains, fewer nucleation sites will be available for the above phases and the diffusion controlled transformation process becomes</mark> <mark class="match-diff">limited.</mark> <mark class="match">As a result, upon transformation, intragranular nucleation will be promoted in expense of grain boundary transformation products. It is well known that, acicular ferrite nucleates on inclusions located at the interior of austenite grains, by a combination of displacive and reconstructive mechanisms with less need to diffusion than products, such as ferrite and pearlite, that are diffusion controlled. Finally, because in hypoeutectoid steels, pearlite nucleates also at the interior of austenite grains, by initially increasing austenite grain size, the nucleation of acicular ferrite is promoted and the amount of pearlite is reduced as can be observed by comparing</mark> figures 7c, 7d, 7e and 7f. Increasing cooling rate, decreases the diffusion time and reduces the transformation temperature, thus limiting &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 18</h3>
+    <div class="metrics"><span>exact run <b>36 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; the acicular ferrite content and a decrease in the volume percent of pearlite are observed. 4.1.3. Influence of Cooling Rate <mark class="match">Increasing cooling rate, decreases the diffusion time and reduces the transformation temperature, thus limiting the effectiveness of reconstructive mechanisms. Also, transformation at lower temperatures enhances displacive mechanisms and therefore promotes shear transformation products such as acicular</mark> ferrite, as shown in Figs. 9 and 10.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; promoted and the amount of pearlite is reduced as can be observed by comparing figures 7c, 7d, 7e and 7f. <mark class="match">Increasing cooling rate, decreases the diffusion time and reduces the transformation temperature, thus limiting the effectiveness of reconstructive mechanisms. Also, transformation at lower temperatures enhances displacive mechanisms and therefore promotes shear transformation products such as acicular</mark> ferrite [7-8].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 18</h3>
+    <div class="metrics"><span>near-exact run <b>85 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.63</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>4.2. Mechanical Properties 4.2.1. Influence of Reheating Temperature and Cooling Rate As reported in Fig. 2 for 75% reduction, <mark class="match">Charpy impact energy increases with increasing cooling rate and reheating temperature. This can be attributed to the volume percent of pearlite and acicular ferrite as well as to the size of</mark> <mark class="match-diff">(Nb)(C, N)</mark> <mark class="match">particles. Acicular ferrite has a chaotic type structure and its multidirectional thin plates deflect crack propagation whereas pearlite is susceptible to cleavage fracture. Thus, increasing acicular ferrite and decreasing pearlite, improves significantly impact toughness values. Specifically, increased acicular ferrite content obtained at higher cooling rates and reheating temperature should improve Charpy impact</mark> energy, as demonstrated in Fig. 14.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>As reported in figure 2 <mark class="match">charpy impact energy increases with increasing cooling rate and reheating temperature. This can be attributed to the volume percent of pearlite and acicular ferrite as well as to the size of</mark> <mark class="match-diff">Nb (C,N)</mark> <mark class="match">particles. Acicular ferrite has a chaotic type structure and its multidirectional thin plates deflect crack propagation whereas pearlite is susceptible to cleavage fracture. Thus, increasing acicular ferrite and decreasing pearlite, improves significantly impact toughness values. Specifically, increased acicular ferrite content obtained at higher cooling rates and reheating temperature should improve charpy impact</mark> energy [7-9].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 18</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; increased reduction of area for both reheating temperatures to about 50%. The microstructures of these specimens (Figs. 9(c) and 9(f)) <mark class="match">consisted of acicular ferrite with significant volume percent of retained austenite. The latter transforms to martensite during deformation, increasing plastic deformation and resulting to higher percent</mark> elongation and reduction of area. On the other hand, martensite has high resistance to necking and therefore specimens that contain &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>Acicular ferrite is usually accompanied with some retained austenite. So, the microstructures of the specimens in figures 7d and 7f <mark class="match">consisted of acicular ferrite with significant volume percent of retained austenite. The latter transforms to martensite during deformation, increasing plastic deformation and resulting to higher percent</mark> elongation. The decrease</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 18</h3>
+    <div class="metrics"><span>9 runs, <b>229 words</b> matched, in passages of 302 words (earlier) and 298 (later)</span><span>substitutions <b>11</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48-52</span></p>
+      <p>The decrease <mark class="match">in yield strength with increasing cooling rate, as observed in</mark> <mark class="match-diff">Fig. 6,</mark> <mark class="match">can be related to the lower content of pearlite, the presence of low strength ferrite, and some austenite in agreement with results reported by other</mark> <mark class="match-diff">investigators.7,24)</mark> <mark class="match">Also, the higher yield strength of specimens with</mark> <mark class="match-diff">1 250°C</mark> <mark class="match">reheating temperature compared to those reheated at</mark> <mark class="match-diff">1 200°C</mark> <mark class="match">can be related to the precipitation of NbC dissolved during reheating at</mark> <mark class="match-diff">1 250°C,</mark> <mark class="match">which does not exist at the lower reheating temperature. By contrast, the higher yield strength obtained for specimens</mark> reheated at 1 200°C and cooled with 0.3°C/s <mark class="match">can be attributed to the presence of a higher volume percent of</mark> pearlite (Fig. 10). Therefore, at lower cooling rates <mark class="match">where the microstructure consists mainly of pearlite, this constituent determines the yield strength; whereas, in</mark> microstructures consisting mainly of acicular ferrite, <mark class="match">precipitates have the major role in determining the yield strength. The increase in tensile strength with cooling rate observed for both reheating temperatures</mark> (Fig. 6), may be related to the transformation of retained austenite (presents in acicular ferrite) <mark class="match">to martensite during uniform straining. The higher resistance of martensite to deformation increases strain hardening and ultimately the tensile</mark> strength.7,24) 5. Conclusions (1) <mark class="match">Thermomechanical processing parameters to obtain high strength-high impact toughness Nb–V</mark> forged microalloyed steels were optimized. (2) Increasing reheating temperature from 1 200 to 1 250°C decreased considerably pearlite content, <mark class="match">while the volume percent of acicular ferrite increased. The high volume fraction of acicular ferrite</mark> and retained austenite as well as the presence of very fine Nb(C, N) <mark class="match">precipitates increases the impact toughness and tensile strength simultaneously.</mark> <mark class="match-diff">(3)</mark> <mark class="match">Increasing cooling rate decreases pearlite content and increases acicular ferrite volume percent. Increasing cooling rate up to</mark> <mark class="match-diff">3°C/s</mark> <mark class="match">produces acicular ferrite in</mark> <mark class="match">expense of pearlite and granular ferrite. These microstructural variations increase impact energy, tensile strength,</mark> elongation percent and reduction of area of specimens with 1 250°C reheating temperature.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26-30</span></p>
+      <p><mark class="match">in yield strength with increasing cooling rate, as observed in</mark> <mark class="match-diff">figure 4,</mark> <mark class="match">can be related to the lower content of pearlite, the presence of low strength ferrite, and some austenite in agreement with results reported by other</mark> <mark class="match-diff">investigators.</mark> <mark class="match">Also, the higher yield strength of specimens with</mark> <mark class="match-diff">1240 ◦C</mark> <mark class="match">reheating temperature compared to those reheated at</mark> <mark class="match-diff">1180 ◦C</mark> <mark class="match">can be related to the precipitation of NbC dissolved during reheating at</mark> <mark class="match-diff">1240 ◦C,</mark> <mark class="match">which does not exist at the lower reheating temperature. By contrast, the higher yield strength obtained for specimens</mark> without Nb, reheated at 1180 ◦C and cooled with 0.5 ◦C/s <mark class="match">can be attributed to the presence of a higher volume percent of</mark> pearlite. Therefore, at samples without Nb <mark class="match">where the microstructure consists mainly of pearlite, this constituent determines the yield strength; whereas, in</mark> sampels consisting Nb, <mark class="match">precipitates have the major role in determining the yield strength. The increase in tensile strength with cooling rate observed for both reheating temperatures</mark> may be related to the transformation of retained austenite <mark class="match">to martensite during uniform straining. The higher resistance of martensite to deformation increases strain hardening and ultimately the tensile</mark> strength [7- 9]. 4. CONCLUSION • <mark class="match">Thermomechanical processing parameters to obtain high strength-high impact toughness Nb–V</mark> microalloyed steels were optimized. • Increasing reheating temperature from 1180 to 1240◦C decreased considerably pearlite content in samples consisting Nb, <mark class="match">while the volume percent of acicular ferrite increased. The high volume fraction of acicular ferrite</mark> as well as the presence of very fine Nb(C,N) <mark class="match">precipitates increases the impact toughness and tensile strength simultaneously.</mark> <mark class="match-diff">•</mark> <mark class="match">Increasing cooling rate decreases pearlite content and increases acicular ferrite volume percent. Increasing cooling rate up to</mark> <mark class="match-diff">1.5◦C/s</mark> <mark class="match">produces acicular ferrite in</mark> 458 G.R. Ebrahimi et al. <mark class="match">expense of pearlite and granular ferrite. These microstructural variations increase impact energy, tensile strength,</mark> and elongation percent of specimens with</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

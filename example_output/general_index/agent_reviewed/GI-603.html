@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparative Study of Tadalafil and Tamsu (25 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Comparative Study of Tadalafil and Tamsulosin as on therapy For Lower Urinary Tract Symptoms Due To Benign Hyperplasia of Prostate &harr; Comparative Study of Tadalafil And Tamsulosin in Benign Hyperplasia of Prostate For Lower Urinary Tract Symptoms (LUTS)</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Comparative Study of Tadalafil and Tamsulosin as on therapy For Lower Urinary Tract Symptoms Due To Benign Hyperplasia of Prostate</h2><p class="meta">Devendera Singh Pawar, Ashok Kumar, Kumar Santosh, Singh, Rajwardhan Singh, Mch Pursuing, Seema Mittal &middot; 2016</p><a class="doi" href="https://doi.org/10.9790/0853-1509088184">doi.org/10.9790/0853-1509088184</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Comparative Study of Tadalafil And Tamsulosin in Benign Hyperplasia of Prostate For Lower Urinary Tract Symptoms (LUTS)</h2><p class="meta">A R Balaji &middot; 2017</p><a class="doi" href="https://doi.org/10.9790/0853-1604042932">doi.org/10.9790/0853-1604042932</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>27%</strong> of the later article (2017) &middot; <strong>24%</strong> of the earlier (2016)</span> <span>matched words <strong>484</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>25</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>25</b> runs found (top 13 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 13</h3>
+    <div class="metrics"><span>near-exact run <b>34 words</b></span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0-1</span></p>
+      <p><mark class="match">IOSR Journal of Dental and Medical Sciences (IOSR-JDMS) e-ISSN: 2279-0853, p-ISSN: 2279-0861.Volume</mark> <mark class="match-diff">15,</mark> <mark class="match">Issue</mark> <mark class="match-diff">9</mark> <mark class="match">Ver.</mark> <mark class="match-diff">VIII (September). 2016),</mark> <mark class="match">PP</mark> <mark class="match-diff">81-84</mark> <mark class="match">www.iosrjournals.org DOI:</mark> <mark class="match-diff">10.9790/0853-1509088184</mark> <mark class="match">www.iosrjournals.org</mark> <mark class="match-diff">81</mark> <mark class="match">| Page Comparative Study of Tadalafil and Tamsulosin</mark> as on therapy For Lower Urinary Tract Symptoms Due To Benign</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0-1</span></p>
+      <p><mark class="match">IOSR Journal of Dental and Medical Sciences (IOSR-JDMS) e-ISSN: 2279-0853, p-ISSN: 2279-0861.Volume</mark> <mark class="match-diff">16,</mark> <mark class="match">Issue</mark> <mark class="match-diff">4</mark> <mark class="match">Ver.</mark> <mark class="match-diff">IV (April. 2017),</mark> <mark class="match">PP</mark> <mark class="match-diff">29-32</mark> <mark class="match">www.iosrjournals.org DOI:</mark> <mark class="match-diff">10.9790/0853-1604042932</mark> <mark class="match">www.iosrjournals.org</mark> <mark class="match-diff">29</mark> <mark class="match">| Page Comparative Study of Tadalafil And Tamsulosin</mark> in Benign Hyperplasia of Prostate For Lower Urinary Tract Symptoms</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 13</h3>
+    <div class="metrics"><span>2 runs, <b>49 words</b> matched, in passages of 59 words (earlier) and 70 (later)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; Sharma PGIMS, Rohtak 6Assistant Professor (Microbiology), BPS Khanpur Medical College(W), Sonepat Objectives: The U.S. Food and Drug Administration approved tadalafil <mark class="match">in 2011 to treat the signs and symptoms of Lower Urinary Tract symptoms (LUTS) due to benign</mark> prostatic hyperplasia (BPH). Tadalafil is a phosphodiesterase-5 (PDE5) inhibitor improves <mark class="match">erectile function by increasing the amount of cyclic guanosine monophosphate in the smooth muscle of the corpus cavernosa. This study aims for the comparison of tadalfil with other established drug tamsulosin in</mark> south asian population Methods: A total of 120 patient presenting with lower urinary tract symptoms( LUTS) due to BPH were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>Abstract: Objectives: Tadalafil has been approved by the U.S. Food and Drug Administration <mark class="match">in 2011 to treat the signs and symptoms of Lower Urinary Tract symptoms (LUTS) due to benign</mark> hyperplasia of prostate(BHP). Tamsulosin is being used to treat LUTS due to BHP. Tadalafilacts by inhibiting phosphodiesterase-5 (PDE5) thereby improving the <mark class="match">erectile function by increasing the amount of cyclic guanosine monophosphate in the smooth muscle of the corpus cavernosa. This study aims for the comparison of tadalfil with other established drug tamsulosin in</mark> Indian population Methods: A total of 100 patient presenting with lower urinary tract symptoms( LUTS) due to BPH were selected &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 13</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; use in LUTS due to BPH. Mechanism of action of tadalafil is that it inhibit PDE 5 inhibtion and improve <mark class="match">erectile function by increasing the amount of cyclic guanosine monophosphate in the smooth muscle of the corpus cavernosa. This</mark> action increases penile blood flow, resulting in penile erection during sexual stimulation. PDE5 inhibition also affects concentration of cyclic guanosine &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; of prostate(BHP). Tamsulosin is being used to treat LUTS due to BHP. Tadalafilacts by inhibiting phosphodiesterase-5 (PDE5) thereby improving the <mark class="match">erectile function by increasing the amount of cyclic guanosine monophosphate in the smooth muscle of the corpus cavernosa. This</mark> study aims for the comparison of tadalfil with other established drug tamsulosin in Indian population Methods: A total of 100 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 13</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; corpus cavernosa. This action increases penile blood flow, resulting in penile erection during sexual stimulation. PDE5 inhibition also affects concentration <mark class="match">of cyclic guanosine monophosphate in the smooth muscle of the</mark> prostate, the bladder, and their vascular supply, but the precise mechanism for reducing BPH symptoms has not been determined.4</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; to treat LUTS due to BHP. Tadalafilacts by inhibiting phosphodiesterase-5 (PDE5) thereby improving the erectile function by increasing the amount <mark class="match">of cyclic guanosine monophosphate in the smooth muscle of the</mark> corpus cavernosa. This study aims for the comparison of tadalfil with other established drug tamsulosin in Indian population Methods: A &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 13</h3>
+    <div class="metrics"><span>2 runs, <b>45 words</b> matched, in passages of 53 words (earlier) and 55 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; of the corpus cavernosa. This study aims for the comparison of tadalfil with other established drug tamsulosin in south asian <mark class="match">population Methods: A total of</mark> <mark class="match-diff">120</mark> <mark class="match">patient presenting with lower urinary tract symptoms( LUTS) due to BPH were selected and randomized with card method to receive either 5mg tadalafil daily or 0.4 mg tamsulosin daily.</mark> Base line Q max , PVR(post void residual), <mark class="match">IPSS(International prostate symptom score), IIEF(International index of erectile function-erectile function)</mark> were noted at start of study and at end of 12 weeks. Patient with history of drug treatment, history of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; muscle of the corpus cavernosa. This study aims for the comparison of tadalfil with other established drug tamsulosin in Indian <mark class="match">population Methods: A total of</mark> <mark class="match-diff">100</mark> <mark class="match">patient presenting with lower urinary tract symptoms( LUTS) due to BPH were selected and randomized with card method to receive either 5mg tadalafil daily or 0.4 mg tamsulosin daily.</mark> The parameters recorded includes Q max, PVR(post void residual urine), <mark class="match">IPSS(International prostate symptom score), IIEF(International index of erectile function-erectile function)</mark> at the start of study and at end of 12 weeks. Data was analysed using Student T Test. Results: The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 13</h3>
+    <div class="metrics"><span>2 runs, <b>37 words</b> matched, in passages of 51 words (earlier) and 43 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>Aging is a key risk factor for the development of male ED. Kinsey showed that <mark class="match">the prevalence of ED increased with age from 0.1% at 20</mark> <mark class="match-diff">yr</mark> <mark class="match">to 75% at 80</mark> yr.5 A half century later, the MMAS (12) largest known survey on sexual dysfunction <mark class="match">showed that the prevalence of ED increased from 39% in men in their 40s to 67% for men in their 70s.</mark> Using the same questionnaire as the MMAS study, the Cross-National Epidemiological Study was conducted in four different countries with varying &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; bladder neck and prostate.4In male erectile dysfunction old age is an important risk factor.This was shown by Kinsey et al,- <mark class="match">the prevalence of ED increased with age from 0.1% at 20</mark> <mark class="match-diff">years</mark> <mark class="match">to 75% at 80</mark> years of age5. The MMAS (12) <mark class="match">showed that the prevalence of ED increased from 39% in men in their 40s to 67% for men in their 70s.</mark> Thus erectile dysfunction and BHP are both the disease of old age and they seem to co-exist simultaneously. Our study &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 13</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; consent, patients were registered and divided into the following two groups randomally by card method: Tamsulosin group (group T), receiving <mark class="match">0.4 mg of tamsulosin hydrochloride once daily in the evening, and tadalafil group (group</mark> <mark class="match-diff">D), receiving</mark> <mark class="match">5 mg of tadalafil in the</mark> evening after meal. A total of 120 consenting male patients with LUTS with BPH who visited outpatient department of Surgery &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; was for one year 2015-2016. The patients were randomised into two groups by card method - Tamsulosin group (group T)- <mark class="match">0.4 mg of tamsulosin hydrochloride once daily in the evening, and Tadalafil group (group</mark> <mark class="match-diff">D) -</mark> <mark class="match">5 mg of tadalafil in the</mark> evening.a totalof 100 male patients who visited the out patient department of Department of Urology satisfying the inclusion criteria were &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 13</h3>
+    <div class="metrics"><span>4 runs, <b>72 words</b> matched, in passages of 98 words (earlier) and 108 (later)</span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; BPH who visited outpatient department of Surgery and Urology and satisfied the followings condition: Men age more than 45 years, <mark class="match">storage symptoms (increased day time frequency, urgency and nocturia and or voiding symptoms (hesitancy, incomplete voiding, impaired stream or interruption of stream),</mark> nocturia &gt;2, <mark class="match">maximum flow rate &lt;15 ml/sec with a voided volume of at least 150 ml, postvoid residual urine less than 100 ml by transabdominal</mark> ultrasound, IPSS &gt;13 points, international prostatic symptom bother score &gt;3 points were enrolled in this study. <mark class="match">Patients who had previous prostate surgery, severe visceral disease, postural hypotension, neurogenic bladder dysfunction, suspected prostate</mark> cancer, urethral stricture disease, history of pelvic irradiation, <mark class="match">bladder neck disease, acute bacterial prostatitis, acute urinary tract infection, urolithiasis,</mark> concomitant medication that may alter the voiding pattern before inclusion (calcium antagonists like monoamineoxidase inhibitors or anticholinergic drugs), active hematuria, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; satisfying the inclusion criteria were included in the study. Inclusion criteria were Men age more than 50 years, history of <mark class="match">storage symptoms (increased day time frequency, urgency and nocturia and or voiding symptoms (hesitancy, incomplete voiding, impaired stream or interruption of stream),</mark> nocturia&gt;2, IPSS &gt;13 points, international prostatic symptom bother score &gt;3 points, <mark class="match">maximum flow rate &lt;15 ml/sec with a voided volume of at least 150 ml, postvoid residual urine less than 100 ml by transabdominal</mark> ultrasound. <mark class="match">Patients who had previous prostate surgery, severe visceral disease, postural hypotension, neurogenic bladder dysfunction, suspected prostate</mark> cancer (elevated PSA), urethral stricture Comparative Study of Tadalafil and Tamsulosin in Benign Hyperplasia of Prostate for DOI: 10.9790/0853-1604042932 www.iosrjournals.org 30 | Page disease, <mark class="match">bladder neck disease, acute bacterial prostatitis, acute urinary tract infection, urolithiasis,</mark> active hematuria, renal insufficiency (serum creatinine &gt;2.0mg/dl), concomitant medication that may alter the voiding pattern before inclusion, patients on antipsychotic &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 13</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; renal insufficiency (serum creatinine &gt;2.0mg/dl), severe hepatic impairment (transaminases &gt;2 times the upper normal limit and total bilirubin &gt;1.5 mg/dl), <mark class="match">patients on antipsychotic medications, insulin dependant diabetes mellitus, history of severe heart disease were excluded. Evaluation included clinical determination of IPPS, QoL, IIEF,</mark> maximum flow rate (ml/s), time to maximum flow, average flow rate, average flow time by uroflometry performed on Laborie Urocap &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; tract infection, urolithiasis, active hematuria, renal insufficiency (serum creatinine &gt;2.0mg/dl), concomitant medication that may alter the voiding pattern before inclusion, <mark class="match">patients on antipsychotic medications, insulin dependant diabetes mellitus, history of severe heart disease were excluded. Evaluation included clinical determination of IPPS, QoL, IIEF,</mark> uroflowmetry parameters (maximum flow rate (ml/s), time to maximum flow, average flow rate) postvoid residual urine volume and prostate size &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 13</h3>
+    <div class="metrics"><span>near-exact run <b>39 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-14</span></p>
+      <p>Mean age of patients was comparable 68.4+/-12.3 <mark class="match">for tamsulosin group and</mark> <mark class="match-diff">67.2+/-11.8</mark> <mark class="match">in tadalafil group. Mean prostate size was</mark> <mark class="match-diff">56</mark> <mark class="match">and</mark> <mark class="match-diff">52</mark> <mark class="match">respectively. Datas for Prostate size, postvoid residue uroflow parameters and IPSS scores are shown in Tables 1,2,3 and 4.</mark> <mark class="match-diff">Both</mark> <mark class="match">drugs</mark> <mark class="match-diff">does</mark> <mark class="match">not decrease</mark> prostate size however tamsulosin improve post void residual while tadalafil did not. Both drugs do improve LUTS symptoms and uroflow &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; included age, prostate size, postvoid residual urine, uroflow parameters, IPSS and IIEF score.Mean age of patients was comparable 65.3+/- 11.3 <mark class="match">for tamsulosin group and</mark> <mark class="match-diff">64.2+/-10.8</mark> <mark class="match">in tadalafil group. Mean prostate size was</mark> <mark class="match-diff">54gms</mark> <mark class="match">and</mark> <mark class="match-diff">50gms</mark> <mark class="match">respectively. Datas for Prostate size, postvoid residue uroflow parameters and IPSS scores are shown in Tables 1,2,3 and 4.</mark> <mark class="match-diff">The</mark> <mark class="match">drugs</mark> <mark class="match-diff">did</mark> <mark class="match">not decrease</mark> the size of the glands however post void residual urine was reduced by tamsulosin and not by tadalafil.The effect on &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 13</h3>
+    <div class="metrics"><span>4 runs, <b>51 words</b> matched, in passages of 63 words (earlier) and 67 (later)</span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>PDE5 inhibitors acts by <mark class="match">upregulation of the NO/cGMP activity. Preclinical studies reported partial reversal of nor-epinephrine- and endothelin-1-reduced prostatic tissue contraction</mark> 13 and <mark class="match">an anti-proliferative effect on cultured prostate and bladder smooth muscle cells14.</mark> These mechanisms may decrease <mark class="match">smooth muscle tension in the prostatic stroma and capsule and</mark> attenuate cellular proliferation associated with prostate/bladder <mark class="match">hypertrophy respectively. Tadalafil had shown improved blood flow to prostate on color doppler</mark> ultrasound 15 There are many established drugs for LUTS due to BPH. Alpha blockers and Dutasteride/ finasteride are most popular &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>The mechanism of action of PDE5 inhibitors is <mark class="match">upregulation of the NO/cGMP activity. Preclinical studies reported partial reversal of nor-epinephrine- and endothelin-1-reduced prostatic tissue contraction</mark> 13and <mark class="match">an anti-proliferative effect on cultured prostate and bladder smooth muscle cells14.</mark> As a result there is decrease in <mark class="match">smooth muscle tension in the prostatic stroma and capsule and</mark> also attenuate cellular proliferation associated with prostate/bladder neck <mark class="match">hypertrophy respectively. Tadalafil had shown improved blood flow to prostate on color doppler</mark> ultrasound15.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 13</h3>
+    <div class="metrics"><span>4 runs, <b>64 words</b> matched, in passages of 110 words (earlier) and 107 (later)</span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21-22</span></p>
+      <p>&hellip; abnormal ejaculation and 6% reported impotence.19 McVary and Roehrborn on the double-blind, placebo-controlled study and dose finding study respectively reported <mark class="match">no change in PVR( post voidal residual volume) in the tadalafil</mark> group20-1Our study also demonstrated no change in PVR even at end of 3 months. Porst and colleagues reported improvement in IPSS but changes in <mark class="match">peak urinary flow (Qmax) and PVR were small and not clinically</mark> meaningful22. In this context, Brock and colleagues reported on another paper based on the same database of patients that changes in BPH–LUTS <mark class="match">after 12 weeks of treatment with placebo or various doses of once-daily tadalafil were similar in men with or without comorbid ED.</mark> <mark class="match">After 12 weeks, changes in IPSS in men with ED and without ED were not significantly different (subgroup/interaction p values:</mark> 0.352/0.644). 23.It shows that effect on LUTS is independant of the effect on ED. Our study also shows similar findings.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>McVary and Roehrborn study showed <mark class="match">no change in PVR( post voidal residual volume) in the tadalafil</mark> group20-21. There was no change in PVR even at end of 3 months in the tadalafil group.The changes in IPSS, <mark class="match">peak urinary flow (Qmax) and PVR were small and not clinically</mark> meaningful as published by Prost and colleagues22. According to Brock and colleagues the changes in IPSS, peak urinary flow (Qmax) and PVR <mark class="match">after 12 weeks of treatment with placebo or various doses of once-daily tadalafil were similar in men with or without comorbid ED.</mark> Even <mark class="match">after 12 weeks, changes in IPSS in men with ED and without ED were not significantly different (subgroup/interaction p values:</mark> 0.352/0.644)23. The action of tadalafil to reduce LUTS was independent of its action on ED. Similar findings were observed in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 13</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>All of these studies reported that tadalafil is not only efficacious but also a safe treatment. <mark class="match">As in the classic ED trials, the most common side effects were headache, dyspepsia, nasal congestion, flushing and back</mark> pain. 24.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; action on ED. Similar findings were observed in our study.The safety of tadalafil has also been proved by these studies. <mark class="match">As in the classic ED trials, the most common side effects were headache, dyspepsia, nasal congestion, flushing and back</mark> pain24.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

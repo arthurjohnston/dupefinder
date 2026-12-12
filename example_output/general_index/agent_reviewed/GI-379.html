@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation of antioxidant and anticancer (111 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Evaluation of antioxidant and anticancer properties of the seed extracts ofSyzygium fruticosumRoxb. growing in Rajshahi, Bangladesh &harr; Pharmacological effect of some fractions obtained from Sapindus trifoliatus acting as an antioxidant and against mammary cell proliferation</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Evaluation of antioxidant and anticancer properties of the seed extracts ofSyzygium fruticosumRoxb. growing in Rajshahi, Bangladesh</h2><p class="meta">Shafiqul Islam, Samima Nasrin… &middot; 2013</p><a class="doi" href="https://doi.org/10.1186/1472-6882-13-142">doi.org/10.1186/1472-6882-13-142</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Pharmacological effect of some fractions obtained from Sapindus trifoliatus acting as an antioxidant and against mammary cell proliferation</h2><p class="meta">Debasish, Pradhan &middot; 2014</p><a class="doi" href="https://doi.org/10.5897/ajpp2014.4028">doi.org/10.5897/ajpp2014.4028</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>52%</strong> of the later article (2014) &middot; <strong>42%</strong> of the earlier (2013)</span> <span>matched words <strong>2,408</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>111</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 1, 15 means and SDs the same in both, as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-379/a471cc1add1b27a4.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>111</b> runs found (top 69 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 69</h3>
+    <div class="metrics"><span>3 runs, <b>52 words</b> matched, in passages of 81 words (earlier) and 85 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; day by day for the discovery of therapeutic agents owing to their versatile applications. Current research is directed towards finding <mark class="match">naturally-occurring antioxidants having anticancer properties from plant origin since oxidants play a crucial role in developing various human diseases. The</mark> present study was designed to investigate the antioxidant and anticancer properties of Sygygium fruticosum (Roxb.) (abbreviated as SF). Methods: The dried coarse powder of seeds of SF was <mark class="match">exhaustively extracted with</mark> <mark class="match-diff">methanol</mark> <mark class="match">and the resulting crude methanolic extract (CME) was successively fractionated with petroleum ether, chloroform and ethyl acetate to</mark> get <mark class="match">petroleum ether (PEF), chloroform (CHF), ethyl acetate (EAF) and lastly</mark> aqueous (AQF) fraction. The antioxidant activities were determined by several assays: total antioxidant capacity assay, DPPH free radical scavenging assay, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>To explore the <mark class="match">naturally-occurring antioxidants having anticancer properties from plant origin since oxidants play a crucial role in developing various human diseases. The</mark> purpose of this research was to explore the antioxidant and anticancer properties of Sapindus trifoliatus (ST). The dried leaves of S. trifoliatus were ground into coarse powder and were <mark class="match">exhaustively extracted with</mark> <mark class="match-diff">methanol;</mark> <mark class="match">and the resulting crude methanolic extract (CME) was successively fractionated with petroleum ether, chloroform and ethyl acetate to</mark> obtain final extracts of <mark class="match">petroleum ether (PEF), chloroform (CHF), ethyl acetate (EAF) and lastly</mark> the fractions of aqueous (AQF). Several assays were employed to determine the antioxidant activities, such as, 1,1-diphenyl-2-picrylhydrazine (DPPH) free radical &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; by several assays: total antioxidant capacity assay, DPPH free radical scavenging assay, hydroxyl radical scavenging assay, ferrous reducing antioxidant capacity <mark class="match">and lipid peroxidation inhibition assay. The in vivo anticancer activity of</mark> SF was determined on Ehrlich’s Ascite cell (EAC) induced Swiss albino mice. Results: All the extractives showed strong antioxidant activities &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; such as, 1,1-diphenyl-2-picrylhydrazine (DPPH) free radical scavenging assay, total antioxidant capacity assay, ferrous reducing antioxidant capacity, hydroxyl radical scavenging assay <mark class="match">and lipid peroxidation inhibition assay. The in vivo anticancer activity of</mark> S. trifoliatus was deduced on Ehrlich’s Ascites cell (EAC) induced Swiss albino mice. Majority of the extracts showed strong antioxidant &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 69</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; and Alternative Medicine 2013, 13:142 http://www.biomedcentral.com/1472-6882/13/142 Background It is increasingly being realized that many of today’s diseases are due to <mark class="match">the oxidative stress (OS) that results from an imbalance between formation and neutralization of</mark> prooxidants. OS is initiated by free radicals like hydroxyl, peroxyl and superoxide radicals, which become stable through electron pairing with &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>Key words: Sapindus trifoliatus, Sapindaceae, free radicals, polyphenolics, flavonoids, antioxidant activity, anticancer activity. INTRODUCTION Here, it is pertinent to mention <mark class="match">the oxidative stress (OS) that results from an imbalance between formation and neutralization of</mark> pro-oxidants. Initiation of OS is due to free radicals which become stable through electron pairing with biological macromolecules. This causes &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; been implicated as a potential contributor to the pathogenesis of cancer, diabetes, atherosclerosis, cardiovascular diseases, ageing and inflammatory diseases [1,2]. <mark class="match">The damage can become more widespread due to weakened cellular antioxidant</mark> <mark class="match-diff">defense</mark> <mark class="match">systems. All biological systems have antioxidant</mark> <mark class="match-diff">defense mechanism</mark> <mark class="match">that protects against oxidative damages and repairs enzymes to</mark> remove damaged molecules. However, this natural antioxidant defense mechanism can be inefficient; hence dietary intake of antioxidant is important.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>diseases (Uttara et al., 2009; Halliwell and Gutteridge, 1984). <mark class="match">The damage can become more widespread due to weakened cellular antioxidant</mark> <mark class="match-diff">defence</mark> <mark class="match">systems. All biological systems have antioxidant</mark> <mark class="match-diff">defence mechanisms</mark> <mark class="match">that protects against oxidative damages and repairs enzymes to</mark> replace affected molecules. Dietary intake of antioxidant is important to stabilise the natural antioxidant defence mechanism.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>Antioxidants are substances that prevent damage to cells <mark class="match">caused by free radicals by supplying electron to these free radicals.</mark> This stabilizes the molecule, thus preventing damage to other cells. Antioxidants also turn free radicals into waste by products, and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>456 Afr. J. Pharm. Pharmacol. <mark class="match">caused by free radicals by supplying electron to these free radicals.</mark> Damage to the adjacent cells is thus prevented by stabilizing the molecules. They additionally change free radicals into waste by-products &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>33 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; a part of our ongoing research [15], we selected Syzygium fruticosum as the information of medicinal values of S. fruticosum <mark class="match">is still lacking in the literature. Therefore,</mark> <mark class="match-diff">this study</mark> <mark class="match">was carried out to enrich the information of the medicinal property of S.</mark> <mark class="match-diff">fruticosum</mark> <mark class="match">in terms of antioxidant and anticancer as well as its</mark> polyphenoic contents in the literature.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>S. trifoliatus (ST) have been selected since the information of medicinal values on it <mark class="match">is still lacking in the literature. Therefore,</mark> <mark class="match-diff">the research</mark> <mark class="match">was carried out to enrich the information of the medicinal property of S.</mark> <mark class="match-diff">trifoliatus</mark> <mark class="match">in terms of antioxidant and anticancer as well as its</mark> polyphenolic and flavonoid contents in the literature.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 48 words (earlier) and 47 (later)</span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; were identified by an expert taxonomist at National Herbarium, Dhaka, Bangladesh where a voucher specimen was deposited (Accession number: 1326). <mark class="match">Plant materials were then washed with fresh water to remove dirty materials and were shade dried for several</mark> days with occasional sun drying. The dried materials were ground into coarse powder by grinding machine, and the materials <mark class="match">were stored at room temperature for future use. Preparation of extract</mark> About 500 gm of dried powdered plant materials were taken in an amber colored extraction bottle (2.5 liter capacity) and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; identified by an expert taxonomist at Botany Department, Utkal University where a voucher specimen was deposited (Voucher specimen No:123- ST/BOT). <mark class="match">Plant materials were then washed with fresh water to remove dirty materials and were shade dried for several</mark> days. They were sun dried sometimes. The dried materials were pulverised into coarse powder by grinding machine, and <mark class="match">were stored at room temperature for future use. Preparation of extract</mark> The powdered plant materials of about 700 g were taken in an extraction bottle of 2.5 L capacity and they &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 69</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; with occasional shaking and stirring. The combined extracts were filtered through cotton and then Whatman No.1 filter papers and were <mark class="match">concentrated with a rotary evaporator under reduced pressure at 45°C to afford</mark> 40 gm crude seed extract. The extract was then fractionated by pet-ether, chloroform, ethyl acetate and finally with water to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; 3 times) with timely stirring for 7 days. The extracts were filtered through cotton and filter paper. It was then <mark class="match">concentrated with a rotary evaporator under reduced pressure at 45°C to afford</mark> 50 g crude extract. The extract was then fractionated successively to obtain petroleum ether fraction (PEF, 15.54 g), chloroform fraction &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; butylated hydroxytoluene (BHT), gallic acid (GA), ascorbic acid (AA), AlCl3, Trichloro acetic acid (TCA), sodium phosphate, ammonium molybdate, tannic acid, <mark class="match">quercetin (QU), DMSO, EDTA, thiobarbituric acid (TBA), acetyl acetone and</mark> FeCl3 were purchased from Sigma Chemical Co. (St. Louis, MO, USA); vanillin was obtained from BDH; Folin-Ciocalteus’s phenol reagent and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>Chemicals Catechin (CA), ferrous ammonium sulphate, butylated hydroxyl toluene (BHT), gallic acid (GA), 1,1-diphenyl-2-picrylhydrazyl (DPPH), <mark class="match">quercetin (QU), DMSO, EDTA, thiobarbituric acid (TBA), acetyl acetone and</mark> FeCl3, potassium ferricyanide, potassium acetate, phosphate buffer, ascorbic acid (AA), AlCl3, trichloro acetic acid (TCA), sodium phosphate, ammonium molybdate, and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 69</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>Chemicals 1,1-diphenyl-2-picrylhydrazyl (DPPH), potassium ferricyanide, potassium acetate, phosphate buffer, catechin (CA), ferrous ammonium sulphate, butylated hydroxytoluene (BHT), gallic acid (GA), <mark class="match">ascorbic acid (AA), AlCl3, Trichloro acetic acid (TCA), sodium phosphate, ammonium molybdate,</mark> tannic acid, quercetin (QU), DMSO, EDTA, thiobarbituric acid (TBA), acetyl acetone and FeCl3 were purchased from Sigma Chemical Co. (St. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; (GA), 1,1-diphenyl-2-picrylhydrazyl (DPPH), quercetin (QU), DMSO, EDTA, thiobarbituric acid (TBA), acetyl acetone and FeCl3, potassium ferricyanide, potassium acetate, phosphate buffer, <mark class="match">ascorbic acid (AA), AlCl3, trichloro acetic acid (TCA), sodium phosphate, ammonium molybdate,</mark> and tannic acid were purchased from Sigma-Aldrich Chemical Co. (Bangalore); vanillin was procured from BDH; Folin-Ciocalteu’s phenol reagent and sodium &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>93 words</b> matched, in passages of 94 words (earlier) and 95 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; phenolics Total phenolic contents of the extracts were determined by the modified Folin-Ciocalteu method described by Wolfe et al. [16]. <mark class="match">An aliquot of the extracts/standard was mixed with 2 ml Folin-Ciocalteu reagent (previously diluted with water 1:10 v/v) and 2 ml (75 g/l) of sodium carbonate. The tubes were vortexed for 15</mark> <mark class="match-diff">seconds</mark> <mark class="match">and allowed to stand for 20</mark> <mark class="match-diff">minutes</mark> <mark class="match">at 25°C for</mark> <mark class="match-diff">color</mark> <mark class="match">development. Absorbance was then measured at 760 nm UV-spectrophotometer (Shimadzu, USA). Samples of</mark> extracts/standard <mark class="match">were evaluated at a final concentration of 0.1 mg/mL. Total phenolic contents were expressed in terms of gallic acid</mark> <mark class="match-diff">equivalent, GAE (standard</mark> <mark class="match">curve equation: y = 0.011x+0.066, R2 =</mark> <mark class="match-diff">0.998),</mark> <mark class="match">mg of GA/g of dry extract.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; phenolics The extracts were taken for estimation of total phenolic contents by the modified Folin-Ciocalteu method (Wolfe et al., 2003). <mark class="match">An aliquot of the extracts/standard was mixed with 2 ml Folin-Ciocalteu reagent (previously diluted with water 1:10 v/v) and 2 ml (75 g/L) of sodium carbonate. The tubes were vortexed for 15</mark> <mark class="match-diff">s,</mark> <mark class="match">and allowed to stand for 20</mark> <mark class="match-diff">min</mark> <mark class="match">at 25°C for</mark> <mark class="match-diff">colour</mark> <mark class="match">development. Absorbance was then measured at 760 nm UV-spectrophotometer (Shimadzu, USA). Samples of</mark> extracts standard <mark class="match">were evaluated at a final concentration of 0.1 mg/ml. Total phenolic contents were expressed in terms of gallic acid</mark> <mark class="match-diff">equivalent (GAE; standard</mark> <mark class="match">curve equation: y = 0.011x+0.066, R2 =</mark> <mark class="match-diff">0.997),</mark> <mark class="match">mg of GA/g of dry extract.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; (50 g/L) sodium acetate solutions were added. The absorption at 440 nm was read after 2.5 hours at 20°C. Extractives/standard <mark class="match">were evaluated at a final concentration of 0.1 mg/mL. Total</mark> content of flavonols was expressed in terms of quercetin equivalent, QUE (standard curve equation: y = 0.0255x+0.0069, R2 = 0.9995), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; min at 25°C for colour development. Absorbance was then measured at 760 nm UV-spectrophotometer (Shimadzu, USA). Samples of extracts standard <mark class="match">were evaluated at a final concentration of 0.1 mg/ml. Total</mark> phenolic contents were expressed in terms of gallic acid equivalent (GAE; standard curve equation: y = 0.011x+0.066, R2 = 0.997), &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>78 words</b> matched, in passages of 79 words (earlier) and 81 (later)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-14</span></p>
+      <p>&hellip; ml of samples/ standard, 1.5 ml of methanol, 100 μl of 10% aluminum chloride, 100 μl of 1M potassium acetate <mark class="match">solution and 2.8 ml of distilled water was added. After</mark> <mark class="match-diff">one hour</mark> <mark class="match">30</mark> <mark class="match-diff">minutes</mark> <mark class="match">of incubation at room temperature (RT), the absorbance was</mark> <mark class="match-diff">measured</mark> <mark class="match">at 420 nm. The</mark> samples/ <mark class="match">standard was evaluated at a final concentration of 0.1 mg/mL. Total flavonoid contents were expressed in terms of catechin</mark> <mark class="match-diff">equivalent, CAE (standard</mark> <mark class="match">curve equation: y = 0.003x+0.022, R2 =</mark> <mark class="match-diff">0.997),</mark> <mark class="match">mg of CA/g of dry extract.</mark> <mark class="match-diff">Determination</mark> <mark class="match">of total flavonols Total flavonols in the</mark> <mark class="match-diff">plant</mark> <mark class="match">extracts were estimated using the</mark> method of Kumaran and Karunakaran [18]. To 2.0 ml of sample/standard, 2.0 ml of 2% AlCl3 ethanol and 3.0 ml &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-14</span></p>
+      <p>&hellip; To 0.5 ml of samples/standard, 1.5 ml of methanol, 100 μl of 10% AlCl3, 100 μl of 1 M CH3COOK <mark class="match">solution and 2.8 ml of distilled water was added. After</mark> <mark class="match-diff">1 h</mark> <mark class="match">30</mark> <mark class="match-diff">min</mark> <mark class="match">of incubation at room temperature (RT), the absorbance was</mark> <mark class="match-diff">recorded</mark> <mark class="match">at 420 nm. The</mark> samples and the <mark class="match">standard was evaluated at a final concentration of 0.1 mg/ml. Total flavonoid contents were expressed in terms of catechin</mark> <mark class="match-diff">equivalent (CAE; standard</mark> <mark class="match">curve equation: y = 0.003x+0.022, R2 =</mark> <mark class="match-diff">0.996),</mark> <mark class="match">mg of CA/g of dry extract.</mark> <mark class="match-diff">Estimation</mark> <mark class="match">of total flavonols Total flavonols in the</mark> <mark class="match-diff">leaf</mark> <mark class="match">extracts were estimated using the</mark> following method (Kumaran and Karunakaran, 2007). To 2.0 ml of sample/standard, 2.0 ml of 2% AlCl3 ethanol and 3.0 ml &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; ml hydrochloric acid; the mixture was allowed to stand for 15 minutes. The absorbance was measured at 500 nm. Samples/standard <mark class="match">was evaluated at a final concentration of 0.1 mg/mL. Total</mark> content of proanthocyanidins was expressed in terms of catechin equivalent, CAE (standard curve equation:</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; 30 min of incubation at room temperature (RT), the absorbance was recorded at 420 nm. The samples and the standard <mark class="match">was evaluated at a final concentration of 0.1 mg/ml. Total</mark> flavonoid contents were expressed in terms of catechin equivalent (CAE; standard curve equation: y = 0.003x+0.022, R2 = 0.996), mg &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>74 words</b></span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14-15</span></p>
+      <p>Determination of total flavonols Total flavonols in the plant extracts were estimated using the method of Kumaran and Karunakaran [18]. <mark class="match">To 2.0 ml of sample/standard, 2.0 ml of 2% AlCl3 ethanol and 3.0 ml (50 g/L) sodium acetate solutions were added. The absorption at</mark> <mark class="match-diff">440</mark> <mark class="match">nm was read after 2.5</mark> <mark class="match-diff">hours</mark> <mark class="match">at 20°C. Extractives/standard were evaluated at a final concentration of 0.1 mg/mL. Total content of flavonols was expressed in terms of quercetin equivalent,</mark> <mark class="match-diff">QUE (standard</mark> <mark class="match">curve equation: y = 0.0255x+0.0069, R2 =</mark> <mark class="match-diff">0.9995),</mark> <mark class="match">mg of QU/g of dry extract.</mark> <mark class="match-diff">Determination</mark> <mark class="match">of total proanthocyanidins</mark> Determination of content of proanthocyanidins was based on the procedure reported by Sun et al. [19]. A volume of 0.5 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14-15</span></p>
+      <p>Estimation of total flavonols Total flavonols in the leaf extracts were estimated using the following method (Kumaran and Karunakaran, 2007). <mark class="match">To 2.0 ml of sample/standard, 2.0 ml of 2% AlCl3 ethanol and 3.0 ml (50 g/L) sodium acetate solutions were added. The absorption at</mark> <mark class="match-diff">450</mark> <mark class="match">nm was read after 2.5</mark> <mark class="match-diff">h</mark> <mark class="match">at 20°C. Extractives/standard were evaluated at a final concentration of 0.1 mg/ml. Total content of flavonols was expressed in terms of quercetin equivalent,</mark> <mark class="match-diff">QUE; standard</mark> <mark class="match">curve equation: y = 0.0255x+0.0069, R2 =</mark> <mark class="match-diff">0.999</mark> <mark class="match">mg of QU/g of dry extract.</mark> <mark class="match-diff">Estimation</mark> <mark class="match">of total proanthocyanidins</mark> From the leaf extract, the content of proanthocyanidins was estimated based on the following method (Sun et al., 1998). From &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; 20 minutes at 25°C for color development. Absorbance was then measured at 760 nm UV-spectrophotometer (Shimadzu, USA). Samples of extracts/standard <mark class="match">were evaluated at a final concentration of 0.1 mg/mL. Total</mark> phenolic contents were expressed in terms of gallic acid equivalent, GAE (standard curve equation: y = 0.011x+0.066, R2 = 0.998), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; (50 g/L) sodium acetate solutions were added. The absorption at 450 nm was read after 2.5 h at 20°C. Extractives/standard <mark class="match">were evaluated at a final concentration of 0.1 mg/ml. Total</mark> content of flavonols was expressed in terms of quercetin equivalent, QUE; standard curve equation:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>35 words</b></span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.06</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; hydrochloric acid; the mixture was allowed to stand for 15 minutes. The absorbance was measured at 500 nm. Samples/standard was <mark class="match">evaluated at a final concentration of 0.1 mg/mL. Total content of</mark> <mark class="match-diff">proanthocyanidins</mark> <mark class="match">was expressed in terms of</mark> <mark class="match-diff">catechin</mark> <mark class="match">equivalent,</mark> <mark class="match-diff">CAE (standard</mark> <mark class="match">curve equation: y =</mark> <mark class="match-diff">0.567x-0.024,</mark> <mark class="match">R2 =</mark> <mark class="match-diff">0.9801),</mark> <mark class="match">mg of</mark> <mark class="match-diff">CA/g</mark> <mark class="match">of dry extract.</mark> Determination of antioxidant activity Determination of total antioxidant capacity Total antioxidant capacity (TAC) of samples/standard was determined by the method &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; g/L) sodium acetate solutions were added. The absorption at 450 nm was read after 2.5 h at 20°C. Extractives/standard were <mark class="match">evaluated at a final concentration of 0.1 mg/ml. Total content of</mark> <mark class="match-diff">flavonols</mark> <mark class="match">was expressed in terms of</mark> <mark class="match-diff">quercetin</mark> <mark class="match">equivalent,</mark> <mark class="match-diff">QUE; standard</mark> <mark class="match">curve equation: y =</mark> <mark class="match-diff">0.0255x+0.0069,</mark> <mark class="match">R2 =</mark> <mark class="match-diff">0.999</mark> <mark class="match">mg of</mark> <mark class="match-diff">QU/g</mark> <mark class="match">of dry extract.</mark> Estimation of total proanthocyanidins From the leaf extract, the content of proanthocyanidins was estimated based on the following method (Sun &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>30 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; based on the procedure reported by Sun et al. [19]. A volume of 0.5 ml of 0.1 mg/mL of extracts/standard <mark class="match">solution was mixed with 3 ml of 4% vanillin-methanol solution and 1.5 ml hydrochloric acid; the mixture was allowed to stand for 15</mark> <mark class="match-diff">minutes.</mark> <mark class="match">The absorbance was measured at 500</mark> nm. Samples/standard was evaluated at a final concentration of 0.1 mg/mL. Total content of proanthocyanidins was expressed in terms of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; based on the following method (Sun et al., 1998). From extracts, a volume of 0.5 ml of 0.1 mg/ml standard <mark class="match">solution was mixed with 3 ml of 4% vanillin-methanol solution and 1.5 ml hydrochloric acid; the mixture was allowed to stand for 15</mark> <mark class="match-diff">min.</mark> <mark class="match">The absorbance was measured at 500</mark> nm and samples; standard was evaluated at a final concentration of 0.1 mg/ml. Total content of proanthocyanidins was expressed in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; After one hour 30 minutes of incubation at room temperature (RT), the absorbance was measured at 420 nm. The samples/ <mark class="match">standard was evaluated at a final concentration of 0.1 mg/mL. Total</mark> flavonoid contents were expressed in terms of catechin equivalent, CAE (standard curve equation: y = 0.003x+0.022, R2 = 0.997), mg &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; hydrochloric acid; the mixture was allowed to stand for 15 min. The absorbance was measured at 500 nm and samples; <mark class="match">standard was evaluated at a final concentration of 0.1 mg/ml. Total</mark> content of proanthocyanidins was expressed in terms of catechin equivalent,</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>50 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; ml hydrochloric acid; the mixture was allowed to stand for 15 minutes. The absorbance was measured at 500 nm. Samples/standard <mark class="match">was evaluated at a final concentration of 0.1 mg/mL. Total content of proanthocyanidins was expressed in terms of catechin equivalent,</mark> <mark class="match-diff">CAE (standard</mark> <mark class="match">curve equation: y = 0.567x-0.024, R2 =</mark> <mark class="match-diff">0.9801),</mark> <mark class="match">mg of CA/g of dry extract. Determination of antioxidant activity</mark> <mark class="match-diff">Determination</mark> <mark class="match">of total antioxidant capacity Total antioxidant capacity (TAC) of</mark> samples/standard was determined by the method reported by Prieto et al. [20] with some modifications. 0.5 ml of samples/standard at &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-17</span></p>
+      <p>&hellip; acid; the mixture was allowed to stand for 15 min. The absorbance was measured at 500 nm and samples; standard <mark class="match">was evaluated at a final concentration of 0.1 mg/ml. Total content of proanthocyanidins was expressed in terms of catechin equivalent,</mark> <mark class="match-diff">CAE; standard</mark> <mark class="match">curve equation: y = 0.567x-0.024, R2 =</mark> <mark class="match-diff">0.982</mark> <mark class="match">mg of CA/g of dry extract. Determination of antioxidant activity</mark> <mark class="match-diff">Estimation</mark> <mark class="match">of total antioxidant capacity Total antioxidant capacity (TAC) of</mark> samples and standard was determined by the following method (Prieto et al., 1999). Briefly, 0.3 ml of extracts in methanol &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>37 words</b></span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; g/L) sodium acetate solutions were added. The absorption at 440 nm was read after 2.5 hours at 20°C. Extractives/standard were <mark class="match">evaluated at a final concentration of 0.1 mg/mL. Total content of</mark> <mark class="match-diff">flavonols</mark> <mark class="match">was expressed in terms of</mark> <mark class="match-diff">quercetin</mark> <mark class="match">equivalent,</mark> <mark class="match-diff">QUE (standard</mark> <mark class="match">curve equation: y =</mark> <mark class="match-diff">0.0255x+0.0069,</mark> <mark class="match">R2 =</mark> <mark class="match-diff">0.9995),</mark> <mark class="match">mg of</mark> <mark class="match-diff">QU/g</mark> <mark class="match">of dry extract. Determination of</mark> total proanthocyanidins Determination of content of proanthocyanidins was based on the procedure reported by Sun et al. [19]. A volume &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; the mixture was allowed to stand for 15 min. The absorbance was measured at 500 nm and samples; standard was <mark class="match">evaluated at a final concentration of 0.1 mg/ml. Total content of</mark> <mark class="match-diff">proanthocyanidins</mark> <mark class="match">was expressed in terms of</mark> <mark class="match-diff">catechin</mark> <mark class="match">equivalent,</mark> <mark class="match-diff">CAE; standard</mark> <mark class="match">curve equation: y =</mark> <mark class="match-diff">0.567x-0.024,</mark> <mark class="match">R2 =</mark> <mark class="match-diff">0.982</mark> <mark class="match">mg of</mark> <mark class="match-diff">CA/g</mark> <mark class="match">of dry extract. Determination of</mark> antioxidant activity Estimation of total antioxidant capacity</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 69</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; capacity The ferrous reducing antioxidant capacity of samples/ standard was evaluated by the method of Oyaizu [21]. 0.25 ml samples/standard <mark class="match">solution at different concentrations, 0.625 ml of potassium buffer (0.2 M) and 0.625 ml of 1% potassium ferricyanide [K3Fe (CN)6] solution were added into the test tubes. The</mark> reaction mixture was incubated for 20 minutes at 50°C to complete the reaction. Then 0.625 ml of 10% TCA solution &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; the ferrous reducing power of samples; standard was evaluated by the method of Oyaizu (1986). 0.25 ml samples in standard <mark class="match">solution at different concentrations, 0.625 ml of potassium buffer (0.2 M) and 0.625 ml of 1% potassium ferricyanide [K3Fe (CN)6] solution were added into the test tubes. The</mark> mixture was incubated at 50°C for 20 min. After incubation, 0.625 ml of TCA (10%) was added to terminate the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>55 words</b> matched, in passages of 62 words (earlier) and 59 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-18</span></p>
+      <p>&hellip; extracts/standard was also incubated under the same condition, and the absorbance of the blank solution was measured at 700 nm. <mark class="match">Increased absorbance of the reaction mixture indicated</mark> <mark class="match-diff">increase</mark> <mark class="match">reducing</mark> <mark class="match-diff">capacity.</mark> <mark class="match">DPPH free radical scavenging assay Free radical scavenging activity was determined by DPPH radical scavenging assay</mark> as described by Choi et al. [22]. <mark class="match">A solution of 0.1 mM DPPH in methanol was prepared and</mark> <mark class="match-diff">2.4</mark> <mark class="match">ml of this solution was mixed with</mark> <mark class="match-diff">1.6</mark> <mark class="match">ml of extractives in methanol at different concentrations. The</mark> reaction mixture was vortexed thoroughly and left in the dark at RT for 30 minutes. The absorbance of the mixture &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18-19</span></p>
+      <p>&hellip; 700 nm against an appropriate blank solution. Ascorbic acid at various concentrations (10 to 100 μg/ml) was used as standard. <mark class="match">Increased absorbance of the reaction mixture indicated</mark> <mark class="match-diff">increased</mark> <mark class="match">reducing</mark> <mark class="match-diff">power.</mark> <mark class="match">DPPH free radical scavenging assay Free radical scavenging activity was determined by DPPH radical scavenging assay</mark> (Choi et al., 2000). <mark class="match">A solution of 0.1 mM DPPH in methanol was prepared and</mark> <mark class="match-diff">2.5</mark> <mark class="match">ml of this solution was mixed with</mark> <mark class="match-diff">1.5</mark> <mark class="match">ml of extractives in methanol at different concentrations. The</mark> mixture was mixed thoroughly and left in the dark at room temperature for 30 min. At 517 nm, the absorbance &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 69</h3>
+    <div class="metrics"><span>5 runs, <b>130 words</b> matched, in passages of 166 words (earlier) and 165 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20-21</span></p>
+      <p>% DPPH radical scavenging activity ð Þ 1⁄4 Ao–A1 ð Þ=Ao f g  100 <mark class="match">where A0 is the absorbance of the</mark> <mark class="match-diff">control,</mark> <mark class="match">and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">%</mark> <mark class="match">of inhibition was plotted against concentration, and from the</mark> <mark class="match-diff">graph</mark> <mark class="match">IC50 was calculated. Hydroxyl radical scavenging activity Hydroxyl radical scavenging activity of the</mark> extractives/ standard was determined by the method of Klein et al. [23] with a slight modification. 0.5 ml of extractives/ standard at different <mark class="match">concentrations was taken in different test tubes. 1 ml of Fe-EDTA solution (0.13% ferrous ammonium sulphate and 0.26% EDTA), 0.5 ml of 0.018% EDTA solution, 1 ml of 0.85% DMSO solution and 0.5 ml of 22% AA</mark> <mark class="match">were added into each of the test tubes. The test tubes were</mark> <mark class="match-diff">capped</mark> <mark class="match">tightly and</mark> warm at 85°C for 15 minutes <mark class="match">into the water bath. After incubation, the test tubes were</mark> <mark class="match-diff">uncapped</mark> <mark class="match">and 0.5 ml ice cold TCA (17.5%) was added to each of</mark> test tubes immediately. Three ml of nash <mark class="match">reagent (7.5</mark> <mark class="match-diff">gm</mark> <mark class="match">of ammonium acetate, 300 μl glacial acetic acid and 200 μl</mark> acetyl acetone were mixed and made up to 100 ml) was added into all of the test tubes and incubated &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20-22</span></p>
+      <p>DPPH radical scavenging activity (%) = {(A0–A1)/A0}×100 <mark class="match">where A0 is the absorbance of the</mark> <mark class="match-diff">control</mark> <mark class="match">and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">percentage</mark> <mark class="match">of inhibition was plotted against concentration, and from the</mark> <mark class="match-diff">graph,</mark> <mark class="match">IC50 was calculated. Hydroxyl radical scavenging activity Hydroxyl radical scavenging activity of the</mark> extractives/standard was determined by the following method (Klein et al., 1981) with some changes. 0.5 ml of extractives/standard at various <mark class="match">concentrations was taken in different test tubes. 1 ml of Fe-EDTA solution (0.13% ferrous ammonium sulphate and 0.26% EDTA), 0.5 ml of 0.018% EDTA solution, 1 ml of 0.85% DMSO solution and 0.5 ml of 22% AA</mark> Pradhan 457 <mark class="match">were added into each of the test tubes. The test tubes were</mark> <mark class="match-diff">closed</mark> <mark class="match">tightly and</mark> warmed for 15 min at 85°C <mark class="match">into the water bath. After incubation, the test tubes were</mark> <mark class="match-diff">opened</mark> <mark class="match">and 0.5 ml ice cold TCA (17.5%) was added to each of</mark> the test tubes immediately. 3 ml of <mark class="match">reagent (7.5</mark> <mark class="match-diff">g</mark> <mark class="match">of ammonium acetate, 300 μl glacial acetic acid and 200 μl</mark> 2,4-pentanedione were mixed and adjusted to 100 ml) was added into all the test tubes and incubated at room temperature &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; the test tubes and incubated at RT for 15 minutes. Absorbance was taken at 412 nm wave length by UV-spectrophotometer. <mark class="match">Percentage hydroxyl radical scavenging activity was calculated by the following equation:</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; added into all the test tubes and incubated at room temperature for 15 min. Absorbance was taken at 412 nm. <mark class="match">Percentage hydroxyl radical scavenging activity was calculated by the following equation:</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 69</h3>
+    <div class="metrics"><span>4 runs, <b>103 words</b> matched, in passages of 134 words (earlier) and 135 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22-24</span></p>
+      <p>&hellip; and A1 is the absorbance of the extractives/standard. Then % of inhibition was plotted against concentration, and from the graph <mark class="match">IC50 was calculated. Lipid peroxidation inhibition assay The lipid peroxidation inhibition assay was determined according to the method described by Liu et al.</mark> <mark class="match-diff">[24]</mark> <mark class="match">with a slight modification. Excised rat liver was homogenized in buffer and then centrifuged to obtain liposome. 0.5 ml of supernatant, 100 μl</mark> 10 mM FeSO4, 100 μl <mark class="match">0.1 mM AA and 0.3 ml of extractives/standard at different concentrations were mixed to make the final volume</mark> <mark class="match">1 ml. The reaction mixture was incubated at 37°C for 20</mark> <mark class="match-diff">minutes.</mark> <mark class="match">One</mark> <mark class="match-diff">ml</mark> <mark class="match">of</mark> <mark class="match-diff">(28%)</mark> <mark class="match">TCA and 1.5 ml of</mark> <mark class="match-diff">(1%)</mark> <mark class="match">TBA was added immediately after heating.</mark> Finally, the reaction mixture was again heated at 100°C for 15 minutes and cooled at RT. After cooling, the absorbance was taken at 532 nm. Percentage <mark class="match">inhibition of lipid peroxidation was calculated by the following equation:</mark> % lipid peroxidation inhibition 1⁄4 Ao–A1 ð Þ=Ao f g  100</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23-24</span></p>
+      <p>&hellip; the control and A1 is the absorbance of the extractives/standard. Then percentage of inhibition was plotted against the concentration and <mark class="match">IC50 was calculated. Lipid peroxidation inhibition assay The lipid peroxidation inhibition assay was determined according to the method described by Liu et al.</mark> <mark class="match-diff">(2000)</mark> <mark class="match">with a slight modification. Excised rat liver was homogenized in buffer and then centrifuged to obtain liposome. 0.5 ml of supernatant, 100 μl</mark> of 10 mM FeSO4, 100 μl of <mark class="match">0.1 mM AA and 0.3 ml of extractives/standard at different concentrations were mixed to make the final volume</mark> of <mark class="match">1 ml. The reaction mixture was incubated at 37°C for 20</mark> <mark class="match-diff">min.</mark> <mark class="match">One</mark> <mark class="match-diff">millilitre</mark> <mark class="match">of</mark> <mark class="match-diff">28%</mark> <mark class="match">TCA and 1.5 ml of</mark> <mark class="match-diff">1%</mark> <mark class="match">TBA was added immediately after heating.</mark> Reaction mixture was again heated for 15 min at 100°C and cooled at room temperature. After cooling, the absorbance was taken at 532 nm. <mark class="match">Inhibition of lipid peroxidation was calculated by the following equation:</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>60 words</b> matched, in passages of 79 words (earlier) and 75 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24-26</span></p>
+      <p>&hellip; of lipid peroxidation was calculated by the following equation: % lipid peroxidation inhibition 1⁄4 Ao–A1 ð Þ=Ao f g  <mark class="match">100 where A0 is the absorbance of the control, and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">%</mark> <mark class="match">of inhibition was plotted against</mark> <mark class="match-diff">concentration,</mark> <mark class="match">and IC50 was calculated from the graph. Determination of anticancer activity Cell growth inhibition</mark> In vivo tumor cell growth inhibition was carried out by the method previously described by Sur et al. [25]. <mark class="match">Protocol used in this study for the use of mice as animal model for cancer research was approved by the Institutional</mark> Animal, Medical Ethics, Biosafety and Biosecurity Committee (IAMEBBC) for Experimentations on Animal, Human, Microbes and Living Natural Sources (225/320-IAMEBBC/ IBSc), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25-27</span></p>
+      <p>Lipid peroxidation inhibition (%) = {(A0–A1)/A0} × <mark class="match">100 where A0 is the absorbance of the control, and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">percentage</mark> <mark class="match">of inhibition was plotted against</mark> <mark class="match-diff">concentration</mark> <mark class="match">and IC50 was calculated from the graph. Determination of anticancer activity Cell growth inhibition</mark> Cell growth inhibition was carried out by the method described by Sur and Ganguly (1994). <mark class="match">Protocol used in this study for the use of mice as animal model for cancer research was approved by the Institutional</mark> Animal Ethical Committee, UDPS, Utkal University of CPCSEA (Government of India, Regn. No-990/c/CPCSEA/05).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>% DPPH radical scavenging activity ð Þ 1⁄4 Ao–A1 ð Þ=Ao f g  <mark class="match">100 where A0 is the absorbance of the control, and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">%</mark> <mark class="match">of inhibition was plotted against</mark> concentration, and from the graph IC50 was calculated.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25-26</span></p>
+      <p>Lipid peroxidation inhibition (%) = {(A0–A1)/A0} × <mark class="match">100 where A0 is the absorbance of the control, and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">percentage</mark> <mark class="match">of inhibition was plotted against</mark> concentration and IC50 was calculated from the graph. Determination of anticancer activity Cell growth inhibition</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>% hydroxyl radical scavenging activity 1⁄4 Ao–A1 ð Þ=Ao f g  <mark class="match">100 where A0 is the absorbance of the control, and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">%</mark> <mark class="match">of inhibition was plotted against</mark> concentration, and from the graph IC50 was calculated.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25-26</span></p>
+      <p>Lipid peroxidation inhibition (%) = {(A0–A1)/A0} × <mark class="match">100 where A0 is the absorbance of the control, and A1 is the absorbance of the extractives/standard. Then</mark> <mark class="match-diff">percentage</mark> <mark class="match">of inhibition was plotted against</mark> concentration and IC50 was calculated from the graph. Determination of anticancer activity Cell growth inhibition</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>34 words</b> matched, in passages of 35 words (earlier) and 36 (later)</span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; and continued for 5 days. Group 1 to 2 received the test compound at doses 25 mg/kg and 50 mg/kg, <mark class="match">respectively per day per mouse. In each case, the volume of the test solutions injected intraperitoneally (i.p.) was</mark> 0.1ml/day <mark class="match">per mouse. Group 3 received standard bleomycin (0.3 mg/kg, i.p) and were considered as positive control.</mark> Finally the group 4 mice were treated with the vehicle (normal saline) and were considered as untreated control. The mice &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; was started which continued for 5 days. Test compound (25 and 50 mg/kg) was given to Groups 1 and 2, <mark class="match">respectively per day per mouse. In each case, the volume of the test solutions injected intraperitoneally (i.p.) was</mark> 0.1 ml/day <mark class="match">per mouse. Group 3 received standard bleomycin (0.3 mg/kg, i.p) and were considered as positive control.</mark> Vehicle (normal saline) was given to Group 4 and was considered as negative or untreated control. On the 6th day &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>23 words</b> matched, in passages of 23 words (earlier) and 24 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27-28</span></p>
+      <p>&hellip; on the 6th day after transplantation and tumor cells were collected by repeated i.p. wash with 0.9% saline. Viable tumor <mark class="match">cells per mouse of the treated group were compared with those of</mark> <mark class="match">control. The cell growth inhibition was calculated using the following formula:</mark> % Cell growth inhibition 1⁄4 1– Tw Cw    100 where, Tw = Mean of number of tumor &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; 6th day after collection of tumour cells by repeated i.p. wash with 0.9% saline, the mice were sacrificed. Viable tumour <mark class="match">cells per mouse of the treated group were compared with those of</mark> the <mark class="match">control. The cell growth inhibition was calculated using the following formula:</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 69</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.68</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>Figure 1 <mark class="match">Determination of (A) total antioxidant capacity and (B) ferrous reducing antioxidant capacity of CME and its various fractions (PEF, CHF, EAF and AQF). Data expressed as mean ±</mark> SD (n = 3, p &lt; .05) for all tested dosages.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>Cell growth inhibition (%) = (1–Tw. Cw) × 100 458 Afr. J. Pharm. Pharmacol. A B Figure 1. <mark class="match">Determination of (A) total antioxidant capacity and (B) ferrous reducing antioxidant capacity of CME and its various fractions (PEF, CHF, EAF and AQF). Data expressed as mean ±</mark> standard deviation (SD; n=3, p &lt; 0.05) for all tested doses.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 69</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>Figure 2 Determination of (A) DPPH radical scavenging activity and (B) OH radical scavenging activity <mark class="match">of CME and its various fractions (PEF, CHF, EAF and AQF). Data expressed as mean ±</mark> SD (n = 3, p &lt; .05) for all tested dosages.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; Afr. J. Pharm. Pharmacol. A B Figure 1. Determination of (A) total antioxidant capacity and (B) ferrous reducing antioxidant capacity <mark class="match">of CME and its various fractions (PEF, CHF, EAF and AQF). Data expressed as mean ±</mark> standard deviation (SD; n=3, p &lt; 0.05) for all tested doses.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>Figure 3 Determination of (A) lipid peroxidation inhibition <mark class="match">of CME and its various fractions (PEF, CHF, EAF and</mark> AQF) and (B) IC50 of CME and its various fractions (PEF, CHF, EAF and AQF) determined from lipid peroxidation inhibition &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; Afr. J. Pharm. Pharmacol. A B Figure 1. Determination of (A) total antioxidant capacity and (B) ferrous reducing antioxidant capacity <mark class="match">of CME and its various fractions (PEF, CHF, EAF and</mark> AQF). Data expressed as mean ± standard deviation (SD; n=3, p &lt; 0.05) for all tested doses.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>&hellip; Determination of (A) lipid peroxidation inhibition of CME and its various fractions (PEF, CHF, EAF and AQF) and (B) IC50 <mark class="match">of CME and its various fractions (PEF, CHF, EAF and</mark> AQF) determined from lipid peroxidation inhibition assay. Data expressed as mean ± SD (n = 3, p &lt; .05) for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; Afr. J. Pharm. Pharmacol. A B Figure 1. Determination of (A) total antioxidant capacity and (B) ferrous reducing antioxidant capacity <mark class="match">of CME and its various fractions (PEF, CHF, EAF and</mark> AQF). Data expressed as mean ± standard deviation (SD; n=3, p &lt; 0.05) for all tested doses.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>Statistical analysis All analyses were carried out in triplicates. Data were presented as mean ± SD. <mark class="match">To evaluate significant relationships between experimental parameters by correlation and regression</mark> analysis, the F- and t-tests (p &lt; 0.001) were used. Free R-software version 2.15.1 (http://www.r-project.org/)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>Statistical analysis Triplicate analyses were carried out and data were presented as mean ± standard deviation (SD). <mark class="match">To evaluate significant relationships between experimental parameters by correlation and regression</mark> analyses, F- and t-tests (p &lt; 0.001) were used.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; of seeds of SF were shown in Figure 1A. CME of seeds of SF showed higher antioxidant activity compared to <mark class="match">reference standard CA at all the concentrations. The absorbance of</mark> CME, PEF, CHF, EAF, AQF, and standard CA were 1.90, 2.21, 0.96, 2.60, 1.49 and 1.37, respectively at 320 μg/ml. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p>&hellip; ST are as shown in Figure 1A. CME of leaves of ST showed higher antioxidant activity as compared to the <mark class="match">reference standard CA at all the concentrations. The absorbance of</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 69</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>Figure 2 <mark class="match">Determination of (A) DPPH radical scavenging activity and (B) OH radical scavenging activity of CME and its various</mark> fractions (PEF, CHF, EAF and AQF). Data expressed as mean ± SD (n = 3, p &lt; .05) for all &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>Pradhan 459 Scavenging (%) Scavenging (%) Figure 2. <mark class="match">Determination of (A) DPPH radical scavenging activity and (B) OH radical scavenging activity of CME and its various</mark> fractions. Data expressed as mean ± standard deviation (SD; n=3, p &lt; 0.05) for all tested dosages.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>62 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31-32</span></p>
+      <p>&hellip; of seeds of SF showed higher antioxidant activity compared to reference standard CA at all the concentrations. The absorbance of <mark class="match">CME, PEF, CHF, EAF, AQF, and standard CA were 1.90, 2.21, 0.96,</mark> <mark class="match-diff">2.60,</mark> <mark class="match">1.49 and</mark> <mark class="match-diff">1.37,</mark> <mark class="match">respectively at</mark> <mark class="match-diff">320</mark> <mark class="match">μg/ml. The TAC of EAF was significantly higher (p &lt; 0.01) than standard CA. The extractives were found to increase the total antioxidant activity with the increasing concentration of the extracts. The Ferrous reducing antioxidant capacity of CME and</mark> <mark class="match-diff">it’s</mark> <mark class="match">four fractions are</mark> shown in Figure 1B. At 160 μg/ml, the absorbance of CME, PEF, CHF, EAF, AQF, and standard AA were 2.77, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34-35</span></p>
+      <p><mark class="match">CME, PEF, CHF, EAF, AQF, and standard CA were 1.90, 2.21, 0.96,</mark> <mark class="match-diff">2.65,</mark> <mark class="match">1.49 and</mark> <mark class="match-diff">1.35,</mark> <mark class="match">respectively at</mark> <mark class="match-diff">324</mark> <mark class="match">μg/ml. The TAC of EAF was significantly higher (p &lt; 0.01) than standard CA. The extractives were found to increase the total antioxidant activity with the increasing concentration of the extracts. The ferrous reducing antioxidant capacity of CME and</mark> <mark class="match-diff">its</mark> <mark class="match">four fractions are</mark> as shown in Figure 1B. At 160 μg/ml, the absorbance of CME, PEF, CHF, EAF, AQF, and standard AA were &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>&hellip; a higher reducing power, hence CME, EAF and AQF showed higher reducing activity than standard AA. The ferrous reducing capacity <mark class="match">of EAF was significantly higher (p &lt; 0.01) than standard</mark> AA. On the other hand, PEF and CHF had mild to moderate iron reducing capacity. The reducing activity increased with &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; CHF, EAF, AQF, and standard CA were 1.90, 2.21, 0.96, 2.65, 1.49 and 1.35, respectively at 324 μg/ml. The TAC <mark class="match">of EAF was significantly higher (p &lt; 0.01) than standard</mark> CA. The extractives were found to increase the total antioxidant activity with the increasing concentration of the extracts.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>62 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>The Ferrous reducing antioxidant capacity of CME and it’s four fractions are <mark class="match">shown in Figure 1B. At 160 μg/ml, the absorbance of CME, PEF, CHF, EAF, AQF, and standard AA were</mark> <mark class="match-diff">2.77, 1.28, 2.24,</mark> <mark class="match">2.98,</mark> <mark class="match-diff">2.89</mark> <mark class="match">and 2.32, respectively. A higher absorbance indicates a higher reducing power, hence CME, EAF and AQF showed higher reducing activity than standard AA. The ferrous reducing capacity of EAF was significantly higher (p &lt; 0.01) than standard AA.</mark> On the other hand, PEF and CHF had mild to moderate iron reducing capacity. The reducing activity increased with the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>The ferrous reducing antioxidant capacity of CME and its four fractions are as <mark class="match">shown in Figure 1B. At 160 μg/ml, the absorbance of CME, PEF, CHF, EAF, AQF, and standard AA were</mark> <mark class="match-diff">2.75, 2.53, 2.21,</mark> <mark class="match">2.98,</mark> <mark class="match-diff">2.91</mark> <mark class="match">and 2.32, respectively. A higher absorbance indicates a higher reducing power, hence CME, EAF and AQF showed higher reducing activity than standard AA. The ferrous reducing capacity of EAF was significantly higher (p &lt; 0.01) than standard AA.</mark> CHF and PEF had mild to moderate iron</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; Figure 1A. CME of seeds of SF showed higher antioxidant activity compared to reference standard CA at all the concentrations. <mark class="match">The absorbance of CME, PEF, CHF, EAF, AQF, and standard</mark> CA were 1.90, 2.21, 0.96, 2.60, 1.49 and 1.37, respectively at 320 μg/ml. The TAC of EAF was significantly higher &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>The ferrous reducing antioxidant capacity of CME and its four fractions are as shown in Figure 1B. At 160 μg/ml, <mark class="match">the absorbance of CME, PEF, CHF, EAF, AQF, and standard</mark> AA were 2.75, 2.53, 2.21, 2.98, 2.91 and 2.32, respectively. A higher absorbance indicates a higher reducing power, hence CME, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; CHF, EAF, AQF, and standard CA were 1.90, 2.21, 0.96, 2.60, 1.49 and 1.37, respectively at 320 μg/ml. The TAC <mark class="match">of EAF was significantly higher (p &lt; 0.01) than standard</mark> CA. The extractives were found to increase the total antioxidant activity with the increasing concentration of the extracts.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; a higher reducing power, hence CME, EAF and AQF showed higher reducing activity than standard AA. The ferrous reducing capacity <mark class="match">of EAF was significantly higher (p &lt; 0.01) than standard</mark> AA. CHF and PEF had mild to moderate iron</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 44 of 69</h3>
+    <div class="metrics"><span>3 runs, <b>90 words</b> matched, in passages of 92 words (earlier) and 96 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33</span></p>
+      <p><mark class="match">DPPH radical scavenging activity Figure 2A showed free radical scavenging activity of the CME and its four fractions. At a concentration of 25</mark> μg /ml, <mark class="match">the scavenging activity of the CME, EAF and AQF were</mark> <mark class="match-diff">95.95, 95.68</mark> <mark class="match">and</mark> <mark class="match-diff">93.44%,</mark> <mark class="match">respectively, while at the same concentration, the activity of BHT was</mark> <mark class="match-diff">88.51%.</mark> <mark class="match">Thus, CME, EAF and AQF exhibited significant free radical scavenging activity (Figure 2A). The scavenging activity of the PEF and CHF was in moderate level when</mark> <mark class="match">compared with BHT (Figure 2A). The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 9.90, 63.0, 23.7, 4.85 and</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-38</span></p>
+      <p>reducing capacity. It was observed that with increasing concentration of the extracts reducing activity also increased. <mark class="match">DPPH radical scavenging activity Figure 2A showed free radical scavenging activity of the CME and its four fractions. At a concentration of 25</mark> μg/ml, <mark class="match">the scavenging activity of the CME, EAF and AQF were</mark> <mark class="match-diff">95.93, 95.67</mark> <mark class="match">and</mark> <mark class="match-diff">93.41%,</mark> <mark class="match">respectively, while at the same concentration, the activity of BHT was</mark> <mark class="match-diff">88.53%.</mark> <mark class="match">Thus, CME, EAF and AQF exhibited significant free radical scavenging activity (Figure 2A). The scavenging activity of the PEF and CHF was in moderate level when</mark> 460 Afr. J. Pharm. Pharmacol. <mark class="match">compared with BHT (Figure 2A). The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 9.92, 63.2, 23.5, 95.93 and 10.0 μg/ml, respectively. The IC50 of BHT was 9.83 μg/ml, which was almost double than &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 45 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; of CA was 80.54% (Figure 3A). The EAF exhibited higher activity than other extractives, even though higher than standard CA. <mark class="match">The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 71.50, 136.34, 136.21, 68.11 and 100.31 μg/ml, respectively; on the other hand, the IC50 of CA was 58.5 (Figure 3B). &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>460 Afr. J. Pharm. Pharmacol. compared with BHT (Figure 2A). <mark class="match">The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 9.92, 63.2, 23.5, 95.93 and 10.0 μg/ml, respectively. The IC50 of BHT was 9.83 μg/ml, which was almost double than &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 46 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>39 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33-34</span></p>
+      <p>&hellip; when compared with BHT (Figure 2A). The IC50 of CME, PEF, CHF, EAF and AQF were 9.90, 63.0, 23.7, 4.85 <mark class="match">and 10.0 μg/ml, respectively. The IC50 of BHT was</mark> <mark class="match-diff">9.85</mark> <mark class="match">μg/ml, which was almost double than the IC50 of EAF</mark> <mark class="match-diff">(4.85</mark> <mark class="match">μg/ml). The inhibitory activity of different extractives and BHT were in the following order: EAF &gt; BHT &gt;</mark> CME&gt; AQF &gt; CHF &gt; PEF. Our results revealed that the EAF had higher scavenging activity than that of other &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; Pharmacol. compared with BHT (Figure 2A). The IC50 of CME, PEF, CHF, EAF and AQF were 9.92, 63.2, 23.5, 95.93 <mark class="match">and 10.0 μg/ml, respectively. The IC50 of BHT was</mark> <mark class="match-diff">9.83</mark> <mark class="match">μg/ml, which was almost double than the IC50 of EAF</mark> <mark class="match-diff">(4.55</mark> <mark class="match">μg/ml). The inhibitory activity of different extractives and BHT were in the following order: EAF &gt; BHT &gt;</mark> CME &gt; AQF &gt; CHF &gt; PEF. Our results revealed that the EAF had higher scavenging activity than that of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 47 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>fractions and BHT with the order of <mark class="match">EAF &gt; BHT &gt; CME &gt; AQF &gt; CHF &gt; PEF.</mark> It has been found that phenolics, flavonoids and tocopherols reduce the DPPH radicals by their hydrogen donating ability [28,29]. The &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; than the IC50 of EAF (4.55 μg/ml). The inhibitory activity of different extractives and BHT were in the following order: <mark class="match">EAF &gt; BHT &gt; CME &gt; AQF &gt; CHF &gt; PEF.</mark> Our results revealed that the EAF had higher scavenging activity than that of other extractives as compared to BHT and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 48 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>38 words</b> matched, in passages of 42 words (earlier) and 42 (later)</span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34-35</span></p>
+      <p>&hellip; (4.85 μg/ml). The inhibitory activity of different extractives and BHT were in the following order: EAF &gt; BHT &gt; CME&gt; <mark class="match">AQF &gt; CHF &gt; PEF. Our results revealed that the EAF had higher scavenging activity than that of other</mark> extractives, even higher than <mark class="match">BHT and CME and AQF had similar activity with BHT. Hydroxyl radical scavenging activity At a concentration of 150</mark> μg /ml, the scavenging activity of CME and its four fractions PEF, CHF, EAF and AQF reached 88.27, 51.00, 57.83, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38-39</span></p>
+      <p>&hellip; μg/ml). The inhibitory activity of different extractives and BHT were in the following order: EAF &gt; BHT &gt; CME &gt; <mark class="match">AQF &gt; CHF &gt; PEF. Our results revealed that the EAF had higher scavenging activity than that of other</mark> extractives as compared to <mark class="match">BHT and CME and AQF had similar activity with BHT. Hydroxyl radical scavenging activity At a concentration of 150</mark> μg/ml, the scavenging activity of CME and its four fractions PEF, CHF, EAF and AQF reached 88.29, 51.03, 57.85, 87.15 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 49 of 69</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; inhibition assay The lipid peroxides scavenging activity of CME of seeds of SF was investigated and compared with standard CA. <mark class="match">At a concentration of 150 μg/ml, the scavenging activity of CME and its</mark> fractions PEF, CHF, EAF and AQF were 78.20, 55.36, 53.99, 82.63 and 66.10%, respectively; whereas the activity of CA was &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>Hydroxyl radical scavenging activity <mark class="match">At a concentration of 150 μg/ml, the scavenging activity of CME and its</mark> four fractions PEF, CHF, EAF and AQF reached 88.29, 51.03, 57.85, 87.15 and 63.95%, respecttively; while at the same concentration, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 50 of 69</h3>
+    <div class="metrics"><span>4 runs, <b>133 words</b> matched, in passages of 153 words (earlier) and 153 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;35-36</span></p>
+      <p>Hydroxyl radical scavenging activity At a concentration of 150 μg /ml, <mark class="match">the scavenging activity of CME and its four fractions PEF, CHF, EAF and AQF reached</mark> 88.27, 51.00, 57.83, 87.13 and 63.90%, respectively; <mark class="match">while at the same concentration, the activity of AA was</mark> <mark class="match-diff">84.24%</mark> <mark class="match">(Figure 2B). The IC50 of CME, PEF, CHF, EAF, AQF and AA were</mark> 50.23, 145.27, 133.43, 43.31, 124.61 and 32.11 <mark class="match">μg/ml, respectively. The result demonstrates that CME and EAF significantly scavenged hydroxyl radicals when compared with standard AA.</mark> <mark class="match-diff">Lioid</mark> <mark class="match">peroxidation inhibition assay The lipid peroxides scavenging activity of CME of</mark> <mark class="match-diff">seeds</mark> <mark class="match">of</mark> <mark class="match-diff">SF</mark> <mark class="match">was investigated and compared with standard CA. At a concentration of 150 μg/ml, the scavenging activity of CME and its</mark> <mark class="match-diff">fractions</mark> <mark class="match">PEF, CHF, EAF and AQF were</mark> 78.20, 55.36, 53.99, 82.63 and 66.10%, <mark class="match">respectively; whereas the activity of CA was 80.54% (Figure 3A). The EAF exhibited higher activity than other extractives, even though higher than standard CA. The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 71.50, 136.34, 136.21, 68.11 and 100.31 μg/ml, respectively; on the other hand, the IC50 of CA was 58.5 (Figure 3B). &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39-40</span></p>
+      <p>Hydroxyl radical scavenging activity At a concentration of 150 μg/ml, <mark class="match">the scavenging activity of CME and its four fractions PEF, CHF, EAF and AQF reached</mark> 88.29, 51.03, 57.85, 87.15 and 63.95%, respecttively; <mark class="match">while at the same concentration, the activity of AA was</mark> <mark class="match-diff">84.25%</mark> <mark class="match">(Figure 2B). The IC50 of CME, PEF, CHF, EAF, AQF and AA were</mark> 50.25, 145.29, 133.45, 43.33, 124.65 and 32.15 <mark class="match">μg/ml, respectively. The result demonstrates that CME and EAF significantly scavenged hydroxyl radicals when compared with standard AA.</mark> <mark class="match-diff">Lipid</mark> <mark class="match">peroxidation inhibition assay The lipid peroxides scavenging activity of CME of</mark> <mark class="match-diff">leaves</mark> <mark class="match">of</mark> <mark class="match-diff">ST</mark> <mark class="match">was investigated and compared with standard CA. At a concentration of 150 μg/ml, the scavenging activity of CME and its</mark> <mark class="match-diff">fractions,</mark> <mark class="match">PEF, CHF, EAF and AQF were</mark> 79.25, 56.35, 54.98, 81.65 and 66.12%, <mark class="match">respectively; whereas the activity of CA was 80.54% (Figure 3A). The EAF exhibited higher activity than other extractives, even though higher than standard CA. The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 72.52, 135.34, 135.25, 70.15 and 100.25 μg/ml, respectively; on the other hand, the IC50 of CA was 58.25 (Figure 3B). &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 51 of 69</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; (Figure 2A). The scavenging activity of the PEF and CHF was in moderate level when compared with BHT (Figure 2A). <mark class="match">The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 9.90, 63.0, 23.7, 4.85 and</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; of CA was 80.54% (Figure 3A). The EAF exhibited higher activity than other extractives, even though higher than standard CA. <mark class="match">The IC50 of CME, PEF, CHF, EAF and AQF were</mark> 72.52, 135.34, 135.25, 70.15 and 100.25 μg/ml, respectively; on the other hand, the IC50 of CA was 58.25 (Figure 3B). &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 52 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; higher than standard CA. The IC50 of CME, PEF, CHF, EAF and AQF were 71.50, 136.34, 136.21, 68.11 and 100.31 <mark class="match">μg/ml, respectively; on the other hand, the IC50 of CA was</mark> <mark class="match-diff">58.5</mark> <mark class="match">(Figure 3B). Significant correlations (p &lt; 0.001) were observed between</mark> % lipid peroxidation inhibition and % hydroxyl radical scavenging (Figure 4).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; higher than standard CA. The IC50 of CME, PEF, CHF, EAF and AQF were 72.52, 135.34, 135.25, 70.15 and 100.25 <mark class="match">μg/ml, respectively; on the other hand, the IC50 of CA was</mark> <mark class="match-diff">58.25</mark> <mark class="match">(Figure 3B). Significant correlations (p &lt; 0.001) were observed between</mark> percentage of lipid peroxidation inhibition and hydroxyl radical scavenging (Figure 3).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 53 of 69</h3>
+    <div class="metrics"><span>4 runs, <b>177 words</b> matched, in passages of 187 words (earlier) and 188 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40-42</span></p>
+      <p><mark class="match">Tumor cell growth inhibition Since EAF showed the strongest antioxidant activity in all antioxidant tests, it was chosen for in vivo tumor cell growth inhibition at various doses (25</mark> mg/kg <mark class="match">and 50.0 mg/kg, i.p). Maximum cell growth inhibition</mark> <mark class="match-diff">(67.36%,</mark> <mark class="match">p &lt; 0.01) was found after treatment with EAF at dose 50.0 mg/kg (i.p) on day six of tumor inoculation. On the other hand, standard bleomycin at dose 0.3 mg/kg i.p inhibited the tumor cell growth by 83.81% (Table 2). This result implies that the EAF had moderate anticancer activity, and the plant might therefore be considered as an effective source of active chemopreventive agents. Discussion Total antioxidant capacity</mark> The total antioxidant potentials of seeds of SF <mark class="match">extracts were estimated from their ability to reduce the reduction of Mo (VI) to Mo (V) and subsequent formation of a green phosphate/Mo (V) complex at acidic pH. The</mark> <mark class="match-diff">reducing ability</mark> <mark class="match">of the extractives was in the range of</mark> 0.94±0.002-2.60±0.005 <mark class="match">μm green phosphate/Mo (V) (Figure 1A). All the fractions showed a good total antioxidant activity, which was concentration-dependent. The antioxidant</mark> <mark class="match-diff">activity</mark> <mark class="match">of EAF was significantly higher (p &lt;</mark> <mark class="match-diff">.05)</mark> <mark class="match">than standard</mark> antioxidant. The antioxidant capacity may be attributed to their chemical composition and phenolic content. Jayaprakasha et al. [26] indicated that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>Total polyphenol contents <mark class="match">Tumor cell growth inhibition Since EAF showed the strongest antioxidant activity in all antioxidant tests, it was chosen for in vivo tumor cell growth inhibition at various doses (25</mark> <mark class="match">and 50.0 mg/kg, i.p). Maximum cell growth inhibition</mark> <mark class="match-diff">(67.35%,</mark> <mark class="match">p &lt; 0.01) was found after treatment with EAF at dose 50.0 mg/kg (i.p) on day six of tumor inoculation. On the other hand, standard bleomycin at dose 0.3 mg/kg i.p inhibited the tumor cell growth by 83.81% (Table 2). This result implies that the EAF had moderate anticancer activity, and the plant might therefore be considered as an effective source of active chemopreventive agents. DISCUSSION Total antioxidant capacity</mark> Total antioxidant potentials of leaves of S. trifoliatus <mark class="match">extracts were estimated from their ability to reduce the reduction of Mo (VI) to Mo (V) and subsequent formation of a green phosphate/Mo (V) complex at acidic pH. The</mark> <mark class="match-diff">antioxidant potential</mark> <mark class="match">of the extractives was in the range of</mark> 0.95±0.003 to 2.65±0.004 <mark class="match">μm green phosphate/Mo (V) (Figure 1A). All the fractions showed a good total antioxidant activity, which was concentration-dependent. The antioxidant</mark> <mark class="match-diff">potential</mark> <mark class="match">of EAF was significantly higher (p &lt;</mark> <mark class="match-diff">0.05)</mark> <mark class="match">than standard</mark> antioxidant which may be due to its chemical composition and phenolic content.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 54 of 69</h3>
+    <div class="metrics"><span>4 runs, <b>66 words</b> matched, in passages of 85 words (earlier) and 72 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p><mark class="match">Ferrous reducing antioxidant capacity Reducing power is also widely used in evaluating antioxidant activity of plant</mark> polyphenols. The reducing power is generally associated with the presence of reductones, which exert <mark class="match">antioxidant action by breaking the free radical chains by donating a hydrogen atom.</mark> In this assay, <mark class="match">the presence of reductants in the antioxidant sample causes the reduction of the Fe3+/ferricyanide complex to the Fe2+/ferrous</mark> form, so <mark class="match">the reducing power of the sample can be</mark> <mark class="match-diff">monitored</mark> <mark class="match">by measuring the formation of Perl’s Prussian blue at 700</mark> nm [27]. The reducing ability of the extractives was in the range of 1.47±0.004-2.98±0.002 μm Fe (II)/g. The EAF exhibited &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43</span></p>
+      <p><mark class="match">Ferrous reducing antioxidant capacity Reducing power is also widely used in evaluating antioxidant activity of plant</mark> polyphenols and reductones that show <mark class="match">antioxidant action by breaking the free radical chains by donating a hydrogen atom.</mark> <mark class="match">The presence of reductants in the antioxidant sample causes the reduction of the Fe3+/ferricyanide complex to the Fe2+/ferrous</mark> form. <mark class="match">The reducing power of the sample can be</mark> <mark class="match-diff">observed</mark> <mark class="match">by measuring the formation of Perl’s Prussian blue at 700</mark> nm. The reducing ability of the extractives was in the range of 1.32±0.004 to 2.96±0.002 μm Fe (II)/g. The EAF &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 55 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>23 words</b> matched, in passages of 24 words (earlier) and 26 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; reducing power of the sample can be monitored by measuring the formation of Perl’s Prussian blue at 700 nm [27]. <mark class="match">The reducing ability of the extractives was in the range of</mark> 1.47±0.004-2.98±0.002 <mark class="match">μm Fe (II)/g. The EAF exhibited strong reducing power and was higher</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; The reducing power of the sample can be observed by measuring the formation of Perl’s Prussian blue at 700 nm. <mark class="match">The reducing ability of the extractives was in the range of</mark> 1.32±0.004 to 2.96±0.002 <mark class="match">μm Fe (II)/g. The EAF exhibited strong reducing power and was higher</mark> than other fractions, even significantly higher (p &lt; 0.05) than AA as shown in Figure 1B.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 56 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41-42</span></p>
+      <p>&hellip; the reduction of Mo (VI) to Mo (V) and subsequent formation of a green phosphate/Mo (V) complex at acidic pH. <mark class="match">The reducing ability of the extractives was in the range of</mark> 0.94±0.002-2.60±0.005 μm green phosphate/Mo (V) (Figure 1A). All the fractions showed a good total antioxidant activity, which was concentration-dependent. The &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; The reducing power of the sample can be observed by measuring the formation of Perl’s Prussian blue at 700 nm. <mark class="match">The reducing ability of the extractives was in the range of</mark> 1.32±0.004 to 2.96±0.002 μm Fe (II)/g. The EAF exhibited strong reducing power and was higher than other fractions, even significantly &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 57 of 69</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; on DPPH radicals is thought to be due to their hydrogen donating ability [22]. Radical scavenging activities are very important <mark class="match">to prevent the deleterious role of free radical in different diseases including</mark> cancer. DPPH free radical scavenging is an accepted mechanism by which antioxidants act to inhibit lipid peroxidation. This method has &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; DPPH radicals antioxidant activity is thought to be due to their hydrogen donating potential (Klein et al., 1981). In order <mark class="match">to prevent the deleterious role of free radical in different diseases including</mark> cancer, radical scavenging activities are necessary. Relatively short time is required for this analysis which makes this method popular among &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 58 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>54 words</b> matched, in passages of 56 words (earlier) and 55 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47-48</span></p>
+      <p>&hellip; This method has been used extensively to predict antioxidant activities because of the relatively short time required for analysis. The <mark class="match">DPPH radical scavenging activity of all the fractions from</mark> <mark class="match-diff">SF seeds</mark> <mark class="match">increased with increase in fraction concentration (Figure 2A). The IC50 of EAF was significantly higher (p &lt;</mark> <mark class="match-diff">.01)</mark> <mark class="match">than that of other fractions and BHT with the order of</mark> EAF &gt; <mark class="match">BHT &gt; CME &gt; AQF &gt; CHF &gt; PEF. It has been found that</mark> phenolics, flavonoids and tocopherols reduce the DPPH radicals by their hydrogen donating ability [28,29]. The results obtained in this investigation &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; scavenging activities are necessary. Relatively short time is required for this analysis which makes this method popular among the researchers. <mark class="match">DPPH radical scavenging activity of all the fractions from</mark> <mark class="match-diff">S. trifoliatus</mark> <mark class="match">increased with increase in fraction concentration (Figure 2A). The IC50 of EAF was significantly higher (p &lt;</mark> <mark class="match-diff">0.01)</mark> <mark class="match">than that of other fractions and BHT with the order of</mark> EAF&gt; <mark class="match">BHT &gt; CME &gt; AQF &gt; CHF &gt; PEF. It has been found that</mark> mainly phenolics and flavonoids have a vital role in reducing the DPPH radicals by their hydrogen donating ability (Nariya et &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 59 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>22 words</b> matched, in passages of 42 words (earlier) and 32 (later)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>Figure 3 <mark class="match">Determination of (A) lipid peroxidation inhibition of CME and its various fractions</mark> (PEF, CHF, EAF and AQF) and (B) IC50 of CME and its various fractions (PEF, CHF, EAF and AQF) determined <mark class="match">from lipid peroxidation inhibition assay. Data expressed as mean ±</mark> SD (n = 3, p &lt; .05) for all tested dosages.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;45</span></p>
+      <p>Pradhan 461 Inhibition (%) Figure 3. <mark class="match">Determination of (A) lipid peroxidation inhibition of CME and its various fractions</mark> and (B) IC50 of CME and its various fractions obtained <mark class="match">from lipid peroxidation inhibition assay. Data expressed as mean ±</mark> standard deviation (SD; n=3, p&lt;0.001).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 60 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 46 words (earlier) and 43 (later)</span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48-49</span></p>
+      <p>&hellip; [28,29]. The results obtained in this investigation reveal that all the fractions from SF seeds are free radical scavengers and <mark class="match">able to react with the DPPH radical, which might be</mark> attributed to their electron donating ability. Hydroxyl radical scavenging activity The mutagenic capacity of free radicals <mark class="match">is due to the direct interactions of hydroxyl radicals with DNA and therefore playing an important role in cancer formation</mark> [30]. Hydroxyl radicals can be generated by biochemical reaction. Superoxide radical is converted by superoxide dismutase to hydrogen peroxide, which &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>and are <mark class="match">able to react with the DPPH radical, which might be</mark> responsible for the antioxidant potential. Hydroxyl radical scavenging activity Free radicals mutagenic capacity <mark class="match">is due to the direct interactions of hydroxyl radicals with DNA and therefore playing an important role in cancer formation</mark> (Rahman, 2007). Hydroxyl radicals can be generated by biochemical reaction. The results reveal that EAF of the leaves of S. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 61 of 69</h3>
+    <div class="metrics"><span>5 runs, <b>95 words</b> matched, in passages of 154 words (earlier) and 134 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;54-55</span></p>
+      <p>&hellip; metal ions, such as iron and copper. The results obtained in this study demonstrate that EAF of seeds of SF <mark class="match">had appreciable hydroxyl radical scavenging activity when compared with standard antioxidant BHT (Figure 2B) and could be</mark> <mark class="match-diff">served</mark> <mark class="match">as anticancer agent by inhibiting the interaction of hydroxyl radical with DNA.</mark> The ability of the extracts to quench hydroxyl radicals might directly be related to the prevention of lipid peroxidation. Lipid peroxidation inhibition assay Reactive oxygene species induce <mark class="match">membrane damage by peroxidising lipid moiety,</mark> <mark class="match-diff">specially</mark> <mark class="match">the polyunsaturated fatty acids with a chain reaction known as lipid peroxidation</mark> [31]. The initial reaction generates a second radical, which in turn can react with a second macromolecule to continue the chain reaction leads to functional abnormalities of cells. <mark class="match">Lipid peroxidation has been reported to be elevated in the cancer</mark> [32]. <mark class="match">In this study, lipid peroxidation of mouse liver homogenates was induced by ferric ion plus ascorbic acid. The CME of</mark> seeds of SF <mark class="match">and its four</mark> <mark class="match-diff">fractions</mark> <mark class="match">especially EAF had appreciable lipid peroxidation inhibition activity (Figure 3). The</mark> SF extracts can prevent the cell abnormalities caused by cancer through breaking down of chain reactions responsible for lipid peroxidation. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46-47</span></p>
+      <p>&hellip; 2007). Hydroxyl radicals can be generated by biochemical reaction. The results reveal that EAF of the leaves of S. trifoliatus <mark class="match">had appreciable hydroxyl radical scavenging activity when compared with standard antioxidant BHT (Figure 2B) and could be</mark> <mark class="match-diff">used</mark> <mark class="match">as anticancer agent by inhibiting the interaction of hydroxyl radical with DNA.</mark> Inhibition of lipid peroxidation may result due to quenching of the hydroxyl radicals by the extract. Lipid peroxidation inhibition assay The reactive oxygen species (ROS) induced <mark class="match">membrane damage by peroxidising lipid moiety,</mark> <mark class="match-diff">especially</mark> <mark class="match">the polyunsaturated fatty acids with a chain reaction known as lipid peroxidation</mark> (Mylonas and Kouretas, 1999). <mark class="match">Lipid peroxidation has been reported to be elevated in the cancer</mark> (Cai et al., 2012). <mark class="match">In this study, lipid peroxidation of mouse liver homogenates was induced by ferric ion plus ascorbic acid. The CME of</mark> the leaves of S. trifoliatus <mark class="match">and its four</mark> <mark class="match-diff">fractions,</mark> <mark class="match">especially EAF had appreciable lipid peroxidation inhibition activity (Figure 3). The</mark> ST</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 62 of 69</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37</span></p>
+      <p>Total phenolic, flavonoids, flavonol and proanthocyanidin contents Table 1 shows the <mark class="match">total polyphenols contents in the CME and its four fractions: PEF, CHF, EAF and AQF.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;48</span></p>
+      <p>462 Afr. J. Pharm. Pharmacol. Table 1. <mark class="match">Total polyphenols contents in the CME and its four fractions: PEF, CHF, EAF and AQF.</mark> Polyphenol CME PEF CHF EAF AQF Phenolics* 301.63 ± 4.361 17.56 ± 1.41 118.13 ± 1.61 526.22 ± 1.55 266.88 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 63 of 69</h3>
+    <div class="metrics"><span>2 runs, <b>47 words</b> matched, in passages of 64 words (earlier) and 48 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;51-52</span></p>
+      <p>Table 1 Polyphenol contents of <mark class="match">CME and its</mark> <mark class="match-diff">various</mark> <mark class="match">fractions: PEF, CHF, EAF and</mark> <mark class="match-diff">AQF Polyphenols</mark> <mark class="match">CME PEF CHF EAF AQF</mark> <mark class="match-diff">Phenolicsa</mark> <mark class="match">301.63 ± 4.361 17.56 ± 1.41 118.13 ± 1.61 526.22 ± 1.55 266.88 ± 2.78</mark> Flavonoidsb 219.88 ± 15.17 152.13 ± 6.34 128.21 ± 9.38 612.75 ± 5.37 185.71 ± 11.35 Flavonolsc <mark class="match">119.38 ± 1.24 185.48 ± 1.19 149.01 ± 2.78 220.38 ± 1.26 132.54 ± 1.77</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;48</span></p>
+      <p>462 Afr. J. Pharm. Pharmacol. Table 1. Total polyphenols contents in the <mark class="match">CME and its</mark> <mark class="match-diff">four</mark> <mark class="match">fractions: PEF, CHF, EAF and</mark> <mark class="match-diff">AQF. Polyphenol</mark> <mark class="match">CME PEF CHF EAF AQF</mark> <mark class="match-diff">Phenolics*</mark> <mark class="match">301.63 ± 4.361 17.56 ± 1.41 118.13 ± 1.61 526.22 ± 1.55 266.88 ± 2.78</mark> Flavonols** <mark class="match">119.38 ± 1.24 185.48 ± 1.19 149.01 ± 2.78 220.38 ± 1.26 132.54 ± 1.77</mark> Flavonoids*** 219.88 ± 15.17 152.13 ± 6.34 128.21 ± 9.38 612.75 ± 5.37 185.71 ± 11.35</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 64 of 69</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52</span></p>
+      <p>Flavonoidsb <mark class="match">219.88 ± 15.17 152.13 ± 6.34 128.21 ± 9.38 612.75 ± 5.37 185.71 ± 11.35</mark> Flavonolsc 119.38 ± 1.24 185.48 ± 1.19 149.01 ± 2.78 220.38 ± 1.26 132.54 ± 1.77</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;48</span></p>
+      <p>&hellip; 266.88 ± 2.78 Flavonols** 119.38 ± 1.24 185.48 ± 1.19 149.01 ± 2.78 220.38 ± 1.26 132.54 ± 1.77 Flavonoids*** <mark class="match">219.88 ± 15.17 152.13 ± 6.34 128.21 ± 9.38 612.75 ± 5.37 185.71 ± 11.35</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 65 of 69</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;59</span></p>
+      <p>Table 2 <mark class="match">Effect of EAF on EAC cell growth inhibition in mice (in</mark> vivo) Name of Exp. Nature of the drug Dose mg/kg/day (i.p) No. of EAC cells in mouse on day 6 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49</span></p>
+      <p>&hellip; analyses ± standard deviation (SD). *, ** and *** expressed in terms of GAE, QUE and CAE, respectively. Table 2. <mark class="match">Effect of EAF on EAC cell growth inhibition in mice (in</mark> vivo).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 66 of 69</h3>
+    <div class="metrics"><span>4 runs, <b>196 words</b> matched, in passages of 238 words (earlier) and 208 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;55-57</span></p>
+      <p>&hellip; of seeds of SF and its four fractions especially EAF had appreciable lipid peroxidation inhibition activity (Figure 3). The SF <mark class="match">extracts can prevent the cell abnormalities caused by cancer through breaking down of chain reactions responsible for lipid peroxidation.</mark> The lipid peroxidation inhibition <mark class="match">by the EAF fraction was significantly correlated with hydroxyl radical scavenging (Figure</mark> <mark class="match-diff">4).</mark> <mark class="match">This result reveals that the extractives differentially inhibit lipid peroxidation by virtue of their varying degrees of free radical quenching potential. Thus,</mark> <mark class="match-diff">SF</mark> <mark class="match">is a good source for antioxidant thereby can be used as anticancer agent. Effect of antioxidant on EAC-induced tumor cells</mark> Antioxidants neutralize free radicals, which is a natural by-product of normal cell processes. Free radicals <mark class="match">are molecules with incomplete electron shells</mark> <mark class="match-diff">which</mark> <mark class="match">make them more chemically reactive than those with complete electron shells. In humans, the most common form of free radicals is oxygen. When an oxygen molecule (O2) becomes electrically charged or radicalized, it tries to steal electrons from other molecules, causing damage to the DNA and other molecules. Over time, such damage may become irreversible and lead to</mark> <mark class="match-diff">disease</mark> <mark class="match">including cancer. Antioxidants are often described as “mopping up” free radicals, meaning they neutralize the electrical charge and prevent the free radical from taking electrons from other</mark> <mark class="match-diff">molecules</mark> <mark class="match">thereby prevent cancer.</mark> Several laboratory evidences from chemical, cell culture and animal studies indicate that antioxidants may slow or possibly prevent the development of cancer [33]. <mark class="match">In this study, the anticancer activity of EAF at low dose (below 25 mg/kg) on</mark> <mark class="match-diff">EACinduced</mark> <mark class="match">cancer in mice was not observed (data not</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;51-52</span></p>
+      <p>&hellip; 0.12** 65.14 n=6, results were shown as mean ± standard error of mean (SEM), *p &lt; 0.05, **p &lt; 0.01. <mark class="match">extracts can prevent the cell abnormalities caused by cancer through breaking down of chain reactions responsible for lipid peroxidation.</mark> Inhibition of lipid peroxidAtion <mark class="match">by the EAF fraction was significantly correlated with hydroxyl radical scavenging (Figure</mark> <mark class="match-diff">3).</mark> <mark class="match">This result reveals that the extractives differentially inhibit lipid peroxidation by virtue of their varying degrees of free radical quenching potential. Thus,</mark> <mark class="match-diff">ST</mark> <mark class="match">is a good source for antioxidant thereby can be used as anticancer agent. Effect of antioxidant on EAC-induced tumor cells</mark> Free radicals are neutralized by free radicals, which <mark class="match">are molecules with incomplete electron shells</mark> <mark class="match-diff">that</mark> <mark class="match">make them more chemically reactive than those with complete electron shells. In humans, the most common form of free radicals is oxygen. When an oxygen molecule (O2) becomes electrically charged or radicalized, it tries to steal electrons from other molecules, causing damage to the DNA and other molecules. Over time, such damage may become irreversible and lead to</mark> <mark class="match-diff">diseases</mark> <mark class="match">including cancer. Antioxidants are often described as “mopping up” free radicals, meaning they neutralize the electrical charge and prevent the free radical from taking electrons from other</mark> <mark class="match-diff">molecules,</mark> <mark class="match">thereby prevent cancer.</mark> <mark class="match">In this study, the anticancer activity of EAF at low dose (below 25 mg/kg) on</mark> <mark class="match-diff">EAC-induced</mark> <mark class="match">cancer in mice was not observed (data not</mark> shown). The EAF showed anti-cancer activity only at higher concentrations (25 and 50 mg/kg) which are comparable with bleomycin (Table &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 67 of 69</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;62-63</span></p>
+      <p>&hellip; EAF inhibited the growth of cancer cells only at higher concentrations (25 and 50 mg/kg), it exhibited comparable anticancer activity <mark class="match">with bleomycin (Table</mark> <mark class="match-diff">2), hence</mark> <mark class="match">EAF might be a good source for isolating anticancer agent. Total phenolic, flavonoids, flavonols and proanthocyanidin contents</mark> Polyphenols are the most abundant antioxidants in the plant kingdom, and they have been claimed to have anti cancer property &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;52-53</span></p>
+      <p>&hellip; observed (data not shown). The EAF showed anti-cancer activity only at higher concentrations (25 and 50 mg/kg) which are comparable <mark class="match">with bleomycin (Table</mark> <mark class="match-diff">2). Thus,</mark> <mark class="match">EAF might be a good source for isolating anticancer agent. Total phenolic, flavonoids, flavonols and proanthocyanidin contents</mark> A number of polyphenols are identified as potential antitumor agents that could be used to combat biologically aggressive cancers, including &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 68 of 69</h3>
+    <div class="metrics"><span>3 runs, <b>63 words</b> matched, in passages of 84 words (earlier) and 67 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; of plant secondary metabolites and have good antioxidant potential. Flavonoids have been shown to possess antimutagenic and antimalignant effect [36]. <mark class="match">Furthermore, flavonoids have a chemopreventive role in cancer through their effect on signal transduction in cell proliferation and angiogenesis</mark> [37]. <mark class="match">Dietary flavonols and proanthocyanidins in particular offer significant cardiovascular health benefits</mark> [38]. Proanthocyanidin-rich extract has preventive actions on diseases, such as atherosclerosis, gastric ulcer, large bowel cancer, cataracts and diabetes [39]. <mark class="match">Results obtained in the present study revealed that the level of these phenolic compounds in</mark> <mark class="match-diff">seeds</mark> <mark class="match">of</mark> <mark class="match-diff">SF</mark> <mark class="match">were significant (Table 1). Our findings strongly suggest that the phenolics are important components of</mark> this plant, and some of its pharmacological effects like anticancer activity could be attributed to the presence of these valuable &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;53</span></p>
+      <p>&hellip; flavonoids have good antioxidant potential which have also been shown to posesss antimutagenic and antimalignant effect (Lamoral-Theys et al., 2010). <mark class="match">Furthermore, flavonoids have a chemopreventive role in cancer through their effect on signal transduction in cell proliferation and angiogenesis</mark> (Ramos, 2007). <mark class="match">Dietary flavonols and proanthocyanidins in particular offer significant cardiovascular health benefits</mark> (Ramos, 2007). <mark class="match">Results obtained in the present study revealed that the level of these phenolic compounds in</mark> <mark class="match-diff">leaves</mark> <mark class="match">of</mark> <mark class="match-diff">ST</mark> <mark class="match">were significant (Table 1). Our findings strongly suggest that the phenolics are important components of</mark> ST pharmacological effects like anticancer activity and antioxidant activity could be due to the presence of these metabolites.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 69 of 69</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;64</span></p>
+      <p>&hellip; as natural antioxidant and anticancer agent. Further investigation is being carried out to identify and characterize the inherent phenolic compounds <mark class="match">responsible for the antioxidant and anticancer activities from the ethyl acetate fraction of</mark> Syzygium fruticosum.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;54</span></p>
+      <p>&hellip; well as an anticancer agent. Further analysis and characterization of the phenolic compounds may help in discovering the chemical moieties <mark class="match">responsible for the antioxidant and anticancer activities from the ethyl acetate fraction of</mark> S. trifoliatus.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

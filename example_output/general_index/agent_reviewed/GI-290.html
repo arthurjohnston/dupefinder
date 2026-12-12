@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiological profile and treatment outcom (42 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Etiological profile and treatment outcome of epistaxis at a tertiary care hospital in Northwestern Tanzania: a prospective review of 104 cases &harr; Profile and Treatment Outcome at a Tertiary Care Centre</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Etiological profile and treatment outcome of epistaxis at a tertiary care hospital in Northwestern Tanzania: a prospective review of 104 cases</h2><p class="meta">Japhet M Gilyoma, Phillipo L Chalya &middot; 2011</p><a class="doi" href="https://doi.org/10.1186/1472-6815-11-8">doi.org/10.1186/1472-6815-11-8</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Profile and Treatment Outcome at a Tertiary Care Centre</h2><p class="meta">Waseem Ahmad Shah, Parth Amin, Fouzia Nazir, Fouzia &middot; 2015</p><a class="doi" href="https://doi.org/10.14260/jemds/2015/760">doi.org/10.14260/jemds/2015/760</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>37%</strong> of the later article (2015) &middot; <strong>30%</strong> of the earlier (2011)</span> <span>matched words <strong>1,200</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>42</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>42</b> runs found (top 21 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 21</h3>
+    <div class="metrics"><span>3 runs, <b>51 words</b> matched, in passages of 78 words (earlier) and 60 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Japhet M Gilyoma* and Phillipo L Chalya† Abstract <mark class="match">Background: Epistaxis is the commonest otolaryngological emergency affecting up to 60% of the population in their lifetime, with 6% requiring medical attention.</mark> There is paucity of published data regarding the management of epistaxis in Tanzania, especially the study area. <mark class="match">This study was conducted to describe the etiological profile and treatment outcome of epistaxis at</mark> Bugando Medical Centre, a tertiary care hospital in Northwestern Tanzania. <mark class="match">Methods: This was a prospective descriptive study of the cases of epistaxis managed at</mark> Bugando Medical Centre from January 2008 to December 2010. Data collected were analyzed using SPSS computer software version 15.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>ABSTRACT: <mark class="match">BACKGROUND: Epistaxis is the commonest otolaryngological emergency affecting up to 60% of the population in their lifetime, with 6% requiring medical attention.</mark> <mark class="match">This study was conducted to describe the etiological profile and treatment outcome of epistaxis at</mark> SKIMS Medical College, Bemina, Srinagar, a tertiary care hospital. <mark class="match">METHODS: This was a prospective descriptive study of the cases of epistaxis managed at</mark> SKIMS Medical College, Bemina, Srinagar, a tertiary care hospital, from July 2014 to January 2015.All patients of acute epistaxis due &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>19 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Results: A total of 104 patients with epistaxis were studied. Males were affected twice <mark class="match">more than the females</mark> <mark class="match-diff">(2.7:1).</mark> <mark class="match">Their mean age was 32.24 ± 12.54 years (range 4 to 82 years). The</mark> modal age group was 31-40 years. The commonest cause of epistaxis was trauma (30.8%) followed by idiopathic (26.9%) and hypertension &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; epistaxis and success rate of treatment modalities. RESULTS: A total of 114 patients with epistaxis were studied. Males were affected <mark class="match">more than the females</mark> <mark class="match-diff">(1.8:1).</mark> <mark class="match">Their mean age was 32.24 ± 12.54 years (range 4 to 82 years). The</mark> commonest cause of epistaxis was trauma (46.22%) followed by hypertension (25.43%) and idiopathic (18.43%). Anterior nasal bleeding was noted in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; Their mean age was 32.24 ± 12.54 years (range 4 to 82 years). The modal age group was 31-40 years. <mark class="match">The commonest cause of epistaxis was trauma</mark> <mark class="match-diff">(30.8%)</mark> <mark class="match">followed by</mark> <mark class="match-diff">idiopathic (26.9%)</mark> <mark class="match">and</mark> <mark class="match-diff">hypertension (17.3%).</mark> <mark class="match">Anterior nasal bleeding was noted in majority of the patients</mark> (88.7%). Non surgical measures such as observation alone (40.4%) and anterior nasal packing (38.5%) were the main intervention methods in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; were affected more than the females (1.8:1). Their mean age was 32.24 ± 12.54 years (range 4 to 82 years). <mark class="match">The commonest cause of epistaxis was trauma</mark> <mark class="match-diff">(46.22%)</mark> <mark class="match">followed by</mark> <mark class="match-diff">hypertension (25.43%)</mark> <mark class="match">and</mark> <mark class="match-diff">idiopathic (18.43%).</mark> <mark class="match">Anterior nasal bleeding was noted in majority of the patients</mark> (69.29%). Non-surgical measures were the main intervention methods in 99.12% of cases and of this, local cauterization (49.12%) and anterior &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>out in 1.9% of cases (Table 2). Blood transfusion was required in 18 (17.3%) <mark class="match">of cases. The overall success rate of treatment was 92.0%.</mark> Success rates for various treatment modalities are shown in table 3 below.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; and anterior nasal packing (26.31%) were most common non-surgical measures. Surgical measures mainly tumor resection was carried out in 0.87% <mark class="match">of cases. The overall success rate of treatment was 92.0%.</mark> CONCLUSION: Epistaxis is the commonest otolaryngological emergency. Trauma resulting from road traffic accident (RTA) remains the most common etiological factor &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>40 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; resulting from road traffic crush (RTC) remains the most common etiological factor for epistaxis in our setting. Most cases were <mark class="match">successfully managed with conservative (non-surgical) treatment alone and surgical intervention with its potential complications may not be necessary in most cases and should be the last resort. Reducing the incidence of trauma from</mark> <mark class="match-diff">RTC</mark> <mark class="match">will reduce the incidence of emergency</mark> epistaxis in our centre.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; emergency. Trauma resulting from road traffic accident (RTA) remains the most common etiological factor for epistaxis. Most cases can be <mark class="match">successfully managed with conservative (non-surgical) treatment alone and surgical intervention with its potential complications may not be necessary in most cases and should be the last resort. Reducing the incidence of trauma from</mark> <mark class="match-diff">RTA</mark> <mark class="match">will reduce the incidence of emergency</mark> epistaxis. KEYWORDS: Epistaxis, Trauma, Anterior nasal bleed.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p>&hellip; local cauterization. Non-surgical treatment is still useful to arrest nasal bleeding and it is safe and cost-effective, and surgical intervention <mark class="match">should be the last resort. Reducing the incidence of trauma from</mark> <mark class="match-diff">RTC</mark> <mark class="match">will reduce the incidence of emergency</mark> epistaxis in our centre.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; with conservative (non-surgical) treatment alone and surgical intervention with its potential complications may not be necessary in most cases and <mark class="match">should be the last resort. Reducing the incidence of trauma from</mark> <mark class="match-diff">RTA</mark> <mark class="match">will reduce the incidence of emergency</mark> epistaxis. KEYWORDS: Epistaxis, Trauma, Anterior nasal bleed.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 21</h3>
+    <div class="metrics"><span>5 runs, <b>88 words</b> matched, in passages of 119 words (earlier) and 110 (later)</span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-8</span></p>
+      <p>females until the age of 50, but after 50 no deference between sexes as reported [2,4,5]. <mark class="match">Epistaxis is commonly divided into anterior and posterior epistaxis, depending on the site of</mark> origin [5]. Anterior nosebleeds arise from damage to Kiesselbach’s plexus <mark class="match">on the lower portion of the anterior nasal septum, known as the Little’s area, whereas posterior</mark> nosebleeds arise from damage to the posterior nasal septal artery [4,6]. <mark class="match">Anterior epistaxis is far more common than posterior epistaxis, accounting for more than 80% of</mark> cases [4,6,7]. <mark class="match">The aetiology of epistaxis can be broadly divided into the local or systemic causes, although even this distinction is difficult to make and the term “Idiopathic Epistaxis” is ultimately</mark> used in about 80-90% of the cases [4,8]. <mark class="match">The etiological profile of epistaxis has been reported to vary with age and anatomical</mark> location [4-8]. Traumatic epistaxis is more common in younger individuals (under age 35 years) and is most often due to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p><mark class="match">Epistaxis is commonly divided into anterior and posterior epistaxis, depending on the site of</mark> origin.(4,5) Anterior nose bleeds arise from damage to Kiesselbach’splexus <mark class="match">on the lower portion of the anterior nasal septum, known as the Little’s area, whereas posterior</mark> nose bleed arise from damage to the posterior nasal septal artery.(4,6) <mark class="match">Anterior epistaxis is far more common than posterior epistaxis, accounting for more than 80% of</mark> cases.[4,6,7] <mark class="match">The aetiology of epistaxis can be broadly divided into the local or systemic causes, although even this distinction is difficult to make and the term “Idiopathic Epistaxis” is ultimately</mark> used.[4,8] <mark class="match">The etiological profile of epistaxis has been reported to vary with age and anatomical</mark> location.[4-8]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 21</h3>
+    <div class="metrics"><span>7 runs, <b>212 words</b> matched, in passages of 261 words (earlier) and 218 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8-11</span></p>
+      <p>&hellip; years) and is most often due to digital trauma, facial injury, or a foreign body in the nasal cavity [6-8]. <mark class="match">Non-traumatic epistaxis is more characteristic of older patients (over age 50 years) and may be due to organ failure, neoplastic conditions, inflammation, or environmental factors (temperature, humidity,</mark> altitude) [7,8]. <mark class="match">Epistaxis that occurs in children younger than 10 years usually is mild and originates in the anterior nose, whereas epistaxis that occurs in individuals older than 50 years is more likely to be severe and to originate</mark> posteriorly [9]. <mark class="match">Epistaxis poses a greater risk in elderly people in whom clinical deterioration may progress rapidly if the blood loss is</mark> significant [7]. <mark class="match">The treatment of epistaxis requires a systematic and methodical approach, and options vary according to the cause, location, and severity of the</mark> hemorrhage [4,6,7,9]. <mark class="match">Both conservative and surgical treatment modalities have been used in the treatment of</mark> epistaxis [2,6]. However, their outcome has never been evaluated in our setting partly because of paucity of local data. <mark class="match">Most of the underlying causes of epistaxis are preventable</mark> <mark class="match-diff">[8,9].</mark> <mark class="match">A clearer understanding of the causes, treatment and outcome of these patients is essential for establishment of preventive strategies as well as treatment</mark> guidelines [1,7,8]. Such data is lacking in our environment as there is no local study which has been done on the subject. <mark class="match">This study was conducted in our setting to identify the etiological profile and to determine the outcome of treatment of these patients. The results of this study will provide basis for planning of preventive strategies and establishment of treatment guidelines.</mark> <mark class="match-diff">Methods</mark> <mark class="match">Study design and</mark> <mark class="match-diff">setting</mark> <mark class="match">This was a prospective descriptive study of patients who presented with nasal bleeding (epistaxis) at</mark> Bugando Medical Centre (BMC) over a three-year period from January 2008 to December 2010. BMC is a consultant, tertiary care &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6-8</span></p>
+      <p>&hellip; younger individuals and is most often due to digital trauma, facial injury or a foreign body in the nasal cavity.[6-8] <mark class="match">Non-traumatic epistaxis is more characteristic of older patients (Over age 50 years) and may be due to organ failure, neoplastic conditions, inflammation, or environmental factors (Temperature, humidity,</mark> altitude).[7,8] <mark class="match">Epistaxis that occurs in children younger than 10 years usually is mild and originates in the anterior nose, whereas epistaxis that occurs in individuals older than 50 years is more likely to be severe and to originate</mark> posteriorly.[9] <mark class="match">Epistaxis poses a greater risk in elderly people in whom clinical deterioration may progress rapidly if the blood loss is</mark> significant.[7] <mark class="match">The treatment of epistaxis requires a systematic and methodical approach, and options vary according to the cause, location, and severity of the</mark> hemorrhage.[4,6,7,9] <mark class="match">Both conservative and surgical treatment modalities have been used in the treatment of</mark> epistaxis.[6] <mark class="match">Most of the underlying causes of epistaxis are preventable</mark> <mark class="match-diff">65.[8,9]</mark> <mark class="match">A clearer understanding of the causes, treatment and outcome of these patients is essential for establishment of preventive strategies as well as treatment</mark> guidelines.[7,8] <mark class="match">This study was conducted in our setting to identify the etiological profile and to determine the outcome of treatment of these patients. The results of this study will provide basis for planning of preventive strategies and establishment of treatment guidelines.</mark> <mark class="match-diff">METHODOLOGY:</mark> <mark class="match">Study design and</mark> <mark class="match-diff">Setting:</mark> <mark class="match">This was a prospective descriptive study of patients who presented with nasal bleeding (epistaxis) at</mark> SKIMS Medical College Bemina, Srinagar from July 2014 to January 2015.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 21</h3>
+    <div class="metrics"><span>4 runs, <b>293 words</b> matched, in passages of 314 words (earlier) and 300 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.80</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p>Study subjects <mark class="match">The study subjects included all patients who presented with epistaxis at</mark> BMC <mark class="match">during the period under study. These patients were received through Accident &amp; Emergency department, ENT clinic and as referral from other departments.</mark> Patients who died before initial assessment and those without next of kin to consent were excluded from the study. <mark class="match">Initial assessment included haemodynamic status, type and severity of bleeding. In cases of mild bleed and stable patient history details were noted</mark> <mark class="match-diff">alongwith.</mark> <mark class="match">In case of heavy bleed, history was taken after the bleeding was controlled. If there were signs of excessive blood loss and/or patient was in a state of shock, steps were taken to stabilize the patient simultaneously with control of epistaxis. Resuscitation was carried out according to Advanced Trauma Life Support (ATLS) principles. After resuscitation all patients underwent a detailed history taking and a through general examination, systemic examination and examination of the nose, throat and ears with special emphasis to identify the site of bleeding. The patients were subjected to investigations of hematological parameters and radiological evaluation. Blood samples were taken and sent for base line haemoglobin estimation and blood grouping and cross matching when indicated. Other relevant investigations were ordered based on clinical suspicion regarding a particular aetiology. The diagnosis of epistaxis was based on clinical history, physical findings, laboratory and radiological investigations with examination under anaesthesia of the nose, nasopharynx and biopsy. All patients were treated conservatively initially and surgical intervention was considered only when conservative means failed to control the epistaxis. Conservative (non-surgical) treatment included cauterization of the bleeding site using</mark> electrocautery, <mark class="match">anterior nasal packing and posterior nasal packing. Surgical treatment included resection of intranasal tumors. Arterial ligation and endovascular embolization were not performed as there were no patients with intractable epistaxis. Successful treatment was defined as no recurrent epistaxis following pack removal or no readmission with epistaxis within 24 hours of hospital discharge.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-12</span></p>
+      <p>Study Subjects: <mark class="match">The study subjects included all patients who presented with epistaxis at</mark> SKIMS Medical College Bemina, Srinagar <mark class="match">during the period under study. These patients were received through Accident &amp; Emergency department, ENT clinic and as referral from other departments.</mark> <mark class="match">Initial assessment included haemodynamic status, type and severity of bleeding. In cases of mild bleed and stable patient history details were noted</mark> <mark class="match-diff">and</mark> <mark class="match">in case of heavy bleed, history was taken after the bleeding was controlled. If there were signs of excessive blood loss and/or patient was in a state of shock, steps were taken to stabilize the patient simultaneously with control of epistaxis. Resuscitation was carried out according to Advanced Trauma Life Support (ATLS) principles. After resuscitation all patients underwent a detailed history taking and a through general examination, systemic examination and examination of the nose, throat and ears with special emphasis to identify the site of bleeding. The patients were subjected to investigations of hematological parameters and radiological evaluation. Blood samples were taken and sent for base line haemoglobin estimation and blood grouping and cross matching when indicated. Other relevant investigations were ordered based on clinical suspicion regarding a particular aetiology. The diagnosis of epistaxis was based on clinical history, physical findings, laboratory and radiological investigations with examination under anaesthesia of the nose, nasopharynx and biopsy. All patients were treated conservatively initially and surgical intervention was considered only when conservative means failed to control the epistaxis. Conservative (non-surgical) treatment included cauterization of the bleeding site using</mark> chemical cautery, <mark class="match">anterior nasal packing and posterior nasal packing. Surgical treatment included resection of intranasal tumors. Arterial ligation and endovascular embolization were not performed as there were no patients with intractable epistaxis. Successful treatment was defined as no recurrent epistaxis following pack removal or no readmission with epistaxis within 24 hours of hospital discharge.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 21</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; was 31-40 years. The commonest cause of epistaxis was trauma (30.8%) followed by idiopathic (26.9%) and hypertension (17.3%) (Table 1). <mark class="match">All patients with non-traumatic epistaxis had previous history of nasal bleeding ranging from one to five</mark> episodes with a mean of three episodes.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; AGE AND SEX The commonest cause of epistaxis was trauma (46.22%) followed by hypertension (25.43%) and idiopathic (18.43%) TABLE 2. <mark class="match">All patients with non-traumatic epistaxis had previous history of nasal bleeding ranging from one to five</mark> episodes.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 21</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p><mark class="match">Prophylactic broad spectrum antibiotics were prescribed in all patients who had nasal packing, local cauterization and those who underwent surgical resection of intranasal tumors.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; (31.57%) were most common non-surgical measures. Surgical measures mainly tumor resection was carried out in 0.87% of cases (Table 4). <mark class="match">Prophylactic broad spectrum antibiotics were prescribed in all patients who had nasal packing, local cauterization and those who underwent surgical resection of intranasal tumors.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; cases (Table 2). Blood transfusion was required in 18 (17.3%) of cases. The overall success rate of treatment was 92.0%. <mark class="match">Success rates for various treatment modalities are shown in table</mark> 3 below.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Success rates for various treatment modalities are shown in table</mark> 5 below. SUCCESS RATE NUMBER OF PATIENTS PERCENTAGE (%) SILVER NITRATE CAUTERY 60 88.23 ANTERIOR NASAL PACKING 29 80.55 POSTERIOR &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 21</h3>
+    <div class="metrics"><span>5 runs, <b>203 words</b> matched, in passages of 212 words (earlier) and 236 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30-31</span></p>
+      <p><mark class="match">In the present study, epistaxis was found to affect more males than females, with a male to female ratio of</mark> <mark class="match-diff">2.7:1.</mark> <mark class="match">This male preponderance has</mark> been documented in literature [10,12-14]. <mark class="match">Globally there is a male preponderance in epistaxis except in the geriatric age group in some reports where no significant sex difference</mark> exists [11]. <mark class="match">The male preponderance in this study may be attributed to high incidence of traumatic epistaxis which tends to affect young males because of their frequent involvement in high risk taking behaviour. Young males are the most active in the population and so are more vulnerable to trauma from nose picking especially among children, fights, road traffic accident with maxillofacial injuries causing epistaxis. The present study shows that the most common cause of epistaxis was trauma followed by idiopathic and hypertension, which is consistent with other studies in developing</mark> countries [10,15,16]. <mark class="match">This trauma varied from minor injury such as digital trauma to varying degrees of nasal injury from road traffic injury. The nose being a prominent feature on the face is highly susceptible in craniofacial injury.</mark> <mark class="match">Most of our patients with epistaxis from trauma were actually victims of road traffic injury. Trauma being the most common cause of epistaxis can partly explain the frequency of this problem in males.</mark> This group is the adventurous group in our community. They are often on the road in search of economic well-being &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24-27</span></p>
+      <p>&hellip; style. On the other hand, the increased incidence in old age is probably due to vascular pathologies, hypertension and malignancy.(11) <mark class="match">In the present study, epistaxis was found to affect more males than females, with a male to female ratio of</mark> <mark class="match-diff">1.8:1.</mark> <mark class="match">This male preponderance has</mark> also been found in other studies.(12,13,14) <mark class="match">Globally there is a male preponderance in epistaxis except in the geriatric age group in some reports where no significant sex difference</mark> exists.(15) <mark class="match">The male preponderance in this study may be attributed to high incidence of traumatic epistaxis which tends to affect young males because of their frequent involvement in high risk taking behaviour. Young males are the most active in the population and so are more vulnerable to trauma from nose picking especially among children, fights, road traffic accident with maxillofacial injuries causing epistaxis. The present study shows that the most common cause of epistaxis was trauma followed by idiopathic and hypertension, which is consistent with other studies in developing</mark> countries.(16,17) <mark class="match">This trauma varied from minor injury such as digital trauma to varying degrees of nasal injury from road traffic injury. The nose being a prominent feature on the face is highly susceptible in craniofacial injury.</mark> DOI: 10.14260/jemds/2015/760 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 30/ Apr 13, 2015 Page 5208 <mark class="match">Most of our patients with epistaxis from trauma were actually victims of road traffic injury. Trauma being the most common cause of epistaxis can partly explain the frequency of this problem in males.</mark> Hypertension being the second commonest cause in this report shows epistaxis as evidence of poor blood pressure control. Varsney and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34</span></p>
+      <p><mark class="match">Hypertension being the</mark> <mark class="match-diff">third</mark> <mark class="match">commonest cause in this report shows epistaxis as evidence of poor blood pressure control.</mark> This is in keeping with an earlier report from Nigeria of some patients who had epistaxis when their hypertension was &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; traffic injury. Trauma being the most common cause of epistaxis can partly explain the frequency of this problem in males. <mark class="match">Hypertension being the</mark> <mark class="match-diff">second</mark> <mark class="match">commonest cause in this report shows epistaxis as evidence of poor blood pressure control.</mark> Varsney and Saxena(15) also recorded hypertension as the second commonest cause of epistaxis while Chaiyasate et al(18) reported hypertension to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 21</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; India recorded hypertension as the second commonest cause of epistaxis after idiopathic causes while Chaiyasate et al [15] in Thailand <mark class="match">reported hypertension to be the commonest cause of epistaxis followed by idiopathic causes. The need for regular blood pressure check and compliance to antihypertensive medications must be emphasized.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; blood pressure control. Varsney and Saxena(15) also recorded hypertension as the second commonest cause of epistaxis while Chaiyasate et al(18) <mark class="match">reported hypertension to be the commonest cause of epistaxis followed by idiopathic causes. The need for regular blood pressure check and compliance to antihypertensive medications must be emphasized.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>64 words</b> matched, in passages of 67 words (earlier) and 66 (later)</span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;35</span></p>
+      <p><mark class="match">The management of epistaxis is well summarized in an age-old dictum: resuscitate the patient, establish the bleeding site, stop the bleeding and treat the cause of</mark> epistaxis [18]. Dealing <mark class="match">with a patient with active severe epistaxis can be bloody. The authors recommend universal precautions for all health care personnel involved in the care of these patients, including face mask with shields, gowns, hair coverage, and double-gloving. The</mark> key to controlling most epistaxis is to find the site of the bleeding and cauterizing with silver nitrate or bipolar &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p><mark class="match">The management of epistaxis is well summarized in an age-old dictum: resuscitate the patient, establish the bleeding site, stop the bleeding and treat the cause of</mark> epistaxis. (20)Dealing <mark class="match">with a patient with active severe epistaxis can be bloody. The authors recommend universal precautions for all health care personnel involved in the care of these patients, including face mask with shields, gowns, hair coverage, and double-gloving. The</mark> goal of treatment include: hemostasis, short hospital stay, low complication and cost effectiveness of the method of therapy.[5,15,20]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 52 words (earlier) and 41 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p><mark class="match">hemostasis, short hospital stay, low complication and cost effectiveness of the method of</mark> therapy [5,11,18]. Controversy exists concerning the treatment that will best accomplish these goals. Treatment modalities can be separated into two groups; nonsurgical/ion-intervention/conservative <mark class="match">and surgical/interventional approaches. Non-surgical approach has been reported to stop the bleeding in more than 80-90% of</mark> cases [19]. Anterior nasal packing with gauzed glove finger packing was the most frequent modality of treatment in this study. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29-30</span></p>
+      <p>&hellip; the care of these patients, including face mask with shields, gowns, hair coverage, and double-gloving. The goal of treatment include: <mark class="match">hemostasis, short hospital stay, low complication and cost effectiveness of the method of</mark> therapy.[5,15,20] Treatment modalities can be separated into two groups; Nonsurgical/non-interventional /conservative <mark class="match">and Surgical/interventional approaches. Non-surgical approach has been reported to stop the bleeding in more than 80-90% of</mark> cases.[21]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 21</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p><mark class="match">Conclusion: Trauma resulting from road traffic crush (RTC) remains the most common etiological factor for epistaxis in our setting.</mark> Most cases were successfully managed with conservative (non-surgical) treatment alone and surgical intervention with its potential complications may not be &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p><mark class="match">CONCLUSION: Trauma resulting from road traffic crush (RTC) remains the most common etiological factor for epistaxis in our setting.</mark> Multiple methods for treating epistaxis are available, and occasionally more than one treatment is used. Our experience shows that conservative &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 21</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p>Conclusion <mark class="match">Trauma resulting from road traffic crush (RTC) remains the most common etiological factor for epistaxis in our setting.</mark> Most cases were successfully managed with conservative (non-surgical) treatment alone such as nasal packing and local cauterization. Non-surgical treatment is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>CONCLUSION: <mark class="match">Trauma resulting from road traffic crush (RTC) remains the most common etiological factor for epistaxis in our setting.</mark> Multiple methods for treating epistaxis are available, and occasionally more than one treatment is used. Our experience shows that conservative &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 21</h3>
+    <div class="metrics"><span>exact run <b>32 words</b></span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p>&hellip; cases were successfully managed with conservative (non-surgical) treatment alone such as nasal packing and local cauterization. Non-surgical treatment is still <mark class="match">useful to arrest nasal bleeding and it is safe and cost-effective, and surgical intervention should be the last resort. Reducing the incidence of trauma from RTC will reduce the incidence of emergency</mark> epistaxis in our centre.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; is arguably sufficient in the management of most cases of epistaxis without the need for surgical intervention. Non-surgical treatment is <mark class="match">useful to arrest nasal bleeding and it is safe and cost-effective, and surgical intervention should be the last resort. Reducing the incidence of trauma from RTC will reduce the incidence of emergency</mark> epistaxis.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 21</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; with conservative (non-surgical) treatment alone and surgical intervention with its potential complications may not be necessary in most cases and <mark class="match">should be the last resort. Reducing the incidence of trauma from RTC will reduce the incidence of emergency</mark> epistaxis in our centre.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; for surgical intervention. Non-surgical treatment is useful to arrest nasal bleeding and it is safe and cost-effective, and surgical intervention <mark class="match">should be the last resort. Reducing the incidence of trauma from RTC will reduce the incidence of emergency</mark> epistaxis.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

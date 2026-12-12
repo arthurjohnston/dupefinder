@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOW AMBIGUOUS IS THE STRUCTURAL AMBIGUIT (28 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>HOW AMBIGUOUS IS THE STRUCTURAL AMBIGUITY &harr; TOLERATING STRUCTURAL AMBIGUITY IN GRAMMAR LEARNING</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>HOW AMBIGUOUS IS THE STRUCTURAL AMBIGUITY</h2><p class="meta">Masda Surti Simatupang &middot; 2007</p><a class="doi" href="https://doi.org/10.21512/lc.v1i2.315">doi.org/10.21512/lc.v1i2.315</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>TOLERATING STRUCTURAL AMBIGUITY IN GRAMMAR LEARNING</h2><p class="meta">Monika Dini Kurniasari &middot; 2017</p><a class="doi" href="https://doi.org/10.24071/ijiet.2017.010108">doi.org/10.24071/ijiet.2017.010108</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>34%</strong> of the later article (2017) &middot; <strong>58%</strong> of the earlier (2007)</span> <span>matched words <strong>1,308</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>28</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>28</b> runs found (top 23 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 23</h3>
+    <div class="metrics"><span>2 runs, <b>115 words</b> matched, in passages of 131 words (earlier) and 124 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>surtisimatupang@yahoo.com ABSTRACT <mark class="match">A word, phrase, or sentence is ambiguous</mark> <mark class="match-diff">if</mark> <mark class="match">it has more than one meaning. The ambiguity, however, can be noticed if one really has a linguistic knowledge on how to analyze the phrase or sentence.</mark> <mark class="match-diff">Of the</mark> <mark class="match">two kinds of</mark> ambiguity, lexical and structural, the latter is the one which is explored further in this paper. <mark class="match">Structural ambiguity occurs when a phrase or sentence has more than one underlying structure. The phrase can be disambiguated by putting it in a sentence with some sort of formal</mark> <mark class="match-diff">signals</mark> <mark class="match">which</mark> <mark class="match-diff">help</mark> <mark class="match">the reader or hearer to recognize the sentence structure. Some of the signals include function words, inflections, affixes, stress, juncture, and punctuation. The rest of this paper discusses some types of structural ambiguity, how they differ, and some possible ways to resolve</mark> them.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; to be a way to help learners use English correctly and appropriately. However, as English teachers, we sometimes find that <mark class="match">a word, phrase, or sentence is ambiguous</mark> <mark class="match-diff">as</mark> <mark class="match">it has more than one meaning. The ambiguity, however, can be noticed if one really has a linguistic knowledge on how to analyze the phrase or sentence.</mark> <mark class="match-diff">There are</mark> <mark class="match">two kinds of</mark> ambiguity (lexical and structural). This paper explores structural ambiguity. <mark class="match">Structural ambiguity occurs when a phrase or sentence has more than one underlying structure. The phrase can be disambiguated by putting it in a sentence with some sort of formal</mark> <mark class="match-diff">indicator</mark> <mark class="match">which</mark> <mark class="match-diff">helps</mark> <mark class="match">the reader or hearer to recognize the sentence structure. Some of the signals include function words, inflections, affixes, stress, juncture, and punctuation. The rest of this paper discusses some types of structural ambiguity, how they differ, and some possible ways to resolve</mark> them in order to have understanding for the learners.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 23</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; to have some sort of formal signals which help the reader or hearer to recognize the sentence structure (Taha, 1983). <mark class="match">Some of the signals include function words, inflections, affixes, stress,</mark> juncture (or word division and punctuation in writing), and major class membership. Those elements will be used as the basis &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; in a sentence with some sort of formal indicator which helps the reader or hearer to recognize the sentence structure. <mark class="match">Some of the signals include function words, inflections, affixes, stress,</mark> juncture, and punctuation. The rest of this paper discusses some types of structural ambiguity, how they differ, and some possible &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 23</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>Ambiguity, either lexical or structural, refers to having two or more possible meanings. In other words, <mark class="match">when a sentence has more than one reading, it is</mark> called ambiguous. Lexical ambiguity, the one resulting from the ambiguity of a word, is the more common one. See the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; categories. They are lexical and structural ambiguity. Furthermore, ambiguity, either lexical or structural, contains two or more possible meanings. Principally, <mark class="match">when a sentence has more than one reading, it is</mark> an ambiguous sentence.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; can be boring; I know more beautiful girls than Susanne; Put the bottle on the table in the dining room; <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; included in the discussion. Here are the 5 (five) samples of ambiguous sentences: (1) Visiting aunties can be boring. (2) <mark class="match">The teacher thanked the students who had given her some flowers.</mark> (3) I saw a girl with a telescope. (4) Sam loves the babies more than Katy. (5) Put the tumbler &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>How Ambiguous is the Structural ... (Masda Surti Simatupang) 103 Type 5: NP + Adj. Clause <mark class="match">The teacher thanked the students who had given her some flowers.</mark> NP Adj. Clause</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; included in the discussion. Here are the 5 (five) samples of ambiguous sentences: (1) Visiting aunties can be boring. (2) <mark class="match">The teacher thanked the students who had given her some flowers.</mark> (3) I saw a girl with a telescope. (4) Sam loves the babies more than Katy. (5) Put the tumbler &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>This fifth sentence can be ambiguous because it can be written in two versions with absolutely different meaning: • <mark class="match">The teacher thanked the students who had given her some flowers.</mark> • The teacher thanked the students, who had given her some flowers.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; included in the discussion. Here are the 5 (five) samples of ambiguous sentences: (1) Visiting aunties can be boring. (2) <mark class="match">The teacher thanked the students who had given her some flowers.</mark> (3) I saw a girl with a telescope. (4) Sam loves the babies more than Katy. (5) Put the tumbler &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8-9</span></p>
+      <p>&hellip; case, the explanations include the types of structural forms, the reasons of ambiguity, and some possible ways to resolve them. <mark class="match">DISCUSSION Types of Structural Ambiguity From many types of structural ambiguity,</mark> <mark class="match-diff">the ones that</mark> <mark class="match">are explored in this paper only include: Type 1 :</mark> VP + NP + PP Type 2 : Gerund + VP How Ambiguous is the Structural ... (Masda Surti Simatupang) &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p>Findings and <mark class="match">Discussion Types of Structural Ambiguity From many types of structural ambiguity,</mark> <mark class="match-diff">5 (five) sentences</mark> <mark class="match">are explored in this paper only include: Type 1 :</mark> Gerund + VP Type 2 : NP + Adj. Clause Type 3 : VP + NP + PP Type 4 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 23</h3>
+    <div class="metrics"><span>2 runs, <b>153 words</b> matched, in passages of 155 words (earlier) and 160 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>Type 2: Gerund + VP Visiting relatives <mark class="match">can be boring. Gerund VP The second type of ambiguity has the construction a gerund followed by a verb. The example sentence is ambiguous because ‘visiting</mark> <mark class="match-diff">relatives’</mark> <mark class="match">can be understood in two ways: as a compound noun and as a noun phrase consisting of a modifier plus a noun. In writing, it is hard to eliminate the ambiguity, but in speaking, it can be cleared up by using intonation pattern. When it is pronounces with / 2 – 3 1 ↑ / pattern, the utterance indicates a compound noun, which means ‘the action of visiting</mark> <mark class="match-diff">relatives’.</mark> <mark class="match">However, when it is pronounced with / 3 2 – 1 ↑ / pattern, the utterance implies a noun phrase, which means ‘relatives who visit’. Below are other examples which also indicate ambiguity of a compound noun and a noun</mark> phrase. • <mark class="match">Flying object: An object to fly An object that flies</mark> <mark class="match-diff">•</mark> <mark class="match">Moving car: A car for moving</mark> A car that moves</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27-29</span></p>
+      <p>Type 1: Gerund + VP Sample sentence (1) Visiting aunties can be boring. Visiting aunties <mark class="match">can be boring. Gerund VP The second type of ambiguity has the construction a gerund followed by a verb. The example sentence is ambiguous because ‘visiting</mark> <mark class="match-diff">aunties’</mark> <mark class="match">can be understood in two ways: as a compound noun and as a noun phrase consisting of a modifier plus a noun. In writing, it is hard to eliminate the ambiguity, but in speaking, it can be cleared up by using intonation pattern. When it is pronounces with / 2 – 3 1 ↑ / pattern, the utterance indicates a compound noun, which means ‘the action of visiting</mark> <mark class="match-diff">aunties’.</mark> <mark class="match">However, when it is pronounced with / 3 2 – 1 ↑ / pattern, the utterance implies a noun phrase, which means ‘relatives who visit’. Below are other examples which also indicate ambiguity of a compound noun and a noun</mark> phrase (taken from Simatupang, 2007: 101).  <mark class="match">Flying object: An object to fly An object that flies</mark> <mark class="match-diff"></mark> <mark class="match">Moving car: A car for moving</mark> IJIET Vol. 1, No. 1, January 2017 90 A car that moves Type 2: NP + Adj. Clause Sample sentence &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; can be boring; I know more beautiful girls than Susanne; Put the bottle on the table in the dining room; <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; Vol. 1, No. 1, January 2017 90 A car that moves Type 2: NP + Adj. Clause Sample sentence (2): <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>How Ambiguous is the Structural ... (Masda Surti Simatupang) 103 Type 5: NP + Adj. Clause <mark class="match">The teacher thanked the students who had given her some flowers.</mark> NP Adj. Clause</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; Vol. 1, No. 1, January 2017 90 A car that moves Type 2: NP + Adj. Clause Sample sentence (2): <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>This fifth sentence can be ambiguous because it can be written in two versions with absolutely different meaning: • <mark class="match">The teacher thanked the students who had given her some flowers.</mark> • The teacher thanked the students, who had given her some flowers.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; Vol. 1, No. 1, January 2017 90 A car that moves Type 2: NP + Adj. Clause Sample sentence (2): <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>155 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.63</b></span><span>5-gram Jaccard <b>0.74</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20-23</span></p>
+      <p>How Ambiguous is the Structural ... (Masda Surti Simatupang) 103 Type 5: NP + Adj. Clause <mark class="match">The teacher thanked the students who had given her some flowers. NP Adj. Clause This fifth sentence can be ambiguous because it can be written in two versions with absolutely different meaning:</mark> <mark class="match-diff">•</mark> <mark class="match">The teacher thanked the students who had given her some flowers.</mark> <mark class="match-diff">•</mark> <mark class="match">The teacher thanked the students, who had given her some flowers. In spoken language, the first sentence is uttered without juncture, while the second with juncture between the antecedent (NP) and the Adjective clause. The interpretation of the first sentence, the adjective clause ‘who had given her some flower’ restrict NP ‘the student’ to give important information ‘which students’ the teacher thanked. It implies that the teacher thanked only some students who had given her some flowers (not those who didn’t give her flowers). The adjective clause in the second sentence does not restrict the antecedent ‘the student’, thus, it gives further information which is not needed to identify the</mark> person, (Sinclair 1990:363). It means that the teacher thanked all of the students (and all of them gave her flowers).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30-31</span></p>
+      <p><mark class="match">The teacher thanked the students who had given her some flowers. NP Adj. Clause This fifth sentence can be ambiguous because it can be written in two versions with absolutely different meaning:</mark> <mark class="match-diff">a)</mark> <mark class="match">The teacher thanked the students who had given her some flowers.</mark> <mark class="match-diff">b)</mark> <mark class="match">The teacher thanked the students, who had given her some flowers. In spoken language, the first sentence is uttered without juncture, while the second with juncture between the antecedent (NP) and the Adjective clause. The interpretation of the first sentence, the adjective clause ‘who had given her some flower’ restrict NP ‘the student’ to give important information ‘which students’ the teacher thanked. It implies that the teacher thanked only some students who had given her some flowers (not those who didn’t give her flowers). The adjective clause in the second sentence does not restrict the antecedent ‘the student’, thus, it gives further information which is not needed to identify the</mark> person. It means that the teacher thanked all of the students (and all of them gave her flowers). This shows &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; can be boring; I know more beautiful girls than Susanne; Put the bottle on the table in the dining room; <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p><mark class="match">The teacher thanked the students who had given her some flowers.</mark> NP Adj. Clause This fifth sentence can be ambiguous because it can be written in two versions with absolutely different &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>This fifth sentence can be ambiguous because it can be written in two versions with absolutely different meaning: • <mark class="match">The teacher thanked the students who had given her some flowers.</mark> • The teacher thanked the students, who had given her some flowers.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p><mark class="match">The teacher thanked the students who had given her some flowers.</mark> NP Adj. Clause This fifth sentence can be ambiguous because it can be written in two versions with absolutely different &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; can be boring; I know more beautiful girls than Susanne; Put the bottle on the table in the dining room; <mark class="match">The teacher thanked the students who had given her some flowers.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>a) <mark class="match">The teacher thanked the students who had given her some flowers.</mark> b) The teacher thanked the students, who had given her some flowers. In spoken language, the first sentence is uttered &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 23</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>How Ambiguous is the Structural ... (Masda Surti Simatupang) 103 Type 5: NP + Adj. Clause <mark class="match">The teacher thanked the students who had given her some flowers.</mark> NP Adj. Clause</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>a) <mark class="match">The teacher thanked the students who had given her some flowers.</mark> b) The teacher thanked the students, who had given her some flowers. In spoken language, the first sentence is uttered &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>151 words</b></span><span>substitutions <b>14</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23-24</span></p>
+      <p>&hellip; restrict the antecedent ‘the student’, thus, it gives further information which is not needed to identify the person, (Sinclair 1990:363). <mark class="match">It means that the teacher thanked all of the students (and all of them gave her flowers). This shows the importance of proper punctuation in writing, and juncture in spoken utterance. For Indonesian learners, however, the different meaning of restricted and non restricted adjective clauses is still a problem unless their linguistic knowledge is adequate. Here are some other</mark> <mark class="match-diff">examples. • Tom</mark> <mark class="match">got into the car which was parked behind the</mark> <mark class="match-diff">house.</mark> <mark class="match">There are many cars parked behind the house.</mark> <mark class="match-diff">• Tom</mark> <mark class="match">got into the car, which was parked behind the</mark> <mark class="match-diff">house.</mark> <mark class="match">There is only one car parked behind the house.</mark> <mark class="match-diff">•</mark> <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her fans who shouted at</mark> <mark class="match-diff">her. Joy</mark> <mark class="match">waved her hands only to some of her</mark> <mark class="match-diff">fans. •</mark> <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her fans, who shouted at</mark> <mark class="match-diff">her. Joy</mark> <mark class="match">waved her hand to all of her</mark> fans.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-35</span></p>
+      <p>&hellip; does not restrict the antecedent ‘the student’, thus, it gives further information which is not needed to identify the person. <mark class="match">It means that the teacher thanked all of the students (and all of them gave her flowers). This shows the importance of proper punctuation in writing, and juncture in spoken utterance. For Indonesian learners, however, the different meaning of restricted and non restricted adjective clauses is still a problem unless their linguistic knowledge is adequate. Here are some other</mark> <mark class="match-diff">examples:  Carl</mark> <mark class="match">got into the car which was parked behind the</mark> <mark class="match-diff">house:</mark> <mark class="match">There are many cars parked behind the house.</mark> <mark class="match-diff"> Carl</mark> <mark class="match">got into the car, which was parked behind the</mark> <mark class="match-diff">house:</mark> <mark class="match">There is only one car parked behind the house.</mark> <mark class="match-diff"></mark> <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her fans who shouted at</mark> <mark class="match-diff">her: (Joy</mark> <mark class="match">waved her hands only to some of her</mark> <mark class="match-diff">fans.) </mark> <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her fans, who shouted at</mark> <mark class="match-diff">her: (Joy</mark> <mark class="match">waved her hand to all of her</mark> fans.) Type 3: VP + NP + PP (prepositional phrase) Sample sentence (3) I saw a girl with a telescope. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; her hands to her fans who shouted at her. Joy waved her hands only to some of her fans. • <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her</mark> <mark class="match-diff">fans,</mark> <mark class="match">who shouted at</mark> her. Joy waved her hand to all of her fans.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>There is only one car parked behind the house.  <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her</mark> <mark class="match-diff">fans</mark> <mark class="match">who shouted at</mark> her: (Joy waved her hands only to some of her fans.)  In Indonesian Idol Contest, Joy waved her hands &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; got into the car, which was parked behind the house. There is only one car parked behind the house. • <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her</mark> <mark class="match-diff">fans</mark> <mark class="match">who shouted at</mark> her. Joy waved her hands only to some of her fans. • In Indonesian Idol Contest, Joy waved her hands &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34-35</span></p>
+      <p>&hellip; her hands to her fans who shouted at her: (Joy waved her hands only to some of her fans.)  <mark class="match">In Indonesian Idol Contest, Joy waved her hands to her</mark> <mark class="match-diff">fans,</mark> <mark class="match">who shouted at</mark> her: (Joy waved her hand to all of her fans.) Type 3: VP + NP + PP (prepositional phrase) Sample &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 23</h3>
+    <div class="metrics"><span>3 runs, <b>67 words</b> matched, in passages of 81 words (earlier) and 90 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; ‘The girl hit the boy using a book’ or ‘The boy is holding a book when the girl hit him. <mark class="match">This type of ambiguity occurs since the prepositional phrase ‘with a</mark> <mark class="match-diff">book’</mark> <mark class="match">can modify two nouns</mark> ‘the girl or the boy’, <mark class="match">either of which can be treated as its antecedent. In the sentence there is no clue to which noun the PP modifies. In other words, ‘with a</mark> <mark class="match-diff">book’</mark> <mark class="match">can modify the</mark> boy or the girl. This type of structural ambiguity <mark class="match">results from the lack of information in the construction. If additional information is added to it, the sentence becomes unambiguous:</mark> • The girl hit the boy with a book. The book is broken. • The girl hit the boy with &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-37</span></p>
+      <p>&hellip; seeing a girl by using a telescope’ or ‘somebody was seeing a girl who is holding or bringing a telescope’. <mark class="match">This type of ambiguity occurs since the prepositional phrase ‘with a</mark> <mark class="match-diff">telescope’</mark> <mark class="match">can modify two nouns</mark> ‘I’ or a ‘girl’, <mark class="match">either of which can be treated as its antecedent. In the sentence there is no clue to which noun the PP modifies. In other words, ‘with a</mark> <mark class="match-diff">telescope’</mark> <mark class="match">can modify the</mark> nouns of ‘I or a girl’. This type of structural ambiguity IJIET Vol. 1, No. 1, Janaury 2017 91 <mark class="match">results from the lack of information in the construction. If additional information is added to it, the sentence becomes unambiguous:</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 23</h3>
+    <div class="metrics"><span>2 runs, <b>250 words</b> matched, in passages of 253 words (earlier) and 251 (later)</span><span>substitutions <b>38</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14-16</span></p>
+      <p>&hellip; NP Jerry loves the fans more than Sally. VP NP NP Jurnal LINGUA CULTURA Vol.1 No.2 November 2007: 99-104 102 <mark class="match">This third type of ambiguity concerns comparative degree. It is ambiguous because the shortened version may function as the subject of the second (shortened) clause or as the object of the verb ‘love’ which is in comparative relation with ‘the</mark> <mark class="match-diff">fans’.</mark> <mark class="match">The rule is if the comparative clause is identical to the main clause except for a contrasted</mark> <mark class="match-diff">phrase,</mark> <mark class="match">optionally remove everything from the comparative clause except for this contrasted</mark> phrase (Baker 1989:347). <mark class="match">In other words, when one makes a sentence using comparative degree, he/she will use the sentence, for instance,</mark> <mark class="match-diff">‘Tom</mark> <mark class="match">hates</mark> <mark class="match-diff">Martha</mark> <mark class="match">more than</mark> <mark class="match-diff">Susanne’,</mark> <mark class="match">rather than</mark> <mark class="match-diff">‘Tom</mark> <mark class="match">hates</mark> <mark class="match-diff">Martha</mark> <mark class="match">more than he hates</mark> <mark class="match-diff">Susanne’</mark> <mark class="match">to avoid repetition of similar words. From the example of type 3 above, because of the removal of similar words, the sentence has two meanings.</mark> <mark class="match-diff">• Jerry</mark> <mark class="match">loves the</mark> <mark class="match-diff">fans</mark> <mark class="match">more than</mark> <mark class="match-diff">Sally</mark> <mark class="match">loves the</mark> <mark class="match-diff">fans. • Jerry</mark> <mark class="match">loves the</mark> <mark class="match-diff">fans</mark> <mark class="match">more than He loves</mark> <mark class="match-diff">Sally.</mark> <mark class="match">To make it unambiguous, the shortened version should be added some missing information. The shortened version of</mark> <mark class="match-diff">‘Jerry</mark> <mark class="match">loves the</mark> <mark class="match-diff">fans</mark> <mark class="match">more than</mark> <mark class="match-diff">Sally</mark> <mark class="match">loves the fans’ should be</mark> <mark class="match-diff">‘Jerry</mark> <mark class="match">loves the</mark> <mark class="match-diff">fans</mark> <mark class="match">more than</mark> <mark class="match-diff">Sally</mark> <mark class="match">does’. If we mean</mark> <mark class="match-diff">‘Jerry</mark> <mark class="match">loves the</mark> <mark class="match-diff">fans</mark> <mark class="match">more than He loves</mark> <mark class="match-diff">Sally&#x27;,</mark> <mark class="match">the sentence cannot be shortened. The followings are other examples of ambiguity of comparative clauses:</mark> <mark class="match-diff">• John</mark> <mark class="match">listens to</mark> <mark class="match-diff">rock</mark> <mark class="match">music more often than</mark> <mark class="match-diff">his father: John</mark> <mark class="match">listens to</mark> <mark class="match-diff">rock</mark> <mark class="match">music more often than</mark> <mark class="match-diff">his father</mark> <mark class="match">listens to</mark> <mark class="match-diff">rock</mark> <mark class="match">music.</mark> <mark class="match-diff">John</mark> <mark class="match">listens to</mark> <mark class="match-diff">rock</mark> <mark class="match">music more often than he listens to</mark> his father. • James loves Helen more than Joe” James loves Helen more than Joe loves Helen. James loves Helen &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-43</span></p>
+      <p>Sam loves the babies more than Katy VP NP NP <mark class="match">This third type of ambiguity concerns comparative degree. It is ambiguous because the shortened version may function as the subject of the second (shortened) clause or as the object of the verb ‘love’ which is in comparative relation with ‘the</mark> <mark class="match-diff">babies’.</mark> <mark class="match">The rule is if the comparative clause is identical to the main clause except for a contrasted</mark> <mark class="match-diff">phrase;</mark> <mark class="match">optionally remove everything from the comparative clause except for this contrasted</mark> phrase. <mark class="match">In other words, when one makes a sentence using comparative degree, he/she will use the sentence, for instance,</mark> <mark class="match-diff">‘Linda</mark> <mark class="match">hates</mark> <mark class="match-diff">Karin</mark> <mark class="match">more than</mark> <mark class="match-diff">Eric’,</mark> <mark class="match">rather than</mark> <mark class="match-diff">‘Linda</mark> <mark class="match">hates</mark> <mark class="match-diff">Karin</mark> <mark class="match">more than he hates</mark> <mark class="match-diff">Eric’</mark> <mark class="match">to avoid repetition of similar words. From the example of type 3 above, because of the removal of similar words, the sentence has two meanings.</mark> <mark class="match-diff">a) Sam</mark> <mark class="match">loves the</mark> <mark class="match-diff">babies</mark> <mark class="match">more than</mark> <mark class="match-diff">Katy</mark> <mark class="match">loves the</mark> <mark class="match-diff">babies. b) Sam</mark> <mark class="match">loves the</mark> <mark class="match-diff">babies</mark> <mark class="match">more than He loves</mark> <mark class="match-diff">Katy.</mark> <mark class="match">To make it unambiguous, the shortened version should be added some missing information. The shortened version of</mark> <mark class="match-diff">‘Sam</mark> <mark class="match">loves the</mark> <mark class="match-diff">babies</mark> <mark class="match">more than</mark> <mark class="match-diff">Katy</mark> <mark class="match">loves the fans’ should be</mark> <mark class="match-diff">‘Sam</mark> <mark class="match">loves the</mark> <mark class="match-diff">babies</mark> <mark class="match">more than</mark> <mark class="match-diff">Katy</mark> <mark class="match">does’. If we mean</mark> <mark class="match-diff">‘Sam</mark> <mark class="match">loves the</mark> <mark class="match-diff">babies</mark> <mark class="match">more than He loves</mark> <mark class="match-diff">Katy&#x27;,</mark> <mark class="match">the sentence cannot be shortened. The followings are other examples of ambiguity of comparative clauses:</mark> <mark class="match-diff"> Martha</mark> <mark class="match">listens to</mark> <mark class="match-diff">jazz</mark> <mark class="match">music more often than</mark> <mark class="match-diff">her mom: Martha</mark> <mark class="match">listens to</mark> <mark class="match-diff">jazz</mark> <mark class="match">music more often than</mark> <mark class="match-diff">her mom</mark> <mark class="match">listens to</mark> <mark class="match-diff">jazz</mark> <mark class="match">music.</mark> <mark class="match-diff">Martha</mark> <mark class="match">listens to</mark> <mark class="match-diff">jazz</mark> <mark class="match">music more often than he listens to</mark> her mom.  Harry loves Aurel more than Louis:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>263 words</b></span><span>substitutions <b>18</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-19</span></p>
+      <p>&hellip; VP + NP + PP1 + PP2 Put the bottle on the table in the kitchen. VP NP PP1 PP2 <mark class="match">The sentence above is ambiguous since the first modifier ‘on the</mark> <mark class="match-diff">table’</mark> <mark class="match">can modify the closest NP or PP2. It is not clear whether ‘on the table’ modifies ‘the</mark> <mark class="match-diff">bottle’</mark> <mark class="match">or ‘in the kitchen’. If it modifies ‘the</mark> <mark class="match-diff">bottle’,</mark> <mark class="match">it means that the bottle is already on the table and should be put in the kitchen. On the other hand, if it modifies ‘in the kitchen’, it means that the</mark> <mark class="match-diff">bottle</mark> <mark class="match">should be put from somewhere else to the table which is in the kitchen. The ambiguity can be resolved by placing a terminal juncture between the first and the second modifier. Thus, the sentence may mean ‘Put the</mark> <mark class="match-diff">bottle</mark> <mark class="match">on the table / in the kitchen’. The juncture shows that the</mark> <mark class="match-diff">bottle</mark> <mark class="match">is already on the table and then to be put in the kitchen. The second interpretation, is ‘Put the</mark> <mark class="match-diff">bottle</mark> <mark class="match">/ on the table in the kitchen’. It means that the</mark> <mark class="match-diff">bottle</mark> <mark class="match">should be put on the table, and the location of the table is in the kitchen (not the table in the bedroom). The followings are other examples of ambiguity with two modifiers.</mark> <mark class="match-diff">•</mark> <mark class="match">Place the</mark> <mark class="match-diff">box</mark> <mark class="match">in the drawer in the bed room: To place the</mark> <mark class="match-diff">box</mark> <mark class="match">inside the drawer,</mark> <mark class="match-diff">which</mark> <mark class="match">is located in the bedroom. The</mark> <mark class="match-diff">box</mark> <mark class="match">is already in the drawer and should be placed in the bedroom.</mark> <mark class="match-diff">•</mark> <mark class="match">Put the</mark> <mark class="match-diff">radio</mark> <mark class="match">on the box in that room: To put the</mark> <mark class="match-diff">radio</mark> <mark class="match">on the box,</mark> <mark class="match-diff">which</mark> <mark class="match">is located in that room. The</mark> <mark class="match-diff">radio</mark> <mark class="match">is already on the box, and it should be put in that room.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;45-48</span></p>
+      <p>&hellip; the tumbler on the table in the kitchen (VP) NP PP1 PP2 IJIET Vol. 1, No. 1, January 2017 92 <mark class="match">The sentence above is ambiguous since the first modifier ‘on the</mark> <mark class="match-diff">tumbler’</mark> <mark class="match">can modify the closest NP or PP2. It is not clear whether ‘on the table’ modifies ‘the</mark> <mark class="match-diff">tumbler’</mark> <mark class="match">or ‘in the kitchen’. If it modifies ‘the</mark> <mark class="match-diff">tumbler’,</mark> <mark class="match">it means that the bottle is already on the table and should be put in the kitchen. On the other hand, if it modifies ‘in the kitchen’, it means that the</mark> <mark class="match-diff">tumbler</mark> <mark class="match">should be put from somewhere else to the table which is in the kitchen. The ambiguity can be resolved by placing a terminal juncture between the first and the second modifier. Thus, the sentence may mean ‘Put the</mark> <mark class="match-diff">tumbler</mark> <mark class="match">on the table / in the kitchen’. The juncture shows that the</mark> <mark class="match-diff">tumbler</mark> <mark class="match">is already on the table and then to be put in the kitchen. The second interpretation, is ‘Put the</mark> <mark class="match-diff">tumbler</mark> <mark class="match">/ on the table in the kitchen’. It means that the</mark> <mark class="match-diff">tumbler</mark> <mark class="match">should be put on the table, and the location of the table is in the kitchen (not the table in the bedroom). The followings are other examples of ambiguity with two modifiers.</mark> <mark class="match-diff"></mark> <mark class="match">Place the</mark> <mark class="match-diff">hat</mark> <mark class="match">in the drawer in the bed room: To place the</mark> <mark class="match-diff">hat</mark> <mark class="match">inside the drawer,</mark> <mark class="match-diff">this</mark> <mark class="match">is located in the bedroom. The</mark> <mark class="match-diff">hat</mark> <mark class="match">is already in the drawer and should be placed in the bedroom.</mark> <mark class="match-diff"></mark> <mark class="match">Put the</mark> <mark class="match-diff">book</mark> <mark class="match">on the box in that room: To put the</mark> <mark class="match-diff">book</mark> <mark class="match">on the box,</mark> <mark class="match-diff">this</mark> <mark class="match">is located in that room. The</mark> <mark class="match-diff">book</mark> <mark class="match">is already on the box, and it should be put in that room.</mark> Piantadosi, et al point out that there are many features that can contribute to the amount of effort involved in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 23</h3>
+    <div class="metrics"><span>near-exact run <b>99 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.64</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-26</span></p>
+      <p><mark class="match">CONCLUSION We sometimes do not know if a sentence has a clear message or ambiguity. Whether or not we recognize the ambiguity depend on our linguistic knowledge. For English learners, however, it is still not easy to know if a sentence is ambiguous or not. Having adequate proficiency of English, we are aware of the ambiguity, and try to avoid them, if possible. In writing, for example, we need to use some formal signals (e.g. punctuation) to</mark> <mark class="match-diff">avoid</mark> <mark class="match">ambiguous sentences. The five types of ambiguity presented in this paper are only some examples of some types of structural ambiguity.</mark> Because of limited time and effort, there are still many other types which are not explored in this paper. Nevertheless, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49-50</span></p>
+      <p><mark class="match">Conclusion We sometimes do not know if a sentence has a clear message or ambiguity. Whether or not we recognize the ambiguity depend on our linguistic knowledge. For English learners, however, it is still not easy to know if a sentence is ambiguous or not. Having adequate proficiency of English, we are aware of the ambiguity, and try to avoid them, if possible. In writing, for example, we need to use some formal signals (e.g. punctuation) to</mark> <mark class="match-diff">tolerate</mark> <mark class="match">ambiguous sentences. The five types of ambiguity presented in this paper are only some examples of some types of structural ambiguity.</mark> Piantadosi, et al (as cited from Wasow (2015:12) provide another simple, but persuasive, explanation of why languages are ambiguous. To &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a Secure Exam Management Syste (13 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Designing a Secure Exam Management System (SEMS) for M-Learning Environments &harr; IJARCCE Online Secure Examination Process using M-Learning Techno</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Designing a Secure Exam Management System (SEMS) for M-Learning Environments</h2><p class="meta">Kaiiali, Mustafa, Ozkaya, Armagan, Altun, Halis, Haddad, Hatem, Alier, Marc &middot; 2016</p><a class="doi" href="https://doi.org/10.1109/tlt.2016.2524570">doi.org/10.1109/tlt.2016.2524570</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>IJARCCE Online Secure Examination Process using M-Learning Techno</h2><p class="meta">Kavya, Ragini, Rashmitha, Sandhya, B Vijayanirmala &middot; 2017</p><a class="doi" href="https://doi.org/10.17148/ijarcce.2017.6583">doi.org/10.17148/ijarcce.2017.6583</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>34%</strong> of the later article (2017) &middot; <strong>6%</strong> of the earlier (2016)</span> <span>matched words <strong>540</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>13</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>13</b> runs found (top 5 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 5</h3>
+    <div class="metrics"><span>near-exact run <b>125 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.80</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Abstract—M-learning <mark class="match">has enhanced the e-learning by making the learning process learner-centered. However, enforcing exam security in open environments where each student has his/her own mobile/tablet device connected to a Wi-Fi network through which it is further connected to the Internet can be one of the most challenging tasks. In such environments, students can easily exchange information over the network during exam time. This paper aims to identify various vulnerabilities that may violate exam security in</mark> <mark class="match-diff">mlearning</mark> <mark class="match">environments and to design the appropriate security services and countermeasures that can be put in place to ensure exam security. It also aims to integrate the resulting secure exam system with an existing,</mark> <mark class="match-diff">open-source,</mark> <mark class="match">and widely accepted Learning Management System (LMS) and its service extension to the m-learning environment, namely</mark> “the Moodbile Project”.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>Abstract: M-Learning <mark class="match">has enhanced the e-learning by making the learning process learner-centered. However, enforcing exam security in open environments where each student has his/her own mobile/tablet device connected to a Wi-Fi network through which it is further connected to the Internet can be one of the most challenging tasks. In such environments, students can easily exchange information over the network during exam time. This paper aims to identify various vulnerabilities that may violate exam security in</mark> <mark class="match-diff">m-learning</mark> <mark class="match">environments and to design the appropriate security services and countermeasures that can be put in place to ensure exam security. It also aims to integrate the resulting secure exam system with an existing,</mark> <mark class="match-diff">opensource</mark> <mark class="match">and widely accepted Learning Management System (LMS) and its service extension to the m-learning environment, namely</mark> “Moodbile Project”.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 5</h3>
+    <div class="metrics"><span>2 runs, <b>120 words</b> matched, in passages of 121 words (earlier) and 120 (later)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p><mark class="match">The classical approach to perform</mark> <mark class="match-diff">e-exams</mark> <mark class="match">involves providing specific exam centers equipped with machines configured with static security policy to be used only for exam</mark> <mark class="match-diff">purposes.</mark> <mark class="match">This approach brings about the cost of creation and upkeep of the environment, and continuous underutilization thereof.</mark> <mark class="match-diff">Also,</mark> <mark class="match">such</mark> <mark class="match-diff">policies</mark> <mark class="match">cannot be applied in</mark> <mark class="match-diff">mlearning</mark> <mark class="match">environments where the</mark> <mark class="match-diff">students’</mark> <mark class="match">mobile/tablet devices are meant to be used for general</mark> <mark class="match-diff">purposes, e.g.,</mark> <mark class="match">Internet browsing or e-book reading, as well as for the sake of exams. Using</mark> <mark class="match-diff">students’</mark> <mark class="match">mobile devices as exam stations offers the</mark> <mark class="match-diff">advantages</mark> <mark class="match">of low cost, more exam takers at the</mark> same <mark class="match">time, and no need for a wired network. Thus, a dynamic security policy is needed in this case with an appropriate enforcing mechanism.</mark> To the best of our knowledge, this issue has not yet been addressed by any previous work for the same &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; deciphering mechanism. A password is a secret word phrase that gives a user access to a particular program or system. <mark class="match">The Classical approach to perform</mark> <mark class="match-diff">e-exam</mark> <mark class="match">involves providing specific exam centers equipped with machines configured with static security policy to be used only for exam</mark> <mark class="match-diff">purpose.</mark> <mark class="match">This approach brings about the cost of creation and upkeep of the environment, and continuous underutilization thereof.</mark> <mark class="match-diff">Also</mark> <mark class="match">such</mark> <mark class="match-diff">polices</mark> <mark class="match">cannot be applied in</mark> <mark class="match-diff">m-learning</mark> <mark class="match">environments where the</mark> <mark class="match-diff">student’s</mark> <mark class="match">mobile/tablet devices are meant to be used for general</mark> <mark class="match-diff">purpose, e.g.</mark> <mark class="match">Internet browsing or e-book reading, as well as for the sake of exams. Using</mark> <mark class="match-diff">student’s</mark> <mark class="match">mobile devices as exam stations offers the</mark> <mark class="match-diff">advantage</mark> <mark class="match">of low cost, more exam takers at the</mark> <mark class="match">time, and no need for a wired network. Thus, a dynamic security policy is needed in this case with an appropriate enforcing mechanism.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 5</h3>
+    <div class="metrics"><span>4 runs, <b>101 words</b> matched, in passages of 134 words (earlier) and 101 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-19</span></p>
+      <p><mark class="match">This paper aims to design a Secure Exam Management System (SEMS) that meets the distinct security requirements of m-learning</mark> <mark class="match-diff">environments</mark> <mark class="match">and to integrate it with the current Moodle/Moodbile platform. This will result in a complete LMS that is both equipped with secure exam services</mark> Fig. 1. Moodbile web services architecture [14]. KAIIALI ET AL.: DESIGNING A SECURE EXAM MANAGEMENT SYSTEM (SEMS) FOR M-LEARNING ENVIRONMENTS 259 <mark class="match">and suitable for m-learning. Our intention of integrating SEMS with a well-known LMS such as Moodle is so to get</mark> the <mark class="match">benefits of Moodle’s</mark> <mark class="match-diff">ready-made</mark> <mark class="match">services in other learning aspects such as course material administration, documentation, etc.,</mark> which have been experienced and appreciated for the last 15 years. <mark class="match">However, the proposed SEMS can also work as a standalone secure exam management system for m-learning environments without integration with Moodle.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>II. PROPOSED SYSTEM <mark class="match">This paper aims to design a Secure Exam Management System (SEMS) that meets the distinct security requirements of m-learning</mark> <mark class="match-diff">environment</mark> <mark class="match">and to integrate it with the current Moodle/Moodbile platform. This will result in a complete LMS that is both equipped with secure exam services</mark> <mark class="match">and suitable for m-learning. Our intention of integrating SEMS with a well-known LMS such as Moodle is so to get</mark> <mark class="match">benefits of Moodle’s</mark> <mark class="match-diff">readymade</mark> <mark class="match">services in other learning aspects such as course material administration, documentation, etc.,</mark> <mark class="match">However, the proposed SEMS can also work as a standalone secure exam management system for m-learning environments without integration with Moodle.</mark> We developed a new Quiz Engine that can be deployed as a service oriented application, so that its services can &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 5</h3>
+    <div class="metrics"><span>2 runs, <b>42 words</b> matched, in passages of 59 words (earlier) and 54 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; in m-learning environment. Moodbile services extension to Moodle does not touch the Moodle’s Quiz Engine. Thus, we need to develop <mark class="match">a new Quiz Engine that can be deployed as a service oriented application, so that its services can be consumed by</mark> a mobile application designed to cater to mlearning specific security requirements. As well, it should be integratable <mark class="match">with Moodle/Moodbile in order to have a complete LMS which suites the m-learning environment and</mark> <mark class="match-diff">addresses</mark> <mark class="match">all of its security issues.</mark> The core services of the proposed Exam Engine are discussed below.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; SEMS can also work as a standalone secure exam management system for m-learning environments without integration with Moodle. We developed <mark class="match">a new Quiz Engine that can be deployed as a service oriented application, so that its services can be consumed by</mark> m-learning specific security requirements. As well, it should be able to integrate <mark class="match">with Moodle/Moodbile in order to have a complete LMS which suites the m-learning environment and</mark> <mark class="match-diff">address</mark> <mark class="match">all of its security issues.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 5</h3>
+    <div class="metrics"><span>4 runs, <b>152 words</b> matched, in passages of 161 words (earlier) and 152 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;108-110</span></p>
+      <p>7 CONCLUSION This paper proposes the design of a Secure Exam Management System to mitigate <mark class="match">the unique exam security threats that exist in m-learning environments. SEMS offers many</mark> <mark class="match-diff">exam</mark> <mark class="match">services such as: secure and random distribution of exam questions, turbo-mode assessment, prevention of the “unattended exam” issue,</mark> <mark class="match-diff">biometricbased</mark> <mark class="match">authentication service for anti-impersonation, preventing students from exchanging their devices during</mark> an <mark class="match">exam, conducting exam securely through online or offline strategies, and auditing. The paper also provides countermeasures against various network related issues such as network overload, occasional network failures, students attempting</mark> to use alternative mobile devices to exchange <mark class="match">information during an exam, and an intruder using a Wi-Fi jammer to bring the Wi-Fi network down. SEMS is integrated with an open source and widely accepted LMS, namely Moodle and its Moodbile</mark> <mark class="match-diff">service</mark> <mark class="match">extension. The resulting design is a complete LMS with secure exam services that can be consumed by legacy systems through web browsers as well</mark> as <mark class="match">by m-learning systems. Finally, a survey conducted reveals that overall attitude of students and</mark> <mark class="match-diff">teachers</mark> <mark class="match">towards SEMS</mark> <mark class="match-diff">is</mark> <mark class="match">very favorable.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>VI. CONCLUSION This paper process the design of a Secure Exam Management System (SEMS) to migrate <mark class="match">the unique exam security threats that exist in m-learning environments. SEMS offers many</mark> <mark class="match-diff">exams</mark> <mark class="match">services such as: secure and random distribution of exam questions, turbo-mode assessment, prevention of the “unattended exam” issue,</mark> <mark class="match-diff">biometric-based</mark> <mark class="match">authentication service for anti-impersonation, preventing students from exchanging their devices during</mark> <mark class="match">exam, conducting exam securely through online or offline strategies, and auditing. The paper also provides countermeasures against various network related issues such as network overload, occasional network failures, students attempting</mark> <mark class="match">information during an exam, and an intruder using a Wi-Fi jammer to bring the WI-FI network down. SEMS is integrated with an open source and widely accepted LMS, namely Moodle and its Moodbile</mark> <mark class="match-diff">services</mark> <mark class="match">extension. The resulting design is a complete LMS with secure exam services that can be consumed by legacy systems through web browsers as well</mark> <mark class="match">by m-learning systems. Finally, a survey conducted reveals that overall attitude of students and</mark> <mark class="match-diff">teaches</mark> <mark class="match">towards SEMS</mark> <mark class="match-diff">are</mark> <mark class="match">very favorable.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

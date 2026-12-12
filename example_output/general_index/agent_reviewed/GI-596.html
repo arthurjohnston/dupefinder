@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functional and Radiological outcome of D (21 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Functional and Radiological outcome of Distal Femoral Fractures Treated with Locking Compression Plate &harr; Efficacy of distal femoral locking plate in treatment of distal femoral fractures</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Functional and Radiological outcome of Distal Femoral Fractures Treated with Locking Compression Plate</h2><p class="meta">Muktevi Sreedhar, M E Luther, B Anudeep, Swaroopa, Venu Madhav, Venu &amp;quot, Madhav &middot; 2015</p><a class="doi" href="https://doi.org/10.14260/jemds/2015/964">doi.org/10.14260/jemds/2015/964</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Efficacy of distal femoral locking plate in treatment of distal femoral fractures</h2><p class="meta">Kamal Kumar, Jit Simran, Singh, Priti Chaudhary, Kumar Kamal, Arora, Priti Singh, Rajesh Chaudhary, Dr Kapila, Rakesh Sharma &middot; 2017</p><a class="doi" href="https://doi.org/10.22271/ortho.2017.v3.i4l.120">doi.org/10.22271/ortho.2017.v3.i4l.120</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>13%</strong> of the later article (2017) &middot; <strong>19%</strong> of the earlier (2015)</span> <span>matched words <strong>491</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>21</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>21</b> runs found (top 5 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 5</h3>
+    <div class="metrics"><span>6 runs, <b>128 words</b> matched, in passages of 168 words (earlier) and 155 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; evaluate the clinical and radiological outcome in the management of distal femur fractures treated by distal femoral locking compression plate. <mark class="match">BACKGROUND: Distal femur fractures are one of the common fractures</mark> occurring in road traffic accidents. <mark class="match">Different treatment modalities with varying outcomes are seen in literature in the management of these fractures. MATERIALS &amp; METHODS: The study was conducted in the department of orthopaedics at</mark> the Kamineni Institute of Medical sciences Narketpally. <mark class="match">Patients treated for distal femur fractures with ORIF using distal femoral locking compression plates were evaluated to assess their clinical and functional</mark> results using Neer’s scoring system <mark class="match">and compared with the available literature. RESULTS: The mean time for union was</mark> 20 wks. With mean time to full weight bearing being 10.5 <mark class="match">wks. CONCLUSION: Surgery in the form of ORIF with distal femoral locking compression plate for Distal femur fracture is a comparatively good treatment option for better out come and early mobilization with minimum complications. KEYWORDS: Distal</mark> femur fractures, Neer’s scoring system. INTRODUCTION: Distal femoral fractures reportedly account for <mark class="match">less than 1% of</mark> <mark class="match-diff">all</mark> <mark class="match">fractures and</mark> <mark class="match-diff">comprise</mark> <mark class="match">between 4%–6% of all femoral fractures. Supra condylar femoral fractures</mark> occur commonly among two populations, young patients involved in high-energy accidents (Including motor vehicle and motorcycle accidents and sports trauma) &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5-6</span></p>
+      <p>DOI: https://doi.org/10.22271/ortho.2017.v3.i4l.120 Abstract Aim: To evaluate the efficacy of distal femoral locking plate in treatment of distal femoral fractures. <mark class="match">Background: Distal femur fractures are one of the common fractures</mark> and constitute 1.6% of all fractures. <mark class="match">Different treatment modalities with varying outcomes are seen in literature in the management of these fractures. Materials &amp; methods: The study was conducted in the department of orthopaedics at</mark> tertiary Institute of Punjab. <mark class="match">Patients treated for distal femur fractures with ORIF using distal femoral locking compression plates were evaluated to assess their clinical and functional</mark> outcome <mark class="match">and compared with the available literature. Results: The mean time for union was</mark> less than 26 <mark class="match">wks. Conclusion: Surgery in the form of ORIF with distal femoral locking compression plate for Distal femur fracture is a comparatively good treatment option for better out come and early mobilization with minimum complications. Keywords: Distal</mark> femur, locking plate Introduction Fractures of distal one third of femur supposedly are <mark class="match">less than 1% of</mark> <mark class="match-diff">total</mark> <mark class="match">fractures and</mark> <mark class="match-diff">stuck</mark> <mark class="match">between 4%–6% of all femoral fractures. Supra condylar femoral fractures</mark> universally have bimodal distribution, younger generation caught up in high-energy trauma (including vehicular and motor-bike accidents and sports injuries) and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 5</h3>
+    <div class="metrics"><span>2 runs, <b>51 words</b> matched, in passages of 51 words (earlier) and 54 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; to inter-condylar and metaphyseal comminuted types, these implants may not be ideal. Double plating, and more recently, locked plating techniques <mark class="match">have been advocated.</mark> <mark class="match-diff">However, with</mark> <mark class="match">double plating, there is often extensive soft tissue stripping on both</mark> <mark class="match">sides of the femur, resulting in</mark> <mark class="match-diff">reduced</mark> <mark class="match">blood supply and</mark> <mark class="match-diff">potential</mark> <mark class="match">non-union</mark> <mark class="match-diff">and</mark> <mark class="match">failure of the</mark> <mark class="match-diff">implants.</mark> <mark class="match">The Less Invasive Stabilization System (LISS) allows for fixed angle fixation of the distal femur and minimally invasive</mark> fixation of the femoral shaft.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; comminuted types, implants used till now may not meet the requirements. Double plating, and/or of late, locked plating (LP) technique <mark class="match">have been advocated.</mark> <mark class="match-diff">But in</mark> <mark class="match">double plating, there is often extensive soft tissue stripping on both</mark> medial &amp; lateral <mark class="match">sides of the femur, resulting in</mark> <mark class="match-diff">decreased</mark> <mark class="match">blood supply and</mark> <mark class="match-diff">impending</mark> <mark class="match">non-union</mark> <mark class="match-diff">and/or</mark> <mark class="match">failure of the</mark> <mark class="match-diff">implant.</mark> <mark class="match">The Less Invasive Stabilization System (LISS) allows for fixed angle fixation of the distal femur and minimally invasive</mark> percutaneous osteosynthesis (MIPO) of the femoral fracture. On the other hand, there has been apprehension that the implant may be &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 5</h3>
+    <div class="metrics"><span>2 runs, <b>53 words</b> matched, in passages of 53 words (earlier) and 54 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; the implant may be too stiff, and when associated with premature weight bearing by the patient, results in ultimate failure <mark class="match">of the implant. Distal femoral locking compression plate (DF-LCP) has a smaller</mark> <mark class="match-diff">application device</mark> <mark class="match">and</mark> <mark class="match-diff">allows</mark> <mark class="match">both locking and compression screw fixation of the</mark> <mark class="match-diff">femur</mark> <mark class="match">shaft. This</mark> <mark class="match">study was conducted to examine the short term results of clinical, Radiological, functional and</mark> <mark class="match-diff">healing</mark> <mark class="match">rate of distal femoral fractures treated with distal femoral locking compression</mark> plate. The introduction of locking plates with fixed-angle screws has improved the fixation strength of plate constructs and they are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>~ 872 ~ International Journal of Orthopaedics Sciences bearing, may lead to breakdown <mark class="match">of the implant. Distal femoral locking compression plate (DF-LCP) has a smaller</mark> <mark class="match-diff">hybrid appliance</mark> <mark class="match">and</mark> <mark class="match-diff">permits</mark> <mark class="match">both locking and compression screw fixation of the</mark> <mark class="match-diff">femoral</mark> <mark class="match">shaft. This</mark> present <mark class="match">study was conducted to examine the short term results of clinical, Radiological, functional and</mark> <mark class="match-diff">union</mark> <mark class="match">rate of distal femoral fractures treated with distal femoral locking compression</mark> plate (DF-LCP). The prologue of fixed-angle locking plates with has enhanced the fixation might of plate constructs and now are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 5</h3>
+    <div class="metrics"><span>2 runs, <b>31 words</b> matched, in passages of 33 words (earlier) and 53 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; distal femoral fractures. According to the common principles of the AO classification, type A fractures are extra-articular and type B <mark class="match">fractures are partial articular, which means that parts of the articular surface</mark> <mark class="match-diff">remains</mark> <mark class="match">in contact with the diaphysis.</mark> Type C <mark class="match">fractures are complete articular fractures with detachment of both condyles from the diaphysis.</mark> The fracture types are further subdivided describing the degree of fragmentation and other, more detailed characteristics. Further subdivision of type &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-10</span></p>
+      <p>Type A: fractures are extra-articular. Type B: <mark class="match">fractures are partial articular, which means that parts of the articular surface</mark> <mark class="match-diff">remain</mark> <mark class="match">in contact with the diaphysis.</mark> It is further subdivided into  B1 (sagittal, lateral condyle),  B2 (Sagittal, medial condyle),  B3 (Frontal, Hoffa type). Type C: <mark class="match">fractures are complete articular fractures with detachment of both condyles from the diaphysis.</mark> It is further subdivided into  C1 (Articular simple, metaphyseal simple),  C2 (articular simple, metaphyseal multifragmentary),  C3 (Multifragmentary) &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 5</h3>
+    <div class="metrics"><span>9 runs, <b>228 words</b> matched, in passages of 276 words (earlier) and 288 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-20</span></p>
+      <p>SURGICAL TECHNIQUE: All Patients were operated under combined spinal and <mark class="match">epidural anaesthesia. Patients were placed in supine position on operating table slightly elevating the affected side with a sandbag under ipsilateral</mark> hip. Skin at the operating site was <mark class="match">prepared by povidone iodine (10% w/v) solution and spirit and the operating field from the</mark> <mark class="match-diff">buttock</mark> <mark class="match">to the knee was draped. Fracture site was</mark> <mark class="match-diff">approached</mark> <mark class="match">through a lateral</mark> incision (Fig. 2). <mark class="match">After skin incision deep fascia, illiotibial band and vastus lateralis was split in layers till the fracture site was exposed and reduction of fracture is maintained with</mark> bone clamps. (Fig. 3) <mark class="match">The appropriate chosen sized plate depending upon fracture pattern was placed into position and stabilized with bone clamp or reduction forceps. Then rigid fixation was achieved by insertion of variable number of locking screws which were inserted after drilling the bone through the plate and bone surface by motorized drill under c-arm guidence.</mark> The skin wounds were closed <mark class="match">over a negative suction drain after thorough washing with copious amount of sterile saline solution and sterile</mark> dressings applied over the limb. During this time <mark class="match">passive and active movements of toes were encouraged. Patients received prophylactic</mark> anti biotics was administered as per hospital protocol postop analgesia was administered as per hospital <mark class="match">protocol. Anti-inflammatory analgesics and other supportive measures were also given as per individual requirements. The suction drain was removed after</mark> <mark class="match-diff">48</mark> <mark class="match">hrs and check x-ray (AP/Lat) of the</mark> limb was taken. (Fig. 6) <mark class="match">Patients were allowed to sit out of bed once the drain was removed. Knee range of movements and active quadriceps and hamstring exercises were</mark> started, <mark class="match">as soon as patient could tolerate pain from immediate post-operative day and non-weight bearing started with help of walker.</mark> Skin suture were removed on the tenth post-operative day. Patient discharged with appropriate postoperative instructions.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>All Patients were operated under general / spinal and/or <mark class="match">epidural anaesthesia. Patients were placed in supine position on operating table slightly elevating the affected side with a sandbag under ipsilateral</mark> hip joint. Skin at the operating site was cleaned &amp; <mark class="match">prepared by povidone iodine (10% w/v) solution and spirit and the operating field from the</mark> <mark class="match-diff">hip</mark> <mark class="match">to the knee was draped. Fracture site was</mark> <mark class="match-diff">opened</mark> <mark class="match">through a lateral</mark> approach. <mark class="match">After skin incision deep fascia, illiotibial band and vastus lateralis was split in layers till the fracture site was exposed and reduction of fracture is maintained with</mark> the help of bone clamps bone reduction forceps. <mark class="match">The appropriate chosen sized plate depending upon fracture pattern was placed into position and stabilized with bone clamp or reduction forceps. Then rigid fixation was achieved by insertion of variable number of locking screws which were inserted after drilling the bone through the plate and bone surface by motorized drill under c-arm guidence.</mark> Compression screws were placed as and when needed before the placement of locking screws. The wound was closed in layers <mark class="match">over a negative suction drain after thorough washing with copious amount of sterile saline solution and sterile</mark> antiseptic dressings applied over the wound. Postoperatively <mark class="match">passive and active movements of toes were encouraged. Patients received prophylactic</mark> intravenous antibiotics were administered as per <mark class="match">protocol. Anti-inflammatory analgesics and other supportive measures were also given as per individual requirements. The suction drain was removed after</mark> <mark class="match-diff">24-48</mark> <mark class="match">hrs and check x-ray (AP/Lat) of the</mark> thigh with knee was taken. <mark class="match">Patients were allowed to sit out of bed once the drain was removed. Knee range of movements and active quadriceps and hamstring exercises were</mark> put into action, <mark class="match">as soon as patient could tolerate pain from immediate post-operative day and non-weight bearing started with help of walker.</mark> Alternate skin suture were removed on the 10th post-operative day and the remaining on 12th post-operative day. Patient discharged thereafter &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>
