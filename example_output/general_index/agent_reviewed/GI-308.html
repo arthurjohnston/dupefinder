@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE QUANTIZED DIFFERENTIAL COMPARATOR IN (32 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>THE QUANTIZED DIFFERENTIAL COMPARATOR IN FLASH ANALOG TO DIGITAL CONVERTER DESIGN &harr; An approach to design Flash Analog to Digital Converter for High Speed and Low power Applications</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>THE QUANTIZED DIFFERENTIAL COMPARATOR IN FLASH ANALOG TO DIGITAL CONVERTER DESIGN</h2><p class="meta">Meghana Kulkarni, V Sridhar, G H Kulkarni &middot; 2010</p><a class="doi" href="https://doi.org/10.5121/ijcnc.2010.2404">doi.org/10.5121/ijcnc.2010.2404</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>An approach to design Flash Analog to Digital Converter for High Speed and Low power Applications</h2><p class="meta">Rajeswari, P &middot; 2012</p><a class="doi" href="https://doi.org/10.5121/vlsic.2012.3211">doi.org/10.5121/vlsic.2012.3211</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>50%</strong> of the later article (2012) &middot; <strong>48%</strong> of the earlier (2010)</span> <span>matched words <strong>1,047</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>32</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>32</b> runs found (top 15 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>50 words</b> matched, in passages of 76 words (earlier) and 51 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; paper proposes a Flash Analog to Digital Convsrter design based on the use of a Quantized Differential Comparator. The formulation <mark class="match">explores the use of a systematically incorporated input offset voltage in a differential amplifier for quantizing the reference voltages necessary for Flash ADC architectures,</mark> <mark class="match-diff">thus</mark> <mark class="match">eliminating the need for a passive resistor array for the purpose. This</mark> work is an attempt to extend the TIQ method, which uses systematic sizing of devices in a conventional CMOS inverter to accomplish the same. The formulation <mark class="match">allows very small voltage comparison and complete elimination of resistor ladder circuit. The</mark> design has been carried out for the TSMC 0.18u technology at MOSIS.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>ABSTRACT This paper proposes the Flash ADC design using Quantized Differential Comparator and fat tree encoder. This approach <mark class="match">explores the use of a systematically incorporated input offset voltage in a differential amplifier for quantizing the reference voltages necessary for Flash ADC architectures,</mark> <mark class="match-diff">therefore</mark> <mark class="match">eliminating the need for a passive resistor array for the purpose. This</mark> approach <mark class="match">allows very small voltage comparison and complete elimination of resistor ladder circuit. The</mark> thermometer code-to-binary code encoder has become the bottleneck of the ultra-high speed flash ADCs. In this paper, the fat tree &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 15</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p><mark class="match">The thermometer code-to-binary code encoder has become the bottleneck of the ultra-high speed flash ADCs. In</mark> [4] the authors presented the fat tree thermometer code-to-binary code encoder that is highly suitable for the ultra-high speed flash &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; passive resistor array for the purpose. This approach allows very small voltage comparison and complete elimination of resistor ladder circuit. <mark class="match">The thermometer code-to-binary code encoder has become the bottleneck of the ultra-high speed flash ADCs. In</mark> this paper, the fat tree thermometer code to-binary code encoder is used for the ultra high speed flash ADCs. The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 15</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; Computer Networks &amp; Communications (IJCNC), Vol.2, No.4, July 2010 39 encoder in terms of speed and power for the 6-bit <mark class="match">flash ADC case. The speed is improved by almost a factor of 2 when using the fat tree encoder, which in fact demonstrates the fat tree</mark> encoder, is an effective solution for the bottleneck problem in ultra-high speed ADCs.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; fat tree encoder performs the commonly used ROM encoder in terms of speed and power for the 6 bit CMOS <mark class="match">flash ADC case. The speed is improved by almost a factor of 2 when using the fat tree encoder, which in fact demonstrates the fat tree</mark> encoder and it is an effective solution for the bottleneck problem in ultra-high speed ADCs.The design has been carried out &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; by almost a factor of 2 when using the fat tree encoder, which in fact demonstrates the fat tree encoder, <mark class="match">is an effective solution for the bottleneck problem in ultra-high speed</mark> ADCs.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; a factor of 2 when using the fat tree encoder, which in fact demonstrates the fat tree encoder and it <mark class="match">is an effective solution for the bottleneck problem in ultra-high speed</mark> ADCs.The design has been carried out for the 0.18um technology using CADENCE tool.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 15</h3>
+    <div class="metrics"><span>4 runs, <b>148 words</b> matched, in passages of 161 words (earlier) and 164 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-5</span></p>
+      <p>KEYWORDS TIQ, Analog to Digital Converter. 1. INTRODUCTION The flash type Analog to Digital converter architecture is the most attractive <mark class="match">solution for high speed Analog to Digital converter designs, but from a power dissipation and area perspective it is not efficient for the resolution of more than 8 bits. As long as the resolution level is kept small, the comparator count will be</mark> reasonable, and its offsets are not critical. Therefore <mark class="match">the comparator structure is the most critical part in full-flash type architectures. Some of the problems of the conventional comparator structures used in A/D designs</mark> can be listed as follows <mark class="match">[1]: 1. large transistor area for higher accuracy 2. DC bias requirement</mark> <mark class="match">3. charge injection errors 4. metastability errors 5. high power consumption 6. Resistor or capacitor array requirement. The Threshold Inverter Quantizer (TIQ), based on systematic transistor sizing of a CMOS inverter in a full-flash scheme, eliminates the resistor array implementation of conventional comparator array flash designs</mark> <mark class="match-diff">[1,2].</mark> <mark class="match">Therefore no static power consumption is required for quantizing the analog input signal, making the idea very attractive for battery-powered applications.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-5</span></p>
+      <p>&hellip; TREE TC-BC ENCODER, CMOS, ANALOG TO DIGITAL CONVERTER. 1. INTRODUCTION The flash Analog to Digital converter architecture is the good <mark class="match">solution for high Speed Analog to Digital converter designs, but from a power dissipation and area perspective it is not efficient for the resolution of more than 8 bits. As long as the resolution level is kept Small, the comparator count will be</mark> reasonable. <mark class="match">The Comparator structure is the most critical part in full-flash type architectures. Some of the problems of the conventional comparator structures used in A/D designs</mark> are <mark class="match">[1]: 1. Large transistor area for higher accuracy 2. DC bias requirement</mark> International Journal of VLSI design &amp; Communication Systems (VLSICS) Vol.3, No.2, April 2012 126 <mark class="match">3. Charge injection errors 4. Metastability errors 5. High power consumption 6. Resistor or capacitor array requirement. The Threshold Inverter Quantizer (TIQ), based on systematic transistor sizing of a CMOS Inverter in a full-flash scheme, eliminates the resistor array implementation of conventional Comparator array flash designs</mark> <mark class="match-diff">[2].</mark> <mark class="match">Therefore no static power consumption is required for quantizing the analog input signal, making the idea very attractive for battery-powered applications.</mark> However there are some disadvantages in the TIQ approach. They are, It is a single ended structure, It requires 2n-1 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 15</h3>
+    <div class="metrics"><span>6 runs, <b>425 words</b> matched, in passages of 488 words (earlier) and 470 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-13</span></p>
+      <p>1. It is a single ended structure. 2. <mark class="match">It requires 2n-1 different area sized quantizer</mark> <mark class="match-diff">designs. 3.</mark> <mark class="match">It requires a separate 5V reference power supply voltage for analog part only due to poor power supply rejection ratio.</mark> <mark class="match-diff">4.</mark> <mark class="match">It has slight changes in linearity measures (DNL, INL) and the maximum analog signal range due to process parameter variations. These problems can</mark> easily be handled by front end signal conditioning circuit. 5. It <mark class="match">requires S/H at the analog input to increase the performance and to reduce the power consumption during metastable stage. The comparator is the most important part in the ADC architectures. It’s</mark> role is to convert input voltage Vin into logic ‘1’ or ‘0’ <mark class="match">by comparing the reference voltage Vref with Vin. If Vin is greater than Vref</mark> the comparator output voltage is ‘1’ else it is ‘0’. The TIQ comparator uses <mark class="match">two cascaded inverters as comparators for high speed and low power consumption. Mathematically, the midpoint voltage</mark> <mark class="match-diff">Vm</mark> <mark class="match">is given by,</mark> <mark class="match-diff">Vm=(r(Vdd-│Vtp│)+Vtn)</mark> <mark class="match">/ (1+r) with r=(Kp/Kn)1/2 where Vtp and Vtn represent the threshold voltages of the PMOS and NMOS devices respectively [2]. At the first inverter, the analog input signal quantization level is set by</mark> Vm, depending <mark class="match">on the W/L ratios of the PMOS and NMOS. The second inverter is used to increase voltage gain and to prevent an unbalanced propagation delay. The TIQ flash ADC requires 2n-1 different size</mark> comparators, so it is required to effectively find their sizes to correctly implement the TIQ comparators. However choosing the needed Vm from many candidates <mark class="match">for comparators and generating the selected comparators with a custom layout are difficult jobs. For example, a 10-bit flash ADC would need 1023 TIQ comparators, too many for manual layout designs, while other ADCs use a single comparator design and simply duplicate it for 2n-1 times. However, a customized program has been developed [2] that automatically generates the TIQ comparators with an optimal selection approach. A CMOS inverter consists of one PMOS and one NMOS transistor, with the inverter switching threshold voltage, depending upon the transistor sizes. If the length of both the PMOS and NMOS are fixed, then different inverter threshold voltages can be obtained by simply varying the transistor widths. There are two design methods for the TIQ comparator for the</mark> <mark class="match-diff">Vm</mark> <mark class="match">values. One method, called the Random Size Variation (RSV) technique, can obtain the 2n-1 reference voltages by selecting the inverter width from the full range of 3-D surface without considering the relation of adjacent comparators. The other method, called the Systematic Size Variation (SSV) technique, considers the relation of comparators in selection of the inverter</mark> <mark class="match-diff">size[2].</mark> <mark class="match">Perhaps the most critical issue for the Threshold Inverter (TI) comparator based ADC is the process variation [3]. One solution is to add a programmable pre-amplifier to the analog input of the ADC to dynamically fine-tune the offset, gain, and linearity. Another solution is to perform digital signal processing on the ADC output to correct the offset, gain, and linearity.</mark> Authors suggest second solution for system-on-chip applications where a processor is already on the same chip with ADC.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5-10</span></p>
+      <p>&hellip; for battery-powered applications. However there are some disadvantages in the TIQ approach. They are, It is a single ended structure, <mark class="match">It requires 2n-1 different area sized quantizer</mark> <mark class="match-diff">designs, and</mark> <mark class="match">It requires a separate 5V reference power supply voltage for analog part only due to poor power supply rejection ratio.</mark> <mark class="match-diff">Also</mark> <mark class="match">It has slight changes in linearity measures (DNL, INL) and the maximum analog signal range due to process parameter variations. These problems can</mark> be handled by front end signal conditioning circuit .It <mark class="match">requires S/H at the analog input to increase the performance and to reduce the power consumption during metastable stage. The comparator is the most important part in the ADC architectures. It’s</mark> main function is to convert input voltage Vin into logic 1 or logic 0 <mark class="match">by comparing the reference voltage Vref with Vin. If Vin is greater than Vref</mark> , the comparator output voltage is 1 else it is 0.The TIQ comparator will use <mark class="match">two cascaded inverters as comparators for high speed and low power consumption. Mathematically, the midpoint voltage</mark> <mark class="match-diff">Vmid</mark> <mark class="match">is given by,</mark> <mark class="match-diff">Vmid=(r(Vdd-_Vtp_)+Vtn)</mark> <mark class="match">/ (1+r) with r=(Kp/Kn)1/2 where Vtp and Vtn represent the threshold voltages of the PMOS and NMOS devices respectively [2]. At the first inverter, the analog input signal quantization level is set by</mark> Vmid,depending <mark class="match">on the W/L ratios of the PMOS and NMOS. The second inverter is used to increase voltage gain and to prevent an unbalanced propagation delay. The TIQ flash ADC requires 2n-1 different size</mark> comparators. However choosing the needed Vmid <mark class="match">for comparators and generating the selected comparators with a custom layout are difficult jobs. For example, a 10-bit flash ADC would need 1023 TIQ comparators, too many for manual layout designs, while other ADCs use a single comparator design and simply duplicate it for 2n-1 times. However, a customized program has been developed [2] that automatically generates the TIQ comparators with an optimal selection approach. A CMOS inverter consists of one PMOS and one NMOS transistor, with the inverter switching threshold voltage, depending upon the transistor sizes. If the length of both the PMOS and NMOS are fixed, then different inverter threshold voltages can be obtained by simply varying the transistor widths. There are two design methods for the TIQ comparator for the</mark> <mark class="match-diff">Vmid</mark> <mark class="match">values. One method, called the Random Size Variation (RSV) technique, can obtain the 2n-1 reference voltages by selecting the inverter width from the full range of 3-D surface without considering the relation of adjacent comparators. The other method, called the Systematic Size Variation (SSV) technique, considers the relation of comparators in selection of the inverter</mark> <mark class="match-diff">size.</mark> <mark class="match">Perhaps the most critical issue for the Threshold Inverter (TI) comparator based ADC is the process variation [3]. One solution is to add a programmable pre-amplifier to the analog input of the ADC to dynamically fine-tune the offset, gain, and linearity. Another solution is to perform digital signal processing on the ADC output to correct the offset, gain, and linearity.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 15</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p>&hellip; in the proposed design Table 2. ADC characteristics The process variation is the most critical issue of the comparator. The <mark class="match">solution is to perform digital signal processing on the ADC output to correct the offset, gain, and linearity.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; add a programmable pre-amplifier to the analog input of the ADC to dynamically fine-tune the offset, gain, and linearity. Another <mark class="match">solution is to perform digital signal processing on the ADC output to correct the offset, gain, and linearity.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 15</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; bottleneck of the ultra-high speed flash ADCs. In [4] the authors presented the fat tree thermometer code-to-binary code encoder that <mark class="match">is highly suitable for the ultra-high speed flash ADCs. The</mark> simulation and the implementation results show that the fat tree encoder outperforms the commonly used ROM</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; thermometer code-to-binary code encoder(tc-bc) has become the bottleneck of the ultra-high speed flash ADCs[4].The fat tree thermometer code-to-binary code encoder <mark class="match">is highly suitable for the ultra-high speed flash ADCs. The</mark> main advantage of the fat tree encoder over the other encoders is the high encoding speed. Also the fat tree &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 15</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; (IJCNC), Vol.2, No.4, July 2010 39 encoder in terms of speed and power for the 6-bit flash ADC case. The <mark class="match">speed is improved by almost a factor of 2 when using the fat tree</mark> encoder, which in fact demonstrates the fat tree encoder, is an effective solution for the bottleneck problem in ultra-high speed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; the other encoders is the high encoding speed. Also the fat tree encoder consumes less power compared with other encoders.The <mark class="match">speed is improved by almost a factor of 2 when using the fat tree</mark> encoder.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 15</h3>
+    <div class="metrics"><span>7 runs, <b>228 words</b> matched, in passages of 314 words (earlier) and 298 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-23</span></p>
+      <p><mark class="match">This paper presents 6-bit flash Analog to Digital Converter at 0.18u technology, which uses TIQ concept for the generation of the reference voltages in Quantized Differential</mark> Comparator. 2. A 6-BIT FLASH ADC Figure 1. Block diagram of the proposed <mark class="match">Flash ADC Figure 1. shows the block diagram of proposed Flash</mark> ADC. The proposed flash ADC features the Quantized Differential Comparator technique for low voltage applications. The <mark class="match">comparators compare the input voltage with internal reference voltages, which are determined by the transistor sizes of the Quantized Differential Comparator.</mark> The output of the comparator is ‘1’ or ‘0’ depending on applied input voltage. International Journal of Computer Networks &amp; Communications (IJCNC), Vol.2, No.4, July 2010 40 <mark class="match">In the conventional differential voltage comparator [8, 9], the transistor sizes are matched and the input Vb is taken from Vref generated by</mark> <mark class="match">resistor ladder circuit. Therefore all the comparators of n-bit flash ADC are identical. On the other hand, we use different transistor sizes of the transistor M2 of the differential pair to create an offset voltage in Quantized Differential Comparator. In addition, the voltages at V2 and Vb are constants and input voltage is applied to the V1 terminal (Figure 2).</mark> The desired internal reference voltage is generated with this intentional mismatch in the differential pair. On account of <mark class="match">this, 2n-1 different sizes of comparators are needed for the flash ADC implementation. To get sharp Voltage Transfer Characteristic (VTC) curves the inverter is used at the output of the differential amplifier.</mark> Figure 2. Quantized Differential Comparator To design n-bit flash ADC, one needs <mark class="match">2n-1 equal quantization voltages, and those many number of Quantized Differential Comparators. A</mark> <mark class="match-diff">PERL</mark> <mark class="match">code has been developed to generate the different sizes of transistors for different reference voltages of the comparators and the device sizes have been picked up from the data generated to match the requirements. After the comparators produce a thermometer code,</mark> the thermometer decode is used, which generates 1-out-of-n code, using XOR logic. The CMOS XOR gate circuit diagram is as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12-17</span></p>
+      <p><mark class="match">This paper presents 6-bit flash Analog to Digital Converter at 0.18u technology, which uses TIQ concept for the generation of the reference voltages in Quantized Differential</mark> Comparator and encoder design, which is based on the Fat Tree Encoder Design. 2. A 6-BIT <mark class="match">FLASH ADC Figure 1. shows the block diagram of proposed Flash</mark> ADC.The <mark class="match">comparators compare the input voltage with internal reference voltages, which are determined by the transistor sizes of the Quantized Differential Comparator.</mark> Figure 1. Block diagram of the proposed Flash ADC The output of the comparator is logic 1 or logic 0 depending on the applied input voltage. <mark class="match">In the conventional differential voltage comparator [8, 9], the transistor sizes are matched and the input Vb is taken from Vref generated by</mark> the <mark class="match">resistor ladder circuit. Therefore all the comparators of n-bit flash ADC are identical. On the other hand, we use different transistor sizes of the transistor M2 of the differential pair to create an offset voltage in Quantized Differential Comparator. In addition, the voltages at V2 and Vb are constants and input voltage is applied to the V1 terminal (Figure 2).</mark> In addition to <mark class="match">this, 2n-1 different sizes of comparators are needed for the flash ADC implementation. To get sharp Voltage Transfer Characteristic (VTC) curves the inverter is used at the output of the differential amplifier.</mark> International Journal of VLSI design &amp; Communication Systems (VLSICS) Vol.3, No.2, April 2012 128 Figure2.Quantized Differential Comparator To design n-bit flash ADC, requires <mark class="match">2n-1 equal quantization voltages, and those many number of Quantized Differential Comparators. A</mark> <mark class="match-diff">thermometer</mark> <mark class="match">code has been developed to generate the different sizes of transistors for different reference voltages of the comparators and the device sizes have been picked up from the data generated to match the requirements. After the comparators produce a thermometer code,</mark> it is converted to binary code.The TC-to-BC encoding is carried out in two stages in the fat tree encoder.The first &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; size since it uses a single encoder plus minimal extra logic for conversion at different resolutions. The HSPRA-ADC utilizes an <mark class="match">encoder design, which is based on the Fat Tree Encoder Design.</mark> This design is based on the flash ADC architecture, Threshold Inverter Quantization (TIQ) ADC.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; Converter at 0.18u technology, which uses TIQ concept for the generation of the reference voltages in Quantized Differential Comparator and <mark class="match">encoder design, which is based on the Fat Tree Encoder Design.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 15</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.63</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26-27</span></p>
+      <p>Figure 5. VTC of the Quantized Differential Comparator <mark class="match">Figure 6. Simulation results for the 6-bit flash ADC using the Quantized Differential Comparator International Journal of</mark> Computer Networks &amp; Communications (IJCNC), Vol.2, No.4, July 2010 43 The proposed Quantized comparator has been designed for TSMC 0.18u &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26</span></p>
+      <p><mark class="match">Figure 6. Simulation results for the 6-bit flash ADC using the Quantized Differential Comparator International Journal of</mark> VLSI design &amp; Communication Systems (VLSICS) Vol.3, No.2, April 2012</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 15</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p>44 Table 3. <mark class="match">The proposed ADC power dissipation in comparison to other ADCs in the literature.</mark> ADCs Technology Power Dissipation Proposed CMOS 0.18μm 36.98mW</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28</span></p>
+      <p>Table 1. <mark class="match">The proposed ADC power dissipation in comparison to other ADCs in the literature.</mark> Table.1 gives the comparison with other ADCs. 4. CONCLUSION</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 15</h3>
+    <div class="metrics"><span>3 runs, <b>72 words</b> matched, in passages of 86 words (earlier) and 76 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33-34</span></p>
+      <p>&hellip; μm 395mW 6-bit Flash[17] CMOS 0.6 μm 330mW 4-bit Flash[18] SiGe BiCMOS (160 GHz) 4.5W 5-bit Flash[19] 0.13 μm 120mW <mark class="match">4. CONCLUSION A flash ADC design, based on a Quantized Differential Comparator</mark> <mark class="match">approach has been proposed. The design has been carried out for 0.18u technology and validated through</mark> <mark class="match-diff">SPICE</mark> <mark class="match">simulation circuit topologies and simulation results have been presented. Since the reference voltages are generated internally the power dissipation is reduced.</mark> DC simulation results show that there is a improvement in DNL and INL values. <mark class="match">The results obtained are encouraging and indicate that the proposed approach can be promising one for battery driven applications such as SOCs.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-29</span></p>
+      <p>&hellip; The proposed ADC power dissipation in comparison to other ADCs in the literature. Table.1 gives the comparison with other ADCs. <mark class="match">4. CONCLUSION A flash ADC design, based on a Quantized Differential Comparator</mark> and fat tree encoder <mark class="match">approach has been proposed. The design has been carried out for 0.18u technology and validated through</mark> <mark class="match-diff">HSPICE</mark> <mark class="match">simulation circuit topologies and simulation results have been presented. Since the reference voltages are generated internally the power dissipation is reduced.</mark> <mark class="match">The results obtained are encouraging and indicate that the proposed approach can be promising one for battery driven applications such as SOCs.</mark> The speed is improved by almost a factor of 2 when using the fat tree encoder, which in fact demonstrates &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 15</h3>
+    <div class="metrics"><span>exact run <b>36 words</b></span>
+      <span>LCS <b>0.64</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; Communications (IJCNC), Vol.2, No.4, July 2010 39 encoder in terms of speed and power for the 6-bit flash ADC case. <mark class="match">The speed is improved by almost a factor of 2 when using the fat tree encoder, which in fact demonstrates the fat tree encoder, is an effective solution for the bottleneck problem in ultra-high speed ADCs.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; obtained are encouraging and indicate that the proposed approach can be promising one for battery driven applications such as SOCs. <mark class="match">The speed is improved by almost a factor of 2 when using the fat tree encoder, which in fact demonstrates the fat tree encoder, is an effective solution for the bottleneck problem in ultra-high speed ADCs.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

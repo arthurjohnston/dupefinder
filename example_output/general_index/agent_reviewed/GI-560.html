@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cigarette smoking and tuberculosis in Ca (16 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Cigarette smoking and tuberculosis in Cambodia: findings from a national sample &harr; Is Smoking a Modifiable Risk Factor for Developing Pulmonary Tuberculosis</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Cigarette smoking and tuberculosis in Cambodia: findings from a national sample</h2><p class="meta">Pramil N Singh, Daravuth Yel, They Kheam, Glorietta Hurd… &middot; 2013</p><a class="doi" href="https://doi.org/10.1186/1617-9625-11-8">doi.org/10.1186/1617-9625-11-8</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Is Smoking a Modifiable Risk Factor for Developing Pulmonary Tuberculosis</h2><p class="meta">Talha Saad, Abhay S Tirkey &middot; 2014</p><a class="doi" href="https://doi.org/10.9790/0853-13184753">doi.org/10.9790/0853-13184753</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>19%</strong> of the later article (2014) &middot; <strong>15%</strong> of the earlier (2013)</span> <span>matched words <strong>573</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>16</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>16</b> runs found (top 10 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 10</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Abstract Background: Cambodia <mark class="match">has very high rates of tuberculosis and smoked tobacco use among adults. Efforts to control both tobacco use and tuberculosis in</mark> <mark class="match-diff">Cambodia</mark> <mark class="match">need to be</mark> informed by nationally representative data. Our objective is to examine the relation between daily cigarette smoking and lifetime tuberculosis (TB) &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>Abstract: Background - India <mark class="match">has very high rates of tuberculosis and smoked tobacco use among adults. Efforts to control both tobacco use and tuberculosis in</mark> <mark class="match-diff">India</mark> <mark class="match">need to be</mark> addressed. Our objective is to examine the role of smoking as a risk factor for the development of pulmonary tuberculosis. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 10</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.87</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Conclusion: In Cambodia, manufactured <mark class="match">cigarette smoking was associated with lifetime TB infection and the association was most evident among the heaviest smokers (&gt; 1 pack per day, &gt; 30 pack years).</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; TB cases, which was significantly higher than that in controls (45.1%) with adjusted OR of 1.93(95% CI: 1.51–2.48) Conclusion - <mark class="match">Cigarette smoking was associated with lifetime TB infection and the association was most evident among the heaviest smokers (&gt; 1 pack per day, &gt; 30 pack years).</mark> Interventions of smoking cessation are recommended to be included in the current TB control practice. Keywords: Diagnosis, India, smoking, tobacco, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 10</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66</span></p>
+      <p>&hellip; adults in Cambodia identify that a history of TB infection was more common among men who smoked manufactured cigarettes and <mark class="match">the heaviest smokers (&gt; 1 pack per day, &gt; 30 pack years).</mark> The high prevalence of smoking and TB in Cambodia and the region, identifies a need for coordinating control measures for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; 1.93(95% CI: 1.51–2.48) Conclusion - Cigarette smoking was associated with lifetime TB infection and the association was most evident among <mark class="match">the heaviest smokers (&gt; 1 pack per day, &gt; 30 pack years).</mark> Interventions of smoking cessation are recommended to be included in the current TB control practice. Keywords: Diagnosis, India, smoking, tobacco, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 10</h3>
+    <div class="metrics"><span>near-exact run <b>105 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-4</span></p>
+      <p><mark class="match">During the past six decades, population-based evidence has accumulated that attributes a major TB burden to smoked tobacco</mark> <mark class="match-diff">[1,4].</mark> <mark class="match">Specifically, early evidence linking smoked tobacco to TB came from samples of high risk adults (i.e. health care workers, migrants, patients, elderly, prisoners)</mark> <mark class="match-diff">[5-7].</mark> <mark class="match">Recently, in a 2008 case control study of 1.1 million households in India, Jha et al. found that the TB death rate was 1.7 times higher in smokers as compared to nonsmokers</mark> <mark class="match-diff">[8].</mark> <mark class="match">In 2009, Jee et al. reported a significant 60% increase in risk of death among 1,294,504 South Korean adults</mark> <mark class="match-diff">[9],</mark> <mark class="match">and a similar association with incident TB in men</mark> [9]. In the Taiwan National Health Interview Survey (n = 17,699, ≥12 y and older), Lin et al. [4] found &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; the transition from being infected to developing TB disease. Moreover, cigarette smoking is also associated with the prognosis of TB. <mark class="match">During the past six decades, population-based evidence has accumulated that attributes a major TB burden to smoked tobacco</mark> <mark class="match-diff">[7-10].</mark> <mark class="match">Specifically, early evidence linking smoked tobacco to TB came from samples of high risk adults (i.e. health care workers, migrants, patients, elderly, prisoners)</mark> <mark class="match-diff">[11-13].</mark> <mark class="match">Recently, in a 2008 case control study of 1.1 million households in India, Jha et al. found that the TB death rate was 1.7 times higher in smokers as compared to nonsmokers</mark> <mark class="match-diff">[14].</mark> <mark class="match">In 2009, Jee et al. reported a significant 60% increase in risk of death among 1,294,504 South Korean adults</mark> <mark class="match-diff">[15],</mark> <mark class="match">and a similar association with incident TB in men</mark> [15].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 10</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; a similar association with incident TB in men [9]. In the Taiwan National Health Interview Survey (n = 17,699, ≥12 <mark class="match">y and older), Lin et</mark> <mark class="match-diff">al. [4]</mark> <mark class="match">found a significant two-fold increase in risk of incident, active TB among current smokers</mark> [4].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; Medical College Sagar, MP, India 470001 Email: dr.talhasaad@gmail.com, ph. +917489079099 In the Taiwan National Health Interview Survey (n=17,699, ≥ 12 <mark class="match">y and older), Lin et</mark> <mark class="match-diff">al [10]</mark> <mark class="match">found a significant two-fold increase in risk of incident, active TB among current smokers</mark> [10].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 10</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; of Statistics, Ministry of Planning (Cambodia); WHO Cambodia; Southeast Asia Tobacco Control Alliance) research capacity building program. For this analysis <mark class="match">our specific aims are as follows: 1) To examine the relation between</mark> <mark class="match-diff">daily</mark> <mark class="match">cigarette smoking and TB 2) To examine</mark> the</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>In this study <mark class="match">our specific aims are as follows: 1) To examine the relation between</mark> <mark class="match-diff">manufactured</mark> <mark class="match">cigarette smoking and TB 2) To examine</mark> whether the intensity of cigarette smoking (pack-years, number of cigarettes smoked) among daily smokers further increased the likelihood of developing &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 10</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>Singh et al. Tobacco Induced Diseases 2013, 11:8 http://www.tobaccoinduceddiseases.com/content/11/1/8 <mark class="match">relation between manufactured cigarette smoking and TB</mark> <mark class="match-diff">3)</mark> <mark class="match">To examine whether the intensity of cigarette smoking (pack-years, number of cigarettes smoked) among daily smokers further increased the likelihood of developing TB.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>In this study our specific aims are as follows: 1) To examine the <mark class="match">relation between manufactured cigarette smoking and TB</mark> <mark class="match-diff">2)</mark> <mark class="match">To examine whether the intensity of cigarette smoking (pack-years, number of cigarettes smoked) among daily smokers further increased the likelihood of developing TB.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 10</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; Pack Years 6 5 4 3 2 1 0 10 20 30 40 50 60 70 80 90 Figure 2 <mark class="match">Fitted odds ratios of TB derived from age-adjusted logistic regression model with a log transformed variable for pack years among daily smokers</mark> of the 2011 National Adult Tobacco Survey of Cambodia*. *referent categories for number of cigarettes and pack years were 2.5 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28</span></p>
+      <p>Figure 2 Is Smoking A Modifiable Risk Factor For Developing Pulmonary Tuberculosis www.iosrjournals.org 51 | Page <mark class="match">Fitted odds ratios of TB derived from age-adjusted logistic regression model with a log transformed variable for pack years among daily smokers</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 10</h3>
+    <div class="metrics"><span>6 runs, <b>259 words</b> matched, in passages of 276 words (earlier) and 274 (later)</span><span>substitutions <b>15</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47-49</span></p>
+      <p>Our findings from a large, representative national sample of Cambodia add to the evidence from India [8], <mark class="match">South Korea</mark> <mark class="match-diff">[9],</mark> <mark class="match">Taiwan</mark> <mark class="match-diff">[4],</mark> <mark class="match">Thailand</mark> <mark class="match-diff">[3],</mark> <mark class="match">and Malaysia</mark> <mark class="match-diff">[16]</mark> <mark class="match">that identify smoked tobacco as a major contributor to the TB burden in Asia. Taken together with</mark> <mark class="match-diff">metaanalyses</mark> <mark class="match">from small samples from 19 nations</mark> <mark class="match-diff">[5-7],</mark> <mark class="match">and recent global estimates from mathematical modeling</mark> <mark class="match-diff">[2],</mark> <mark class="match">these data support that the global reduction of tuberculosis infection is heavily dependent on successful tobacco control being achieved in Asia</mark> <mark class="match-diff">[17].</mark> <mark class="match">Pathophysiology of smoking intensity and tuberculosis infection Our findings identify a more than 3-fold increase in odds of TB among adults who were smoking one pack a day or more or those who had smoked greater than 30 pack-years</mark> <mark class="match-diff">(Figures 1, 2).</mark> <mark class="match">These data on heavy smokers are concordant with much of what is known of the mechanism of increased susceptibility to TB infection in</mark> smokers [3,18]. <mark class="match">Such smoking-induced mechanisms include: 1) an impairment of mucociliary function</mark> <mark class="match-diff">[19,20] 2)</mark> <mark class="match">lower airway epithelial damage and inflammation</mark> [19,21] 3) a constriction of the alveolar airsac [17,19,22] <mark class="match">4) an increase in the number of circulating alveolar macrophages (the cells targeted by tuberculosis)</mark> <mark class="match-diff">[17,23].</mark> <mark class="match">5) a collapse of the bronchioles</mark> [1,24-26]. <mark class="match">Beyond physical changes, the immune suppression from heavy smoking could also contribute to TB infection of the lung</mark> [17,19,27,28]. <mark class="match">Cigarette smoking as a component of a Bio-behavioral framework linking TB infection with respiratory disease risk factors in rural adults of</mark> the western pacific region <mark class="match">The association between TB and smoking among the primarily rural adults of</mark> <mark class="match-diff">Cambodia</mark> <mark class="match">that we studied, needs to be considered in the context of the many other environmental factors in this region that can contribute to TB infection. Specifically, much of the smoking-related lung damage described above that potentially increases</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-33</span></p>
+      <p>Our findings is in agreement with the previous Indian studies [14] as well as from <mark class="match">South Korea</mark> <mark class="match-diff">[15],</mark> <mark class="match">Taiwan</mark> <mark class="match-diff">[10],</mark> <mark class="match">Thailand</mark> <mark class="match-diff">[9],</mark> <mark class="match">and Malaysia</mark> <mark class="match-diff">[19]</mark> <mark class="match">that identify smoked tobacco as a major contributor to the TB burden in Asia. Taken together with</mark> <mark class="match-diff">meta-analyses</mark> <mark class="match">from small samples from 19 nations</mark> <mark class="match-diff">[11,13],</mark> <mark class="match">and recent global estimates from mathematical modeling</mark> <mark class="match-diff">[8],</mark> <mark class="match">these data support that the global reduction of tuberculosis infection is heavily dependent on successful tobacco control being achieved in Asia</mark> <mark class="match-diff">[20].</mark> <mark class="match">Pathophysiology of smoking intensity and tuberculosis infection Our findings identify a more than 3-fold increase in odds of TB among adults who were smoking one pack a day or more or those who had smoked greater than 30 pack-years</mark> <mark class="match-diff">(Figure 1,2 )</mark> <mark class="match">These data on heavy smokers are concordant with much of what is known of the mechanism of increased susceptibility to TB infection in</mark> smokers[9,21]. <mark class="match">Such smoking-induced mechanisms include: 1) an impairment of mucociliary function</mark> <mark class="match-diff">[ 22]2)</mark> <mark class="match">lower airway epithelial damage and inflammation</mark> [23]3) a constriction of the alveolar air sac [23] <mark class="match">4) an increase in the number of circulating alveolar macrophages (the cells targeted by tuberculosis)</mark> <mark class="match-diff">[20,25].</mark> <mark class="match">5) a collapse of the bronchioles</mark> [7, 26]. <mark class="match">Beyond physical changes, the immune suppression from heavy smoking could also contribute to TB infection of the lung</mark> [20, 27]. <mark class="match">Cigarette smoking as a component of a Bio-behavioral framework linking TB infection with respiratory disease risk factors in rural adults of</mark> India <mark class="match">The association between TB and smoking among the primarily rural adults of</mark> <mark class="match-diff">India</mark> <mark class="match">that we studied, needs to be considered in the context of the many other environmental factors in this region that can contribute to TB infection. Specifically, much of the smoking-related lung damage described above that potentially increases</mark> risk of TB infection, can also be caused by the high rates of exposure to Second hand smoke indoor cooking &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 10</h3>
+    <div class="metrics"><span>2 runs, <b>51 words</b> matched, in passages of 58 words (earlier) and 55 (later)</span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58-59</span></p>
+      <p><mark class="match">risk of TB infection, can also be caused by the high rates of exposure to Second hand smoke</mark> [29,30], indoor cooking fires [31,32], crop-burning [32], <mark class="match">and occupational dust and dirt that is highly prevalent in the region. Also noteworthy are pathogen transmission pathways present in the rural lifestyle such as crowding in household environments and health and hygiene</mark> practices.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; this region that can contribute to TB infection. Specifically, much of the smoking-related lung damage described above that potentially increases <mark class="match">risk of TB infection, can also be caused by the high rates of exposure to Second hand smoke</mark> indoor cooking fires, crop-burning, <mark class="match">and occupational dust and dirt that is highly prevalent in the region. Also noteworthy are pathogen transmission pathways present in the rural lifestyle such as crowding in household environments and health and hygiene</mark> practices</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance of microscopy and RDTs in th (26 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Performance of microscopy and RDTs in the context of a malaria prevalence survey in Angola: a comparison using PCR as the gold standard &harr; Microscopy Study in Malaria by using PCR</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Performance of microscopy and RDTs in the context of a malaria prevalence survey in Angola: a comparison using PCR as the gold standard</h2><p class="meta">Fançony, Cláudia, Sebastião, Yuri V, Pires, João E, Gamboa, Dina, Nery, Susana V &middot; 2013</p><a class="doi" href="https://doi.org/10.1186/1475-2875-12-284">doi.org/10.1186/1475-2875-12-284</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Microscopy Study in Malaria by using PCR</h2><p class="meta">Hamid Kheyrodin &middot; 2016</p><a class="doi" href="https://doi.org/10.20431/2454-9428.0204003">doi.org/10.20431/2454-9428.0204003</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>78%</strong> of the later article (2016) &middot; <strong>77%</strong> of the earlier (2013)</span> <span>matched words <strong>2,309</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>26</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>26</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 16</h3>
+    <div class="metrics"><span>exact run <b>89 words</b></span>
+      <span>LCS <b>0.99</b></span><span>5-gram Jaccard <b>0.70</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Cláudia Fançony1*, Yuri V Sebastião1,2, João E Pires1,3, Dina Gamboa1,4 and Susana V Nery1,5* Abstract Background: <mark class="match">Accurate identification of Plasmodium infections in community surveys is essential to successful malaria control. Microscopy and rapid diagnostic tests (RDTs) are the main techniques used to diagnose malaria in field-based surveys. While microscopy is still considered the gold standard, RDTs are growing in popularity as they allow for rapid and inexpensive diagnosis. Using data from a prevalence survey conducted in north-western Angola in 2010, the authors aimed to compare the performance of microscopy and RDTs in identifying Plasmodium falciparum infections, using polymerase chain reaction (PCR) as the gold standard.</mark> Methods: Results from 3,307 subjects (1,225 preschool-aged children (zero to five year olds), 1,134 school-aged children (six to 15 year &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>Abstract: <mark class="match">Accurate identification of Plasmodium infections in community surveys is essential to successful malaria control. Microscopy and rapid diagnostic tests (RDTs) are the main techniques used to diagnose malaria in field-based surveys. While microscopy is still considered the gold standard, RDTs are growing in popularity as they allow for rapid and inexpensive diagnosis. Using data from a prevalence survey conducted in north-western Angola in 2010, the authors aimed to compare the performance of microscopy and RDTs in identifying Plasmodium falciparum infections, using polymerase chain reaction (PCR) as the gold standard.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>114 words</b> matched, in passages of 116 words (earlier) and 115 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.75</b></span><span>5-gram Jaccard <b>0.67</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-4</span></p>
+      <p>Keywords: PCR, RDT, Microscopy, Malaria, Plasmodium Background <mark class="match">Active surveillance through field-based surveys is considered a powerful tool for estimating the burden of malaria, as it identifies sustained foci of transmission perpetuated by asymptomatic carriers and low parasitaemia infections [1-3]. Accurate diagnosis of Plasmodium infections is crucial for providing realistic estimates of the burden of malaria and preventing misinformed interventions [4,5]. Microscopy has been the method of choice in determining the prevalence of malaria in epidemiologic surveys, allowing quantification and differentiation of Plasmodium species at low cost [6-8]. More recently, rapid diagnostic tests (RDTs) were introduced as screening tools in</mark> <mark class="match-diff">fieldbased</mark> <mark class="match">surveys, as they provide readily available results allowing for treatment in</mark> situ [6,9,10]. <mark class="match">RDTs alone were used to monitor Plasmodium infections in malaria</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>Keywords: PCR, RDT, Microscopy, Malaria, Plasmodium. 1. INTRODUCTION I <mark class="match">Active surveillance through field-based surveys is considered a powerful tool for estimating the burden of malaria, as it identifies sustained foci of transmission perpetuated by asymptomatic carriers and low parasitaemia infections [1-3]. Accurate diagnosis of Plasmodium infections is crucial for providing realistic estimates of the burden of malaria and preventing misinformed interventions [4,5]. Microscopy has been the method of choice in determining the prevalence of malaria in epidemiologic surveys, allowing quantification and differentiation of Plasmodium species at low cost [6-8]. More recently, rapid diagnostic tests (RDTs) were introduced as screening tools in</mark> <mark class="match-diff">field-based</mark> <mark class="match">surveys, as they provide readily available results allowing for treatment in</mark> situ[6,9,10]. <mark class="match">RDTs alone were used to monitor Plasmodium infections in malaria</mark> surveillance programmes in Tanzania, Gambia, Bangladesh and in the 2006–2007 malaria indicator survey in Angola [11-14].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>788 words</b> matched, in passages of 793 words (earlier) and 806 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.85</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-14</span></p>
+      <p>Fançony et al. Malaria Journal 2013, 12:284 http://www.malariajournal.com/content/12/1/284 <mark class="match">surveillance programmes in Tanzania, Gambia, Bangladesh and in the 2006–2007 malaria indicator survey in Angola [11-14]. The choice between microscopy and RDTs is not always clear-cut as the performance of both diagnostic techniques in operational conditions varies depending on transmission intensity, prevalence of infections, and parasite density [5,15-17]. Microscopy is reported to detect about 75% of malaria infections in high transmission areas, whereas in low transmission areas this method has been reported to miss up to 88% of infections [17]. Furthermore, the level of expertise of technicians, quality of the equipment, and workload may lead to inaccurate estimates of parasite density and species differentiation [4,7]. On the other hand, the performance of</mark> HRP2- immunochromatography-based <mark class="match">RDTs is affected by the detection of persistent antigenicity from previous infections, which leads to false positives and overestimate prevalence [10,18-20]. Moreover, deletions or mutations within the pfhrp-2 gene and the prozone effect may lead to false negatives [21-25]. Additionally, sensitivity of RDTs can vary due to their vulnerability to extreme temperature and high humidity occurring in</mark> <mark class="match-diff">field-based</mark> <mark class="match">surveys [26]. Considering these limitations, the use of RDTs in malaria surveys is only advisable when used in comparison with microscopy, as recommended by WHO and performed in the majority of studies [9,10,18,27-29]. However, reliance on microscopy to measure the performance of RDTs should be approached with caution as this technique itself can be compromised by the limitations described above [1,30-32]. Alternatively, PCR is highly sensitive, detecting low parasitaemia cases missed by other techniques and easily reproducible [33-37]. Nevertheless, it is also highly expensive, time and labour consuming and therefore used in only a few studies for confirmation of prevalence data and to measure the accuracy of microscopy and RDTs [31,38-40]. Using data from a prevalence survey conducted in north-west Angola, this study compared the performance (assessed by sensitivity, specificity, positive, and negative predictive values (PPV and NPV)), of microscopy and Paracheck-Pf® in the detection of Plasmodium falciparum infections, using PCR as the gold standard.</mark> Methods <mark class="match">Study area The study was conducted in Bengo province,</mark> <mark class="match-diff">northwestern</mark> <mark class="match">Angola, in the Health and Demographic Surveillance System (HDSS) study area covered by the CISA project (Health Research Centre in Angola, translated) [41]. This is considered a meso-endemic malaria area with stable transmission intensity [42]. The main peak of malaria occurs in the rainy season, between November and May [11]. A recent study from the same geographical area reported that 97% of malaria infections are due to P. falciparum but all other human species are present either alone or in mixed infections. Almost 90% of malaria infections are due to P. falciparum alone, 6.5% to P. falciparum and P. malariae together, 3.7% due to P. ovale curtisi or P. ovale wallikeri alone or in combination with other species and 1.1% due to P. vivax alone [43]. Sample collection Finger-prick blood samples for microscopy,</mark> <mark class="match-diff">ParacheckPf®</mark> <mark class="match">and PCR were collected from children and their mothers/caregivers, during a baseline field-based prevalence survey implemented between May and August 2010, as described by Sousa-Figueiredo et</mark> al. [6]. <mark class="match">Of the 3,339 participants initially enrolled in the survey, 3,307 (1,225 preschool-aged children (zero to five year olds), 1,134</mark> <mark class="match-diff">school-aged</mark> <mark class="match">children (six to 15 year olds) and 948 mothers/caregivers (&gt;15 years of age), were tested by the three techniques and included in the present study. No clinical assessment of the participants was done at the time of recruitment. Team training The laboratory diagnosis team was composed of five technicians with pre-university training and previous work experience in public and private health units. A five-day retraining course was provided by the CISA project resident laboratory experts and included theoretical and practical sessions on: finger prick blood collection, thick and thin blood smear preparation, Giemsa staining and slide reading, following standard operational procedures, according to the Basic Laboratory Methods in Medical Parasitology manual from WHO [44]. Field workers and microscopists were also trained on how to perform and read Paracheck-Pf®. All laboratory technicians were supplied with an operational procedures manual regarding laboratory and field diagnosis. Microscopy Thick and thin blood smears were made on the same slide, air dried and transported to the CISA laboratory where they were stored. The slides were stained with 10% Giemsa for 15 minutes and screened for P. falciparum parasites by two independent technicians</mark> <mark class="match-diff">(doubleblind).</mark> <mark class="match">Discordance in the diagnostic (positivity/negativity) was solved by a third reader and discordance in parasite counts was solved by calculating the mean of the two readings. The agreement between the two laboratory technicians performing the 2 independent readings was 99.9%, Kappa = 0.997, P &lt; 0.001. Assexual parasitaemia was quantified against 200 to 500 leucocytes, assuming a white blood cell count of 8,000/μl as recommended by WHO [45]. A slide was considered negative if no parasite was seen when 500 leucocytes were counted. Quality control</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4-10</span></p>
+      <p>&hellip; they provide readily available results allowing for treatment in situ[6,9,10]. RDTs alone were used to monitor Plasmodium infections in malaria <mark class="match">surveillance programmes in Tanzania, Gambia, Bangladesh and in the 2006–2007 malaria indicator survey in Angola [11-14]. The choice between microscopy and RDTs is not always clear-cut as the performance of both diagnostic techniques in operational conditions varies depending on transmission intensity, prevalence of infections, and parasite density [5,15-17]. Microscopy is reported to detect about 75% of malaria infections in high transmission areas, whereas in low transmission areas this method has been reported to miss up to 88% of infections [17]. Furthermore, the level of expertise of technicians, quality of the equipment, and workload may lead to inaccurate estimates of parasite density and species differentiation [4,7]. On the other hand, the performance of</mark> HRP2-immunochromatography-based <mark class="match">RDTs is affected by the detection of persistent antigenicity from previous infections, which leads to false positives and overestimate prevalence [10,18-20]. Moreover, deletions or mutations within the pfhrp-2 gene and the prozone effect may lead to false negatives [21-25]. Additionally, sensitivity of RDTs can vary due to their vulnerability to extreme temperature and high humidity occurring in</mark> <mark class="match-diff">fieldbased</mark> <mark class="match">surveys [26]. Considering these limitations, the use of RDTs in malaria surveys is only advisable when used in comparison with microscopy, as recommended by WHO and performed in the majority of studies [9,10,18,27-29]. However, reliance on microscopy to measure the performance of RDTs should be approached with caution as this technique itself can be compromised by the limitations described above [1,30-32]. Alternatively, PCR is highly sensitive, detecting low parasitaemia cases missed by other techniques and easily reproducible [33-37]. Nevertheless, it is also highly expensive, time and labour consuming and therefore used in only a few studies for confirmation of prevalence data and to measure the accuracy of microscopy and RDTs [31,38-40]. Using data from a prevalence survey conducted in north-west Angola, this study compared the performance (assessed by sensitivity, specificity, positive, and negative predictive values (PPV and NPV)), of microscopy and Paracheck-Pf® in the detection of Plasmodium falciparum infections, using PCR as the gold standard.</mark> Hamid kheyrodin International Journal of Research Studies in Microbiology and Biotechnology (IJRSMB) Page | 20 2. <mark class="match">STUDY AREA The study was conducted in Bengo province,</mark> <mark class="match-diff">north-western</mark> <mark class="match">Angola, in the Health and Demographic Surveillance System (HDSS) study area covered by the CISA project (Health Research Centre in Angola, translated) [41]. This is considered a meso-endemic malaria area with stable transmission intensity [42]. The main peak of malaria occurs in the rainy season, between November and May [11]. A recent study from the same geographical area reported that 97% of malaria infections are due to P. falciparum but all other human species are present either alone or in mixed infections. Almost 90% of malaria infections are due to P. falciparum alone, 6.5% to P. falciparum and P. malariae together, 3.7% due to P. ovale curtisi or P. ovale wallikeri alone or in combination with other species and 1.1% due to P. vivax alone [43]. Sample Collection Finger-prick blood samples for microscopy,</mark> <mark class="match-diff">Paracheck-Pf®</mark> <mark class="match">and PCR were collected from children and their mothers/caregivers, during a baseline field-based prevalence survey implemented between May and August 2010, as described by Sousa-Figueiredo et</mark> al.[6]. <mark class="match">Of the 3,339 participants initially enrolled in the survey, 3,307 (1,225 preschool-aged children (zero to five year olds), 1,134</mark> <mark class="match-diff">schoolaged</mark> <mark class="match">children (six to 15 year olds) and 948 mothers/caregivers (&gt;15 years of age), were tested by the three techniques and included in the present study. No clinical assessment of the participants was done at the time of recruitment. Team Training The laboratory diagnosis team was composed of five technicians with pre-university training and previous work experience in public and private health units. A five-day retraining course was provided by the CISA project resident laboratory experts and included theoretical and practical sessions on: finger prick blood collection, thick and thin blood smear preparation, Giemsa staining and slide reading, following standard operational procedures, according to the Basic Laboratory Methods in Medical Parasitology manual from WHO [44]. Field workers and microscopists were also trained on how to perform and read Paracheck-Pf®. All laboratory technicians were supplied with an operational procedures manual regarding laboratory and field diagnosis. Microscopy Thick and thin blood smears were made on the same slide, air dried and transported to the CISA laboratory where they were stored. The slides were stained with 10% Giemsa for 15 minutes and screened for P. falciparum parasites by two independent technicians</mark> <mark class="match-diff">(double-blind).</mark> <mark class="match">Discordance in the diagnostic (positivity/negativity) was solved by a third reader and discordance in parasite counts was solved by calculating the mean of the two readings. The agreement between the two laboratory technicians performing the 2 independent readings was 99.9%, Kappa = 0.997, P &lt; 0.001. Assexual parasitaemia was quantified against 200 to 500 leucocytes, assuming a white blood cell count of 8,000/μl as recommended by WHO [45]. A slide was considered negative if no parasite was seen when 500 leucocytes were counted. Quality control</mark> readings were performed in randomly selected samples by experienced CISA researchers.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; RDTs in identifying Plasmodium falciparum infections, using polymerase chain reaction (PCR) as the gold standard. Methods: Results from 3,307 subjects <mark class="match">(1,225 preschool-aged children (zero to five year olds), 1,134</mark> <mark class="match-diff">school-aged</mark> <mark class="match">children (six to 15 year olds) and 948 mothers/caregivers (&gt;15 years of</mark> age)), tested for P. falciparum infections, were utilized. The sensitivity, specificity, positive, and negative predictive values (PPV and NPV) of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; May and August 2010, as described by Sousa-Figueiredo et al.[6]. Of the 3,339 participants initially enrolled in the survey, 3,307 <mark class="match">(1,225 preschool-aged children (zero to five year olds), 1,134</mark> <mark class="match-diff">schoolaged</mark> <mark class="match">children (six to 15 year olds) and 948 mothers/caregivers (&gt;15 years of</mark> age), were tested by the three techniques and included in the present study. No clinical assessment of the participants was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 16</h3>
+    <div class="metrics"><span>exact run <b>140 words</b></span>
+      <span>LCS <b>0.88</b></span><span>5-gram Jaccard <b>0.72</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15-17</span></p>
+      <p>Fançony et al. Malaria Journal 2013, 12:284 Page 2 of 7 http://www.malariajournal.com/content/12/1/284 <mark class="match">readings were performed in randomly selected samples by experienced CISA researchers. Paracheck-Pf® The Paracheck-Pf® test was performed accordingly to the manufacturer (Orchid Biomedical Systems, India). PCR assay (nested PCR for RNA (SSU-rRNA) amplification) Blood samples were spotted onto Whatman® 3MMChr filter paper, air dried and stored at 4°C in the CISA laboratory until DNA extraction. Total DNA was extracted using the QIAmp DNA Mini Kit (QIAGEN, UK), following the manufacturer’s instructions. Nested PCR was performed using primers complementary to the Plasmodium small subunit ribosomal RNA (SSU-rRNA) gene, as described previously [35,46] and in detail by Fançony [43]. Statistical analysis Data were analysed using SAS® software version 9.3. Sensitivity, specificity, positive, and negative predictive values (PPV and NPV) of microscopy and Paracheck-Pf®, with PCR as the gold standard, were determined using 2×2 contingency tables and compared using the McNemar’s test (sensitivity</mark> and specificity) or the weighted generalized score Chi-squared test (PPV and NPV) for paired data [47]. Exact 95% confidence intervals &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10-13</span></p>
+      <p>&hellip; by WHO [45]. A slide was considered negative if no parasite was seen when 500 leucocytes were counted. Quality control <mark class="match">readings were performed in randomly selected samples by experienced CISA researchers. Paracheck-Pf® The Paracheck-Pf® test was performed accordingly to the manufacturer (Orchid Biomedical Systems, India). PCR assay (nested PCR for RNA (SSU-rRNA) amplification) Blood samples were spotted onto Whatman® 3MMChr filter paper, air dried and stored at 4°C in the CISA laboratory until DNA extraction. Total DNA was extracted using the QIAmp DNA Mini Kit (QIAGEN, UK), following the manufacturer’s instructions. Nested PCR was performed using primers complementary to the Plasmodium small subunit ribosomal RNA (SSU-rRNA) gene, as described previously [35,46] and in detail by Fançony [43]. Statistical Analysis Data were analysed using SAS® software version 9.3. Sensitivity, specificity, positive, and negative predictive values (PPV and NPV) of microscopy and Paracheck-Pf®, with PCR as the gold standard, were determined using 2×2 contingency tables and compared using the McNemar’s test (sensitivity</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 16</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; (six to 15 year olds) and 948 mothers/caregivers (&gt;15 years of age)), tested for P. falciparum infections, were utilized. The <mark class="match">sensitivity, specificity, positive, and negative predictive values (PPV and NPV) of microscopy and</mark> Paracheck-Pf® were compared using the McNemar’s test and the weighted generalized score Chi-squared test for paired data.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>Statistical Analysis Data were analysed using SAS® software version 9.3. <mark class="match">Sensitivity, specificity, positive, and negative predictive values (PPV and NPV) of microscopy and</mark> Paracheck-Pf®, with PCR as the gold standard, were determined using 2×2 contingency tables and compared using the McNemar’s test (sensitivity</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>275 words</b> matched, in passages of 278 words (earlier) and 277 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.71</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-21</span></p>
+      <p>&hellip; Paracheck-Pf®, with PCR as the gold standard, were determined using 2×2 contingency tables and compared using the McNemar’s test (sensitivity <mark class="match">and specificity) or the weighted generalized score Chi-squared test (PPV and NPV) for paired data [47]. Exact 95% confidence intervals (CI95) were calculated for each measure listed above. For each of the two diagnostic techniques, the Pearson Chi-squared test was used to assess difference in sensitivity, specificity, and predictive values across the three age groups. Statistical significance was set at p &lt; 0.05. Ethics approval Ethical approval was obtained from the Angolan Ministry of Health Ethics Committee. Written informed consent was obtained before inclusion in the study and</mark> <mark class="match-diff">antimalarial</mark> <mark class="match">treatment with ACTs was provided by a nurse or physician when participants had a positive rapid test result. Participants who mentioned feeling unwell were advised to go to the nearest health centre; those deemed with a serious illness were observed by the physician on site if present or transported by the research team to the reference hospital.</mark> Results Table 1 <mark class="match">provides a matched-sample description of how microscopy and Paracheck-Pf® performed in relation to PCR as the gold standard. In 3,307 samples screened, 525 (15.9%) were identified as positive P. falciparum infections by PCR and microscopy and 540 (16.3%) by Paracheck-Pf®. In direct comparison to microscopy, Paracheck-Pf® had significantly higher sensitivity, specificity and predictive values (Table 2). Microscopy correctly identified 315 out of 525 PCR-positive P. falciparum infections (60.0% sensitivity, CI95: 55.8-64.2) and 2,572 out of 2,782 PCR-negative samples (92.5% specificity, CI95: 91.4-93.4), with a PPV of 60.0% and NPV of 92.5%. Paracheck-Pf® correctly identified 382 out of 525 PCR-positive P. falciparum infections (72.8% sensitivity, CI95: 68.7-76.5) and 2,624 out of 2,782 PCR-negative samples (94.3% specificity, CI95: 93.4-95.2), with a PPV of 70.7% and NPV of 94.8% (Table 2). Table</mark> 3 shows how, for each diagnostic test, the measures of performance varied across the different age groups. The sensitivity of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14-18</span></p>
+      <p>Microscopy Study in Malaria by using PCR International Journal of Research Studies in Microbiology and Biotechnology (IJRSMB) Page | 21 <mark class="match">and specificity) or the weighted generalized score Chi-squared test (PPV and NPV) for paired data [47]. Exact 95% confidence intervals (CI95) were calculated for each measure listed above. For each of the two diagnostic techniques, the Pearson Chi-squared test was used to assess difference in sensitivity, specificity, and predictive values across the three age groups. Statistical significance was set at p &lt; 0.05. Ethics Approval Ethical approval was obtained from the Angolan Ministry of Health Ethics Committee. Written informed consent was obtained before inclusion in the study and</mark> <mark class="match-diff">anti-malarial</mark> <mark class="match">treatment with ACTs was provided by a nurse or physician when participants had a positive rapid test result. Participants who mentioned feeling unwell were advised to go to the nearest health centre; those deemed with a serious illness were observed by the physician on site if present or transported by the research team to the reference hospital.</mark> Table 1. <mark class="match">provides a matched-sample description of how microscopy and Paracheck-Pf® performed in relation to PCR as the gold standard. In 3,307 samples screened, 525 (15.9%) were identified as positive P. falciparum infections by PCR and microscopy and 540 (16.3%) by Paracheck-Pf®. In direct comparison to microscopy, Paracheck-Pf® had significantly higher sensitivity, specificity and predictive values (Table 2). Microscopy correctly identified 315 out of 525 PCR-positive P. falciparum infections (60.0% sensitivity, CI95: 55.8-64.2) and 2,572 out of 2,782 PCR-negative samples (92.5% specificity, CI95: 91.4-93.4), with a PPV of 60.0% and NPV of 92.5%. Paracheck-Pf® correctly identified 382 out of 525 PCR-positive P. falciparum infections (72.8% sensitivity, CI95: 68.7-76.5) and 2,624 out of 2,782 PCR-negative samples (94.3% specificity, CI95: 93.4-95.2), with a PPV of 70.7% and NPV of 94.8% (Table 2). Table</mark> 2. Sensitivity, specificity, predictive values of microscopy and Paracheck- Pf® with PCR as gold standard Hamid kheyrodin International Journal of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 16</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.73</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p>(n = 2,767) P-value* &lt;0.0001 &lt;0.0001 &lt;0.0001 &lt;0.0001 <mark class="match">PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from McNemar test (sensitivity, specificity) / Weighted generalized score Chi-square test (PPV, NPV).</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p><mark class="match">PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from McNemar test (sensitivity, specificity) / Weighted generalized score Chi-square test (PPV, NPV).</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 16</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>P-value* &lt;0.0001 0.0064 0.0088 0.4946 Age shown in years; <mark class="match">PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from</mark> Pearson Chi-squared test.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p><mark class="match">PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from</mark> McNemar test (sensitivity, specificity) / Weighted generalized score Chi-square test (PPV, NPV).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>104 words</b> matched, in passages of 108 words (earlier) and 106 (later)</span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.80</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p><mark class="match">Table 3 shows how, for each diagnostic test, the measures of performance varied across the different age groups. The sensitivity of microscopy was lower in mothers (36.8%, CI95: 26.7-47.8) than in their children (68.4%, CI95: 61.9-74.5, in zero to five year-olds and 60.6%, CI95:</mark> 53.7- 67.2, <mark class="match">in six to 15 year-olds) (p &lt; 0.0001). No significant change in the specificity of microscopy was observed across the three age groups. Similarly, the sensitivity of Paracheck-Pf® was lower in mothers (43.7%, CI95:</mark> 33.1- 54.7) <mark class="match">than in their children (80.4%, CI95: 74.7-85.4, in zero to five year-olds and 76.5%, CI95: 70.3-82.1, in six to 15 year-olds) (p &lt; 0.0001) (Table 3).</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p><mark class="match">Table 3 shows how, for each diagnostic test, the measures of performance varied across the different age groups. The sensitivity of microscopy was lower in mothers (36.8%, CI95: 26.7-47.8) than in their children (68.4%, CI95: 61.9-74.5, in zero to five year-olds and 60.6%, CI95:</mark> 53.7-67.2, <mark class="match">in six to 15 year-olds) (p &lt; 0.0001). No significant change in the specificity of microscopy was observed across the three age groups. Similarly, the sensitivity of Paracheck-Pf® was lower in mothers (43.7%, CI95:</mark> 33.1-54.7) <mark class="match">than in their children (80.4%, CI95: 74.7-85.4, in zero to five year-olds and 76.5%, CI95: 70.3-82.1, in six to 15 year-olds) (p &lt; 0.0001) (Table 3).</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 16</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.81</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>P-value* &lt;0.0001 0.0064 0.0088 0.4946 <mark class="match">Age shown in years; PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from Pearson Chi-squared test.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21-22</span></p>
+      <p>Table 3. Sensitivity, specificity and predictive values of microscopy and Paracheck-Pf® by age group with PCR as gold standard <mark class="match">Age shown in years; PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from Pearson Chi-squared test.</mark> 3. DISCUSSION In this study, the prevalence values determined by microscopy, RDTs and PCR were similar. However, compared to PCR &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 16</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p>(n = 2,767) P-value* &lt;0.0001 &lt;0.0001 &lt;0.0001 &lt;0.0001 <mark class="match">PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from</mark> McNemar test (sensitivity, specificity) / Weighted generalized score Chi-square test (PPV, NPV).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21-22</span></p>
+      <p>&hellip; specificity and predictive values of microscopy and Paracheck-Pf® by age group with PCR as gold standard Age shown in years; <mark class="match">PPV: positive predictive value; NPV: negative predictive value. CI95: 95% confidence interval. *Obtained from</mark> Pearson Chi-squared test. 3. DISCUSSION In this study, the prevalence values determined by microscopy, RDTs and PCR were similar. However, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 16</h3>
+    <div class="metrics"><span>exact run <b>92 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.75</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Discussion In this study, the prevalence values determined by microscopy, RDTs and PCR were similar. However, compared to PCR as the gold standard, microscopy and Paracheck-Pf® detected only 60.0 and 72.8% of the true P. falciparum infections, respectively. In line with previous studies, parasite density might have determined the low proportion of positive infections detected by microscopy and RDT [17]. As discussed by Sousa-Figueiredo and colleagues, parasite density ranged from moderate to low, decreasing with older age [6]. Accordingly, the present study found that sensitivity of microscopy and RDTs decreased with older</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>CI95: 95% confidence interval. *Obtained from Pearson Chi-squared test. 3. <mark class="match">DISCUSSION In this study, the prevalence values determined by microscopy, RDTs and PCR were similar. However, compared to PCR as the gold standard, microscopy and Paracheck-Pf® detected only 60.0 and 72.8% of the true P. falciparum infections, respectively. In line with previous studies, parasite density might have determined the low proportion of positive infections detected by microscopy and RDT [17]. As discussed by Sousa-Figueiredo and colleagues, parasite density ranged from moderate to low, decreasing with older age [6]. Accordingly, the present study found that sensitivity of microscopy and RDTs decreased with older</mark> age. This is also consistent with the fact that, in malariaendemic countries, acquired immunity in adult individuals is associated with &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>188 words</b> matched, in passages of 190 words (earlier) and 212 (later)</span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.66</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24-25</span></p>
+      <p><mark class="match">age. This is also consistent with the fact that, in malariaendemic countries, acquired immunity in adult individuals is associated with the presence of</mark> <mark class="match">submicroscopic infections that are more likely to be undetected by field microscopy or RDTs [5,17,48-50]. On the other hand, false negatives found by Paracheck-Pf® may be explained by deletions or mutations within the pfhrp-2 gene or by the prozone effect reported by others</mark> [21-25,51,52]. <mark class="match">Nevertheless, RDTs were significantly more sensitive than microscopy, probably corroborating the ability of RDTs to detect parasites below the threshold of microscopy as previously described [15,53]. Additionally, the 8% false positives detected by microscopy may be explained by erroneous readings performed by the laboratory technicians, mistakenly counting dirt, cell debris and stain artefacts as malaria parasites, whereas the false positives (6%) incorrectly identified by Paracheck-Pf® may be associated with persistent antigenicity from previous infections and with cross reactivity with autoantibodies, non-falciparum malaria and other infectious diseases</mark> [5,18,28,30,53-57]. <mark class="match">This has resulted in similar specificity between RDTs and microscopy albeit that those from RDTs were significantly higher. Given the results of sensitivity and specificity of microscopy in this study, using it as gold standard for</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22-23</span></p>
+      <p>&hellip; low, decreasing with older age [6]. Accordingly, the present study found that sensitivity of microscopy and RDTs decreased with older <mark class="match">age. This is also consistent with the fact that, in malariaendemic countries, acquired immunity in adult individuals is associated with the presence of</mark> Microscopy Study in Malaria by using PCR International Journal of Research Studies in Microbiology and Biotechnology (IJRSMB) Page | 23 <mark class="match">submicroscopic infections that are more likely to be undetected by field microscopy or RDTs [5,17,48-50]. On the other hand, false negatives found by Paracheck-Pf® may be explained by deletions or mutations within the pfhrp-2 gene or by the prozone effect reported by others</mark> [21- 25,51,52]. <mark class="match">Nevertheless, RDTs were significantly more sensitive than microscopy, probably corroborating the ability of RDTs to detect parasites below the threshold of microscopy as previously described [15,53]. Additionally, the 8% false positives detected by microscopy may be explained by erroneous readings performed by the laboratory technicians, mistakenly counting dirt, cell debris and stain artefacts as malaria parasites, whereas the false positives (6%) incorrectly identified by Paracheck-Pf® may be associated with persistent antigenicity from previous infections and with cross reactivity with autoantibodies, non-falciparum malaria and other infectious diseases</mark> [5,18,28,30,53- 57]. <mark class="match">This has resulted in similar specificity between RDTs and microscopy albeit that those from RDTs were significantly higher. Given the results of sensitivity and specificity of microscopy in this study, using it as gold standard for</mark> comparison would lead to the misclassification of samples (85 positive and 118 negative) and consequently misleading evaluation of the performance &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 16</h3>
+    <div class="metrics"><span>exact run <b>355 words</b></span>
+      <span>LCS <b>0.97</b></span><span>5-gram Jaccard <b>0.92</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33-34</span></p>
+      <p>Fançony et al. Malaria Journal 2013, 12:284 Page 4 of 7 http://www.malariajournal.com/content/12/1/284 <mark class="match">comparison would lead to the misclassification of samples (85 positive and 118 negative) and consequently misleading evaluation of the performance of RDTs. It should be taken into account that even though laboratory technicians who participated in this study were retrained on malaria diagnosis their level of expertise was not formally assessed. Therefore further training and/or a stricter selection of technicians could have increased the performance of microscopy. Despite providing reliable epidemiologic information, the use of PCR is less feasible in studies conducted in developing countries due to the high costs involved [1,40,58]. A pooled PCR, reported to be economically more viable than individual PCR, would provide a feasible alternative for confirming prevalence of infections and evaluating the performance of RDTs or microscopy in determining malaria prevalence [1,58]. In conclusion, given the observed higher sensitivity, specificity and predictive values of RDTs, the data presented here suggest that, for community-based surveys with similar levels of endemicity and transmission rates and where adequate expert performance of microscopy is hard to accomplish, the use of RDTs to determine the prevalence of P. falciparum infections is a preferable alternative, if parasite density does not need to be determined. In addition to the low cost and practicability of RDTs, the use of malaria HRP-2/pLDH (pan) combo tests would allow minimizing HRP-2 associated limitations such as false negativity, related to gene deletions or prozone effect; and false positivity associated to persistent antigenicity, extending the feasibility of their use in this context [59]. However both pLDH negative/HRP2 positive and pLDH positive/but HRP2 negative tests would require PCR confirmation in order to: discriminate low parasite density from persistent antigenicity, and confirm the species involved, respectively. When microscopy is the diagnostic technique chosen, thus allowing for determining parasite density, these results suggest that training microscopists and establishing adequate quality control and assurance systems should be set as priorities, in order to guarantee an expert level of microscopy [45]. A systematic review of the publications comparing the performance of different diagnostic techniques in different endemicity and transmission intensity settings is warranted so that informed guidelines regarding the detection and control of Plasmodium infections can be developed.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23-24</span></p>
+      <p>&hellip; significantly higher. Given the results of sensitivity and specificity of microscopy in this study, using it as gold standard for <mark class="match">comparison would lead to the misclassification of samples (85 positive and 118 negative) and consequently misleading evaluation of the performance of RDTs. It should be taken into account that even though laboratory technicians who participated in this study were retrained on malaria diagnosis their level of expertise was not formally assessed. Therefore further training and/or a stricter selection of technicians could have increased the performance of microscopy. Despite providing reliable epidemiologic information, the use of PCR is less feasible in studies conducted in developing countries due to the high costs involved [1,40,58]. A pooled PCR, reported to be economically more viable than individual PCR, would provide a feasible alternative for confirming prevalence of infections and evaluating the performance of RDTs or microscopy in determining malaria prevalence [1,58]. In conclusion, given the observed higher sensitivity, specificity and predictive values of RDTs, the data presented here suggest that, for community-based surveys with similar levels of endemicity and transmission rates and where adequate expert performance of microscopy is hard to accomplish, the use of RDTs to determine the prevalence of P. falciparum infections is a preferable alternative, if parasite density does not need to be determined. In addition to the low cost and practicability of RDTs, the use of malaria HRP-2/pLDH (pan) combo tests would allow minimizing HRP-2 associated limitations such as false negativity, related to gene deletions or prozone effect; and false positivity associated to persistent antigenicity, extending the feasibility of their use in this context [59]. However both pLDH negative/HRP2 positive and pLDH positive/but HRP2 negative tests would require PCR confirmation in order to: discriminate low parasite density from persistent antigenicity, and confirm the species involved, respectively. When microscopy is the diagnostic technique chosen, thus allowing for determining parasite density, these results suggest that training microscopists and establishing adequate quality control and assurance systems should be set as priorities, in order to guarantee an expert level of microscopy [45]. A systematic review of the publications comparing the performance of different diagnostic techniques in different endemicity and transmission intensity settings is warranted so that informed guidelines regarding the detection and control of Plasmodium infections can be developed.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 16</h3>
+    <div class="metrics"><span>exact run <b>83 words</b></span>
+      <span>LCS <b>0.99</b></span><span>5-gram Jaccard <b>0.96</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>Conclusion: <mark class="match">Both microscopy and RDTs performed suboptimally when compared to PCR. False negativity could be associated with the low parasite density profile of the samples. False positivity may be related to the well-described limitations of those techniques such as level of expertise of microscopists or persistent antigenicity from previous infections in the case of RDTs. Nevertheless, RDTs had enhanced performance comparatively to microscopy in detecting malaria infections, favouring their use in community cross-sectional malaria surveys, where expert performance of microscopy is hard to accomplish.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>4. CONCLUSION <mark class="match">Both microscopy and RDTs performed suboptimally when compared to PCR. False negativity could be associated with the low parasite density profile of the samples. False positivity may be related to the well-described limitations of those techniques such as level of expertise of microscopists or persistent antigenicity from previous infections in the case of RDTs. Nevertheless, RDTs had enhanced performance comparatively to microscopy in detecting malaria infections, favouring their use in community cross-sectional malaria surveys, where expert performance of microscopy is hard to accomplish.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

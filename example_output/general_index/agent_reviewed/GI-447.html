@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge, attitudes and practices surve (46 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Knowledge, attitudes and practices survey on organ donation among a selected adult population of Pakistan &harr; A community based study on awareness of organ donation among young adults in rural areas of Puducherry</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Knowledge, attitudes and practices survey on organ donation among a selected adult population of Pakistan</h2><p class="meta">Taimur Saleem, Sidra Ishaque, Nida Habib, Saadia Syedda Hussain, Areeba Jawed, Ali Aamir Khan, Muhammad Imran Ahmad, Mian Omer Iftikhar, Hamza Pervez Mughal, Imtiaz Jehan &middot; 2009</p><a class="doi" href="https://doi.org/10.1186/1472-6939-10-5">doi.org/10.1186/1472-6939-10-5</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>A community based study on awareness of organ donation among young adults in rural areas of Puducherry</h2><p class="meta">Public Health Devi, K &middot; 2018</p><a class="doi" href="https://doi.org/10.18203/2394-6040.ijcmph20183083">doi.org/10.18203/2394-6040.ijcmph20183083</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>23%</strong> of the later article (2018) &middot; <strong>13%</strong> of the earlier (2009)</span> <span>matched words <strong>938</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>46</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>46</b> runs found (top 32 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 32</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>BMC Medical Ethics 2009, 10:5 http://www.biomedcentral.com/1472-6939/10/5 Page 2 of 12 (page number not for citation purposes) Background <mark class="match">Organ transplantation saves thousands of lives worldwide. According to WHO,</mark> kidney transplants are carried out in 91 countries. Around 66,000 kidney donations, 21,000 liver donations and 6000 heart donations were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; who need them. The issue of organ donation is complex and multifactorial involving medical, legal, ethical, organizational, and social factors.1-4 <mark class="match">Organ transplantation saves thousands of lives worldwide. According to WHO,</mark> globally 6600 kidney donations, 21000 liver donations and 6000 heart donations was transplanted.5</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 32</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Abstract Background: <mark class="match">To determine the knowledge, attitudes and practices regarding organ donation in a selected</mark> adult population in Pakistan. Methods: Convenience sampling was used to generate a sample of 440; 408 interviews were successfully completed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>ABSTRACT Background: The objective of the study was <mark class="match">to determine the knowledge, attitudes and practices regarding organ donation in a selected</mark> rural adult population in Pondicherry. Methods: Simple random sampling was used to generate a sample of 100 in rural service &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 32</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;64</span></p>
+      <p>Discussion We aimed to compare <mark class="match">the knowledge, attitudes and practices regarding organ donation in a selected</mark> adult population of Karachi, Pakistan. Our analysis of the collected data revealed an interesting set of findings.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>ABSTRACT Background: The objective of the study was to determine <mark class="match">the knowledge, attitudes and practices regarding organ donation in a selected</mark> rural adult population in Pondicherry. Methods: Simple random sampling was used to generate a sample of 100 in rural service &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; carried out via a face to face interview based on a pre-tested questionnaire in selected public areas of Karachi, Pakistan. <mark class="match">Data was</mark> <mark class="match-diff">analyzed</mark> <mark class="match">using SPSS</mark> <mark class="match-diff">v.15</mark> <mark class="match">and associations were tested using the Pearson&#x27;s Chi square test.</mark> Multiple logistic regression was used to find independent predictors of knowledge status and motivation of organ donation.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; areas of IGMC&amp;RI. Face to face interview was conducted based on a pre-tested questionnaire in selected rural areas of Pondicherry. <mark class="match">Data was</mark> <mark class="match-diff">analysed</mark> <mark class="match">using SPSS</mark> <mark class="match-diff">v.22</mark> <mark class="match">and associations were tested using the Pearson&#x27;s Chi square test.</mark> Results: 66% of the participants in this survey had adequate knowledge score for organ donation. Knowledge about organ donation was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 32</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.81</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>Conclusion: <mark class="match">Better knowledge may ultimately translate into the act of donation. Effective measures should be taken to educate people with relevant information with the involvement of</mark> media, doctors and religious scholars.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; the major source of information. Only 19% had donated an organ. All (19%) were volunteers who have donated blood. Conclusions: <mark class="match">Better knowledge may ultimately translate into the act of donation. Effective measures should be taken to educate people with relevant information with the involvement of</mark> media and doctors.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 29 words (earlier) and 30 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>© 2009 Saleem et al; licensee BioMed Central Ltd. This is an Open Access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> <mark class="match-diff">License (http://creativecommons.org/licenses/by/2.0),</mark> <mark class="match">which permits unrestricted</mark> <mark class="match">use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; 2018 *Correspondence: Dr. Devi K., E-mail: devi.kittu@rediffmail.com Copyright: © the author(s), publisher and licensee Medip Academy. This is an open-access <mark class="match">article distributed under the terms of the Creative Commons Attribution</mark> <mark class="match-diff">Non-Commercial License,</mark> <mark class="match">which permits unrestricted</mark> non-commercial <mark class="match">use, distribution, and reproduction in any medium, provided the original work is properly cited.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 32</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Abstract Background: <mark class="match">To determine the knowledge, attitudes and practices regarding organ donation</mark> in a selected adult population in Pakistan. Methods: Convenience sampling was used to generate a sample of 440; 408 interviews &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>Objectives  <mark class="match">To determine the knowledge, attitudes and practices regarding organ donation</mark> among adults population in rural areas of Puducherry.  To find the predictors of knowledge of organ donation in rural &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 32</h3>
+    <div class="metrics"><span>exact run <b>30 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Knowledge, Attitude and Practice Variables Knowledge of the respondents was assessed through questions regarding meanings of the terms &quot;organ donation&quot;, awareness of donation by living people as well as cadavers,</mark> risks involved in organ donation, and the sources of information for their knowledge. Attitudes of the respondents regarding organ donation &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Knowledge, attitude and practice variables Knowledge of the respondents was assessed through questions regarding meanings of the terms &quot;organ donation&quot;, awareness of donation by living people as well as cadavers,</mark> purpose, organs which can be donated and the sources of information for their knowledge. Attitudes</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>57 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; living people as well as cadavers, risks involved in organ donation, and the sources of information for their knowledge. Attitudes <mark class="match">of the respondents regarding organ donation was determined through questions regarding opinions on issues such as the willingness to donate organs in the future, influence of religion on attitude towards organ donation, allowance for incentive based organ</mark> <mark class="match-diff">donation,</mark> <mark class="match">and factors influencing choice of recipient for future donation. Practices were</mark> <mark class="match-diff">admeasured</mark> <mark class="match">by enquiring about actual donation of any</mark> organ and any untoward effects observed by individuals in the process that they attribute to organ donation.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p><mark class="match">of the respondents regarding organ donation was determined through questions regarding opinions on issues such as the willingness to donate organs in the future, influence of religion on attitude towards organ donation, allowance for incentive based organ</mark> <mark class="match-diff">donation</mark> <mark class="match">and factors influencing choice of recipient for future donation. Practices were</mark> <mark class="match-diff">measured</mark> <mark class="match">by enquiring about actual donation of any</mark> organ, reason for donation and whether they have signed an organ donation card.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 32</h3>
+    <div class="metrics"><span>exact run <b>34 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;28</span></p>
+      <p><mark class="match">Participants who hadn&#x27;t heard of the term &quot;Organ Donation&quot; were not asked to answer other questions of the Organ Donation section. They were included among respondents who were not adequately knowledgeable about organ donation.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p><mark class="match">Participants who hadn&#x27;t heard of the term &quot;Organ Donation&quot; were not asked to answer other questions of the Organ Donation section. They were included among respondents who were not adequately knowledgeable about organ donation.</mark> These cumulative scores were based on a set of 10 questions; people achieving ≥50% score were regarded as being adequately &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>34 words</b> matched, in passages of 63 words (earlier) and 57 (later)</span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; inadequate knowledge. These cumulative scores were based on a set of questions for each organ donation; people achieving ≥ 50% <mark class="match">score were regarded as being adequately knowledgeable while those achieving less than 50% scores were regarded as being inadequately knowledgeable.</mark> Education and socioeconomic status (SES) were both found to have a significant association with knowledge scores of organ donation (Education: p value: .000, SES: p value: 0.038). Table 3 <mark class="match">shows the proportion of respondents with adequate and inadequate knowledge in relation to different</mark> sociodemographic variables.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32-34</span></p>
+      <p>&hellip; not adequately knowledgeable about organ donation. These cumulative scores were based on a set of 10 questions; people achieving ≥50% <mark class="match">score were regarded as being adequately knowledgeable while those achieving less than 50% scores were regarded as being inadequately knowledgeable.</mark> Accordingly, 66% (66/100) of the respondents in this survey had adequate knowledge score for organ donation while 34% had inadequate knowledge. Table 2 <mark class="match">shows the proportion of respondents with adequate and inadequate knowledge in relation to different</mark> socio-demographic variables. For knowledge status of respondents, the following variables were subjected to chi square analysis: Only occupation was both &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 32</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33</span></p>
+      <p><mark class="match">For knowledge status of respondents, the following variables were subjected to</mark> the multiple regression analysis: &#x27;education&#x27;, and &#x27;socioeconomic status&#x27;. Table 5 shows that higher education level and higher socioeconomic status emerged &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>Table 2 shows the proportion of respondents with adequate and inadequate knowledge in relation to different socio-demographic variables. <mark class="match">For knowledge status of respondents, the following variables were subjected to</mark> chi square analysis: Only occupation was both found to have a significant association with knowledge scores of organ donation (p=0.025). &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 32</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; knowledgeable while those achieving less than 50% scores were regarded as being inadequately knowledgeable. Education and socioeconomic status (SES) were <mark class="match">both found to have a significant association with knowledge scores of organ donation</mark> (Education: p value: .000, SES: p value: 0.038). Table 3 shows the proportion of respondents with adequate and inadequate knowledge &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; different socio-demographic variables. For knowledge status of respondents, the following variables were subjected to chi square analysis: Only occupation was <mark class="match">both found to have a significant association with knowledge scores of organ donation</mark> (p=0.025). Unemployed group emerged as significant predictor of knowledge status of respondents.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 32</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>The attitudes <mark class="match">among our study population towards various aspects of organ donation</mark> are illustrated in table 4. With regards to allowance of organ donation in religion, there was an almost tri-modal response &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41</span></p>
+      <p>The attitude <mark class="match">among our study population towards various aspects of organ donation</mark> is shown in Table 3. Majority (86%) opined that organ donation is effective. One third of the respondents said that &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>19 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.06</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>&hellip; and (2)- the assurance that their organs would be treated respectfully: 87 (27.4%). One hundred and eighty (56.8%) people opined <mark class="match">that organ donation</mark> <mark class="match-diff">should</mark> <mark class="match">be promoted. Of the</mark> <mark class="match-diff">97</mark> <mark class="match">people who felt that organ donation should not be promoted,</mark> religious beliefs were cited as the leading cause (45.4%).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; of the participants (64%) said that they would give importance to age of recipients. However, only 10% of them said <mark class="match">that organ donation</mark> <mark class="match-diff">can</mark> <mark class="match">be promoted. Of the</mark> <mark class="match-diff">80</mark> <mark class="match">people who felt that organ donation should not be promoted,</mark> almost an equal proportion said that fear of organs being wasted (27.5%) and fear of mutilation (26%). Another 29% of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>23 words</b> matched, in passages of 32 words (earlier) and 28 (later)</span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; kidney donation (solid organ donation), the percentage of people who have donated a solid organ falls even further to 0.3%. <mark class="match">Television was the leading source of information for most people regarding organ</mark> donation as shown in Table 7. Only a minority <mark class="match">of the respondents reported doctors as being their source of information.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>Source of information regarding organ donation is given in Table 5. <mark class="match">Television was the leading source of information for most people regarding organ</mark> donation. Only a minority (17.8%) <mark class="match">of the respondents reported doctors as being their source of information.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>37 words</b> matched, in passages of 65 words (earlier) and 38 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; belonging to their own religion (32.1%) and a person who is mentally sound (43.9%) and without any physical disabilities (36.8%). <mark class="match">With regards to knowledge regarding the various risks associated with organ</mark> donation, 55.8% people were aware that organ donation is associated with some risk for the donor. However, 28.7% said that organ donation involves no risks. Among the risks, <mark class="match">bodily weakness</mark> <mark class="match-diff">(34.1%)</mark> <mark class="match">and infection</mark> <mark class="match-diff">(22.3%)</mark> <mark class="match">were the two leading causes chosen by the respondents to be associated with organ donation as shown in figure 1.</mark> About 25% knew that organ donation could be associated with all of bodily weakness, infection, bleeding, pain, anxiety and depression.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;61</span></p>
+      <p>Figure 1: Reasons for not donation. <mark class="match">With regards to knowledge regarding the various risks associated with organ</mark> donation <mark class="match">bodily weakness</mark> <mark class="match-diff">(76.4%)</mark> <mark class="match">and infection</mark> <mark class="match-diff">(12.4%)</mark> <mark class="match">were the two leading causes chosen by the respondents to be associated with organ donation as shown in Figure 1.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>19 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;64</span></p>
+      <p><mark class="match">Discussion We aimed to</mark> <mark class="match-diff">compare</mark> <mark class="match">the knowledge, attitudes and practices regarding organ donation in a selected adult population of</mark> Karachi, Pakistan. Our analysis of the collected data revealed an interesting set of findings.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;62</span></p>
+      <p><mark class="match">DISCUSSION We aimed to</mark> <mark class="match-diff">study</mark> <mark class="match">the knowledge, attitudes and practices regarding organ donation in a selected adult population of</mark> Pondicherry. Our analysis of the collected data revealed interesting findings.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 32</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Abstract Background: To determine <mark class="match">the knowledge, attitudes and practices regarding organ donation in a selected adult population</mark> in Pakistan. Methods: Convenience sampling was used to generate a sample of 440; 408 interviews were successfully completed and used &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;62</span></p>
+      <p>DISCUSSION We aimed to study <mark class="match">the knowledge, attitudes and practices regarding organ donation in a selected adult population</mark> of Pondicherry. Our analysis of the collected data revealed interesting findings.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;64-65</span></p>
+      <p>&hellip; donation in a selected adult population of Karachi, Pakistan. Our analysis of the collected data revealed an interesting set of <mark class="match">findings. Our study showed a slightly lower prevalence of adequate knowledge</mark> <mark class="match-diff">(60%)</mark> <mark class="match">regarding organ donation when compared to</mark> 65.5% reported by an earlier study in Pakistan [16]. This difference can be explained on the basis of two reasons. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;62-63</span></p>
+      <p>&hellip; and practices regarding organ donation in a selected adult population of Pondicherry. Our analysis of the collected data revealed interesting <mark class="match">findings. Our study showed a slightly lower prevalence of adequate knowledge</mark> <mark class="match-diff">(66%)</mark> <mark class="match">regarding organ donation when compared to</mark> 88% have heard about organ donation in another study.19 Similarly a study done in Pakistan, 65.5% reported adequate knowledge.17 A &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 32</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;65</span></p>
+      <p>&hellip; organ donation. The associations obtained for organ donation with education and socioeconomic status were also consistent with the previous study. <mark class="match">A study done in Lagos, Nigeria also reported that 60% respondents were aware of organ</mark> donation in general [22].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; to 88% have heard about organ donation in another study.19 Similarly a study done in Pakistan, 65.5% reported adequate knowledge.17 <mark class="match">A study done in Lagos, Nigeria also reported that 60% respondents were aware of organ</mark> donation.20 This difference can be explained on the basis of two reasons. Firstly, this could be because of the difference &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>55 words</b> matched, in passages of 81 words (earlier) and 65 (later)</span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;65</span></p>
+      <p>&hellip; prevalence of adequate knowledge (60%) regarding organ donation when compared to 65.5% reported by an earlier study in Pakistan [16]. <mark class="match">This difference can be explained on the basis of two reasons. Firstly, this could be because of the difference in the study population; ours being the</mark> non-patient population encountered in the market places of Karachi while the previous survey was done on the patient population coming to a private tertiary care hospital. <mark class="match">Secondly, different knowledge variables have been used in our study as compared to the previous study for the assessment of knowledge status of respondents with regards to organ donation.</mark> The associations obtained for organ donation with education and socioeconomic status were also consistent with the previous study. A study &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; 65.5% reported adequate knowledge.17 A study done in Lagos, Nigeria also reported that 60% respondents were aware of organ donation.20 <mark class="match">This difference can be explained on the basis of two reasons. Firstly, this could be because of the difference in the study population; ours being the</mark> community study while the previous survey was done among patients. <mark class="match">Secondly, different knowledge variables have been used in our study as compared to the previous study for the assessment of knowledge status of respondents with regards to organ donation.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 41 words (earlier) and 29 (later)</span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;69</span></p>
+      <p>In contrast to the previous Pakistani study [16] <mark class="match">which showed a significant association of the willingness to donate with</mark> gender; our results didn&#x27;t demonstrate any association with gender, age or marital status. <mark class="match">A study from Nigeria showed that the willingness to donate an organ was significantly associated with younger</mark> age (P = 0.002), but not with gender (P = 0.47) [22].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;64</span></p>
+      <p>&hellip; Ernakulam where income and occupation had no influence on the level of awareness.21 In contrast to the previous Pakistani study <mark class="match">which showed a significant association of the willingness to donate with</mark> gender.17 <mark class="match">A study from Nigeria showed that the willingness to donate an organ was significantly associated with younger</mark> age, but not with gender.20</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>39 words</b> matched, in passages of 41 words (earlier) and 40 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;68</span></p>
+      <p><mark class="match">Our study findings are different from data from other developing countries like Nigeria where only 30% of the respondents expressed a willingness to donate in one</mark> survey [22]. <mark class="match">In a study from Ohio, over 96% of respondents expressed</mark> <mark class="match-diff">favorable</mark> <mark class="match">attitudes toward</mark> donation [25].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;65-66</span></p>
+      <p>&hellip; was that only 9% of them were willing to sign a donar card, in contrast to findings from other studies.19,22 <mark class="match">Our study findings are different from data from other developing countries like Nigeria where only 30% of the respondents expressed a willingness to donate in one</mark> survey.20 <mark class="match">In a study from Ohio, over 96% of respondents expressed</mark> <mark class="match-diff">favourable</mark> <mark class="match">attitudes toward</mark> donation.23</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 32</h3>
+    <div class="metrics"><span>3 runs, <b>60 words</b> matched, in passages of 75 words (earlier) and 68 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;67</span></p>
+      <p>&hellip; the hospital in the previous survey. In our study, 62% individuals were willing to donate an organ. Fifty one percent <mark class="match">respondents mentioned that they would like to donate their organs to family</mark> <mark class="match-diff">members.</mark> <mark class="match">These percentages are comparable to data obtained in studies from</mark> <mark class="match-diff">neighboring</mark> <mark class="match">countries like</mark> China. In a study done in China, 49.8% respondents indicated they would be <mark class="match">willing to be living organ donors. Sixty two percent individuals designated relatives as their most probable</mark> recipients [23]. <mark class="match">A study from Qatar reported that the majority of subjects preferred donating organs to their close relatives and</mark> friends [24]. For the results in our survey, we can explain this finding on the basis that in Pakistan, joint &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;68</span></p>
+      <p>&hellip; our study, 48% of individuals were willing to donate an organ to anyone. Comparing findings from other studies, where 51% <mark class="match">respondents mentioned that they would like to donate their organs to family</mark> <mark class="match-diff">members.22</mark> <mark class="match">These percentages are comparable to data obtained in studies from</mark> <mark class="match-diff">neighbouring</mark> <mark class="match">countries like</mark> China were 49.8% respondents indicated they are <mark class="match">willing to be living organ donors. Sixty two percent individuals designated relatives as their most probable</mark> recipients.26 <mark class="match">A study from Qatar reported that the majority of subjects preferred donating organs to their close relatives and</mark> friends.27</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 32</h3>
+    <div class="metrics"><span>3 runs, <b>79 words</b> matched, in passages of 108 words (earlier) and 80 (later)</span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;72</span></p>
+      <p>Fifty seven percent of respondents <mark class="match">were in favor of organ donation and its promotion in the</mark> future. This is lower when compared to data from a study done in Brazil which reported that 87% of respondents were in favor of organ donation [28]. <mark class="match">We can explain this difference on the basis of the reservation some people might have in view of the recent mushrooming growth of organ trade and trafficking in the country. The negativity projected by the image of organ trade can have a detrimental effect even on the organ donation for altruistic purposes because it weakens the</mark> fiber of <mark class="match">confidence of the people in the transparency and authenticity of the process.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;69</span></p>
+      <p>&hellip; majority of them were against the promotion of organ donation. This is lower compared to other studies 57% and 87% <mark class="match">were in favor of organ donation and its promotion in the</mark> future.22,28 <mark class="match">We can explain this difference on the basis of the reservation some people might have in view of the recent mushrooming growth of organ trade and trafficking in the country. The negativity projected by the image of organ trade can have a detrimental effect even on the organ donation for altruistic purposes because it weakens the</mark> <mark class="match">confidence of the people in the transparency and authenticity of the process.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>43 words</b> matched, in passages of 43 words (earlier) and 63 (later)</span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;76</span></p>
+      <p>It was heartening to see that in our study 88.1% <mark class="match">of the people expressed the need for effective legislation to govern organ donation practices.</mark> <mark class="match">Effective legislation is indeed important to regulate the future practices related to organ transplantation in the country; the lack of which has allowed organ trade to spawn in recent</mark> years. An extremely small proportion had actually ever donated a solid organ.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;70</span></p>
+      <p>In our study, 73% <mark class="match">of the people expressed the need for effective legislation to govern organ donation practices.</mark> This awareness about the legal provisions of organ donation will prevent them from getting exploited by the illegal organ trade. <mark class="match">Effective legislation is indeed important to regulate the future practices related to organ transplantation in the country; the lack of which has allowed organ trade to spawn in recent</mark> years However, 89% of the respondents said that risks are involved if they donate their organs. Among the risks majority &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>40 words</b> matched, in passages of 42 words (earlier) and 41 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;74</span></p>
+      <p><mark class="match">It is a disappointing trend to note that only</mark> <mark class="match-diff">23.3%</mark> <mark class="match">people had heard about organ donation, through a doctor. Comparing our results with the previous study done in</mark> Pakistan [16], <mark class="match">it is clear that television, print media and doctors fall in the</mark> same order of frequency with regards to being sources of information for organ donation. Efforts to judiciously increase the participation &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;71</span></p>
+      <p>Media was the major source of information about organ donation, similar to the earlier studies.19,24,29 <mark class="match">It is a disappointing trend to note that only</mark> <mark class="match-diff">17.8%</mark> <mark class="match">people had heard about organ donation, through a doctor. Comparing our results with the previous study done in</mark> Pakistan, <mark class="match">it is clear that television, print media and doctors fall in the</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>54 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;74</span></p>
+      <p>&hellip; with the previous study done in Pakistan [16], it is clear that television, print media and doctors fall in the <mark class="match">same order of frequency with regards to being sources of information for organ</mark> <mark class="match-diff">donation.</mark> <mark class="match">Efforts to judiciously increase the participation of doctors in the process should start at the root level. As a first step, the medical curriculum should increase medical students&#x27; awareness of the organ shortage problem and how it can be effectively</mark> addressed [29]. A study done in California revealed that speaking to a physician about organ donation positively influenced the likelihood &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;73</span></p>
+      <p>International Journal of Community Medicine and Public Health | August 2018 | Vol 5 | Issue 8 Page 3476 <mark class="match">same order of frequency with regards to being sources of information for organ</mark> <mark class="match-diff">donation.17</mark> <mark class="match">Efforts to judiciously increase the participation of doctors in the process should start at the root level. As a first step, the medical curriculum should increase medical students&#x27; awareness of the organ shortage problem and how it can be effectively</mark> addressed.30</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>58 words</b> matched, in passages of 59 words (earlier) and 58 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;85-86</span></p>
+      <p><mark class="match">We have used a quantitative tool to assess knowledge, attitudes and practices in our survey. This approach may pose some methodological problems in the procurement of all</mark> the <mark class="match">necessary information for this study. Nevertheless, this study forms an important baseline document for future studies and a qualitative tool can be employed in further studies to gauge</mark> <mark class="match-diff">requisite</mark> <mark class="match">information. Conclusion</mark> We found that awareness of organ donation is correlated with education and socioeconomic status. Motivation to donate in turn is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;75-76</span></p>
+      <p>Limitations <mark class="match">We have used a quantitative tool to assess knowledge, attitudes and practices in our survey. This approach may pose some methodological problems in the procurement of all</mark> <mark class="match">necessary information for this study. Nevertheless, this study forms an important baseline document for future studies and a qualitative tool can be employed in further studies to gauge</mark> <mark class="match-diff">in-depth</mark> <mark class="match">information. CONCLUSION</mark> Measures should be taken to educate people with relevant information, including the benefits of organ donation and possible risks as &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 32</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;87</span></p>
+      <p><mark class="match">Measures should be taken to educate people with relevant information, including the benefits of organ donation and possible risks as well so that people can make informed choices in the future.</mark> In the absence of adequate baseline information, it is indeed difficult to comment on whether the general population is already &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;76</span></p>
+      <p>CONCLUSION <mark class="match">Measures should be taken to educate people with relevant information, including the benefits of organ donation and possible risks as well so that people can make informed choices in the future.</mark> The result of this research indicates that there is need for more intensified interdisciplinary discussion and information to prepare the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>36 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;88</span></p>
+      <p><mark class="match">Television, newspapers and doctors can be used as efficient sources of information. The communication gap between patients and doctors should be bridged for the generation of a more</mark> <mark class="match-diff">favorable</mark> <mark class="match">attitude towards organ donation in the population.</mark> Policy makers should also involve religious scholars for the mobilization of a favorable public opinion towards organ donation. In addition,</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;77</span></p>
+      <p><mark class="match">Television, newspapers and doctors can be used as efficient sources of information. The communication gap between patients and doctors should be bridged for the generation of a more</mark> <mark class="match-diff">favourable</mark> <mark class="match">attitude towards organ donation in the population.</mark> This needs to be addressed through awareness campaigns in the community and also popularized during their contact with the health &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

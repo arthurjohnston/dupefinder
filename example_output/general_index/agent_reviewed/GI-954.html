@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management of Iron-Deficiency Anemia in  (26 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Management of Iron-Deficiency Anemia in Inflammatory Bowel Disease &harr; Current Topics in Anemia || Anemia and IBD: Current Status and Future Prospectives</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Management of Iron-Deficiency Anemia in Inflammatory Bowel Disease</h2><p class="meta">Nielsen, Ole Haagen, Ainsworth, Mark, Coskun, Mehmet, Weiss, Günter &middot; 2015</p><a class="doi" href="https://doi.org/10.1097/md.0000000000000963">doi.org/10.1097/md.0000000000000963</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Current Topics in Anemia || Anemia and IBD: Current Status and Future Prospectives</h2><p class="meta">Khan, Jesmine &middot; 2018</p><a class="doi" href="https://doi.org/10.5772/intechopen.69203">doi.org/10.5772/intechopen.69203</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>6%</strong> of the later article (2018) &middot; <strong>8%</strong> of the earlier (2015)</span> <span>matched words <strong>513</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>26</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>26</b> runs found (top 8 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 8</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>than in UC, and <mark class="match">women with CD are at a higher risk for anemia.</mark> 9 Anemia in IBD is mostly multifactorial, resulting, on the one hand, from chronic intestinal blood loss from inflamed intestinal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; according to recent published studies, the calculated mean prevalence was 20% among outpatients and 68% among hospitalized IBD patients. Furthermore, <mark class="match">women with CD are at a higher risk for anemia.</mark> It also appears that hemoglobin (Hb) concentrations increase in the years after diagnosis which may be explained by the remission &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>64 words</b> matched, in passages of 66 words (earlier) and 69 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; bowel syndrome, loss of appetite during IBD flares, and inflammation-driven blockage of intestinal iron acquisition and macrophage iron reutilization. 16 <mark class="match">The average adult harbors at least 3–4 g of stored iron that is balanced between physiologic iron loss and dietary intake. Most iron is incorporated into</mark> hemoglobin (Hb), <mark class="match">whereas the remainder is stored as ferritin, myoglobin, or within iron-containing enzymes.</mark> <mark class="match">About 20–25 mg of iron is needed daily for heme</mark> <mark class="match-diff">synthesis.</mark> <mark class="match">Approximately 1–2 mg of this requirement comes from dietary</mark> <mark class="match-diff">intake,</mark> <mark class="match">and the remainder is acquired</mark> by recycling iron from senescent erythrocytes. 17 , 18 Total iron loss averages about 1–2 mg/day, mostly via the feces &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p><mark class="match">The average adult harbors at least 3–4 g of stored iron that is balanced between physiologic iron loss and dietary intake. Most iron is incorporated into</mark> hemoglobin, <mark class="match">whereas the remainder is stored as ferritin, myoglobin, or within iron-containing enzymes.</mark> It is estimated that <mark class="match">about 20–25 mg of iron is needed daily for heme</mark> <mark class="match-diff">synthesis;</mark> <mark class="match">approximately 1–2 mg of this requirement comes from dietary</mark> <mark class="match-diff">intake</mark> <mark class="match">and the remainder is acquired</mark> from senescent erythrocytes (recycling) [8, 9]. Total iron loss averages about 1–2 mg/day, mostly via fecal losses, skin, and intestine &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 8</h3>
+    <div class="metrics"><span>12 runs, <b>241 words</b> matched, in passages of 333 words (earlier) and 311 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p><mark class="match">Body iron homeostasis is</mark> <mark class="match-diff">regulated systemically</mark> <mark class="match">by multiple</mark> <mark class="match-diff">mechanisms, among which</mark> <mark class="match">the interaction of the liver-derived peptide hepcidin with the major cellular iron exporter ferroportin</mark> is of pivotal importance (Figure 1 ). The formation <mark class="match">and release of hepcidin are induced by iron loading and inflammatory stimuli such as interleukin 1 (IL-1) or IL-6, whereas its synthesis is blocked by</mark> iron deficiency, hypoxia, and anemia. 21 – 23 Hepcidin targets ferroportin on the cell surface, <mark class="match">resulting in ferroportin internalization and degradation and blockage of cellular iron</mark> egress. 22 Whereas <mark class="match">low circulating hepcidin levels enable an efficient transfer of iron from enterocytes and macrophages to the</mark> circulation in order to overcome iron deficiency, <mark class="match">iron is retained in these cells when hepcidin levels are high and serum iron levels drop</mark> 23 , 24 (Figure 1 ). <mark class="match">Furthermore, inflammatory cytokines can directly inhibit iron absorption and stimulate the uptake and retention of iron in macrophages via</mark> hepcidinindependent pathways. 21 Of interest, <mark class="match">circulating hepcidin levels have an impact on the efficacy of oral iron therapy and can predict</mark> nonresponsiveness, 25 which is in line <mark class="match">with experimental data demonstrating reduced intestinal ferroportin expression and iron absorption in individuals with increased hepcidin levels primarily</mark> as a consequence of inflammation. 24 <mark class="match">As a result, anemia develops and is characterized by low circulating iron levels and an</mark> <mark class="match-diff">iron-restricted</mark> <mark class="match">erythropoiesis in the presence of high iron stores in the reticuloendothelial system, reflected by normal or high levels of ferritin.</mark> Cytokine-driven induction of hepcidin expression <mark class="match">and the direct effects of cytokines on iron trafficking in macrophages play a decisive role in the development of this type of anemia</mark> (ie, anemia of chronic disease <mark class="match">or the anemia of inflammation), by retaining iron in the reticuloendothelial system and blocking iron absorption, which results in an iron-limited</mark> erythropoiesis. 11 , 26 The latter is reflected clinically by a reduced transferrin saturation that according to national guidelines is below 16% or 20%. 27 <mark class="match">In addition, cytokines and chemokines further contribute to anemia by negatively affecting the activity of</mark> erythropoietin, by inhibiting the proliferation and differentiation of erythroid progenitor cells, and by reducing the circulatory half-life of erythrocytes. 11</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21-23</span></p>
+      <p><mark class="match">Body iron homeostasis is</mark> <mark class="match-diff">finely regulated</mark> <mark class="match">by multiple</mark> <mark class="match-diff">and sophisticated mechanisms,</mark> <mark class="match">the interaction of the liver-derived peptide hepcidin with the major cellular iron exporter ferroportin</mark> [15–17] being of major relevance. The synthesis <mark class="match">and release of hepcidin are induced by iron loading and inflammatory stimuli such as interleukin 1 (IL-1) or IL-6, whereas its synthesis is blocked by</mark> ID, hypoxia, and anemia. Hepcidin targets ferroportin on the cell surface (enterocytes and macrophages), <mark class="match">resulting in ferroportin internalization and degradation and blockage of cellular iron</mark> entry. <mark class="match">Low circulating hepcidin levels enable an efficient transfer of iron from enterocytes and macrophages to the</mark> circulation, aiming to overcome ID; on the other hand, <mark class="match">iron is retained in these cells when hepcidin levels are high and serum iron levels drop</mark> [15–17]. <mark class="match">Furthermore, inflammatory cytokines can directly inhibit iron absorption and stimulate the uptake and retention of iron in macrophages via</mark> hepcidin-independent pathways. Interestingly, there is clinical evidence that <mark class="match">circulating hepcidin levels have an impact on the efficacy of oral iron therapy and can predict</mark> its nonresponsiveness; this is consistent <mark class="match">with experimental data demonstrating reduced intestinal ferroportin expression and iron absorption in individuals with increased hepcidin levels primarily</mark> due to inflammation [17]. <mark class="match">As a result, anemia develops and is characterized by low circulating iron levels and an</mark> <mark class="match-diff">ironrestricted</mark> <mark class="match">erythropoiesis in the presence of high iron stores in the reticuloendothelial system, reflected by normal or high levels of ferritin.</mark> Hepcidin expression mediated through cytokine <mark class="match">and the direct effects of cytokines on iron trafficking in macrophages play a decisive role in the development of this type of anemia</mark> (i.e., ACD <mark class="match">or the anemia of inflammation), by retaining iron in the reticuloendothelial system and blocking iron absorption, which results in an iron-limited</mark> erythropoiesis [15,16]. This is reflected clinically by a reduced transferrin saturation (value below 16–20%). <mark class="match">In addition, cytokines and chemokines further contribute to anemia by negatively affecting the activity of</mark> erythropoietin and an inflammation-driven impairment of erythroid progenitor cell proliferation [15–17].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 8</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; deficiency and anemia reduce hepcidin expression. These effects are transmitted by iron-deficiency-mediated inhibition of SMAD signaling in hepatocytes, anemia-induced and <mark class="match">erythropoiesis-driven formation of hepcidin inhibitors such as erythroferron and growth differentiation factor 15</mark> (GDF-15), and hypoxia-driven blockade of hepcidin formation via platelet-derived growth factor BB (PDGF-BB) or hypoxia-inducible factors (HIFs). 30 – 34 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>Anemia and IBD: Current Status and Future Prospectives http://dx.doi.org/10.5772/intechopen.69203 125 <mark class="match">erythropoiesis-driven formation of hepcidin inhibitors such as erythroferron and growth differentiation factor 15</mark> (GDF-15) [15, 16]. Thus, in the presence of both inflammation and true ID, circulating hepcidin levels decrease because inflammation-driven hepcidin &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 8</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24</span></p>
+      <p>Intravenous Regimen Parenteral iron administration traditionally has been <mark class="match">reserved for patients with intolerance or inadequate response to oral iron</mark> and for patients in whom a rapid increase in iron stores (replenishment) is desired (eg, patients scheduled for surgery in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; used in specific settings, such as chronic kidney disease, neoplastic, and gynecologic diseases. In gastroenterological disease, IV iron was traditionally <mark class="match">reserved for patients with intolerance or inadequate response to oral iron</mark> and/or in whom a rapid increase in iron stores was desired. As new IV iron formulas developed, composed by strongly &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>77 words</b> matched, in passages of 102 words (earlier) and 95 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;54-55</span></p>
+      <p>&hellip; value is normalized and iron stores are replenished to assess if retreatment is required. 98 However, we lack solid data <mark class="match">on when to stop iron supplementation therapy in order to avoid iron overloading, which may cause side</mark> <mark class="match-diff">effects</mark> <mark class="match">because of the potential of the metal to catalyze the formation of toxic radicals.</mark> 108 <mark class="match">Recent guidelines on the management of anemia in dialysis patients suggest that ferritin levels of up to 500 ng/mL appear to be</mark> safe. This limit also appears to be a useful upper a threshold in the management of patients with IBD and anemia. 109 Of note, <mark class="match">in a recently published prospective single-center study, iron supplementation in chronic kidney disease patients was associated with a significant reduction in overall mortality.</mark> 110 However, prospective studies will be necessary to clarify the impact of anemia correction and iron supplementation on the course &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;88</span></p>
+      <p>Sound data are still lacking, <mark class="match">on when to stop iron supplementation therapy in order to avoid iron overloading, which may cause side</mark> <mark class="match-diff">effects,</mark> <mark class="match">because of the potential of the metal to catalyze the formation of toxic radicals.</mark> <mark class="match">Recent guidelines on the management of anemia in dialysis patients suggest that ferritin levels of up to 500 ng/mL appear to be</mark> safe and this limit might be a useful upper threshold in the management of patients with IBD-A. Interestingly, <mark class="match">in a recently published prospective single-center study, iron supplementation in chronic kidney disease patients was associated with a significant reduction in overall mortality.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 8</h3>
+    <div class="metrics"><span>4 runs, <b>80 words</b> matched, in passages of 105 words (earlier) and 100 (later)</span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56-57</span></p>
+      <p>CONCLUSIONS <mark class="match">The control of inflammation is a key objective in the treatment of IBD. Because</mark> iron-deficiency anemia <mark class="match">has a considerable impact on patient quality of life, a thorough and complete diagnostic and therapeutic strategy should be followed to help patients attain as normal a life as possible. Given the novel intravenous iron-replacement regimens introduced within the last 10 years, physicians may</mark> be uncertain concerning the optimal iron-replacement regimen should be prescribed. Based on the data presented herein, <mark class="match">oral iron therapy should be preferred for patients with mild</mark> iron deficiency anemia (Hb ≥ 10 g/dL) <mark class="match">in quiescent disease stages unless they are intolerant or have an inadequate</mark> response (Hb increase &lt; 2 g/dL within 4 weeks), 111 whereas intravenous iron supplementation may be of advantage in patients &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;89</span></p>
+      <p>Certainly, <mark class="match">the control of inflammation is a key objective in the treatment of IBD. Because</mark> IDA <mark class="match">has a considerable impact on patient quality of life, a thorough and complete diagnostic and therapeutic strategy should be followed to help patients attain as normal a life as possible. Given the novel intravenous iron-replacement regimens introduced within the last 10 years, physicians may</mark> have some doubts concerning the optimal iron-replacement regimen to be prescribed. Based on the current evidence and guidelines, <mark class="match">oral iron therapy should be preferred for patients with mild</mark> IDA <mark class="match">in quiescent disease stages unless they are intolerant or have an inadequate</mark> response, whereas IV iron supplementation may be advantageous in patients with more severe IDA or flaring IBD, because inflammation compromises &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 8</h3>
+    <div class="metrics"><span>near-exact run <b>17 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;55</span></p>
+      <p>&hellip; chronic kidney disease patients was associated with a significant reduction in overall mortality. 110 However, prospective studies will be necessary <mark class="match">to clarify the impact of anemia correction and iron supplementation on the course of</mark> <mark class="match-diff">IBD</mark> <mark class="match">and patient</mark> outcomes, 102 as well as the definition of clinical endpoint, in order to optimize anemia management and iron supplementation in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;90</span></p>
+      <p>&hellip; the optimal dose for correction and maintenance of target Hb levels and iron stores (definition of clinical end point) and <mark class="match">to clarify the impact of anemia correction and iron supplementation on the course of</mark> <mark class="match-diff">IBD-A</mark> <mark class="match">and patient</mark> outcomes. Ideally, these clinical trials should integrate new surrogate biomarkers, reflecting more precisely the true systemic iron pathways.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

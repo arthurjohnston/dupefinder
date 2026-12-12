@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Processing Using Smooth Ordering o (27 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Image Processing Using Smooth Ordering of its Patches &harr; Smooth Ordering of Patches and its Application</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Image Processing Using Smooth Ordering of its Patches</h2><p class="meta">Ram, I., Elad, M., Cohen, I. &middot; 2013</p><a class="doi" href="https://doi.org/10.1109/tip.2013.2257813">doi.org/10.1109/tip.2013.2257813</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Smooth Ordering of Patches and its Application</h2><p class="meta">Dhanya Pious, Philumon Joseph &middot; 2014</p><a class="doi" href="https://doi.org/10.7753/ijcatr0308.1003">doi.org/10.7753/ijcatr0308.1003</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>19%</strong> of the later article (2014) &middot; <strong>10%</strong> of the earlier (2013)</span> <span>matched words <strong>580</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>27</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>27</b> runs found (top 14 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 14</h3>
+    <div class="metrics"><span>3 runs, <b>51 words</b> matched, in passages of 61 words (earlier) and 56 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; Fellow, IEEE, and Israel Cohen, Senior Member, IEEE Abstract—We propose an image processing scheme based on reordering of its patches. <mark class="match">For a given corrupted image, we extract all patches with overlaps, refer to these as coordinates in</mark> high-dimensional <mark class="match">space, and order them such that they are chained in the</mark> ”shortest possible path”, essentially solving the traveling salesman problem. <mark class="match">The obtained ordering applied to the corrupted</mark> <mark class="match-diff">image,</mark> <mark class="match">implies a permutation of the image pixels to what should be a regular signal. This</mark> enables us to obtain good recovery of the clean image by applying relatively simple one-dimensional (1D) smoothing operations (such as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>GEC.Idukki,Kerala,India Philumon Joseph Dept. of Computer Science GEC.Idukki,Kerala,India Abstract:Here a new image processing technique is used. <mark class="match">For a given corrupted image, we extract all patches with overlaps, refer to these as coordinates in</mark> high dimensional <mark class="match">space, and order them such that they are chained in the</mark> “shortest possible path”. <mark class="match">The obtained ordering applied to the corrupted</mark> <mark class="match-diff">image</mark> <mark class="match">implies a permutation of the image pixels to what should be a regular signal. This</mark> technique is used for image denoising,image inpainting and image deblurring. Here we include an encryption scheme using Bakers algorithm to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 14</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Index Terms—patch-based processing, traveling salesman, pixel permutation, denoising, inpainting. I. INTRODUCTION In recent years, <mark class="match">image processing using local patches has become very popular and was shown to be highly effective</mark> – see [1-11] for representative work. The core idea behind these and many other contributions is the same: given the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>Keywords:Inpainting,Denoising,Clustering. 1. INTRODUCTION <mark class="match">Image processing using local patches has become very popular and was shown to be highly effective</mark> and useful. The main idea behind these and many other algorithms are the same. When we are given the image &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>22 words</b> matched, in passages of 25 words (earlier) and 23 (later)</span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; same: given the image to be processed, extract all possible patches with overlaps; these patches are typically very small compared <mark class="match">to the original image size (a typical patch size would be</mark> 8 × 8 <mark class="match">pixels). The processing itself proceeds by operating on these patches and</mark> exploiting interrelations between them. The manipulated patches (or sometimes only their center pixels) are then put back into the image &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; possible patches with over-laps need to be extracted. Now these patches are typically very small when we are comparing it <mark class="match">to the original image size (a typical patch size would be</mark> 88 <mark class="match">pixels). The processing itself proceeds by operating on these patches and</mark> interrelations between them are made use. The modified patches (or sometimes only their centre pixels) are then put back into &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 14</h3>
+    <div class="metrics"><span>4 runs, <b>63 words</b> matched, in passages of 82 words (earlier) and 64 (later)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; patches can be taken into account: weighted averaging of pixels with similar surrounding patches, as the NL-Means algorithm does [1], <mark class="match">clustering the patches into disjoint sets and treating each set differently,</mark> as performed in [2], [3], [4] [5], [6], <mark class="match">seeking a representative dictionary for the patches and using it to sparsely represent them,</mark> as practiced in [7], [8], [9] and [10], <mark class="match">gathering groups of similar patches and applying a sparsifying transform on</mark> them [9], [11]. <mark class="match">A common theme to many of these methods is the expectation that every patch taken from the image may find similar ones extracted elsewhere in the image.</mark> Put more broadly, the image patches are believed to exhibit a highly-structured geometrical form in the embedding space they reside &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; patches can be considered. Weighted averaging of pixels with similar surrounding patches, as in the case of NLMeans algorithm , <mark class="match">clustering the patches into disjoint sets and treating each set differently,</mark> <mark class="match">seeking a representative dictionary for the patches and using it to sparsely represent them,</mark> <mark class="match">gathering groups of similar patches and applying a sparsifying transform on</mark> them. <mark class="match">A common theme to many of these methods is the expectation that every patch taken from the image may find similar ones extracted elsewhere in the image.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 14</h3>
+    <div class="metrics"><span>3 runs, <b>85 words</b> matched, in passages of 89 words (earlier) and 98 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; to reconstruct y from z, and for this end we employ a permutation matrix P of size N × N. <mark class="match">We assume that when P is applied to the target signal y, it produces a smooth signal yp =</mark> <mark class="match-diff">Py.</mark> <mark class="match">We will explain how such a matrix may be obtained using the image patches in Section II-B. We start by applying P to z and obtain</mark> zp = Pz. <mark class="match">Next, we take advantage of our prior knowledge that yp should be</mark> smooth, <mark class="match">and apply a</mark> <mark class="match-diff">“simple”</mark> <mark class="match">1D smoothing operator H on zp, such as 1D interpolation or filtering. Finally, we apply</mark> <mark class="match-diff">P−1</mark> <mark class="match">to the result, and obtain the reconstructed</mark> image</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17-19</span></p>
+      <p>&hellip; P is a N X N matrix, where N = N1 X N2.Now Y is of size N1 X N2. <mark class="match">We assume that when P is applied to the target signal y, it produces a smooth signal yp =</mark> <mark class="match-diff">Py</mark> <mark class="match">We will explain how such a matrix may be obtained using the image patches in Section II-B. We start by applying P to z and obtain</mark> Z p = Pz Figure 2. The basic image processing scheme <mark class="match">Next, we take advantage of our prior knowledge that yp should be</mark> smooth . <mark class="match">and apply a</mark> <mark class="match-diff">”simple”</mark> <mark class="match">1D smoothing Operator H on Zp, such as 1D interpolation or filtering. Finally, we apply</mark> <mark class="match-diff">P1</mark> <mark class="match">to the result, and obtain the reconstructed</mark> image.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 40 words (earlier) and 41 (later)</span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; The basic image processing scheme. B. Building the Permutation Matrix P We wish to design a matrix P which produces <mark class="match">a smooth signal when it is applied to the target image</mark> y. When the image Y is known, the optimal solution would be <mark class="match">to reorder it as a vector, and then apply a simple sort operation on the obtained vector.</mark> However, we are interested in the case where we only have the corrupted image Z. Therefore, we seek a suboptimal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p>3.1. Permutation matrix To design a matrix P, that would produce <mark class="match">a smooth signal when it is applied to the target image</mark> y is as follows.. When the image Y is known, the solution is <mark class="match">to reorder it as a vector, and then apply a simple sort operation on the obtained vector.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>53 words</b> matched, in passages of 64 words (earlier) and 53 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56</span></p>
+      <p>B. <mark class="match">Image Inpainting The problem of image inpainting</mark> <mark class="match-diff">consists</mark> <mark class="match">of the recovery of missing pixels in the given image. Here</mark> we handle the case where there is no additive noise, therefore <mark class="match">v = 0, and M is a diagonal matrix of size N</mark> <mark class="match-diff">×</mark> <mark class="match">N which contains ones and zeroes in its main diagonal corresponding to existing and missing pixels, correspondingly. Each patch may contain</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>3.2. <mark class="match">Image Inpainting The problem of image inpainting</mark> <mark class="match-diff">is</mark> <mark class="match">of the recovery of missing pixels in the given image. Here</mark> <mark class="match">v = 0, and M is a diagonal matrix of size N</mark> <mark class="match-diff">X</mark> <mark class="match">N which contains ones and zeroes in its main diagonal corresponding to existing and missing pixels, correspondingly. Each patch may contain</mark> missing pixels, and we denote by Si the set of indices of non-missing pixels in the patch xi . We &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 14</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;62</span></p>
+      <p><mark class="match">missing pixels, and we denote by Si the set of indices of non-missing pixels in the patch</mark> xi. We choose the distance measure between patches xi and xj to be the average of squared differences between existing &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; which contains ones and zeroes in its main diagonal corresponding to existing and missing pixels, correspondingly. Each patch may contain <mark class="match">missing pixels, and we denote by Si the set of indices of non-missing pixels in the patch</mark> xi . We choose the distance measure between patches xi and x j to be the average of squared differences &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 14</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; (20) We start by calculating the matrix P according to the scheme described in Section II-B, with a minor difference: <mark class="match">when a patch does not share pixels with any of the unvisited patches, the next patch in the path is chosen to be its nearest spatial</mark> neighbor. We next apply the obtained matrix to the subimages zj, and observe that the permuted vectors zp</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; of squared differences be-tween existing pixels that share the same location in both patches. First the matrix P is calculated. <mark class="match">when a patch does not share pixels with any of the unvisited patches, the next patch in the path is chosen to be its nearest spatial</mark> neighbour. An operator H is used, which recovers the missing values using cubic spline interpolation. We apply the matrix P &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 14</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;64</span></p>
+      <p>&hellip; on the resulting vectors and obtain the estimated subimages ˆyj. The final estimate is obtained from these subimages using (7). <mark class="match">We improve our results by applying two additional iterations of a modified version of this inpainting scheme, where the only difference</mark> is that we rebuild P using reconstructed (and thus full patches).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; on the resulting vectors and obtain the estimated subimages y j . The final estimate is obtained from these subimages. <mark class="match">We improve our results by applying two additional iterations of a modified version of this inpainting scheme, where the only difference</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 30 words (earlier) and 31 (later)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37-38</span></p>
+      <p>&hellip; RESULTS A. Image Denoising The problem of image denoising consists of the recovery of an image from its noisy version. <mark class="match">In that case M = I and the corrupted image satisfies z = y + v. The patches xi</mark> <mark class="match">contain noise, and we choose the distance measure between xi and</mark> xj to be the squared Euclidean distance divided by n, i.e w(xi, xj) = 1 n∥xi −xj∥2. (10) In our &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>3.3 Image denoising In image denoising, the recovery of an image from its noisy version is carried out. <mark class="match">In that case M = I and the corrupted image satisfies z = y + v. The patches xi</mark> may <mark class="match">contain noise, and we choose the distance measure between xi and</mark> x j to be the squared Euclidean distance divided by n. A 1D linear shift invariant filter, is used for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 14</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; Zp j = Zp j,s 0 0 Zp j,e  , h = hs he  . (14) 5 The <mark class="match">vector h stores the filter taps to be designed. We substitute</mark> (13) in (7), and obtain the reconstructed image</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; from both divisions. Now find the filters hs,he each of length NH. Now define a filter h of length 2Nh.The <mark class="match">vector h stores the filter taps to be designed. We substitute</mark> and obtain the reconstructed image.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 14</h3>
+    <div class="metrics"><span>3 runs, <b>115 words</b> matched, in passages of 115 words (earlier) and 165 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;73-74</span></p>
+      <p>IV. <mark class="match">CONCLUSIONS We have proposed a new image processing scheme which is based on smooth 1D ordering of the pixels in the given image. We have shown that using a carefully designed permutation matrices and simple and intuitive 1D operations such as linear filtering and interpolation, the proposed scheme can be used for image denoising and inpainting, where it achieves high quality results.</mark> <mark class="match">There are several research directions to extend this work that we are currently considering. The first is to make use of the distances between the patches not only to find the ordering</mark> <mark class="match">matrices, but also in the</mark> <mark class="match-diff">reconstruction</mark> <mark class="match">process of the subimages. These distances carry additional information which might improve the obtained results.</mark> A different direction is to develop new image processing algorithms which involve optimization problems in which the 1D image reorderings &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-30</span></p>
+      <p>4. <mark class="match">CONCLUSIONS We have proposed a new image processing scheme which is based on smooth 1D ordering of the pixels in the given image. We have shown that using a carefully designed permutation matrices and simple and intuitive 1D operations such as linear filtering and interpolation, the proposed scheme can be used for image denoising and inpainting, where it achieves high quality results.</mark> The Bakers algorithm used for encryption enhances the security of images in military ,medical and many other fields where in security of image reconstructed from patches is of high importance. <mark class="match">There are several research directions to extend this work that we are currently considering. The first is to make use of the distances between the patches not only to find the ordering</mark> International Journal of Computer Applications Technology and Research Volume 3– Issue 8, 500 - 504, 2014, ISSN: 2319–8656 www.ijcat.com 504 <mark class="match">matrices, but also in the</mark> <mark class="match-diff">re-construction</mark> <mark class="match">process of the subimages. These distances carry additional information which might improve the obtained results.</mark> Improvements can also be made to the patch ordering scheme itself. We have seen in that this scheme performs poorly &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 14</h3>
+    <div class="metrics"><span>near-exact run <b>42 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;74</span></p>
+      <p>&hellip; but also in the reconstruction process of the subimages. These distances carry additional information which might improve the obtained results. <mark class="match">A different direction is to develop new image processing algorithms which involve optimization problems in which the 1D image</mark> <mark class="match-diff">reorderings</mark> <mark class="match">act as regularizers. These may both improve the image denoising and inpainting results, and allow to tackle other applications such as image</mark> deblurring, where the operator M is no longer restricted to be point-wise local. Additionally, the proposed image denoising scheme may &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; patches remain. A possible solution could be to develop a scheme which allows patches to be revisited more than once. <mark class="match">A different direction is to develop new image processing algorithms which involve optimization problems in which the 1D image</mark> <mark class="match-diff">reordering</mark> <mark class="match">act as regularizers. These may both improve the image denoising and inpainting results, and allow to tackle other applications such as image</mark> deblurring. The Research highlights of this paper are</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

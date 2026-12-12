@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laparoscopic vs Open Appendectomy : A Co (23 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Laparoscopic vs Open Appendectomy : A Comparative Study &harr; Laparoscopic verses open appendicectomy</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Laparoscopic vs Open Appendectomy : A Comparative Study</h2><p class="meta">Islam, Sardar Rezaul, Pasha, Kamal, Rahman, Shahinur, Nasir, Emdad, Hanif, Emon, Barman, Auditi &middot; 2014</p><a class="doi" href="https://doi.org/10.3329/bje.v2i1.19587">doi.org/10.3329/bje.v2i1.19587</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Laparoscopic verses open appendicectomy</h2><p class="meta">Shaikh Mahmood Ali, Ravindra Devani &middot; 2015</p><a class="doi" href="https://doi.org/10.18203/2349-2902.isj20150945">doi.org/10.18203/2349-2902.isj20150945</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>32%</strong> of the later article (2015) &middot; <strong>25%</strong> of the earlier (2014)</span> <span>matched words <strong>482</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>23</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>23</b> runs found (top 6 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 6</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; appendectomy (OA) has been the treatment of choice for acute appendicitis since its introduction by Mc-burney in 1884. Laparoscopic appendectomy(LA) <mark class="match">though widely practiced, has not gained universal approval. LA was first described in 1983.</mark> Some early studies showed equivocal results about benefit of LA. Recent studies showed overall benefit in favour of LA. So &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; (OA) was introduced by Mc-burney in 1884 still it is the operation of choice in acute appendicitis. Laparoscopic appendectomy (LA) <mark class="match">though widely practiced, has not gained universal approval. LA was first described in 1983.</mark> Recent studies showed overall benefit in favour of LA. This study is done to view the therapeutic benefit of LA &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 6</h3>
+    <div class="metrics"><span>6 runs, <b>122 words</b> matched, in passages of 159 words (earlier) and 141 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; appendectomies done in Jahurul Islam medical college hospital from July 2007 to June 2012 for a period of 5 years. <mark class="match">Out of them</mark> <mark class="match-diff">448</mark> <mark class="match">had conventional OA and</mark> <mark class="match-diff">315</mark> <mark class="match">had LA. We compared the mean operation time, time of</mark> <mark class="match-diff">first</mark> <mark class="match">oral feeding,</mark> narcotic analgesic requirement, duration of post operative <mark class="match">hospital stay. Results: We found that mean operation time was 33±5.8 minute</mark> and 37± 7.5 minute in LA and OA respectively. Duration of post operative <mark class="match">hospital stay was 1.2 days shorter in Laparoscopic group. LA required 1.1 shots of less analgesic than OA. Oral feeding was resumed 21 hours earlier following LA compared to OA.</mark> Laparoscpic appendectomy was safely performed in paediatric patient without any adverse effect. <mark class="match">We also found that, in female patient, concurrent ovarian cysts, tubal pregnancy</mark> and endometriosis <mark class="match">can be diagnosed and managed laparoscopically in the same sitting.</mark> <mark class="match-diff">Conclusion:</mark> <mark class="match">Our study found that laparoscopic appendectomy is an effective and safe procedure irrespective</mark> of age and <mark class="match">sex of the patient. LA has added advantage of early return of bowel movement, less post-op hospital stay and less requirement of</mark> narcotic analgesic.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; study in 103 patients who underwent appendicectomy in KBN medical college hospital from 15th January 2015 to 15th August 2015. <mark class="match">Out of them</mark> <mark class="match-diff">60</mark> <mark class="match">had conventional OA and</mark> <mark class="match-diff">43</mark> <mark class="match">had LA. We compared the mean operation time, time of</mark> <mark class="match-diff">adequate</mark> <mark class="match">oral feeding,</mark> analgesic requirement, and duration of post-operative <mark class="match">hospital stay. Results: We found that mean operation time was 33±5.8 minute</mark> for open appendicectomy and 47± 7.5 minute for laparoscopic appendicectomy. Duration of post-operative <mark class="match">hospital stay was 1.2 days shorter in Laparoscopic group. LA required 1.1 shots of less analgesic than OA. Oral feeding was resumed 21 hours earlier following LA compared to OA.</mark> <mark class="match">We also found that, in female patient, concurrent ovarian cysts, tubal pregnancy</mark> <mark class="match">can be diagnosed and managed laparoscopically in the same sitting.</mark> <mark class="match-diff">Conclusions:</mark> <mark class="match">Our study found that laparoscopic appendectomy is an effective and safe procedure irrespective</mark> <mark class="match">sex of the patient. LA has added advantage of early return of bowel movement, less post-op hospital stay and less requirement of</mark> analgesic.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 6</h3>
+    <div class="metrics"><span>3 runs, <b>119 words</b> matched, in passages of 122 words (earlier) and 120 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; population of the surrounding districts. All the operations were performed in the two surgical units of the hospital. Pre operative <mark class="match">diagnosis was made using history, clinical examination coupled with laboratory findings and imaging studies. In open group, only appendix removed via McBurney’s incision was included in the study. Patients in whom midline incisions were given were excluded from the study. Operating time was calculated from the time of first incision up to the placement of last stitch on the closing wound.</mark> Post operative <mark class="match">hospital stay, in days, was defined as the time the patient left the operation</mark> <mark class="match-diff">theater</mark> <mark class="match">up to the time of discharge from the hospital. Number of shots of injectable</mark> narcotic <mark class="match">analgesics given to the patients postoperatively was recorded. Time of resumption of oral food, in hours, was calculated from the time of surgery. Data were</mark> <mark class="match-diff">analyzed</mark> <mark class="match">using standard statistical</mark> method. Descriptive statistical including means, medians, standard deviation, percentages were used to describe study population on all variables. For categorical &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; in 103 patients who underwent appendicectomy in KBN medical college hospital from 15th January 2015 to 15th August 2015. Pre-operative <mark class="match">diagnosis was made using history, clinical examination coupled with laboratory findings and imaging studies. In open group, only appendix removed via McBurney’s incision was included in the study. Patients in whom midline incisions were given were excluded from the study. Operating time was calculated from the time of first incision up to the placement of last stitch on the closing wound.</mark> Post-operative <mark class="match">hospital stay, in days, was defined as the time the patient left the operation</mark> <mark class="match-diff">theatre</mark> <mark class="match">up to the time of discharge from the hospital. Number of shots of injectable</mark> <mark class="match">analgesics given to the patients postoperatively was recorded. Time of resumption of oral food, in hours, was calculated from the time of surgery. Data were</mark> <mark class="match-diff">analysed</mark> <mark class="match">using standard statistical</mark> method using Microsoft excel and p value were calculated.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 6</h3>
+    <div class="metrics"><span>6 runs, <b>123 words</b> matched, in passages of 178 words (earlier) and 174 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6-7</span></p>
+      <p><mark class="match">Procedure Description For the laparoscopic approach, a 10-mm trocar was placed at the umbilicus and 2 additional 5mm</mark> and a 10mm <mark class="match">trocars were inserted in the lower abdomen and right hypochondrium respectively</mark> (Fig-1). The meso-appendix was transected after applying titanium hemoclip. The bases of the appendix were ligated with an endoloop <mark class="match">constructed with a Roeder’s knot on a No-1 vicryl thread</mark> (Fig-2). Usually a single endoloop was used. The specimens were removed via the umbilical port. In case of peritoneal collection only suction was used. No <mark class="match">irrigation was used. In open approach, we used traditional Grid –Iron incision over the Mc-Burney’s point. The appendix bases were</mark> transfixed with a no1/0 vicryl suture. <mark class="match">Appendix base was not invaginated. All patients received preoperative and</mark> post operative <mark class="match">antibiotic. A combination of 2nd or 3rd generation cephalosporin and metronidazole were used. In presence of severe systemic sign an aminoglycoside, usually Amikacin was added. All patients were discharged on resumption of solid food and complete remission of fever. RESULTS During study period, total</mark> <mark class="match-diff">763</mark> <mark class="match">appendectomy were performed, of which</mark> <mark class="match-diff">448</mark> <mark class="match">were open and</mark> 315 were laparoscopic . Ages of the patients ranged from 2 to 72 years. In the laparoscopic group 123 (39%) &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8-9</span></p>
+      <p><mark class="match">Procedure Description For the laparoscopic approach, a 10-mm trocar was placed at the umbilicus and 2 additional 5mm</mark> <mark class="match">trocars were inserted in the lower abdomen and right hypochondrium respectively</mark> (Figure 1). The mesoappendix was transected after coagulation with bipolar quatary. The base of the appendix was ligated with an end loop <mark class="match">constructed with a Roeder’s knot on a No-1 vicryl thread</mark> (Figure 2). Usually two end loops were used. The specimens were removed via the 5mm port in hypogastrium. In case of peritoneal collection suction <mark class="match">irrigation was used. In open approach, we used traditional Grid –Iron incision over the Mc-Burney’s point. The appendix bases were</mark> ligated with barbar thread. <mark class="match">Appendix base was not invaginated. All patients received preoperative and</mark> post-operative <mark class="match">antibiotic. A combination of 2nd or 3rd generation cephalosporin and metronidazole were used. In presence of severe systemic sign an aminoglycoside, usually Amikacin was added. All patients were discharged on resumption of solid food and complete remission of fever. RESULTS During study period, total</mark> <mark class="match-diff">103</mark> <mark class="match">appendectomy were performed, of which</mark> <mark class="match-diff">60</mark> <mark class="match">were open and</mark> 43 were laparoscopic. Ages of the patients ranged from 18 to 50 years. Operating time in LA was 47±7.5 minutes &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 6</h3>
+    <div class="metrics"><span>5 runs, <b>74 words</b> matched, in passages of 100 words (earlier) and 89 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; OA was 37±7.5 minute (OR-0.79, CI-95%). Conversion rate for LA was 3.4% (11 cases). Average number of shots of narcotic <mark class="match">analgesics required for OA was 3.1 while for LA was</mark> 2 (OR-0.30, CI 95%). <mark class="match">Oral feeding was resumed after average 59 hours after surgery in OA and average 38 hours after</mark> LA (OR-0.41, CI 95%). Mean difference were 21 hours in favor of LA. The post operative <mark class="match">hospital stay was 4.4 days in OA and 3.2 in</mark> LA (OR-0.47, CI95%). <mark class="match">LA group required 1.2 days less post op hospital stay than OA (Table 1). Some concomitant pathology was managed during LA including</mark> 10 cholecystectomies, 4 <mark class="match">tubal pregnancy and</mark> <mark class="match-diff">6</mark> <mark class="match">ovarian cystectomies (Table 2). There was no death in either group.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>done in 1 case where there was gross contamination with friable bowel. Average number of shots of <mark class="match">analgesics required for OA was 3.1 while for LA was</mark> 2. <mark class="match">Oral feeding was resumed after average 59 hours after surgery in OA and average 38 hours after</mark> LA. Mean difference were 21 hours in favour of LA. The post-operative <mark class="match">hospital stay was 4.4 days in OA and 3.2 in</mark> LA. <mark class="match">LA group required 1.2 days less post op hospital stay than OA (Table 1). Some concomitant pathology was managed during LA including</mark> 1 <mark class="match">tubal pregnancy and</mark> <mark class="match-diff">4</mark> <mark class="match">ovarian cystectomies (Table 2). There was no death in either group.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 6</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 43 words (earlier) and 48 (later)</span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">CONCLUSION Laparoscopic appendectomy is an effective and safe option and the procedure of choice for</mark> most patients regardless of age, sex and BMI. It requires less operative time, <mark class="match">has minimal complications and less hospital stays and has the advantage of managing concomitant pathologies.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">CONCLUSION Laparoscopic appendectomy is an effective and safe option and the procedure of choice for</mark> patient with increased BMI. It is particularly advantageous in patient in whom appendicitis diagnosis is in dilemma it <mark class="match">has minimal complications and less hospital stays and has the advantage of managing concomitant pathologies.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

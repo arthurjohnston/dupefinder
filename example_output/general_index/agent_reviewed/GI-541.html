@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autologous grafting of non manupulated f (22 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Autologous grafting of non manupulated freshly isolated -adipose tissue derived stromal vascular fraction in single surgical sitting for treatment of knee osteoarthritis &harr; Research Article Global Surgery Glob Surg</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Autologous grafting of non manupulated freshly isolated -adipose tissue derived stromal vascular fraction in single surgical sitting for treatment of knee osteoarthritis</h2><p class="meta">Vinay Tantuway, Pawan Bhambani, Ashok Nagla, Piyush Mantry, Raj Sharma, Pankaj Mehto, Swati Bansal &middot; 2016</p><a class="doi" href="https://doi.org/10.18203/issn.2455-4510.intjresorthop20164834">doi.org/10.18203/issn.2455-4510.intjresorthop20164834</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Research Article Global Surgery Glob Surg</h2><p class="meta">Jaroslav Michalek, Rene Moster, Ladislav Lukac, Kenneth Proefrock, Miron Petrasovic, Jakub Rybar, Ales Chaloupka, Adas Da-Rinskas, Jan Kristek, Jan Travnik, Petr Jabandziev, Marek Cibulka, Josef Skopalik, Zlatuse Kristkova, Zuzana Dudasova &middot; 2017</p><a class="doi" href="https://doi.org/10.15761/gos.1000163">doi.org/10.15761/gos.1000163</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>9%</strong> of the later article (2017) &middot; <strong>13%</strong> of the earlier (2016)</span> <span>matched words <strong>627</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>22</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>22</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>26 words</b> matched, in passages of 53 words (earlier) and 28 (later)</span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; adipocytes, mesenchymal cells (MSC), endothelial progenitor cell, T cells, B cells, mast cells as well as adipose tissue macrophages. It <mark class="match">can be easily obtained from loose connective tissue that is associated with adipose</mark> tissue by lipoaspiration under local anaesthesia. SVF is isolated without using any enzymes or chemicals and its autologous grafting is done in a single surgical sitting. Here, <mark class="match">we evaluated safety and clinical efficacy of freshly isolated Autologous SVF cells in</mark> patients with grade 2-4 degenerative osteoarthritis (OA). . Methods: A total of 116 joints mainly knee OA were treated with &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; Brno, Brno, Czech Republic Abstract Objective: Stromal vascular fraction (SVF), containing high amount of stem cells and other regenerative cells, <mark class="match">can be easily obtained from loose connective tissue that is associated with adipose</mark> tissue. Here <mark class="match">we evaluated safety and clinical efficacy of freshly isolated autologous SVF cells in</mark> a case control prospective multi-centric non-randomized study in patients with grade 2-4 degenerative osteoarthritis.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 16</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; 6 months and finally all 116 joints were followed for minimum 1 month for safety and efficacy. Results: Modified KOOS <mark class="match">clinical score was used to evaluate clinical effect and was based on pain, non-steroid analgesic usage, limping, extent of joint movement, and</mark> stiffness evaluation before and at pre-operative, 1 Month post-op, 6 months post-op and 12 Months post-op after grafting. No side &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; dose of SVF cells. 1114 patients were followed for 12.1-54.3 months (median 17.2 months) for safety and efficacy. Modified KOOS/HOOS <mark class="match">Clinical Score was used to evaluate clinical effect and was based on pain, non-steroid analgesic usage, limping, extent of joint movement, and</mark> joint stiffness evaluation before and at 3,6 and 12 months after the treatment.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 16</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; Higher grade of OA were associated with comparatively slower healing. Conclusions: Autologous grafting of SVF in single surgical sitting is <mark class="match">a novel and promising treatment approach for patients with degenerative</mark> OA. This treatment method was found to be minimal invasive, safe and cost-effective treatment modality for osteoarthritis.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>Conclusion: Here we report <mark class="match">a novel and promising treatment approach for patients with degenerative</mark> osteoarthritis that is safe, cost-effective, and relying only on autologous cells.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 16</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; and maintaining joint function.7 The cartilage is a unique avascular, aneural tissue that has limited capacity of selfrepair once damaged. <mark class="match">OA of weight-bearing joints is associated with chronic devastating pain, stiffness, decreasing range of motion and joint deformity, being one of the leading causes of decreased quality of life and work</mark> limitations. Despite ongoing research, treatments to manage the disease remain symptomatic. Treatment generally involves a combination of lifestyle modifications, analgesics, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; in 33.6% of adults 65 years and older, but it is estimated that radiographic OA is much more frequent [1]. <mark class="match">OA of weight-bearing joints is associated with chronic devastating pain, stiffness, decreasing range of motion and joint deformity, being one of the leading causes of decreased quality of life and work</mark> limitations in elderly.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>54 words</b> matched, in passages of 56 words (earlier) and 63 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; may be used to improve the quality of life, e.g. fractional joint resurfacing, and total joint replacement (hip and knee). <mark class="match">Total joint arthroplasty (TJA) is the mainstay of treatment for end-stage OA of the hip or knee. Unfortunately, TJA is relatively frequently associated with serious and</mark> <mark class="match-diff">lifethreatening</mark> <mark class="match">complications including increased risk of infection, thromboembolism, myocardial infarction, stroke,</mark> cancer, increased <mark class="match">risk of death at 30 and 90 days after surgery, and the life-span of the prosthesis is</mark> limited.8-11 Also long term use of analgesics may be associated with radiographic progression of knee OA.12</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7-8</span></p>
+      <p>the advanced disease relies on total joint replacement. <mark class="match">Total joint arthroplasty (TJA) is the mainstay of treatment for end-stage OA of the hip or knee. Unfortunately, TJA is relatively frequently associated with serious and</mark> <mark class="match-diff">life-threatening</mark> <mark class="match">complications including increased risk of infection, thromboembolism, myocardial infarction, stroke,</mark> increased Glob Surg, 2017 doi: 10.15761/GOS.1000163 Volume 3(3): 2-9 <mark class="match">risk of death at 30 and 90 days after surgery, and the life-span of the prosthesis is</mark> limited [2-5].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 16</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; 1968.13 Recently, it was shown that stromal vascular fraction hold a great promise for their healing potential for Cartilage damage.14 <mark class="match">Preclinical animal studies that utilize MSCs demonstrated safety and efficacy in treatment of OA, cartilage defects or other orthopedic</mark> conditions.15-18 The grafting of Autologous SVF derived from adipose tissue as a treatment option has been rapidly gaining momentum globally. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; it was shown that mesenchymal stromal/stem cells (MSCs) hold a great promise for their healing potential in regenerative medicine [6]. <mark class="match">Preclinical animal studies that utilize MSCs demonstrated safety and efficacy in treatment of OA, cartilage defects or other orthopedic</mark> conditions [7-10]. In humans, the largest collection of culture-expanded bone marrow-derived MSCs used for treatment of 339 patients with OA &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>31 words</b> matched, in passages of 32 words (earlier) and 33 (later)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>In humans, the large collection of culture-expanded bone marrow-derived MSCs were used for treatment of 339 patients with OA <mark class="match">and more than 75% improvement was reported in 41.4% and more than 50% improvement was reported in 63.2% of</mark> patients. <mark class="match">No severe side effects and no neoplastic complications were detected at any</mark> cell reimplantation site in a mean follow-up 435 days.19</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; humans, the largest collection of culture-expanded bone marrow-derived MSCs used for treatment of 339 patients with OA was recently documented <mark class="match">and more than 75% improvement was reported in 41.4% and more than 50% improvement was reported in 63.2% of</mark> patients [11]. <mark class="match">No severe side effects and no neoplastic complications were detected at any</mark> stem cell re-implantation site in a mean follow-up 435 days [11].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>118 words</b> matched, in passages of 120 words (earlier) and 122 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>Adipose derived stromal vascular fraction (SVF), containing large number of cells. <mark class="match">Adipose tissue-derived MSCs are more genetically stable in a long term culture, display a lower senescence ratio and higher proliferative</mark> capacity.18 <mark class="match">Bone marrow MSCs constitute only about 0.001%-0.01% of all nucleated cells in bone marrow, whereas the amount of adipose tissue-derived MSCs is approximately 1000-fold greater when isolated from equivalent volume of</mark> tissue.18,21,22 <mark class="match">Adipose tissue can be easily obtained by standard</mark> <mark class="match-diff">lipoaspiration</mark> <mark class="match">under local</mark> <mark class="match-diff">anaesthesia</mark> <mark class="match">and isolated stromal vascular fraction (SVF) cells contain 1-4% MSCs as well as other cell types involved in tissue regeneration such as vascular endothelial cells, pericytes, fibroblasts, macrophages and regulatory T</mark> <mark class="match-diff">lymphocytes.18, 23-25</mark> <mark class="match">SVF cells demonstrated anti-inflammatory and immunomodulatory effects and MSCs have the capacity to differentiate into connective tissue cells including cartilage, tendon and</mark> ligament.18,26.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; from adipose tissue. Although bone marrow MSCs and adipose tissue-derived MSCs share many biological features, there are also some differences. <mark class="match">Adipose tissue-derived MSCs are more genetically stable in a long term culture, display a lower senescence ratio and higher proliferative</mark> capacity [10]. <mark class="match">Bone marrow MSCs constitute only about 0.001%-0.01% of all nucleated cells in bone marrow, whereas the amount of adipose tissue-derived MSCs is approximately 1000-fold greater when isolated from equivalent volume of</mark> tissue [10,12,13]. <mark class="match">Adipose tissue can be easily obtained by standard</mark> <mark class="match-diff">liposuction</mark> <mark class="match">under local</mark> <mark class="match-diff">anesthesia</mark> <mark class="match">and isolated stromal vascular fraction (SVF) cells contain 1-4% MSCs as well as other cell types involved in tissue regeneration such as vascular endothelial cells, pericytes, fibroblasts, macrophages and regulatory T</mark> <mark class="match-diff">lymphocytes [10,14-16].</mark> <mark class="match">SVF cells demonstrated anti-inflammatory and immunomodulatory effects and MSCs have the capacity to differentiate into connective tissue cells including cartilage, tendon and</mark> ligament [10,17]. SVF cells can be clinically used as freshly isolated from the lipoaspirate without further in vitro expansion or &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 16</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; endothelial progenitor cell, T cells, B cells, mast cells as well as adipose tissue macrophages. It can be easily obtained <mark class="match">from loose connective tissue that is associated with adipose tissue</mark> by lipoaspiration under local anaesthesia. SVF is isolated without using any enzymes or chemicals and its autologous grafting is done &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>Based on previously published results from animal and human studies, we hypothesize that non-manipulated SVF cells freshly isolated <mark class="match">from loose connective tissue that is associated with adipose tissue</mark> and administered to the loose connective tissue in a close proximity or into the arthritic joint can demonstrate healing potential &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>53 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46</span></p>
+      <p>DISCUSSION <mark class="match">All patients underwent treatment with SVF cells as scheduled and no complications related to adipose tissue processing and SVF cells</mark> <mark class="match-diff">preparations</mark> <mark class="match">were noticed. There were no serious side effects associated with SVF cell therapy. Other side effects related to the procedure consisted of local pain and swelling at the site of injection, fever,</mark> and mild headache.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>SVF cell therapy and patient follow-up <mark class="match">All patients underwent treatment with SVF cells as scheduled and no complications related to adipose tissue processing and SVF cells</mark> <mark class="match-diff">preparation</mark> <mark class="match">were noticed. There were no serious side effects associated with SVF cell therapy. Other side effects related to the procedure consisted of local pain and swelling at the site of injection, fever,</mark> reactive synovitis, headache, deep venous thrombosis (Table 1). Pain and swelling at the site of injection were observed in patients &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>48 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>of 1 month. We are <mark class="match">able to demonstrate safety with no serious side effects reported in</mark> <mark class="match-diff">1 month</mark> <mark class="match">of follow-up and clinical improvement in a vast majority of patients. Some</mark> <mark class="match-diff">patient’s</mark> <mark class="match">experienced local pain and swelling at the injection site, but those symptoms were lasting shortly and were well controlled with common analgesics.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;48</span></p>
+      <p>SVF cell therapy case control study, 1856 joints were treated in 1128 patients and we were <mark class="match">able to demonstrate safety with no serious side effects reported in</mark> <mark class="match-diff">1-4.5 years</mark> <mark class="match">of follow-up and clinical improvement in a vast majority of patients. Some</mark> <mark class="match-diff">patients</mark> <mark class="match">experienced local pain and swelling at the injection site, but those symptoms were lasting shortly and were well controlled with common analgesics.</mark> Not surprisingly, most patients were treated for knee and/or hip OA and our treatment strategy allowed multiple joint treatments during &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>57 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.74</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p><mark class="match">At this point, we should also clarify the terminology regarding the source of SVF cells. In the vast majority of scientific publications only the term adipose tissue is used, but the true source of SVF cells is not the adipose part but only the stromal</mark> <mark class="match-diff">(i.e.</mark> <mark class="match">loose connective tissue) part of the fat obtained typically by liposuction.</mark> We can demonstrate indirectly the healing potential of SVF cell therapy in OA using clinical examinations and symptom scoring as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;50</span></p>
+      <p><mark class="match">At this point, we should also clarify the terminology regarding the source of SVF cells. In the vast majority of scientific publications only the term adipose tissue is used, but the true source of SVF cells is not the adipose part but only the stromal</mark> <mark class="match-diff">(ie.</mark> <mark class="match">loose connective tissue) part of the fat obtained typically by liposuction.</mark> Histologically, the fat lobules</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 16</h3>
+    <div class="metrics"><span>exact run <b>32 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; not the adipose part but only the stromal (i.e. loose connective tissue) part of the fat obtained typically by liposuction. <mark class="match">We can demonstrate indirectly the healing potential of SVF cell therapy in OA using clinical examinations and symptom scoring as well as objective visualization of damaged joints by MRI and X-ray imaging.</mark> Since imaging was not the primary aim of this case control study, the follow-up X-ray and/or MRI examination was not &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;51</span></p>
+      <p>&hellip; a human study we are limited in direct cell imaging in comparison to animal studies [9]. On the other hand, <mark class="match">we can demonstrate indirectly the healing potential of SVF cell therapy in OA using clinical examinations and symptom scoring as well as objective visualization of damaged joints by MRI and X-ray imaging.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 16</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p>&hellip; to microorganism infection, graft rejection, or tumorigenesis. These results provide a new opportunity for osteoarthritis treatment.22 The patients will be <mark class="match">further monitored and longer follow-up data will help to answer question about durability and long-term safety of</mark> adipose derived stromal vascular fraction. Although in a clinical study, with autologous grafting of stromal vascular fraction in a single &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;61</span></p>
+      <p>&hellip; There is no guarantee that such cell therapy can lead to a definite cure of degenerative OA. The patients are <mark class="match">further monitored and longer follow-up data will help to answer question about durability and long-term safety of</mark> SVF cell therapy. Another limitation of our study is no randomization and no placebo control. There were two reasons for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>76 words</b> matched, in passages of 88 words (earlier) and 78 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50-51</span></p>
+      <p>&hellip; examination before the treatment (P &lt;0.05). Moreover, none of the patients underwent total knee arthroplasty during this 12 months period.24 <mark class="match">Another limitation of our study is no randomization and no placebo control. There were two reasons for designing that case control study: 1) ethical aspect and 2) economical aspect. We believe it would be rather unethical to ask placebo group of patients to undergo</mark> <mark class="match-diff">lipoaspiration</mark> <mark class="match">and placebo administration to the joint with OA. Since this study was designed as autologous</mark> grafting of adipose derived stromal vascular fraction in a single surgical sitting, <mark class="match">there is strong previously documented clinical evidence of safety of autologous non-manipulated or minimally manipulated cell</mark> therapies.33 On the other hand, this study is well designed and strong evidence for minimal risks based on previous studies &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;61</span></p>
+      <p>&hellip; further monitored and longer follow-up data will help to answer question about durability and long-term safety of SVF cell therapy. <mark class="match">Another limitation of our study is no randomization and no placebo control. There were two reasons for designing that case control study: 1) ethical aspect and 2) economical aspect. We believe it would be rather unethical to ask placebo group of patients to undergo</mark> <mark class="match-diff">liposuction</mark> <mark class="match">and placebo administration to the joint with OA. Since this study was designed as autologous</mark> cell therapy, <mark class="match">there is strong previously documented clinical evidence of safety of autologous non-manipulated or minimally manipulated cell</mark> therapies [31]. In the first decade of the 21st century, more than 17,000 scientific articles involving 2,724 cell therapy clinical &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;51</span></p>
+      <p>&hellip; of safety of autologous non-manipulated or minimally manipulated cell therapies.33 On the other hand, this study is well designed and <mark class="match">strong evidence for minimal risks based on previous studies exists, can lead to a</mark> <mark class="match-diff">costeffective,</mark> <mark class="match">safe, ethical and objective evaluation of a novel</mark> treatment.34</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;61</span></p>
+      <p>&hellip; with eligible patient treatments after such registration. On the other hand, a case control study, if well designed and if <mark class="match">strong evidence for minimal risks based on previous studies exists, can lead to a</mark> <mark class="match-diff">cost-effective,</mark> <mark class="match">safe, ethical and objective evaluation of a novel</mark> treatment. One of such examples can be a case control study using autologous non-manipulated or minimally manipulated cells.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

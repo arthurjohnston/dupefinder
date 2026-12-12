@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodulation, yield and quality of soybean (20 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Nodulation, yield and quality of soybean as influenced by integrated nutrient management &harr; Integrated Nutrient Management on Soybean in a Coastal Charland of Bangladesh</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Nodulation, yield and quality of soybean as influenced by integrated nutrient management</h2><p class="meta">Alam, MA, Siddiqua, A, Chowdhury, MAH, Prodhan, MY &middot; n.d.</p><a class="doi" href="https://doi.org/10.3329/jbau.v7i2.4723">doi.org/10.3329/jbau.v7i2.4723</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Integrated Nutrient Management on Soybean in a Coastal Charland of Bangladesh</h2><p class="meta">Farhad, ISM, Rahman, MA, Jahan, E, Azam, MG, Khan, NR &middot; 2017</p><a class="doi" href="https://doi.org/10.3329/baj.v20i1.34886">doi.org/10.3329/baj.v20i1.34886</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>14%</strong> of doi:10.3329/jbau.v7i2.4723 &middot; <strong>13%</strong> of doi:10.3329/baj.v20i1.34886</span> <span>matched words <strong>360</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>20</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>20</b> runs found (top 11 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>51 words</b> matched, in passages of 52 words (A) and 51 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2-3</span></p>
+      <p>&hellip; from November 2007 to March 2008 to study the effect of integrated nutrient management on nodulation and sustainable soybean production. <mark class="match">There were significant differences among the different treatment combinations in terms of yield and yield contributing characters. Integrated nutrient management with application of 50% of the recommended doses of urea, TSP, MOP,</mark> gypsum <mark class="match">and biofertilizer (Bradyrhizobium) at the rate of</mark> <mark class="match-diff">1</mark> <mark class="match">kg ha-1 significantly increased most of the parameters, such as the</mark> highest plant height, number of nodule per plant, nodule dry weight per plant, pods per plant, grains per pod, grain &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2</span></p>
+      <p>&hellip; 1.2 kg ha-1 bio fertilizer were tested. The experiment was laid out in randomized complete block design with 3 replications. <mark class="match">There were significant differences among the different treatment combinations in terms of yield and yield contributing characters. Integrated nutrient management with application of 50% of the recommended doses of urea, TSP, MoP,</mark> <mark class="match">and biofertilizer (Bradyrhizobium) at the rate of</mark> <mark class="match-diff">1.2</mark> <mark class="match">kg ha-1 significantly increased most of the parameters, such as the</mark> plant height, number of nodule per plant, pods per plant, seeds per pod and seed yield. The highest seed yield &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 11</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;4</span></p>
+      <p>&hellip; Merril) is a very important recognized oil seed and protein crop in the world. It is a good source of <mark class="match">protein, unsaturated fatty acids, minerals like Ca and P including vitamins A, B and D</mark> that meet different nutritional needs (Rahman, 1982).The |seed contains about 40-45% protein, 18-20% edible oil and 20-26% carbohydrate (Gowda and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>Introduction Soybean (Glycine max L.) is a good source of oil, <mark class="match">protein, unsaturated fatty acids, minerals like Ca and P including vitamins A, B and D</mark> (Rahman, 1982). According to Kaul and Das (1986) it contains 40-45 % protein, 18-20 % edible oil, 24-26 % carbohydrate &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>35 words</b> matched, in passages of 64 words (A) and 40 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; seeds At first inoculated seeds were sown according to the experimental design for treatments T4 and T7. Prior to this, <mark class="match">seeds were taken in small polythene bags equal in weight for each pot and mixed with</mark> sugarcane molasses (@ 30g molasses kg-1 seeds). Then the inoculum (Bradyrhizobium sp.) was mixed with the seeds @ 30 g inoculum kg-1 seeds for the treatments T4, and T7. <mark class="match">For each</mark> <mark class="match-diff">inoculation,</mark> <mark class="match">separate plastic bag was used and care was taken to avoid contamination of the inoculated and</mark> uninoculated seeds. Seeds were sown at 3-4 cm depth of soil. Row to row distance was 30 cm and seed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9</span></p>
+      <p>&hellip; 50 % recommended dose + 5 t ha-1compost and T6 = 50 % recommended dose + 1.2 kg ha-1 biofertilizer. <mark class="match">Seeds were taken in small polythene bags equal in weight for each pot and mixed with</mark> molasses @ 20g molasses kg-1seeds. <mark class="match">For each</mark> <mark class="match-diff">inoculation</mark> <mark class="match">separate plastic bag was used and care was taken to avoid contamination of the inoculated and</mark> non-inoculated seeds. Then the inoculum (BinaSB-4) was mixed with the seeds @ 20 g kg-1 seeds for the treatment T6. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 11</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;11</span></p>
+      <p>&hellip; plants were randomly selected from each plot and were carefully uprooted to study the nodule number and nodule dry weight. <mark class="match">Soil from the root was removed carefully and the nodules were separated and counted</mark> and sun dried for two days. Sun dried samples were then put in a paper packet and oven dried for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p>79 Integrated Nutrient Management on Soybean in a Coastal Charland of Bangladesh uprooted to study the nodule number. <mark class="match">Soil from the root was removed carefully and the nodules were separated and counted</mark> at 30 DAS, 60 DAS and at harvest. Data were collected on an individual plant basis from ten (10) randomly &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 11</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>Number of nodules per plant <mark class="match">The inoculation of Bradyrhizobium and chemical fertilization had a significant effect on total number of nodules</mark> plant-1at different days after sowing (Table 2). Overall results indicate that the highest number nodule was observed in the treatment &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14</span></p>
+      <p>Number of nodules plant-1 <mark class="match">The inoculation of Bradyrhizobium and chemical fertilization had a significant effect on total number of nodules</mark> plant-1 at different days after sowing (Table 2). Results indicated that the highest number of nodules plant-1 was observed in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 11</h3>
+    <div class="metrics"><span>4 runs, <b>92 words</b> matched, in passages of 107 words (A) and 110 (B)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19-20</span></p>
+      <p>&hellip; and 50% of the recommended dose of chemical fertilizers (NPKS) seemed to have an effect on nodulation of soybean crop. <mark class="match">The nodule number of plant was gradually decreased after 60 DAS</mark> to 120 DAS <mark class="match">in all the treatments. The lowest number of nodule was recorded</mark> in 120 DAS overall <mark class="match">in all the</mark> <mark class="match-diff">treatments</mark> <mark class="match">presumably due to root senescence during ripening stage of the crop. The reason of the maximum nodulation in inoculated plants was probably due to the fact that Bradyrhizobium aids in nodulation.</mark> <mark class="match-diff">This result</mark> <mark class="match">comply with that of Egamberdiyeva et</mark> <mark class="match-diff">al.,</mark> <mark class="match">(2004) who observed significantly higher number of nodules produced in inoculated plants compared with uninoculated one.</mark> Table 2. Integrated nutrient management on nodule number <mark class="match">per plant at different days after sowing (DAS) of soybean</mark> Number of nodule per plant Treatments</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; that integrated use of Bradyrhizobium and 50% chemical fertilizers (N-P-K) substantially increased the nodules number compared to other treatments. . <mark class="match">The nodule number of plant was gradually decreased after 60 DAS</mark> till harvesting <mark class="match">in all the treatments. The lowest number of nodule was recorded</mark> at harvesting stage <mark class="match">in all the</mark> <mark class="match-diff">treatments,</mark> <mark class="match">presumably due to root senescence during ripening stage of the crop. The reason of the maximum nodulation in inoculated plants was probably due to the fact that Bradyrhizobium aids in nodulation.</mark> <mark class="match-diff">These results</mark> <mark class="match">comply with that of Egamberdiyeva et</mark> <mark class="match-diff">al.</mark> <mark class="match">(2004) who observed significantly higher number of nodules produced in inoculated plants compared with uninoculated one.</mark> 80 Farhad et al. Table 2. Effect of integrated nutrient management on nodules <mark class="match">per plant at different days after sowing (DAS) of Soybean</mark> var. BARI Soybean-5 at Char Jangalia, Laxmipur during 2015-16</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 11</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;23</span></p>
+      <p>Table 3. Integrated nutrient management on dry weight of nodule <mark class="match">per plant at different days after sowing (DAS) of soybean</mark> Dry weight of nodule per plant (mg) Treatments</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;15</span></p>
+      <p>80 Farhad et al. Table 2. Effect of integrated nutrient management on nodules <mark class="match">per plant at different days after sowing (DAS) of Soybean</mark> var. BARI Soybean-5 at Char Jangalia, Laxmipur during 2015-16</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 11</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>Results and Discussion Plant height <mark class="match">Plant height of soybean responded significantly to the integrated use of</mark> biofertilizer (Bradyrhizobium) and 50% of the recommended dose of chemical fertilizers NPKS (Table 1). The highest plant height was observed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p><mark class="match">Plant height of soybean responded significantly to the integrated use of</mark> Bio fertilizer (Bradyrhizobium) and chemical fertilizers, N-P-K (Table 3). The maximum plant height was observed in the treatment T6 (67.2 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 11</h3>
+    <div class="metrics"><span>5 runs, <b>113 words</b> matched, in passages of 135 words (A) and 131 (B)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;25</span></p>
+      <p>LSD= Least Significant Difference, CV= Coefficient of Variation Yield and yield contributing characters <mark class="match">Pods plant-1 and seeds pod-1 was significantly influenced by the integrated use of</mark> biofertilizer (Bradyrhizobium) <mark class="match">with 50% of the recommended dose of chemical fertilizers (Table</mark> <mark class="match-diff">4).</mark> <mark class="match">Maximum number of pods plant-1</mark> <mark class="match-diff">(38.17)</mark> <mark class="match">and seeds pod-1</mark> <mark class="match-diff">(3.18) were</mark> <mark class="match">recorded in the treatment</mark> <mark class="match-diff">T7</mark> <mark class="match">followed by the treatment</mark> <mark class="match-diff">T8.</mark> <mark class="match">The minimum</mark> was in the control treatment T1 (15.23) for pods plant-1and (1.97) for seeds pod-1. The result of <mark class="match">pods plant-1 was similar to the finding of Tomar et</mark> al. (2004), <mark class="match">who observed that soybean plants treated with Bradyrhizobium inoculants significantly increased the number of pods</mark> <mark class="match-diff">plant-1 and</mark> <mark class="match">the</mark> <mark class="match-diff">finding of</mark> <mark class="match">seeds pod-1 was similar to the study of Jain and Trivedi</mark> (2005) <mark class="match">who reported that the soybean plants treated with Bradyrhizobium alone or in combination with different levels of chemical fertilizers gave highest number of seeds pod-1.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;21-22</span></p>
+      <p><mark class="match">Pods plant-1 and seeds pod-1 was significantly influenced by the integrated use of</mark> Bradyrhizobium <mark class="match">with 50% of the recommended dose of chemical fertilizers (Table</mark> <mark class="match-diff">3).</mark> <mark class="match">Maximum number of pods plant-1</mark> <mark class="match-diff">(48.4)</mark> <mark class="match">and seeds pod-1</mark> <mark class="match-diff">(2.25) was</mark> <mark class="match">recorded in the treatment</mark> <mark class="match-diff">T6</mark> <mark class="match">followed by the treatment</mark> <mark class="match-diff">T4.</mark> <mark class="match">The minimum</mark> pods plant-1 (34.3) and seeds pod-1 (1.93) was in T1. The result related to <mark class="match">pods plant-1 was similar to the finding of Tomar et</mark> al.(2004), <mark class="match">who observed that soybean plants treated with Bradyrhizobium inoculants significantly increased the number of pods</mark> <mark class="match-diff">plant-1. On</mark> <mark class="match">the</mark> <mark class="match-diff">other hand,</mark> <mark class="match">seeds pod-1 was similar to the study of Jain and Trivedi</mark> ( 2005) <mark class="match">who reported that the soybean plants treated with Bradyrhizobium alone or in combination with different levels of chemical fertilizers gave highest number of seeds pod-1.</mark> The maximum pod length (3.33cm) was observed in T6 treatment which was statistically significant with all other treatments. The maximum &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 11</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;29</span></p>
+      <p>&hellip; t ha-1). The results of grain yield and stover yield was similar to the study of Jain and Trivedi (2005) <mark class="match">who reported that the soybean plants treated with Bradyrhizobium alone or in combination with</mark> NPKS gave the highest grain yield and stover yield. Alam et al. 233</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>On the other hand, seeds pod-1 was similar to the study of Jain and Trivedi ( 2005) <mark class="match">who reported that the soybean plants treated with Bradyrhizobium alone or in combination with</mark> different levels of chemical fertilizers gave highest number of seeds pod-1. The maximum pod length (3.33cm) was observed in T6 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 11</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;30</span></p>
+      <p>Table 4. <mark class="match">Effect of integrated nutrient management on yield and yield contributing characters of soybean</mark> at harvest Treatments Pods plant-1 (No.) Grains pod-1</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;25</span></p>
+      <p>Table 3. <mark class="match">Effect of integrated nutrient management on yield and yield contributing characters of soybean</mark> var. BARI Soybean-5 at Char Jangalia, Laxmipur during 2015-16</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

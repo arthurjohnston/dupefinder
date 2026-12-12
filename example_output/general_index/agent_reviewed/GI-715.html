@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motives for Training and Management Deve (37 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Motives for Training and Management Development in the Nigerian Banking Industry &harr; Evaluation of Human Resource Management Practices on the Productivity and Performance of Transport Organizations in Nigeria</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Motives for Training and Management Development in the Nigerian Banking Industry</h2><p class="meta">ISIAKA, Sulu Babaita &middot; 2011</p><a class="doi" href="https://doi.org/10.5539/ass.v7n3p210">doi.org/10.5539/ass.v7n3p210</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Evaluation of Human Resource Management Practices on the Productivity and Performance of Transport Organizations in Nigeria</h2><p class="meta">Chinebuli C Uzondu &middot; 2013</p><a class="doi" href="https://doi.org/10.9790/487x-1215970">doi.org/10.9790/487x-1215970</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>19%</strong> of the later article (2013) &middot; <strong>31%</strong> of the earlier (2011)</span> <span>matched words <strong>1,248</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>37</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>37</b> runs found (top 30 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; to teaching managers and professionals, the skills needed for both present and future jobs. Training and management development are therefore <mark class="match">a mixture of activities aimed at improving the performance of personnel in</mark> <mark class="match-diff">organizations’</mark> <mark class="match">for the attainment of continuous improvement in productivity.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; Practices On The Productivity And Performance Of www.iosrjournals.org 61 | Page Training and development with proper human resources planning are <mark class="match">a mixture of activities aimed at improving the performance of personnel in</mark> <mark class="match-diff">organizations</mark> <mark class="match">for the attainment of continuous improvement in productivity.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 30</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; in an approved fashion that allows organization to reach its desired output. Training and management could then be seen as <mark class="match">a mixture of activities aimed at improving the performance of personnel in organizations for the attainment of continuous improvement in productivity.</mark> It is found from the study that banks see training and management development as important factors, as well as having &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; Practices On The Productivity And Performance Of www.iosrjournals.org 61 | Page Training and development with proper human resources planning are <mark class="match">a mixture of activities aimed at improving the performance of personnel in organizations for the attainment of continuous improvement in productivity.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 30</h3>
+    <div class="metrics"><span>2 runs, <b>271 words</b> matched, in passages of 271 words (earlier) and 287 (later)</span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.78</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2-4</span></p>
+      <p>Keywords: Training, Management development, Motives, Banking 1. INTRODUCTION <mark class="match">Training is one of the most important strategies for organizations to help employees gain proper knowledge and skills needed to meet the environmental challenges (Goldstein and Gilliam, 1990; Rosow and Zager 1988). Employee training represents a significant expenditure for most organizations. Training too often is viewed tactically rather than strategically. Organizational leaders are often not clear about what they want from training and therefore fail to connect training with the overall organizational goals and strategy. To Daniels (2003) training should not be regarded as a luxury to be undertaken when time and budgets allow. Nor is it wise to think of training as remedial, as a matter of shoring up weak employees or fixing problems. In a successful program, the training unit acts not like a group of physicians who minister to organizational ills, but rather as an agent of change. Senior management should recognize that the training function has valuable intelligence about employees’ core skills. The training unit, in a successful program, understands the organizations strategic direction and can design and implement a creative way of moving people in that direction.</mark> <mark class="match">Many organizations have already shifted their thinking about the training function. They have seen for themselves that training is where skills are developed, attitudes are changed, ideas evolve and the organization is reinvented. In the course of learning the skills that will increase sales, build effective teams, improve quality, standards or meet a wide range of other objectives, employees create a new organizational culture. Also the need to look at business beyond the national boundaries and thinking strategically have forced many organizations to accord training and development due attention.</mark> For instance, the continued dominance of free market worldwide had forced many organizations to seriously examine international opportunities and face &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32-33</span></p>
+      <p>Training <mark class="match">Training is one of the most important strategies for organizations to help employees gain proper Knowledge and skills needed to meet the environmental challenges (Goldstein and Gilliam, 1990; Rosow and Zager 1988). Employee training represents a significant expenditure for most organizations. Training too often is viewed tactically rather than strategically. Organizational leaders are often not clear about what they want from training and therefore fail to connect training with the overall organizational goals and strategy. To Daniels (2003) training should not be regarded as a luxury to be undertaken when time and budgets allow. Nor is it wise to think of training as remedial, as a matter of shoring up weak employees or fixing problems. In a successful program, the training unit acts not like a group of physicians who minister to organizational ills, but rather as an agent of change. Senior management should recognize that the training function has valuable intelligence about employees’ core skills. The training unit, in a successful program, understands the organizations strategic direction and can design and implement a creative way of moving people in that direction.</mark> Evaluation Of Human Resource Management Practices On The Productivity And Performance Of www.iosrjournals.org 63 | Page <mark class="match">Many organizations have already shifted their thinking about the training function. They have seen for themselves that training is where skills are developed, attitudes are changed, ideas evolve and the organization is reinvented. In the course of learning the skills that will increase sales, build effective teams, improve quality, standards or meet a wide range of other objectives, employees create a new organizational culture. Also the need to look at business beyond the national boundaries and thinking strategically have forced many organizations to accord training and development due attention.</mark> Training according to Cole (1999) will be understood as any learning activity which is directed towards the acquisition of specific &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 30</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; new hire request; and staff request. Some of the recommendations based on the findings include- training should be seen as <mark class="match">one of the most important strategies for organizations to help employees gain proper knowledge and skills needed to meet the environmental</mark> challenges; it must also be noted that, training and development, though primarily concerned with people, is also concerned with technology, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p>Training Training is <mark class="match">one of the most important strategies for organizations to help employees gain proper Knowledge and skills needed to meet the environmental</mark> challenges (Goldstein and Gilliam, 1990; Rosow and Zager 1988). Employee training represents a significant expenditure for most organizations. Training too &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 30</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;65</span></p>
+      <p>&hellip; and management development should be seen as critical aspects of Human Resources Management effectiveness; 2. Training should be seen as <mark class="match">one of the most important strategies for organizations to help employees gain proper knowledge and skills needed to meet the environmental</mark> challenges;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p>Training Training is <mark class="match">one of the most important strategies for organizations to help employees gain proper Knowledge and skills needed to meet the environmental</mark> challenges (Goldstein and Gilliam, 1990; Rosow and Zager 1988). Employee training represents a significant expenditure for most organizations. Training too &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 30</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;68</span></p>
+      <p>5. Training should be seen as <mark class="match">where skills are developed, attitudes are changed, ideas evolve and the organization is</mark> reinvented; and 6. Training and management development should be seen as vital issues to both employees and employers. Not only &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; Page Many organizations have already shifted their thinking about the training function. They have seen for themselves that training is <mark class="match">where skills are developed, attitudes are changed, ideas evolve and the organization is</mark> reinvented. In the course of learning the skills that will increase sales, build effective teams, improve quality, standards or meet &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 30</h3>
+    <div class="metrics"><span>exact run <b>32 words</b></span>
+      <span>LCS <b>0.86</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">To Banjoko (1996), training is an organized procedure by which people learn knowledge and or skills for a definite purpose. That is it is a process for equipping the employees particularly the</mark> non-managerial employees with specific skills.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; particular machines or equipment, the need for an effective sales force, and the need for competent management in the organization. <mark class="match">To Banjoko (1996), training is an organized procedure by which people learn knowledge and or skills for a definite purpose. That is it is a process for equipping the employees particularly the</mark> non- managerial employees with specific skills.In the view of Armstrong (1999), training is the systematic modification of behavior through learning &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>45 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>In <mark class="match">a related work, Aina (1992) sees training as the acquisition of the technology which permits employee to perform according to standard. He then</mark> <mark class="match-diff">see</mark> <mark class="match">training as an experience, a discipline or a systematic action which causes people to acquire new skills and knowledge and predetermined</mark> behaviour.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; is the systematic modification of behavior through learning which occurs as a result of education, instruction, development and planned experience.In <mark class="match">a related work, Aina (1992) sees training as the acquisition of the technology which permits employee to perform according to standard. He then</mark> <mark class="match-diff">sees</mark> <mark class="match">training as an experience, a discipline or a systematic action which causes people to acquire new skills and knowledge and predetermined</mark> behavior.Nwachukwu (1988) sees training as organization effort aimed at helping an employee to acquire basic skills required for the efficient &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 30</h3>
+    <div class="metrics"><span>2 runs, <b>70 words</b> matched, in passages of 85 words (earlier) and 70 (later)</span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p>Nwachukwu <mark class="match">(1988) sees training as organization effort aimed at helping an employee to acquire basic skills required for the efficient execution of the functions for which he was hired.</mark> www.ccsenet.org/ass Asian Social Science Vol. 7, No. 3; March 2011 ISSN 1911-2017 E-ISSN 1911-2025 212 <mark class="match">In his contribution Cascio (1989) sees training as consisting of planned programs designed to improve performance at the individual, group and/or organizational levels. To Cascio, improved performance in turn, implies that there have been measurable changes in knowledge, skills attitudes and/or social</mark> behaviour.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; an experience, a discipline or a systematic action which causes people to acquire new skills and knowledge and predetermined behavior.Nwachukwu <mark class="match">(1988) sees training as organization effort aimed at helping an employee to acquire basic skills required for the efficient execution of the functions for which he was hired.</mark> <mark class="match">In his contribution Cascio (1989) sees training as consisting of planned programs designed to improve performance at the individual, group and/or organizational levels. To Cascio, improved performance in turn, implies that there have been measurable changes in knowledge, skills attitudes and/or social</mark> behaviour.Training in view of Decenzo and Robbins (1996) is a learning experience in that it seeks a relatively permanent change &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 30</h3>
+    <div class="metrics"><span>2 runs, <b>98 words</b> matched, in passages of 100 words (earlier) and 99 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16-17</span></p>
+      <p>Training <mark class="match">in view of Decenzo and Robbins (1996) is a learning experience in that it seeks a relatively permanent change in an individual that will improve the ability to perform on the job. Decenzo and Robbins typically say training can involve the changing of skills, knowledge, attitudes, or behaviour. To them, it may mean changing what employees know, how they work, their attitudes toward their work, or their interaction with their coworkers or</mark> supervisor. Decenzo <mark class="match">and Robbins see training as more present-day oriented, its focus is on</mark> <mark class="match-diff">individuals’</mark> <mark class="match">current jobs, enhancing those specific skills and abilities to immediately perform their jobs.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; To Cascio, improved performance in turn, implies that there have been measurable changes in knowledge, skills attitudes and/or social behaviour.Training <mark class="match">in view of Decenzo and Robbins (1996) is a learning experience in that it seeks a relatively permanent change in an individual that will improve the ability to perform on the job. Decenzo and Robbins typically say training can involve the changing of skills, knowledge, attitudes, or behaviour. To them, it may mean changing what employees know, how they work, their attitudes toward their work, or their interaction with their coworkers or</mark> supervisor.Decenzo <mark class="match">and Robbins see training as more present-day oriented, its focus is on</mark> <mark class="match-diff">individuals</mark> <mark class="match">current jobs, enhancing those specific skills and abilities to immediately perform their jobs.</mark> In HRM practice, training is an important factor for productivity; higher productivity is observed in firms that report providing training &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; self-development. Management development is concerned with developing the skills of the manager over his or her career with the firm. <mark class="match">No person can actually develop</mark> <mark class="match-diff">another</mark> <mark class="match">all an organization can do is to create the atmosphere and opportunity for people to develop</mark> themselves. Management development is a dynamic process, and ideas and practices are constantly being challenged. It is only continually rethinking &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; created to help employees grow. It is long term in nature as opposed to training which focus on current job. <mark class="match">No person can actually develop</mark> <mark class="match-diff">another;</mark> <mark class="match">all an organization can do is to create the atmosphere and opportunity for people to develop</mark> themselves .However Aina (1992) simply takes development as concerned with preparing the employees so that they can move with the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-26</span></p>
+      <p>However <mark class="match">Aina (1992) simply takes development as concerned with preparing the employees so that they can move with the organization as it</mark> <mark class="match-diff">develops</mark> <mark class="match">changes and grows. In</mark> a similar work, Nwachukwu (1988) sees management development as a process that gets an employee ready for a rise in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35-36</span></p>
+      <p>&hellip; develop another; all an organization can do is to create the atmosphere and opportunity for people to develop themselves .However <mark class="match">Aina (1992) simply takes development as concerned with preparing the employees so that they can move with the organization as it</mark> <mark class="match-diff">develops,</mark> <mark class="match">changes and grows. In</mark> the view of Daft (1988), development refers to teaching managers and professionals the skills needed for both present and future &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 30</h3>
+    <div class="metrics"><span>2 runs, <b>151 words</b> matched, in passages of 154 words (earlier) and 152 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.67</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27-29</span></p>
+      <p>www.ccsenet.org/ass Asian Social Science Vol. 7, No. 3; March 2011 Published by Canadian Center of Science and Education 213 <mark class="match">In the view of Daft (1988), development refers to teaching managers and professionals the skills needed for both present and future jobs. Employee development according to Decenzo and Robbins (1996) by</mark> <mark class="match-diff">design,</mark> <mark class="match">is future-oriented and more concerned with education than employee training. By education we mean that employee development activities attempt to instill sound reasoning processes, to enhance one’s ability to understand and interpret knowledge, rather than imparting a body of facts or teaching a specific set of motor skills. Decenzo and Robbins therefore see development as focusing more on the</mark> <mark class="match-diff">employees’</mark> <mark class="match">personal growth. Successful employees prepared for positions of greater responsibility must have analytical, human, conceptual, and specialized</mark> <mark class="match-diff">skills .They</mark> <mark class="match">should be able to think and understand.</mark> Training, per se, <mark class="match">cannot overcome an individual’s inability to understand cause-and-effect relationships, or to think logically. As a result, Decenzo and Robbins suggest that employee development be predominantly an education process rather than a training process.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p><mark class="match">In the view of Daft (1988), development refers to teaching managers and professionals the skills needed for both present and future jobs. Employee development according to Decenzo and Robbins (1996) by</mark> <mark class="match-diff">design</mark> <mark class="match">is future-oriented and more concerned with education than employee training. By education we mean that employee development activities attempt to instill sound reasoning processes, to enhance one’s ability to understand and interpret knowledge, rather than imparting a body of facts or teaching a specific set of motor skills. Decenzo and Robbins therefore see development as focusing more on the</mark> <mark class="match-diff">employee’s</mark> <mark class="match">personal growth. Successful employees prepared for positions of greater responsibility must have analytical, human, conceptual, and specialized</mark> <mark class="match-diff">skills. They</mark> <mark class="match">should be able to think and understand.</mark> Training <mark class="match">cannot overcome an individual’s inability to understand cause-and-effect relationships, or to think logically. As a result, Decenzo and Robbins suggest that employee development be predominantly an education process rather than a training process.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 30</h3>
+    <div class="metrics"><span>3 runs, <b>157 words</b> matched, in passages of 158 words (earlier) and 173 (later)</span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.68</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31-32</span></p>
+      <p><mark class="match">One critical component of employee development considered by Decenzo and Robbins is that, all employees, at no matter what level, can be developed. To them, historically, development was reserved for potential management personnel. Although it is critical for individuals to be trained in specific skills related to managing, like planning, organizing, leading, controlling, and decision making, time has taught us that these skills are also needed by non-management personnel. The use of work teams, reductions in supervisory roles allowing workers to participate in the goals of their jobs, and a greater emphasis on quality and customers, have</mark> <mark class="match">changed the way developing employees is viewed. Accordingly, organizations now require new employee skills, knowledge and abilities. A critical review of the all meanings given for</mark> management <mark class="match">development shows that the essence of it is that organizations want to avoid being caught badly without candidates for new jobs or without replacements for key people who died, retired or left for other</mark> jobs Managers that can contribute to long-term objectives are being groomed. That is management development is also intended to resolve &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37-39</span></p>
+      <p><mark class="match">One critical component of employee development considered by Decenzo and Robbins is that, all Employees, at no matter what level, can be developed. To them, historically, development was reserved for potential management personnel. Although it is critical for individuals to be trained in specific skills related to managing, like planning, organizing, leading, controlling, and decision making, time has taught us that these skills are also needed by non-management personnel. The use of work teams, reductions in supervisory roles allowing workers to participate in the goals of their jobs, and a greater emphasis on quality and customers, have</mark> Evaluation Of Human Resource Management Practices On The Productivity And Performance Of www.iosrjournals.org 64 | Page <mark class="match">changed the way developing employees is viewed. Accordingly, organizations now require new employee skills, knowledge and abilities. A critical review of the all meanings given for</mark> <mark class="match">development shows that the essence of it is that organizations want to avoid being caught badly without candidates for new jobs or without replacements for key people who died, retired or left for other</mark> jobs. Development involves learning what goes beyond today’s job; it has a more long-term focus.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p>&hellip; is management development is also intended to resolve or pre-empt performance difficulties as well as geared to individual career aspirations. <mark class="match">Development involves learning</mark> <mark class="match-diff">that</mark> <mark class="match">goes beyond today’s job; it has a more long-term focus.</mark> Management development is best described as the process from which managers learn and improve their skills not only to benefit &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; badly without candidates for new jobs or without replacements for key people who died, retired or left for other jobs. <mark class="match">Development involves learning</mark> <mark class="match-diff">what</mark> <mark class="match">goes beyond today’s job; it has a more long-term focus.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>19 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>6. CONCLUSION AND RECOMMENDATION Training and management development help <mark class="match">employees to learn how to use the resources in an approved</mark> <mark class="match-diff">fashion</mark> <mark class="match">that allows</mark> <mark class="match-diff">organization</mark> <mark class="match">to reach its desired</mark> output. Training and management could then be seen as a mixture of activities aimed at improving the performance of personnel &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; shows that productivity is really one of the driving forces for investment in training and development. Training and development helps <mark class="match">employees to learn how to use the resources in an approved</mark> <mark class="match-diff">way</mark> <mark class="match">that allows</mark> <mark class="match-diff">organizations</mark> <mark class="match">to reach its desired</mark> goals, it has now become an everyday word. Productivity provides us with a way of looking at how efficiently production &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>No matter the way one looks at training and development, they help <mark class="match">employees to learn how to use the resources in an approved</mark> <mark class="match-diff">fashion</mark> <mark class="match">that allows</mark> the organization to reach its desired output. Able people may grow to a point where they are ready for responsibilities &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; shows that productivity is really one of the driving forces for investment in training and development. Training and development helps <mark class="match">employees to learn how to use the resources in an approved</mark> <mark class="match-diff">way</mark> <mark class="match">that allows</mark> organizations to reach its desired goals, it has now become an everyday word. Productivity provides us with a way of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 30</h3>
+    <div class="metrics"><span>2 runs, <b>61 words</b> matched, in passages of 61 words (earlier) and 62 (later)</span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; to learn how to use the resources in an approved fashion that allows the organization to reach its desired output. <mark class="match">Able people may grow to a point where they are ready for responsibilities beyond their initial assignment. When this happens, training and development become imperative. Training and development has grown concerned not only with helping individuals to adequately fill their positions, but also with helping</mark> <mark class="match">whole organizations and sub departments grow and develop. Training and development, though primarily concerned with people,</mark> is also concerned with technology, the precise way an organization does business. That technology might be the way a flight &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; culture because when you employ people and equip them with the right skills, the productivity level of that firm increases. <mark class="match">Able People may grow to a point where they are ready for responsibilities beyond their initial assignment. When this happens, training and development become imperative. Training and development has grown concerned not only with helping individuals to adequately fill their positions, but also with helping</mark> the <mark class="match">whole organizations and sub departments grow and develop. Training and development, though primarily concerned with people,</mark> since an organization can rarely secure people who are at the time of employment, total masters of their unique requirements, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 30</h3>
+    <div class="metrics"><span>exact run <b>57 words</b></span>
+      <span>LCS <b>0.66</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; assembling the automobile. Training is concerned with the meeting between two inputs to organizational effectiveness, that is, people and technology. <mark class="match">Since an organization can rarely secure people who are at the time of employment, total masters of their unique requirements, organizations need a good training and development programme. Training changes uninformed employees to informed employee; training changes unskilled or semiskilled workers in to employees who can do their assigned tasks in the way the organization wants them</mark> done into workers who do things the right way.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; also with helping the whole organizations and sub departments grow and develop. Training and development, though primarily concerned with people, <mark class="match">since an organization can rarely secure people who are at the time of employment, total masters of their unique requirements, organizations need a good training and development programme. Training changes uninformed employees to informed employee; training changes unskilled or semiskilled workers in to employees who can do their assigned tasks in the way the organization wants them</mark> done, it turns them into workers who do things the right way. Consequently training and development has become one of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 30</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.93</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66</span></p>
+      <p>3. <mark class="match">Since an organization can rarely secure people who are at the time of employment, total masters of their unique requirements, organizations need a good training and development</mark> programme;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; also with helping the whole organizations and sub departments grow and develop. Training and development, though primarily concerned with people, <mark class="match">since an organization can rarely secure people who are at the time of employment, total masters of their unique requirements, organizations need a good training and development</mark> programme. Training changes uninformed employees to informed employee; training changes unskilled or semiskilled workers in to employees who can do &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 30</h3>
+    <div class="metrics"><span>exact run <b>50 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; Goldstein and Gillian (1990); and Zager (1988), has magnified the importance of successful training and development programs with measurable results. <mark class="match">Consequently training and development has become one of the most critical aspects of human resource management effectiveness. No matter the way one looks at training and development, they help employees to learn how to use the resources in an approved fashion that allows the organization to reach its desired output.</mark> Able people may grow to a point where they are ready for responsibilities beyond their initial assignment. When this happens, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; tasks in the way the organization wants them done, it turns them into workers who do things the right way. <mark class="match">Consequently training and development has become one of the most critical aspects of human resource management effectiveness. No matter the way one looks at training and development, they help employees to learn how to use the resources in an approved fashion that allows the organization to reach its desired output.</mark> Training and development could then be seen as a mixture of activities aimed at improving the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 30</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>6. CONCLUSION AND RECOMMENDATION Training and management development <mark class="match">help employees to learn how to use the resources in an approved fashion that allows</mark> organization to reach its desired output. Training and management could then be seen as a mixture of activities aimed at &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; the most critical aspects of human resource management effectiveness. No matter the way one looks at training and development, they <mark class="match">help employees to learn how to use the resources in an approved fashion that allows</mark> the organization to reach its desired output. Training and development could then be seen as a mixture of activities aimed &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; RECOMMENDATION Training and management development help employees to learn how to use the resources in an approved fashion that allows <mark class="match">organization to reach its desired output. Training and</mark> <mark class="match-diff">management</mark> <mark class="match">could then be seen as a mixture of activities aimed at improving the</mark> performance of personnel in organizations for the attainment of continuous improvement in productivity. It is found from the study that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; training and development, they help employees to learn how to use the resources in an approved fashion that allows the <mark class="match">organization to reach its desired output. Training and</mark> <mark class="match-diff">development</mark> <mark class="match">could then be seen as a mixture of activities aimed at improving the</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 30</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; reach its desired output. Training and management could then be seen as a mixture of activities aimed at improving the <mark class="match">performance of personnel in organizations for the attainment of continuous improvement in</mark> productivity. It is found from the study that banks see training and management development as important factors, as well as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>Evaluation Of Human Resource Management Practices On The Productivity And Performance Of www.iosrjournals.org 65 | Page <mark class="match">performance of personnel in organizations for the attainment of continuous improvement in</mark> productivity and organizational performance One of the potent factors militating against the good performance of employees is inadequate training. It &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 30</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p><mark class="match">One of the potent factors militating against the good performance of employees is inadequate training. It is</mark> the systematic training and development of personnel on continuous basis that can harness the totality of human resources towards high &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; www.iosrjournals.org 65 | Page performance of personnel in organizations for the attainment of continuous improvement in productivity and organizational performance <mark class="match">One of the potent factors militating against the good performance of employees is inadequate training. It is</mark> an established fact that no seriously minded organization can be staffed by people with expertise and potentials in the various &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 30</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>One of the potent factors militating against the good performance of employees is inadequate training. <mark class="match">It is the systematic training and development of personnel on continuous basis that can harness the totality of human resources towards high productivity in the organization.</mark> The more organizations seek excellence, the more employees’ training and development becomes imminent. Training is usually aimed at solving significant &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; be staffed by people with expertise and potentials in the various discipline needed for its total functioning simply by recruitment. <mark class="match">It is the systematic training and development of personnel on continuous basis that can harness the totality of human resources towards high productivity in the organization.</mark> That is the development of human resources continues to be of great importance to the well-being of contemporary organizations. According &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 30</h3>
+    <div class="metrics"><span>exact run <b>42 words</b></span>
+      <span>LCS <b>0.68</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; towards high productivity in the organization. The more organizations seek excellence, the more employees’ training and development becomes imminent. Training <mark class="match">is usually aimed at solving significant problems as we are suppose to use it as a key requirement for ensuring that any training which takes place is based on proper analysis of its contribution to the effectiveness and efficiency of an organization.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; American Society for Training and Development (ASTD) President and Chief Executive Officer, more than ever, business is investing in training.Training <mark class="match">is usually aimed at solving significant problems as we are suppose to use it as a key requirement for ensuring that any training which takes place is based on proper analysis of its contribution to the effectiveness and efficiency of an organization.</mark> Training and development has been seen by scholars as an aid in adjusting to work environment which is designed to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 30</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; efficient than its competitors. It might include the procedures for mixing and bottling the drink, or for assembling the automobile. <mark class="match">Training is concerned with the meeting between two inputs to organizational effectiveness, that is, people and technology.</mark> Since an organization can rarely secure people who are at the time of employment, total masters of their unique requirements, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;70</span></p>
+      <p>&hellip; make proper use of these HRM practices to keep and develop the firm’s employees as well as its operational performance. <mark class="match">Training is concerned with the meeting between two inputs to organizational effectiveness, that is, people and technology.</mark> Training and development, with proper HR planning could then be seen as a mixture of activities aimed at improving the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 30</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>&hellip; how to use the resources in an approved fashion that allows organization to reach its desired output. Training and management <mark class="match">could then be seen as a mixture of activities aimed at improving the performance of personnel in organizations for the attainment of continuous improvement in</mark> productivity. It is found from the study that banks see training and management development as important factors, as well as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;70</span></p>
+      <p>&hellip; the meeting between two inputs to organizational effectiveness, that is, people and technology. Training and development, with proper HR planning <mark class="match">could then be seen as a mixture of activities aimed at improving the performance of personnel in organizations for the attainment of continuous improvement in</mark> productivity and also performance of that organization.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 30</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; to teaching managers and professionals, the skills needed for both present and future jobs. Training and management development are therefore <mark class="match">a mixture of activities aimed at improving the performance of personnel in</mark> <mark class="match-diff">organizations’</mark> <mark class="match">for the attainment of continuous improvement in</mark> productivity.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;70</span></p>
+      <p>&hellip; to organizational effectiveness, that is, people and technology. Training and development, with proper HR planning could then be seen as <mark class="match">a mixture of activities aimed at improving the performance of personnel in</mark> <mark class="match-diff">organizations</mark> <mark class="match">for the attainment of continuous improvement in</mark> productivity and also performance of that organization.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

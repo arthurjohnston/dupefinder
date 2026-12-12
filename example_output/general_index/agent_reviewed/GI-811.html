@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characterization of Pediatric Acute Lymp (20 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Characterization of Pediatric Acute Lymphoblastic Leukemia Survival Patterns by Age at Diagnosis &harr; Impact of age on the survival of pediatric leukemia: an analysis of 15083 children in the SEER database</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Characterization of Pediatric Acute Lymphoblastic Leukemia Survival Patterns by Age at Diagnosis</h2><p class="meta">Hossain, Md Jobayer, Xie, Li, McCahan, Suzanne M. &middot; 2014</p><a class="doi" href="https://doi.org/10.1155/2014/865979">doi.org/10.1155/2014/865979</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Impact of age on the survival of pediatric leukemia: an analysis of 15083 children in the SEER database</h2><p class="meta">Yaping Wang, Jie Huang, Liucheng Rong, Peng Wu, Meiyun Kang, Xuejie Zhang, Qin Lu, Yongjun Fang &middot; 2016</p><a class="doi" href="https://doi.org/10.18632/oncotarget.11765">doi.org/10.18632/oncotarget.11765</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>14%</strong> of the later article (2016) &middot; <strong>9%</strong> of the earlier (2014)</span> <span>matched words <strong>435</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>20</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>20</b> runs found (top 14 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 14</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; and End Results (SEER) data during 1973–2009. There was significant variability in pediatric ALL survival by age at diagnosis. Survival <mark class="match">peaked among children diagnosed at 1–4 years and steadily declined among those diagnosed at older</mark> ages. Infants (&lt;1 year) had the lowest survivorship. In a multivariable Cox proportional hazard model stratified by year of diagnosis, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; age at diagnosis including ALL, AML and CML subtypes. According to the survival curves in each group, survival rate were <mark class="match">peaked among children diagnosed at 1–4 years and steadily declined among those diagnosed at older</mark> ages in children with ALL. Infants (&lt;1 year) had the lowest survivorship in children with either ALL or AML. However, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 14</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; and 15–19 years were 82%, 75%, 57%, and 32% less likely to die compared to children diagnosed in infancy, respectively. <mark class="match">Age at diagnosis remained to be a crucial determinant of the survival variability of pediatric</mark> ALL patients, after adjusting for sex, race, radiation therapy, primary tumor sites, immunophenotype, and year of diagnosis. Further research is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>CONCLUSIONS: <mark class="match">Age at diagnosis remained to be a crucial determinant of the survival variability of pediatric</mark> leukemia patients. INTRODUCTION Leukemia is the most common malignant tumor in children worldwide representing up to 30% of all pediatric &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 14</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>1. Introduction Leukemia is the most common childhood cancer worldwide [1]. <mark class="match">Among the major types of leukemia, acute</mark> <mark class="match-diff">lymphoblastic</mark> <mark class="match">leukemia (ALL) contributes to 76% of all leukemia cases and 43% of all deaths of pediatric leukemia patients</mark> in the US [2]. ALL is a malignant blood disorder that originates either from the T- or B-cell lineage, and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; pediatric cancers [1-3]. For example, approximately 3000 children are diagnosed with leukemia every year in the United States [4, 5]. <mark class="match">Among the major types of leukemia, Acute</mark> <mark class="match-diff">lymphoid</mark> <mark class="match">leukemia (ALL) contributes to 76% of all leukemia cases and 43% of all deaths of pediatric leukemia patients</mark> [6, 7]. Acute myeloid leukemia (AML) accounts for more than 30% of the deaths from pediatric leukemia, although it makes &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 14</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; the T- or B-cell lineage, and it is hallmarked by subtype heterogeneity in chromosomal abnormalities, immunophenotypes, and treatment responsiveness [3]. <mark class="match">Age at diagnosis has been recognized as an important prognostic factor of both incidence and survival of pediatric</mark> ALL, and it is incorporated into the NCI risk group classification [4– 9]. The lowest survival is observed among patients &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; morphology, immunophenotype, molecular and cytogenetic markers as well as host factors such as age at diagnosis and race. For instance, <mark class="match">age at diagnosis has been recognized as an important prognostic factor of both incidence and survival of pediatric</mark> ALL [16]. Various studies have conducted to pinpoint specific genetic and biological processes occurring in different age groups</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>27 words</b> matched, in passages of 27 words (earlier) and 33 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; ALL patients diagnosed between 1 and 9 years of age have the highest chance of survival [2, 5, 7, 8]. <mark class="match">Various studies have</mark> <mark class="match-diff">attempted</mark> <mark class="match">to pinpoint specific genetic and biological processes occurring in different age groups</mark> <mark class="match">to account for the prognostic value of age at diagnosis. For</mark> instance, cytogenetic markers such as the chromosomal rearrangement TEL/AML1 and DNA index ≥ 1.16, which peak at toddler and preschool &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; age at diagnosis has been recognized as an important prognostic factor of both incidence and survival of pediatric ALL [16]. <mark class="match">Various studies have</mark> <mark class="match-diff">conducted</mark> <mark class="match">to pinpoint specific genetic and biological processes occurring in different age groups</mark> Clinical Research Paper Oncotarget 83768 www.impactjournals.com/oncotarget <mark class="match">to account for the prognostic value of age at diagnosis. For</mark> example, researchers have identified that the lowest survival among patients diagnosed during infancy, followed by children who are diagnosed between &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 14</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; of pediatric ALL, and it is incorporated into the NCI risk group classification [4– 9]. The lowest survival is observed <mark class="match">among patients diagnosed during infancy, followed by children who are diagnosed between 15 and 19 years of age</mark> [2, 5, 7, 8]. ALL patients diagnosed between 1 and 9 years of age have the highest chance of survival &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; www.impactjournals.com/oncotarget to account for the prognostic value of age at diagnosis. For example, researchers have identified that the lowest survival <mark class="match">among patients diagnosed during infancy, followed by children who are diagnosed between 15 and 19 years of age</mark> [17]. They also point out that chromosomal rearrangement TEL/AML1, DNA index or BCR/ABL rearrangement may responsible for the poor prognosis &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>33 words</b> matched, in passages of 52 words (earlier) and 34 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>4. <mark class="match">Discussion The prognostic value of age at diagnosis in pediatric</mark> <mark class="match-diff">ALL</mark> <mark class="match">has long been</mark> recognized, but this variable has not been adequately assessed in terms of the extent of its effect on survival. <mark class="match">The present study is conducted to assess the effect of age at diagnosis on the survival patterns of children</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p><mark class="match">DISCUSSION The prognostic value of age at diagnosis in pediatric</mark> <mark class="match-diff">leukemia</mark> <mark class="match">has long been</mark> recognized. <mark class="match">The present study is conducted to assess the effect of age at diagnosis on the survival patterns of children</mark> diagnosed with leukemia including ALL, AML and CML. Our main finding is that there is a significant variation in survival &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 14</h3>
+    <div class="metrics"><span>exact run <b>35 words</b></span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>diagnosed with ALL. <mark class="match">Our main finding is that there is a significant variation in survival by age at diagnosis, with the worst outcome for children diagnosed in infancy, the best outcome for those diagnosed during the age of</mark> 1–4 years, and a monotonically decreasing trend in survival for those diagnosed after 4 years. The differential survival patterns of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30-31</span></p>
+      <p>&hellip; the effect of age at diagnosis on the survival patterns of children diagnosed with leukemia including ALL, AML and CML. <mark class="match">Our main finding is that there is a significant variation in survival by age at diagnosis, with the worst outcome for children diagnosed in infancy, the best outcome for those diagnosed during the age of</mark> 1-4 years in pediatric ALL children. Hossain et al also indicated infants ( &lt; 1 year) had the lowest survivorship. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>35 words</b> matched, in passages of 44 words (earlier) and 43 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; diagnosis. Survival peaked among children diagnosed at 1–4 years and steadily declined among those diagnosed at older ages. Infants (&lt;1 <mark class="match">year) had the lowest survivorship. In a multivariable Cox proportional hazard model stratified by year of diagnosis, those diagnosed in age groups</mark> 1–4, 5–9, 10–14, and 15–19 years were 82%, 75%, <mark class="match">57%, and 32% less likely to die compared to children diagnosed in infancy,</mark> respectively. Age at diagnosis remained to be a crucial determinant of the survival variability of pediatric ALL patients, after adjusting &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>the age of 1-4 years in pediatric ALL children. Hossain et al also indicated infants ( &lt; 1 <mark class="match">year) had the lowest survivorship. In a multivariable Cox proportional hazard model stratified by year of diagnosis, those diagnosed in age groups</mark> 1-4, 5-9, 10-14, and 15-19 years were 82%,75%, <mark class="match">57%, and 32% less likely to die compared to children diagnosed in infancy,</mark> respectively among ALL children [22]. In children with AML, we found that infant and children within 1-4 year-old indicating a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>58 words</b> matched, in passages of 59 words (earlier) and 58 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>&hellip; those diagnosed during the age of 1–4 years, and a monotonically decreasing trend in survival for those diagnosed after 4 <mark class="match">years. The differential survival patterns of pediatric</mark> <mark class="match-diff">ALL</mark> <mark class="match">by age at diagnosis persist after accounting for the effects of known prognostic factors: sex, race, receipt of radiation therapy,</mark> ALL <mark class="match">immunophenotype, and the number of primary tumor sites. These patterns may be partly due to a variety of age-dependent favorable and unfavorable clinical and biological features mentioned in the introduction.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; prognosis. In addition, we also identified that the worst outcome for children diagnosed as CML during the age of 1-4 <mark class="match">years. The differential survival patterns of pediatric</mark> <mark class="match-diff">leukemia</mark> <mark class="match">by age at diagnosis persist after accounting for the effects of known prognostic factors: sex, race, receipt of radiation therapy,</mark> <mark class="match">immunophenotype, and the number of primary tumor sites. These patterns may be partly due to a variety of age-dependent favorable and unfavorable clinical and biological features mentioned in the introduction.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 14</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;57</span></p>
+      <p>In summary, there is a differential survival pattern of pediatric ALL by age at diagnosis. Unique biological <mark class="match">and environmental processes occurring at different stages of development may give rise to this association. Future research could focus on identifying these processes and elucidating their mechanisms.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>CONCLUSIONS There is a differential survival pattern of pediatric leukemia by age at diagnosis. The detailed biological mechanism <mark class="match">and environmental processes occurring at different stages of development may give rise to this association. Future research could focus on identifying these processes and elucidating their mechanisms.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 14</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>2. Methods <mark class="match">The study included</mark> <mark class="match-diff">14192</mark> <mark class="match">children who were diagnosed with</mark> <mark class="match-diff">ALL</mark> <mark class="match">between ages 0 and</mark> <mark class="match-diff">19</mark> <mark class="match">years during</mark> <mark class="match-diff">1973–2009,</mark> <mark class="match">whose information was reported to one of the 17 SEER registries.</mark> The SEER Program collects cancer data from 20 US geographic areas. These areas cover about 28% of the US population &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>PATIENTS AND METHODS Patient selection <mark class="match">The study included</mark> <mark class="match-diff">15083</mark> <mark class="match">children who were diagnosed with</mark> <mark class="match-diff">leukemia</mark> <mark class="match">between ages 0 and</mark> <mark class="match-diff">18</mark> <mark class="match">years during</mark> <mark class="match-diff">1988-2013,</mark> <mark class="match">whose information was reported to one of the 17 SEER registries.</mark> In detail, 11624 children with ALL, 2606 children with AML and 853 children with CML were enrolled. The SEER Cancer &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>35 words</b> matched, in passages of 44 words (earlier) and 47 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p>&hellip; Age at Diagnosis. As mentioned above, the study included ALL patients 0–19 years of age at the time of diagnosis. <mark class="match">The SEER data included a variable of age at diagnosis</mark> recoded as &lt;1, 1–4, 5–9, 10–14, and 15–19 years. <mark class="match">This age classification is representative of age based pediatric</mark> <mark class="match-diff">ALL</mark> <mark class="match">risk groupings used in most studies and was adopted for the purpose of this paper.</mark> 2.2. Year of Diagnosis. The study covered ALL patients diagnosed between 1973 and 2009. This variable was recorded in single-year &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p>Age at diagnosis <mark class="match">The SEER data included a variable of age at diagnosis</mark> recorded as &lt; 1, 1-4, 5-9, 10-14 and &gt; 15 as reported. <mark class="match">This age classification is representative of age based pediatric</mark> <mark class="match-diff">leukemia</mark> <mark class="match">risk groupings used in most studies and was adopted for the purpose of this paper.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 14</h3>
+    <div class="metrics"><span>2 runs, <b>64 words</b> matched, in passages of 66 words (earlier) and 65 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>2.3. Sex. <mark class="match">Sex was a nominal variable in the SEER dataset and used as a binary variable with</mark> <mark class="match-diff">female</mark> <mark class="match">as the reference group.</mark> 2.4. Race. <mark class="match">In the SEER dataset, the variable race contains information of White, Black, Asian/Pacific Islander, and others or unknown. Because of the limited number of subjects, we did not attempt to include the latter two categories in the analysis. We regrouped this variable as</mark> Caucasian (White), African American (Black), and others/unknown (Asian/Pacific Islander, others, or unknowns). African American (AA) was set as the reference &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37-38</span></p>
+      <p>&hellip; diagnosis The SEER data we obtained was during 1988-2013. We recorded this variable into three groups (1988-2003, 2004-2009, 2010-2013). Sex <mark class="match">Sex was a nominal variable in the SEER dataset and used as a binary variable with</mark> <mark class="match-diff">male</mark> <mark class="match">as the reference group.</mark> Race <mark class="match">In the SEER dataset, the variable race contains information of White, Black, Asian/Pacific Islander, and others or unknown. Because of the limited number of subjects, we did not attempt to include the latter two categories in the analysis. We regrouped this variable as</mark> White (Caucasian), Black (African American), others (Asian/Pacific Islander, others) and unknowns. White was set as the reference group in our &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

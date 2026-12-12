@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURGICAL OUTCOMES OF SUBTROCHANTERIC FRA (51 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>SURGICAL OUTCOMES OF SUBTROCHANTERIC FRACTURES OF FEMUR TREATED WITH PROXIMAL FEMORAL NAIL (PFN) &harr; EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>SURGICAL OUTCOMES OF SUBTROCHANTERIC FRACTURES OF FEMUR TREATED WITH PROXIMAL FEMORAL NAIL (PFN)</h2><p class="meta">Jenson Isaac, Vijay Krishna, Ranjith Kumar, Shanmugavel &middot; 2016</p><a class="doi" href="https://doi.org/10.14260/jemds/2016/779">doi.org/10.14260/jemds/2016/779</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</h2><p class="meta">Jemds, Com &middot; 2017</p><a class="doi" href="https://doi.org/10.14260/jemds/2017/1237">doi.org/10.14260/jemds/2017/1237</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>34%</strong> of the later article (2017) &middot; <strong>32%</strong> of the earlier (2016)</span> <span>matched words <strong>1,032</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>51</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>51</b> runs found (top 39 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3373 SURGICAL OUTCOMES OF SUBTROCHANTERIC FRACTURES OF FEMUR TREATED WITH PROXIMAL FEMORAL NAIL &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5702 EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3374 METHODOLOGY The present study consists of 90 adult patients with subtrochanteric fractures &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5702 EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3375 The average duration of hospital stay following surgery was 12 days ranging &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5702 EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3376 The AO ASIF in 1996, therefore, developed the Proximal Femoral Nail to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5702 EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3377 screw with a plate are more and more replaced by newer intramedullary &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5702 EFFICACY OF PROXIMAL FEMORAL NAIL IN PROXIMAL FEMORAL FRACTURES</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 39</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>CONCLUSION <mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> and minimal soft tissue damage. Intramedullary fixation has biological and biomechanical advantages, but the operation is technically demanding. Gradual learning &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>CONCLUSION Open reduction offer advantage in preventing malalignment of subtrochanteric fractures as compared to closed reduction. <mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> restoring the anatomical alignment and reduced chance of implant failure or deformities.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 39</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p><mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> and minimal soft tissue damage. Intramedullary fixation has biological and biomechanical advantages, but the operation is technically demanding. Gradual learning &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>CONCLUSION Open reduction offer advantage in preventing malalignment of subtrochanteric fractures as compared to closed reduction. <mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> restoring the anatomical alignment and reduced chance of implant failure or deformities.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 39</h3>
+    <div class="metrics"><span>near-exact run <b>41 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; femoral fractures where the fractures occur below the lesser trochanter to 5 cm distally in the shaft of femur.[1] These <mark class="match">fractures occur typically at the junction between trabecular bone and cortical bone where the mechanical stress across the junction is highest in the femur, which is responsible for their frequent</mark> <mark class="match-diff">comminution.</mark> <mark class="match">These fractures account for 10% to 34% of all hip</mark> fractures.[2]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>BACKGROUND Proximal femoral <mark class="match">fractures occur typically at the junction between trabecular bone and cortical bone where the mechanical stress across the junction is highest in the femur, which is responsible for their frequent</mark> <mark class="match-diff">comminution.1</mark> <mark class="match">These fractures account for 10% to 34% of all hip</mark> fractures.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 39</h3>
+    <div class="metrics"><span>2 runs, <b>78 words</b> matched, in passages of 79 words (earlier) and 80 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p><mark class="match">As a result of these high forces, the bone in this region is a thick cortical bone with less vascularity and results in increased potential for healing</mark> <mark class="match-diff">disturbances.</mark> <mark class="match">Hence, subtrochanteric fracture is difficult to manage and associated with many</mark> <mark class="match-diff">complications.[3]</mark> <mark class="match">Closed management of these</mark> subtrochanteric <mark class="match">fractures thus poses difficulties in obtaining and maintaining a reduction, making operative management the preferred treatment. The goal of operative treatment is restoration of normal length and angulation to restore adequate tension to the</mark> abductors and to start early mobilisation and weight bearing. Hence, the objective of this study is to determine the rate &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10-11</span></p>
+      <p><mark class="match">As a result of these high forces, the bone in this region is a thick cortical bone with less vascularity and results in increased potential for healing</mark> <mark class="match-diff">disturbances.[2,3]</mark> <mark class="match">Hence, subtrochanteric fracture is difficult to manage and associated with many</mark> <mark class="match-diff">complications.</mark> <mark class="match">Closed management of these</mark> proximal femoral <mark class="match">fractures thus poses difficulties in obtaining and maintaining a reduction, making operative management the preferred treatment. The goal of operative treatment is restoration of normal length and angulation to restore adequate tension to the</mark> abductors.[3]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 39</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; walking, while in the younger age group it is mainly due to road traffic accidents. Closed management of these subtrochanteric <mark class="match">fractures thus poses difficulties in obtaining and maintaining a reduction, making operative management the preferred treatment.</mark> Hence, this study is intended to determine the effectiveness of intramedullary fixation of subtrochanteric fractures with the proximal femoral nail &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>Closed management of these proximal femoral <mark class="match">fractures thus poses difficulties in obtaining and maintaining a reduction, making operative management the preferred treatment.</mark> The goal of operative treatment is restoration of normal length and angulation to restore adequate tension to the abductors.[3]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3373 SURGICAL OUTCOMES OF SUBTROCHANTERIC FRACTURES OF FEMUR TREATED WITH PROXIMAL FEMORAL NAIL &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5703 Only recently better understanding of biology, reduction techniques and biomechanically improved implants &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3374 METHODOLOGY The present study consists of 90 adult patients with subtrochanteric fractures &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5703 Only recently better understanding of biology, reduction techniques and biomechanically improved implants &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3375 The average duration of hospital stay following surgery was 12 days ranging &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5703 Only recently better understanding of biology, reduction techniques and biomechanically improved implants &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3376 The AO ASIF in 1996, therefore, developed the Proximal Femoral Nail to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5703 Only recently better understanding of biology, reduction techniques and biomechanically improved implants &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3377 screw with a plate are more and more replaced by newer intramedullary &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5703 Only recently better understanding of biology, reduction techniques and biomechanically improved implants &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 39</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; adequate tension to the abductors and to start early mobilisation and weight bearing. Hence, the objective of this study is <mark class="match">to determine the rate of union, complications, operative risks and functional outcomes in</mark> subtrochanteric fractures treated with the proximal femoral nail.[3]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>Objectives 1. To study proximal femoral fractures. 2. <mark class="match">To determine the rate of union, complications, operative risks and functional outcomes in</mark> proximal femoral fractures.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 39</h3>
+    <div class="metrics"><span>2 runs, <b>51 words</b> matched, in passages of 51 words (earlier) and 52 (later)</span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34</span></p>
+      <p>Our Case for which Implant Removal Done <mark class="match">DISCUSSION Unlike osteoporotic trochanteric fractures, subtrochanteric fractures are usually the result of high-energy trauma and often subjected to</mark> <mark class="match">significant displacement and great difficulty in close reduction through traction. The high incidence of delayed union, malunion and non-union of fractures has left conservative treatment as advocated by DeLee et al, abolished in</mark> modern trauma care.[4]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>Graph showing Union of Fracture in Weeks Graph showing Functional Outcome <mark class="match">DISCUSSION Unlike osteoporotic trochanteric fractures, subtrochanteric fractures are usually the result of high-energy trauma and often subjected to</mark> a <mark class="match">significant displacement and great difficulty in close reduction through traction. The high incidence of delayed union, malunion and non-union of fractures has left conservative treatment as advocated by DeLee et al, abolished in</mark> modem trauma care.[10,11,12]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 39</h3>
+    <div class="metrics"><span>near-exact run <b>42 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.74</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;35</span></p>
+      <p><mark class="match">Allowing a minimally open approach, intramedullary nailing is closely linked to “biological internal fixation,” in addition to its mechanical benefits over plate fixation. Intramedullary fixation allows the surgeon to minimise soft tissue</mark> <mark class="match-diff">dissection</mark> <mark class="match">thereby reducing surgical trauma, blood loss, infection and wound</mark> complications.[5,6]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p><mark class="match">Allowing a minimally open approach, intramedullary nailing is closely linked to “biological internal fixation,” in addition to its mechanical benefits over plate fixation. Intramedullary fixation allows the surgeon to minimise soft tissue</mark> <mark class="match-diff">dissection,</mark> <mark class="match">thereby reducing surgical trauma, blood loss, infection and wound</mark> complications.[13,5,9] A laboratory study (Mahomed et al, 1994) comparing a locked Gamma nail to a standard sliding hip screw for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3373 SURGICAL OUTCOMES OF SUBTROCHANTERIC FRACTURES OF FEMUR TREATED WITH PROXIMAL FEMORAL NAIL &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5704 unstable subtrochanteric fractures showed that the intramedullary nail was more rigid and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3374 METHODOLOGY The present study consists of 90 adult patients with subtrochanteric fractures &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5704 unstable subtrochanteric fractures showed that the intramedullary nail was more rigid and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3375 The average duration of hospital stay following surgery was 12 days ranging &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5704 unstable subtrochanteric fractures showed that the intramedullary nail was more rigid and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3376 The AO ASIF in 1996, therefore, developed the Proximal Femoral Nail to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5704 unstable subtrochanteric fractures showed that the intramedullary nail was more rigid and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3377 screw with a plate are more and more replaced by newer intramedullary &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5704 unstable subtrochanteric fractures showed that the intramedullary nail was more rigid and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 39</h3>
+    <div class="metrics"><span>5 runs, <b>207 words</b> matched, in passages of 212 words (earlier) and 232 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36-38</span></p>
+      <p>Jemds.com Original Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 5/ Issue 52/ June 30, 2016 Page 3376 <mark class="match">The AO ASIF in 1996,</mark> <mark class="match-diff">therefore,</mark> <mark class="match">developed the Proximal Femoral Nail to reduce the risk of implant related complications. Therefore, in addition to the</mark> 8 mm <mark class="match">load bearing femoral neck screw, the PFN has a 6.5 mm</mark> <mark class="match-diff">anti-rotation</mark> <mark class="match">screw to increase the rotational stability of the neck fragment. An anatomic</mark> <mark class="match-diff">60</mark> <mark class="match">neck valgus bend in the coronal plane, a narrower distal diameter and distal flexibility of the nail eliminates the need for routine reaming of the femoral shaft and also minimises stress concentration and tension in the femoral shaft. This should reduce the risk of intraoperative and postoperative femoral shaft fractures. PFN also has all the advantages of an intramedullary device such as decreasing the moment arm, can be inserted by closed technique which retains the fracture</mark> <mark class="match-diff">haematoma,</mark> <mark class="match">decreases blood loss,</mark> <mark class="match-diff">minimizes</mark> <mark class="match">soft tissue dissection and wound infections. In an experimental study, Gotze et al (1998) compared the</mark> loadability <mark class="match">of osteosynthesis of unstable</mark> <mark class="match-diff">per</mark> <mark class="match">and</mark> <mark class="match-diff">subtrochanteric</mark> <mark class="match">fractures and found that the PFN could bear the highest loads of all</mark> devices.[7] <mark class="match">The aim of our study was to assess the epidemiology and functional outcomes of subtrochanteric fractures with this newer method of intramedullary fixation with</mark> the <mark class="match">proximal femoral nail. We assessed the results with respect to intraoperative details,</mark> <mark class="match-diff">post-operative</mark> <mark class="match">results and functional outcome.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26-28</span></p>
+      <p><mark class="match">The AO ASIF in 1996,</mark> <mark class="match-diff">therefore</mark> <mark class="match">developed the Proximal Femoral Nail to reduce the risk of implant related complications. Therefore, in addition to the</mark> 8-mm <mark class="match">load bearing femoral neck screw, the PFN has a 6.5 mm</mark> <mark class="match-diff">antirotation</mark> <mark class="match">screw to increase the rotational stability of the neck fragment. An anatomic</mark> <mark class="match-diff">6o</mark> <mark class="match">neck valgus bend in the coronal plane, a narrower distal diameter and distal flexibility of the nail eliminates the need for routine reaming of the femoral shaft and also minimises stress concentration and tension in the femoral shaft. This should reduce the risk of intraoperative and postoperative femoral shaft fractures. PFN also has all the advantages of an intramedullary device such as decreasing the moment arm, can be inserted by closed technique which retains the fracture</mark> <mark class="match-diff">hematoma,</mark> <mark class="match">decreases blood loss,</mark> <mark class="match-diff">minimises</mark> <mark class="match">soft tissue dissection and wound infections. In an experimental study, Gotze et al (1998) compared the</mark> load ability <mark class="match">of osteosynthesis of unstable</mark> <mark class="match-diff">per-</mark> <mark class="match">and</mark> <mark class="match-diff">sub-trochanteric</mark> <mark class="match">fractures and found that the PFN could bear the highest loads of all</mark> devices. Since its introduction in 1997, several clinical studies have shown good result (with few intraoperative problems and low rates of complications).[10,11,12] <mark class="match">The aim of our study was to assess the epidemiology and functional outcomes of subtrochanteric fractures with this newer method of intramedullary fixation with</mark> <mark class="match">proximal femoral nail. We assessed the results with respect to intraoperative details,</mark> <mark class="match-diff">postoperative</mark> <mark class="match">results and functional outcome.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 39</h3>
+    <div class="metrics"><span>exact run <b>33 words</b></span>
+      <span>LCS <b>0.63</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p><mark class="match">In 2002, Inger B Schipper in his study on biomechanical evaluation of PFN also concluded that if the hole through the nail of the hip pin was modified to a slot, there is</mark> a significant reduction of axial loads on hip pin, thereby reducing the cut out risk.[8] In our study, we had &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>the area of best bone quality. <mark class="match">In 2002, Inger B Schipper in his study on biomechanical evaluation of PFN also concluded that if the hole through the nail of the hip pin was modified to a slot, there is</mark> significant reduction of axial loads on hip pin thereby reducing the cut-out risk.6</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 39</h3>
+    <div class="metrics"><span>5 runs, <b>160 words</b> matched, in passages of 191 words (earlier) and 191 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40-41</span></p>
+      <p><mark class="match">Werner et al was the first who introduced the term Zeffect, detected in 5 (7.1%) of 70</mark> cases (Figure 3). The incidence of the cut-out <mark class="match">of the neck screw in this study was 8.6%. The Z-effect phenomenon is referred as a characteristic sliding of the proximal screws to opposite directions during the postoperative weight-bearing</mark> period.[9] In our study, we had Z-effect in 3 cases (3.8%). <mark class="match">The reverse Z-effect described by Boldin et al occurred with movement of the hip pin towards the lateral side, which required early removal. The mechanism is similar, but here the hip pin is sliding back, whereas the neck screw remains impacted to the hole of the nail.</mark> <mark class="match">The authors in an effort to prevent the Z-effect phenomenon suggest the use of a “ring”</mark> <mark class="match-diff">on</mark> <mark class="match">the lateral side of the hip</mark> pin.[7] In our study, we had 3 cases with reverse Z-effect (3.8%). <mark class="match">The most recent study evaluating the use of PFN is from Fogagnolo et al, who reported 46 patients with an average rate of intraoperative technical or mechanical complications of 23.4%. They also reported 2 implant failures and 1 fracture below the tip of the</mark> nail.[9] In our study, we had 6 cases with implant failure (7.6%) and intraoperative technical problems like failure to put &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34-36</span></p>
+      <p><mark class="match">Werner et al was the first who introduced the term Zeffect, detected in 5 (7.1%) of 70</mark> cases. The incidence of cutout <mark class="match">of the neck screw in this study was 8.6%. The Z-effect phenomenon is referred as a characteristic sliding of the proximal screws to opposite directions during the postoperative weight-bearing</mark> period.18 <mark class="match">The reverse Z-effect described by Boldin et al occurred with movement of the hip pin towards the lateral side, which required early removal. The mechanism is similar, but here the hip pin is sliding back, whereas the neck screw remains impacted to the hole of the nail.</mark> In their prospective study of 55 patients with unstable intertrochanteric or subtrochanteric fractures, they had 3 cases with Z-effect and 2 with reverse Z-effect. <mark class="match">The authors in an effort to prevent the Z-effect phenomenon suggest the use of a “ring”</mark> <mark class="match-diff">in</mark> <mark class="match">the lateral side of the hip</mark> pin. <mark class="match">The most recent study evaluating the use of PFN is from Fogagnolo et al, who reported 46 patients with an average rate of intraoperative technical or mechanical complications of 23.4%. They also reported 2 implant failures and 1 fracture below the tip of the</mark> nail.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 39</h3>
+    <div class="metrics"><span>near-exact run <b>48 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;42</span></p>
+      <p><mark class="match">Daniel FA Menzes et al and Axel Gamulin (2005) in a clinical study of 155 consecutive patients treated with proximal femoral</mark> <mark class="match-diff">nail,</mark> <mark class="match">reported failure of fixation in 2%, femoral shaft in 0.7%, fixation failures included one cut out, one delayed fracture healing and one lateral displacement of the</mark> antirotation screw.[10] In our study, failure of fixation occurred in 16% (12 cases), which includes 6 cases of lateral cortex &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37</span></p>
+      <p><mark class="match">Daniel FA Menzes et al and Axel Gamulin (2005) in a clinical study of 155 consecutive patients treated with proximal femoral</mark> <mark class="match-diff">nail</mark> <mark class="match">reported failure of fixation in 2%, femoral shaft in 0.7%, fixation failures included one cut out, one delayed fracture healing and one lateral displacement of the</mark> anti-rotation screw. Christian Boldin et al in his study of 55 patients of proximal femoral fractures with PFN noted 3 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 39</h3>
+    <div class="metrics"><span>near-exact run <b>40 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p><mark class="match">Simmermacher et al</mark> <mark class="match-diff">(1999)</mark> <mark class="match">in a clinical</mark> <mark class="match-diff">multicenter study,</mark> <mark class="match">reported technical failures of the PFN after poor reduction, malrotation or wrong choice of screws in 5% of the cases. A cut-out of the neck screw occurred in</mark> <mark class="match-diff">0.6%.[11]</mark> <mark class="match">In our</mark> study, we had 16% failure rate with 6 cases of non-union due to implant breakage and 6 cases of delayed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38-39</span></p>
+      <p><mark class="match">Simmermacher et al</mark> <mark class="match-diff">(1999),</mark> <mark class="match">in a clinical</mark> <mark class="match-diff">multicentre study</mark> <mark class="match">reported technical failures of the PFN after poor reduction, malrotation or wrong choice of screws in 5% of the cases. A cut-out of the neck screw occurred in</mark> <mark class="match-diff">0.6%.[21,22,23,24]</mark> <mark class="match">In our</mark> study of subtrochanteric fractures treated with PFN, we encountered intraoperative complications like iatrogenic fracture of lateral cortex in 2 cases &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 39</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; affected. Russell and Taylor type IA fracture accounted for 40% of cases. Mean duration of hospital stay was 12 days <mark class="match">and mean time of full weight bearing was 14 weeks in our</mark> patients. Out of 90 cases, 9 cases were lost in follow-up and 3 cases died. Good-to-excellent results were seen in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; not be put. Postoperatively, 2 of our cases had superficial infection. Mean duration of hospital stay was 24 days in <mark class="match">and mean time of full weight bearing was 14 weeks in our</mark> study.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3373 SURGICAL OUTCOMES OF SUBTROCHANTERIC FRACTURES OF FEMUR TREATED WITH PROXIMAL FEMORAL NAIL &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>&hellip; in 35% cases, fair in 15% cases and poor in 5% cases by PFN by open method. Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5705 CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3374 METHODOLOGY The present study consists of 90 adult patients with subtrochanteric fractures &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>&hellip; in 35% cases, fair in 15% cases and poor in 5% cases by PFN by open method. Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5705 CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3375 The average duration of hospital stay following surgery was 12 days ranging &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>&hellip; in 35% cases, fair in 15% cases and poor in 5% cases by PFN by open method. Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5705 CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3376 The AO ASIF in 1996, therefore, developed the Proximal Femoral Nail to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>&hellip; in 35% cases, fair in 15% cases and poor in 5% cases by PFN by open method. Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5705 CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 39</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>Jemds.com Original <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 5/ Issue 52/ June 30, 2016 Page 3377 screw with a plate are more and more replaced by newer intramedullary &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>&hellip; in 35% cases, fair in 15% cases and poor in 5% cases by PFN by open method. Jemds.com Original Research <mark class="match">Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol.</mark> 6/ Issue 81/ Oct. 09, 2017 Page 5705 CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 39</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p><mark class="match">CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, extramedullary methods of fixation with various angular plates or with a compression hip</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p>J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 6/ Issue 81/ Oct. 09, 2017 Page 5705 <mark class="match">CONCLUSION Subtrochanteric femoral fractures are usually treated surgically. In the last decade, extramedullary methods of fixation with various angular plates or with a compression hip</mark> screw with a plate are more and more replaced by newer intramedullary techniques because of their advantages: The surgical procedure &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 39</h3>
+    <div class="metrics"><span>near-exact run <b>54 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>Jemds.com Original Article J. Evolution Med. Dent. Sci./eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 5/ Issue 52/ June 30, 2016 Page 3377 <mark class="match">screw with a plate are more and more replaced by newer intramedullary techniques because of their advantages: The surgical procedure is faster, the blood loss is smaller, the bone healing mainly remains in the reduced position with a biomechanically strong</mark> <mark class="match-diff">fixation, what</mark> <mark class="match">allows earlier weight bearing on the bone with less local and general</mark> complications. Because of increasing occurrence of subtrochanteric fractures in younger age active males, higher demand is placed on treating surgeon &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p>&hellip; usually treated surgically. In the last decade, extramedullary methods of fixation with various angular plates or with a compression hip <mark class="match">screw with a plate are more and more replaced by newer intramedullary techniques because of their advantages: The surgical procedure is faster, the blood loss is smaller, the bone healing mainly remains in the reduced position with a biomechanically strong</mark> <mark class="match-diff">fixation that</mark> <mark class="match">allows earlier weight bearing on the bone with less local and general</mark> complications.1</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 39</h3>
+    <div class="metrics"><span>near-exact run <b>66 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48-49</span></p>
+      <p>&hellip; position with a biomechanically strong fixation, what allows earlier weight bearing on the bone with less local and general complications. <mark class="match">Because of increasing occurrence of subtrochanteric fractures in younger age active males, higher demand is placed on treating surgeon to restore near normal function of</mark> <mark class="match-diff">leg.</mark> <mark class="match">Osteosynthesis with the proximal femoral nail offers the advantages of high rotational stability of the head-neck fragment. Proximal femoral nail has the advantage of collapse at fracture site and is biomechanically sound as it is an intramedullary</mark> <mark class="match-diff">device.</mark> <mark class="match">Postoperatively, early</mark> mobilization can begin as the fixation is rigid and the implant design.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43-44</span></p>
+      <p>&hellip; instruments related, which can be cut down by proper patient selection and good preoperative planning and restoring the anatomical alignment. <mark class="match">Because of increasing occurrence of subtrochanteric fractures in younger age active males, higher demand is placed on treating surgeon to restore near normal function of</mark> <mark class="match-diff">leg.4</mark> <mark class="match">Osteosynthesis with the proximal femoral nail offers the advantages of high rotational stability of the head-neck fragment. Proximal femoral nail has the advantage of collapse at fracture site and is biomechanically sound as it is an intramedullary</mark> <mark class="match-diff">device.1</mark> <mark class="match">Postoperatively, early</mark> mobilisation can be begun as the fixation is rigid.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 39</h3>
+    <div class="metrics"><span>2 runs, <b>48 words</b> matched, in passages of 53 words (earlier) and 60 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>CONCLUSION <mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> and minimal soft tissue damage. <mark class="match">Intramedullary fixation has biological and biomechanical advantages, but the operation is technically demanding. Gradual learning and great patience</mark> <mark class="match-diff">are</mark> <mark class="match">needed in order to make this method truly</mark> minimally invasive.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; Size Hence, we conclude that open reduction offer advantage in preventing malalignment of subtrochanteric fractures as compared to closed reduction. <mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> restoring the anatomical alignment and reduced chance of implant failure or deformities. <mark class="match">Intramedullary fixation has biological and biomechanical advantages, but the operation is technically demanding. Gradual learning and great patience</mark> <mark class="match-diff">is</mark> <mark class="match">needed in order to make this method truly</mark> successful.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 39</h3>
+    <div class="metrics"><span>2 runs, <b>48 words</b> matched, in passages of 53 words (earlier) and 60 (later)</span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p><mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> and minimal soft tissue damage. <mark class="match">Intramedullary fixation has biological and biomechanical advantages, but the operation is technically demanding. Gradual learning and great patience is needed in order to make this method truly</mark> minimally invasive.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; Size Hence, we conclude that open reduction offer advantage in preventing malalignment of subtrochanteric fractures as compared to closed reduction. <mark class="match">From our study, we conclude that PFN is a reliable implant for subtrochanteric fractures leading to high rate of bone union</mark> restoring the anatomical alignment and reduced chance of implant failure or deformities. <mark class="match">Intramedullary fixation has biological and biomechanical advantages, but the operation is technically demanding. Gradual learning and great patience is needed in order to make this method truly</mark> successful.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Empirical Study of Problems in Implem (149 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>An Empirical Study of Problems in Implementation of Electronic Commerce in Kingdom of Saudi Arabia &harr; Challenges and opportunities in the implementation of electronic commerce: The case of Nigeria</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>An Empirical Study of Problems in Implementation of Electronic Commerce in Kingdom of Saudi Arabia</h2><p class="meta">Ahmad, Iftekhar, Mohan Agrawal, Anand &middot; 2012</p><a class="doi" href="https://doi.org/10.5539/ijbm.v7n15p70">doi.org/10.5539/ijbm.v7n15p70</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Challenges and opportunities in the implementation of electronic commerce: The case of Nigeria</h2><p class="meta">Chris, Adalikwu &middot; 2012</p><a class="doi" href="https://doi.org/10.5897/ajbm12.1156">doi.org/10.5897/ajbm12.1156</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>54%</strong> of doi:10.5539/ijbm.v7n15p70 &middot; <strong>57%</strong> of doi:10.5897/ajbm12.1156</span> <span>matched words <strong>2,930</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>149</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>149</b> runs found (top 82 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 82</h3>
+    <div class="metrics"><span>10 runs, <b>218 words</b> matched, in passages of 312 words (A) and 281 (B)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3-5</span></p>
+      <p>&hellip; of Saudi Arabia) has witnessed substantial progress in the field of ICT related infrastructural development in the first decade of <mark class="match">21st century. However, despite these positive developments and abundant resources,</mark> Kingdom of Saudi Arabia (KSA) in particular and GCC member countries in general have <mark class="match">not been able to catch up with the pace of digital development</mark> <mark class="match-diff">in</mark> <mark class="match">the rest of the world.</mark> <mark class="match-diff">The</mark> <mark class="match">research paper attempts to identify the problems in implementing e-commerce in</mark> Kingdom of Saudi Arabia. This research paper <mark class="match">on the basis of analysis of data through hierarchical multiple regression modeling and multiple response analysis of the</mark> data has identified statistically significant problems in implementation of e-commerce in Kingdom of Saudi Arabia and outlined key policy options that this country as well as other GCC nations <mark class="match">can consider in formulation of policies to stimulate, support and maximize the effect e-commerce has on their economies.</mark> Keywords: e-commerce, problems, Kingdom of Saudi Arabia, GCC, hierarchical multiple regression 1. <mark class="match">Introduction Rapid advancements in the field of information and telecommunications technologies in the first decade of 21st</mark> <mark class="match-diff">century,</mark> <mark class="match">have been truly remarkable and</mark> <mark class="match-diff">has</mark> <mark class="match">resulted in</mark> <mark class="match">amazing transformation of some societies (notably Western) into information-based cultures.</mark> <mark class="match">Fast emergence and acceptance of e-commerce has resulted in</mark> <mark class="match-diff">effecting</mark> <mark class="match">deep positive impact on business world. It is being implemented rapidly in business establishments in different sectors of the economy worldwide.</mark> Multi National Companies are early adopters of e-commerce. As these companies are conducting business in multiple countries and working through numerous supply chain <mark class="match">components such as suppliers, original equipment manufacturers, dealers, importers and</mark> carry &amp; forward ( C&amp;F) agents , <mark class="match">distributors and retailers etc., the coordination between these entities has become vital so as to be successful in the competitive environment. An integrated supply chain with a</mark> well designed <mark class="match">e-commerce infrastructure has dramatically improved their performance and minimized costs. The use and application of electronic commerce in business practices is quite varied between different parts of the world. There has been rapid growth in the use of</mark> e-commerce in North American continent, West Europe, South East Asian countries, while in Middle East Asia it has yet to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2-4</span></p>
+      <p>&hellip; in Nigeria. Nigeria has witnessed substantial progress in the field of ICT-related infrastructural development in the first decade of the <mark class="match">21st century. However, despite these positive developments and abundant resources,</mark> Nigeria has <mark class="match">not been able to catch up with the pace of digital development</mark> <mark class="match-diff">as</mark> <mark class="match">the rest of the world.</mark> <mark class="match-diff">This</mark> <mark class="match">research paper attempts to identify the problems in implementing e-commerce in</mark> Nigeria. <mark class="match">On the basis of analysis of data through hierarchical multiple regression modeling and multiple response analysis of the</mark> data, this study identifies the statistically significant problems in the implementation of e-commerce in Nigeria and outlines the key policy options that this country, <mark class="match">can consider in formulation of policies to stimulate, support and maximize the effect e-commerce has on their economies.</mark> Key words: E-commerce, problems, Nigeria, hierarchical multiple regression. <mark class="match">INTRODUCTION Rapid advancements in the field of information and telecommunications technologies in the first decade of 21st</mark> <mark class="match-diff">century</mark> <mark class="match">have been truly remarkable and</mark> <mark class="match-diff">have</mark> <mark class="match">resulted in</mark> the <mark class="match">amazing transformation of some societies (notably Western) into information-based cultures.</mark> The <mark class="match">fast emergence and acceptance of e-commerce has resulted in</mark> <mark class="match-diff">a</mark> <mark class="match">deep positive impact on business world. It is being implemented rapidly in business establishments in different sectors of the economy worldwide.</mark> Multi-national companies are early adopters of e-commerce. As these companies conduct business in multiple countries and work through numerous supply-chain <mark class="match">components such as suppliers, original equipment manufacturers, dealers, importers and</mark> carry-and-forward (C and F) agents, <mark class="match">distributors and retailers etc., the coordination between these entities has become vital so as to be successful in the competitive environment. An integrated supply chain with a</mark> well-designed <mark class="match">e-commerce infrastructure has dramatically improved their performance and minimized costs. The use and application of electronic commerce in business practices is quite varied between different parts of the world. There has been rapid growth in the use of</mark> e-</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 82</h3>
+    <div class="metrics"><span>7 runs, <b>126 words</b> matched, in passages of 197 words (A) and 175 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.12</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;7-10</span></p>
+      <p>1.1 Research Problem Despite all <mark class="match">above positive indicators, electronic commerce is still in its early stages of implementation in</mark> www.ccsenet.org/ijbm International Journal of Business and Management Vol. 7, No. 15; 2012 71 Kingdom of Saudi Arabia (KSA). <mark class="match">Electronic commerce solutions adoption and implementation are far from adequate in the entire</mark> in KSA. The problems faced by business sectors in implementation of ecommerce solutions are multi faceted. It <mark class="match">is further compounded by cultural constraints, digital illiteracy, a vastly absent enabling</mark> <mark class="match">environment, and the often limited awareness at decision-making levels of the importance of sound and forward-looking ICT policies and strategies as well as</mark> the potential for ICT applications. 1.2 Study Objectives This study <mark class="match">paper aims to achieve two specific objectives:</mark> <mark class="match-diff">o</mark> <mark class="match">To identify various problems faced by business establishments in implementing e-commerce solutions in</mark> Kingdom of Saudi Arabia o To examine the statistical significance of these problems 2. Review of Literature <mark class="match">Review of the available literature shows that there is a paucity of writings focusing on the problems in implementing</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">solutions in business</mark> organization in GCC nations especially Kingdom of Saudi Arabia. <mark class="match">In this part of the world, it is one of the most overlooked areas, where writings still focus on end-user</mark> computing, developing models for SMEs rather than analyzing of what has happened during implementation of e-commerce.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-10</span></p>
+      <p>Research problem Despite all of the <mark class="match">above positive indicators, electronic commerce is still in its early stages of implementation in</mark> Nigeria. <mark class="match">Electronic commerce solutions adoption and implementation are far from adequate in the entire</mark> nation. 11496 Afr. J. Bus. Manage. The problems faced by business sectors in the implementation of e-commerce solutions are multi-faceted. This <mark class="match">is further compounded by cultural constraints, digital illiteracy, a vastly absent enabling</mark> infrastructural <mark class="match">environment, and the often limited awareness at decision-making levels of the importance of sound and forward-looking ICT policies and strategies as well as</mark> of the potential for ICT applications. Study objectives This <mark class="match">paper aims to achieve two specific objectives:</mark> <mark class="match-diff">1.</mark> <mark class="match">to identify various problems faced by business establishments in implementing e-commerce solutions in</mark> Nigeria, 2. to examine the statistical significance of these problems. REVIEW OF LITERATURE A <mark class="match">review of the available literature shows that there is a paucity of writings focusing on the problems in implementing</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">solutions in business</mark> organizations in Nigeria. <mark class="match">In this part of the world, it is one of the most overlooked areas, where writings still focus on end-user</mark> computing and on developing models for SMEs rather than on analyzing what has happened during the implementation of e-commerce.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;12</span></p>
+      <p>Begin and Boisvert (2002) analyzed <mark class="match">strategic factors that influence e-commerce implementation in Canada. They did a</mark> micro level study to identify these factors. In their study focus was to identify the developments within the organization that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12</span></p>
+      <p>Begin and Boisvert (2002) analyzed the <mark class="match">strategic factors that influence e-commerce implementation in Canada. They did a</mark> micro-level study to identify these factors. In their study, the focus was on identifying the developments within each organization that &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 82</h3>
+    <div class="metrics"><span>3 runs, <b>81 words</b> matched, in passages of 134 words (A) and 119 (B)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;12-13</span></p>
+      <p>&hellip; described as internal factors or inhibitors. They have tried to classify the factors into groups which can serve as a <mark class="match">good starting</mark> <mark class="match-diff">point</mark> <mark class="match">to analyze these factors and identify their influence on e-commerce implementation</mark> <mark class="match-diff">results,</mark> <mark class="match">however, the biggest limitation of this study was that it did not take into account any of the external</mark> <mark class="match-diff">factor</mark> <mark class="match">and their study does</mark> include any statistical analysis of the problems that are affecting the implementation of e-commerce. Teo, Chan, and Parker (2004) have done a meta analysis of literature related to factors affecting <mark class="match">adoption of</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">specifically in small and medium enterprises. Existing literature shows that it was among the first few</mark> meta analysis of the factors affecting the implementation of e-commerce. They did identify the factors as highly complex and various mix of factors. <mark class="match">However, their study concentrated on identifying specific factors and in the process ignored the holistic view of the problem. They have identified some</mark> meta factors from the available literatures, which are related to adoption of e-commerce. However, different literatures have conflicting viewpoints about &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12-13</span></p>
+      <p>&hellip; the developments within each organization that influenced ecommerce implementation.They tried to classify the factors into groups that could serve as <mark class="match">good starting</mark> <mark class="match-diff">points</mark> <mark class="match">to analyze these factors and identify their influence on e-commerce implementation</mark> <mark class="match-diff">results;</mark> <mark class="match">however, the biggest limitation of this study was that it did not take into account any of the external</mark> <mark class="match-diff">factor,</mark> <mark class="match">and their study does</mark> not include any statistical analysis of the problems that affect the implementation of e-commerce. Teo et al. (2004) have done a meta-analysis of literature related to factors affecting the <mark class="match">adoption of</mark> <mark class="match-diff">ecommerce,</mark> <mark class="match">specifically in small and medium enterprises. Existing literature shows that it was among the first few</mark> meta-analysis of the factors affecting the implementation of e-commerce. <mark class="match">However, their study concentrated on identifying specific factors and in the process ignored the holistic view of the problem. They have identified some</mark> meta-factors from the available studies, which are related</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>56 words</b> matched, in passages of 59 words (A) and 57 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;13-14</span></p>
+      <p>&hellip; related to measure the impact of e-commerce implementation results neither does it identify the major barriers in its implementation at <mark class="match">business level. Studies undertaken by Radovilsky and Hegde (2004) and Zhu (2004) were good efforts in this</mark> <mark class="match-diff">direction, however</mark> <mark class="match">these studies were related to North America and</mark> it emphasized on <mark class="match">the technological competence of the firm in the diffusion of e-commerce.</mark> <mark class="match-diff">It</mark> <mark class="match">failed to identify the apparent and latent social, cultural other demographic obstacles in the implementation of e-commerce</mark> solution.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; meta-factors measure the impact of e-commerce implementation results, nor do they identify the major barriers in its implementation at the <mark class="match">business level. Studies undertaken by Radovilsky and Hegde (2004) and Zhu (2004) were good efforts in this</mark> <mark class="match-diff">direction; however,</mark> <mark class="match">these studies were related to North America and</mark> emphasized <mark class="match">the technological competence of the firm in the diffusion of e-commerce.</mark> <mark class="match-diff">They</mark> <mark class="match">failed to identify the apparent and latent social, cultural other demographic obstacles in the implementation of e-commerce</mark> solutions.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>19 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>&hellip; the study has been carried out in East Africa which has a very different cultural environment as compared to GCC. <mark class="match">Most of the</mark> <mark class="match-diff">researchs</mark> <mark class="match">in this field</mark> <mark class="match-diff">suggest</mark> <mark class="match">that factors such as culture, economic condition, consumer behavior, purchasing power</mark> parity have direct bearing on the implementation of ecommerce. As there is substantial difference between east Africa and Kingdom of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16</span></p>
+      <p>&hellip; out in East Africa, which has a somewhat different cultural environment as compared to West Africa where Nigeria is located. <mark class="match">Most of the</mark> <mark class="match-diff">research</mark> <mark class="match">in this field</mark> <mark class="match-diff">suggests</mark> <mark class="match">that factors such as culture, economic condition, consumer behavior, purchasing power</mark> and parity have a direct bearing on the implementation of e-commerce. As there is a substantial difference between East Africa &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>43 words</b> matched, in passages of 54 words (A) and 57 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;18</span></p>
+      <p>2.1 Conclusion of Review of Literature <mark class="match">On the basis of overall evaluation of available literature sources, it is evident that there is clear need</mark> of undertaking research to identify and analyze the factors that influence <mark class="match">implementation of</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">solutions in various organizations. In this</mark> <mark class="match-diff">research,</mark> <mark class="match">efforts are being taken to address the specified issues of establishing and analyzing such factors.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p><mark class="match">On the basis of overall evaluation of available literature sources, it is evident that there is clear need</mark> for a research undertaking designed to identify and analyze the factors that influence the <mark class="match">implementation of</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">solutions in various organizations. In this</mark> <mark class="match-diff">study,</mark> <mark class="match">efforts are being taken to address the specified issues of establishing and analyzing such factors.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>&hellip; And the objectives are to identify what are the major barriers and impediments in use and implementation of ecommerce solutions <mark class="match">and secondly to examine the statistically significant relationship between two</mark> variables i.e., major obstacles in e-commerce implementation and e-commerce implementation results. Hence in the light of these two specifics, within &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18</span></p>
+      <p>&hellip; results. The objectives are to identify what major barriers and impediments exist in regard to using and implementing e-commerce solutions, <mark class="match">and secondly to examine the statistically significant relationship between two</mark> variables; that is,the major obstacles in e-commerce implementation results. Hence, in the light of these two specifics within the quantitative &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 82</h3>
+    <div class="metrics"><span>6 runs, <b>116 words</b> matched, in passages of 124 words (A) and 137 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;20-21</span></p>
+      <p>3.1 <mark class="match">Sampling Design The sample frame was obtained from a list</mark> <mark class="match-diff">representative</mark> <mark class="match">of the entire market in</mark> <mark class="match-diff">KSA.</mark> <mark class="match">Respondents were screened by</mark> the question <mark class="match">“Do you use the Internet to buy, sell, or support products or services?” The final sample thus represents firms actually using the Internet for business, rather than</mark> the full population. <mark class="match">Final sample size from</mark> <mark class="match-diff">KSA</mark> <mark class="match">included 237 business establishments. Respondents were CIOs, CEOs, IS directors or IT</mark> managers, i.e., <mark class="match">the people actually involved in key decisions about e-commerce implementation and use.</mark> <mark class="match">Stratified random sampling technique from the probability sampling method has been used in this research. The sample was stratified by firm size, in accordance with the</mark> OECD <mark class="match">classification standards. Business establishments were distributed across three industry sectors that are considered</mark> leading users of the Internet and e-commerce. These were trading sector (wholesale/retail distribution), services sector and manufacturing sector and only &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19-21</span></p>
+      <p><mark class="match">Sampling design The sample frame was obtained from a list</mark> <mark class="match-diff">representatives</mark> <mark class="match">of the entire market in</mark> <mark class="match-diff">Nigeria.</mark> <mark class="match">Respondents were screened by</mark> asking the question, <mark class="match">“Do you use the Internet to buy, sell, or support products or services?” The final sample thus represents firms actually using the Internet for business, rather than</mark> representing the full population of Nigeria. The <mark class="match">final sample size from</mark> <mark class="match-diff">Nigeria</mark> <mark class="match">included 237 business establishments. Respondents were CIOs, CEOs, IS directors or IT</mark> managers; that is, <mark class="match">the people actually involved in key decisions about e-commerce implementation and use.</mark> A <mark class="match">stratified random sampling technique from the probability sampling method has been used in this research. The sample was stratified by firm size, in accordance with the</mark> Organization for Economic Cooperation and Development (OECD) <mark class="match">classification standards. Business establishments were distributed across three industry sectors that are considered</mark> as the leading users of the Internet and e-commerce. These were the trading sector (wholesale/retail distribution), the services sector and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;27</span></p>
+      <p>&hellip; 237. The questions used in the questionnaire used both nominal well as ordinal scales. The final sample (sample size: 237) <mark class="match">represents firms actually using the Internet for business, rather than</mark> the full population of firms in each country.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p>&hellip; asking the question, “Do you use the Internet to buy, sell, or support products or services?” The final sample thus <mark class="match">represents firms actually using the Internet for business, rather than</mark> representing the full population of Nigeria. The final sample size from Nigeria included 237 business establishments. Respondents were CIOs, CEOs, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 82</h3>
+    <div class="metrics"><span>4 runs, <b>135 words</b> matched, in passages of 168 words (A) and 175 (B)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;21-25</span></p>
+      <p>&hellip; e-commerce. These were trading sector (wholesale/retail distribution), services sector and manufacturing sector and only those business establishments were considered where <mark class="match">electronic commerce</mark> <mark class="match-diff">has</mark> <mark class="match">been implemented. From the strata based on company size, random numbers (The Rand Corporation, 1955) were allocated to each unit of the sampling frame</mark> and using simple random sampling technique, final sample was selected from each strata. 3.1.1 <mark class="match">Sample Size, Level of Precision, Confidence Level and Degree of Variation For determining</mark> sample size, mathematical formula developed by Yamane (1967) has been used. The original Yamane formula is as follows..... <mark class="match">Where: n = sample</mark> <mark class="match-diff">size</mark> <mark class="match">N = population</mark> <mark class="match-diff">size</mark> <mark class="match">e = the level of</mark> <mark class="match-diff">precision</mark> <mark class="match">z = the value of the standard normal variable given the chosen confidence level</mark> (e.g. <mark class="match">z = 1.96 with a CL</mark> <mark class="match-diff">=95 %</mark> <mark class="match">and z = 2.57 with a CL =</mark> <mark class="match-diff">99%</mark> <mark class="match">P = the proportion or degree of variability To understand the mathematical formula, we need to understand the major criteria for determining sample size. According to Miaoulis and Michener (1976) and others, three major criteria are usually taken into consideration for determining sample size. These three criteria are as</mark> follows...</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;21-25</span></p>
+      <p>&hellip; sector (wholesale/retail distribution), the services sector and the manufacturing sector, and the only business establishments considered were those in which <mark class="match">electronic commerce</mark> <mark class="match-diff">had</mark> <mark class="match">been implemented. From the strata based on company size, random numbers (The Rand Corporation, 1955) were allocated to each unit of the sampling frame</mark> and, using a simple random sampling technique, the final sample was selected from each stratum. <mark class="match">Sample size, level of precision, confidence level and degree of variation For determining</mark> the sample size, a mathematical formula developed by Yamane (1967) was used. The original Yamane formula is as follows: n = N /[1+N(e)^2] <mark class="match">Where: n = sample</mark> <mark class="match-diff">size,</mark> <mark class="match">N = population</mark> <mark class="match-diff">size,</mark> <mark class="match">e = the level of</mark> <mark class="match-diff">precision,</mark> <mark class="match">z = the value of the standard normal variable given the chosen confidence level</mark> (CL); e.g., <mark class="match">z = 1.96 with a CL</mark> <mark class="match-diff">= 95%,</mark> <mark class="match">and z = 2.57 with a CL =</mark> <mark class="match-diff">99%,</mark> <mark class="match">P = the proportion or degree of variability To understand the mathematical formula, we need to understand the major criteria for determining sample size. According to Miaoulis and Michener (1976) and others, three major criteria are usually taken into consideration for determining sample size. These three criteria are as</mark> follows:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>46 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;27</span></p>
+      <p>Calculated through above mathematical formulation, <mark class="match">sample size for</mark> <mark class="match-diff">KSA</mark> <mark class="match">was found to be 237. The questions used in the questionnaire used both nominal well as ordinal scales. The final sample (sample size: 237) represents firms actually using the Internet for</mark> <mark class="match-diff">business,</mark> <mark class="match">rather than the full population of firms in each country.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;26</span></p>
+      <p>&hellip; level (kept at 95%) 3) degree of variability in the attributes being measured (0.5). Calculated through above mathematical formulation, the <mark class="match">sample size for</mark> <mark class="match-diff">Nigeria</mark> <mark class="match">was found to be 237. The questions used in the questionnaire used both nominal well as ordinal scales. The final sample (sample size: 237) represents firms actually using the Internet for</mark> <mark class="match-diff">business</mark> <mark class="match">rather than the full population of firms in each country.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 82</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>3.2 <mark class="match">Survey Instrument, Its Reliability and Validity Assessment The survey instrument was planned and designed on the basis of an extensive literature review and discussion with IT managers.</mark> Instrument in this research has been adapted from the original model instrument developed by OECD, the instruments designed by Kraemer &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;27</span></p>
+      <p><mark class="match">Survey instrument, its reliability and validity assessment The survey instrument was planned and designed on the basis of an extensive literature review and discussion with IT managers.</mark> The instrument used in this research was adapted from the original model instrument developed by Organization for Economic Cooperation and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 82</h3>
+    <div class="metrics"><span>3 runs, <b>76 words</b> matched, in passages of 96 words (A) and 93 (B)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28-29</span></p>
+      <p>&hellip; by Kraemer et al (2006) and Radovilsky &amp; Hegde (2004) and discussion with the practicing IT Managers, after assessing its <mark class="match">reliability and validity. The instrument designed by Kraemer et</mark> <mark class="match-diff">al</mark> <mark class="match">(2006) has been reviewed and critiqued by International Data Corporation’s Global Research Organization and its global subsidiaries in the countries studied.</mark> Final instrument used for data collection was a structured non disguised structured questionnaire containing all close ended question <mark class="match">with multiple choices. In this research study, the internal consistency reliability of the instrument</mark> has been <mark class="match">measured by applying Cronbach&#x27;s alpha. Using Cronbach&#x27;s Alpha</mark> <mark class="match-diff">(), item wise</mark> <mark class="match">reliability coefficient was found to be in the range of 0.7186 to 0.9142, hence it</mark> <mark class="match-diff">appear</mark> <mark class="match">to be acceptable. From</mark> Test -Retest method, same results was obtained on the two successive administrations of the instrument, and the reliability coefficient was &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;27-28</span></p>
+      <p>&hellip; Kraemer et al. (2006) and Radovilsky and Hegde (2004), and discussions with the practicing IT managers after assessing the instrument’s <mark class="match">reliability and validity. The instrument designed by Kraemer et</mark> <mark class="match-diff">al.</mark> <mark class="match">(2006) has been reviewed and critiqued by International Data Corporation’s Global Research Organization and its global subsidiaries in the countries studied.</mark> The final instrument used for data collection was a structured, non-disguised questionnaire containing all close-ended questions <mark class="match">with multiple choices. In this research study, the internal consistency reliability of the instrument</mark> was <mark class="match">measured by applying Cronbach&#x27;s alpha. Using Cronbach&#x27;s Alpha</mark> <mark class="match-diff">(α), the item-wise</mark> <mark class="match">reliability coefficient was found to be in the range of 0.7186 to 0.9142, hence it</mark> <mark class="match-diff">appears</mark> <mark class="match">to be acceptable. From</mark> the test-retest method, the same results were obtained on the two successive administrations of the instrument, and the reliability coefficient &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;29</span></p>
+      <p>&hellip; be acceptable. From Test -Retest method, same results was obtained on the two successive administrations of the instrument, and the <mark class="match">reliability coefficient was found to be in the range of</mark> 0.7018 to 0.9225. Hence the reliability of the instrument appeared to be acceptable.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;28</span></p>
+      <p>&hellip; study, the internal consistency reliability of the instrument was measured by applying Cronbach&#x27;s alpha. Using Cronbach&#x27;s Alpha (α), the item-wise <mark class="match">reliability coefficient was found to be in the range of</mark> 0.7186 to 0.9142, hence it appears to be acceptable. From the test-retest method, the same results were obtained on the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;29</span></p>
+      <p>&hellip; found to be in the range of 0.7186 to 0.9142, hence it appear to be acceptable. From Test -Retest method, <mark class="match">same results</mark> <mark class="match-diff">was</mark> <mark class="match">obtained on the two successive administrations of the instrument, and the reliability coefficient was found to be in the range of 0.7018</mark> to 0.9225. Hence the reliability of the instrument appeared to be acceptable.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;28</span></p>
+      <p>&hellip; to be in the range of 0.7186 to 0.9142, hence it appears to be acceptable. From the test-retest method, the <mark class="match">same results</mark> <mark class="match-diff">were</mark> <mark class="match">obtained on the two successive administrations of the instrument, and the reliability coefficient was found to be in the range of 0.7018</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;29</span></p>
+      <p>&hellip; the internal consistency reliability of the instrument has been measured by applying Cronbach&#x27;s alpha. Using Cronbach&#x27;s Alpha (), item wise <mark class="match">reliability coefficient was found to be in the range of</mark> 0.7186 to 0.9142, hence it appear to be acceptable. From Test -Retest method, same results was obtained on the two &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;28</span></p>
+      <p>&hellip; acceptable. From the test-retest method, the same results were obtained on the two successive administrations of the instrument, and the <mark class="match">reliability coefficient was found to be in the range of</mark> 0.7018</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 82</h3>
+    <div class="metrics"><span>8 runs, <b>218 words</b> matched, in passages of 286 words (A) and 279 (B)</span><span>substitutions <b>11</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;30-33</span></p>
+      <p>Validity of the instrument has been tested by content and construct validity. Panel evaluations by 12 practicing managers (Subject Matter <mark class="match">Experts) was done for assessing the content validity of the instrument. They were requested to</mark> <mark class="match-diff">access</mark> <mark class="match">each item of the instrument. For all the measurement items, ten</mark> to eleven (out of twelve) subject matter experts rated the items as essential. Content Validity Ratio (CVR ) for all measurement items have been <mark class="match">found to be in the range of 0.667 to 0.833. The mean CVR of items retained is the “content validity index” for the total</mark> <mark class="match-diff">test</mark> <mark class="match">and it is 0.756. Mean Content Validity Index for total test = 0.756</mark> <mark class="match-diff">As,</mark> <mark class="match">the mean CVR (which is 0.756) is positive and strong as it is closer to +</mark> 1.0. Hence the items in the instrument appears to have <mark class="match">acceptable content validity. For assessing the construct validity of the research instrument,</mark> Exploratory Factor Analysis method has been <mark class="match">used. The result confirmed that the instrument</mark> <mark class="match-diff">exhibit</mark> <mark class="match">satisfactory construct validity. The data was examined using principal components analysis as the extraction</mark> <mark class="match-diff">technique</mark> <mark class="match">and Varimax with Kaiser normalization as the method of rotation. From the factor</mark> <mark class="match-diff">analysis</mark> <mark class="match">it was found</mark> <mark class="match-diff">that,</mark> <mark class="match">all the items have factor loading in excess of 0.7.</mark> <mark class="match-diff">Hence</mark> <mark class="match">the result</mark> <mark class="match-diff">confirm</mark> <mark class="match">that the instrument</mark> <mark class="match-diff">exhibit</mark> <mark class="match">satisfactory construct validity.</mark> 3.3 Data Analysis Procedure For identifying the problems in implementation of e-commerce in Kingdom of Saudi Arabia, a two phased <mark class="match">process has been used. In the first phase, SPSS 16.0 Multiple Response Analysis techniques</mark> has been <mark class="match">used to identify the various obstacles. The Multiple Response Analysis command allows</mark> <mark class="match">to analyze a number of separate variables at the same</mark> <mark class="match-diff">time,</mark> <mark class="match">and is best used in situations where the responses to a number of separate variables</mark> that have a similar coding scheme <mark class="match">all ‘point to’ a single underlying variable. In this research,</mark> we have considered each of the items in the question as all pointing to the fact of negatively affecting e-commerce &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;29-31</span></p>
+      <p>&hellip; acceptable. The validity of the instrument was tested on content and constructs validity. Panel evaluations by 12 practicing managers (subject-matter <mark class="match">experts) was done for assessing the content validity of the instrument. They were requested to</mark> <mark class="match-diff">assess</mark> <mark class="match">each item of the instrument. For all the measurement items, ten</mark> (out of twelve) subject-matter experts rated the items as essential. The content validity ratio (CVR ) for all measurement items was <mark class="match">found to be in the range of 0.667 to 0.833. The mean CVR of items retained is the “content validity index” for the total</mark> <mark class="match-diff">test,</mark> <mark class="match">and it is 0.756. Mean Content Validity Index for total test = 0.756</mark> <mark class="match-diff">Since</mark> <mark class="match">the mean CVR (which is 0.756) is positive and strong as it is closer to +</mark> 1.0, the items in the instrument appears to have an <mark class="match">acceptable content validity. For assessing the construct validity of the research instrument,</mark> the exploratory factor analysis method was <mark class="match">used. The result confirmed that the instrument</mark> <mark class="match-diff">exhibited</mark> <mark class="match">satisfactory construct validity. The data was examined using principal components analysis as the extraction</mark> <mark class="match-diff">technique,</mark> <mark class="match">and Varimax with Kaiser normalization as the method of rotation. From the factor</mark> <mark class="match-diff">analysis,</mark> <mark class="match">it was found</mark> <mark class="match-diff">that</mark> <mark class="match">all the items have factor loading in excess of 0.7.</mark> <mark class="match-diff">Hence,</mark> <mark class="match">the result</mark> <mark class="match-diff">confirms</mark> <mark class="match">that the instrument</mark> <mark class="match-diff">has</mark> <mark class="match">satisfactory construct validity.</mark> Data analysis procedure For identifying the problems in the implementation of e-commerce in Nigeria, a two-phased <mark class="match">process has been used. In the first phase, SPSS 16.0 multiple response analysis techniques</mark> were <mark class="match">used to identify the various obstacles. The multiple response analysis command allows</mark> users <mark class="match">to analyze a number of separate variables at the same</mark> <mark class="match-diff">time</mark> <mark class="match">and is best used in situations where the responses to a number of separate variables</mark> have a similar coding scheme that <mark class="match">all ‘point to’ a single underlying variable. In this research,</mark> each of the items in the question appear to negatively affect e-commerce implementation. It helps to summarize the responses to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 82</h3>
+    <div class="metrics"><span>3 runs, <b>95 words</b> matched, in passages of 96 words (A) and 100 (B)</span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;33-34</span></p>
+      <p>&hellip; negatively affecting e-commerce implementation. It helps in summarizing the responses to these items at once so that we can use <mark class="match">the pattern of responses across these items in further analysis with other</mark> variables. <mark class="match">In the second phase, Hierarchical Multiple Regression Modeling (SPSS 16.0) has been used. It is an advanced variant of the basic multiple regression procedure that allows</mark> <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of certain predictors independent of the influence of others. Hierarchical Multiple Regression Modeling, a form of multi-level analysis, is a more advanced form of simple linear regression and multiple linear regression analysis that allows</mark> variance in outcome variables to be analyzed at multiple hierarchical levels.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;31-32</span></p>
+      <p>&hellip; appear to negatively affect e-commerce implementation. It helps to summarize the responses to these items all at once so that <mark class="match">the pattern of responses across these items in further analysis with other</mark> variables can be used. <mark class="match">In the second phase, hierarchical multiple regression modeling (SPSS 16.0) has been used. It is an advanced variant of the basic multiple regression procedure that allows</mark> users <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of certain predictors independent of the influence of others. Hierarchical multiple regression modeling, a form of multi-level analysis, is a more advanced form of simple linear regression and multiple linear regression analysis that allows</mark> the variance in outcome variables to be analyzed at multiple hierarchical levels.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 82</h3>
+    <div class="metrics"><span>exact run <b>32 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;44</span></p>
+      <p>&hellip; Multiple Regression Modeling in SPSS has been used. It is a variant of the basic multiple regression procedure that allows <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of certain predictors independent of the influence of others.</mark> In this hierarchical regression analysis model, the variables have been named as given in Table-3.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;32</span></p>
+      <p>&hellip; modeling (SPSS 16.0) has been used. It is an advanced variant of the basic multiple regression procedure that allows users <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of certain predictors independent of the influence of others.</mark> Hierarchical multiple regression modeling, a form of multi-level analysis, is a more advanced form of simple linear regression and multiple &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>52 words</b> matched, in passages of 72 words (A) and 66 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34-35</span></p>
+      <p>&hellip; form of multi-level analysis, is a more advanced form of simple linear regression and multiple linear regression analysis that allows <mark class="match">variance in outcome variables to be analyzed at multiple hierarchical levels.</mark> 4. Results &amp; Discussion Various major obstacles / problems in the implementation of E-commerce in Kingdom of Saudi Arabia were <mark class="match">identified through pilot survey. After the reliability and validity assessment of the instrument,</mark> <mark class="match-diff">full fledged</mark> <mark class="match">survey was undertaken. Thirteen major obstacles were</mark> <mark class="match-diff">listed</mark> <mark class="match">and the respondents were asked to evaluate these items according to their point of view. The question was</mark> “Using a 5-point scale, where 5 is “a very significant factor” and 1 is “not a factor at all,” please &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;32-33</span></p>
+      <p>&hellip; of multi-level analysis, is a more advanced form of simple linear regression and multiple linear regression analysis that allows the <mark class="match">variance in outcome variables to be analyzed at multiple hierarchical levels.</mark> RESULTS AND DISCUSSION Various major obstacles/problems in the implementation of e-commerce in Nigeria was <mark class="match">identified through pilot survey. After the reliability and validity assessment of the instrument,</mark> <mark class="match-diff">a fully-fledged</mark> <mark class="match">survey was undertaken. Thirteen major obstacles were</mark> <mark class="match-diff">listed,</mark> <mark class="match">and the respondents were asked to evaluate these items according to their point of view. The question was</mark> the following: “Using a five-point scale, where five is ‘a very significant factor’ and one is ‘not a factor at &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>15 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;38</span></p>
+      <p><mark class="match">Table 1. Multiple response analysis (SPSS 16.0 Multiple Response Crosstabs</mark> <mark class="match-diff">Output) Responses</mark> <mark class="match">Percent of Cases</mark> Count Percent Major obstacles in ecommerce</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>11498 Afr. J. Bus. Manage. <mark class="match">Table 1. Multiple response analysis (SPSS 16.0 multiple response crosstabs</mark> <mark class="match-diff">output). Response</mark> <mark class="match">Percent of cases</mark> (%) Count Percent Lack of awareness of e-commerce 120 7.0 50.6 Limited knowledge of available technology 44 2.6 18.6 Lack &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>30 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;36</span></p>
+      <p>&hellip; International Journal of Business and Management Vol. 7, No. 15; 2012 74 implement e-commerce solutions / do business online.” Using <mark class="match">SPSS 16.0 multiple response command, all these separate variables (multiple responses to above question) were</mark> <mark class="match-diff">analyzed</mark> <mark class="match">and the important ones were identified. In the second part, Hierarchical Multiple Regression Modeling</mark> has been used to further analyze the variables to test their statistical significance.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;36</span></p>
+      <p>Where 5 is “a very significant problem” and 1 is “not an obstacle at all.” do business online.” Using the <mark class="match">SPSS 16.0 multiple response command, all these separate variables (multiple responses to above question) were</mark> <mark class="match-diff">analyzed,</mark> <mark class="match">and the important ones were identified. In the second part, hierarchical multiple regression modeling</mark> was used to further analyze the variables and test their statistical significance.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 29 words (A) and 31 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37</span></p>
+      <p>&hellip; on respondents answers to above question. Although the five barriers have been highlighted by the respondents in the survey, but <mark class="match">it is possible that their identification is only due to chance and</mark> it <mark class="match">has no statistical significance.</mark> <mark class="match-diff">Hence</mark> <mark class="match">further statistical analysis is required to find out their statistical significance.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;37</span></p>
+      <p>&hellip; details of the respondent’s answers to aformentioned question. Although these five barriers were highlighted by the respondents in the survey, <mark class="match">it is possible that their identification is only due to chance and</mark> that this data <mark class="match">has no statistical significance.</mark> <mark class="match-diff">Hence,</mark> <mark class="match">further statistical analysis is required to find out their statistical significance.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>31 words</b> matched, in passages of 43 words (A) and 39 (B)</span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;44</span></p>
+      <p>www.ccsenet.org/ijbm International Journal of Business and Management Vol. 7, No. 15; 2012 75 <mark class="match">In order to further examine the statistical significance of these</mark> problems / obstacles in implementation of e-commerce in Kingdom of Saudi Arabia, <mark class="match">Hierarchical Multiple Regression Modeling in SPSS has been used. It is a variant of the basic multiple regression procedure that allows</mark> to specify a fixed order of entry for variables in order to control for the effects of covariates or to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;38</span></p>
+      <p><mark class="match">In order to further examine the statistical significance of these</mark> problems/obstacles in the implementation of ecommerce in Nigeria, <mark class="match">hierarchical multiple regression modeling in SPSS has been used. It is a variant of the basic multiple regression procedure that allows</mark> the user to specify a fixed order of entry for variables in order to control for the effects of covariates &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 82</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34</span></p>
+      <p>&hellip; Regression Modeling (SPSS 16.0) has been used. It is an advanced variant of the basic multiple regression procedure that allows <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of</mark> certain predictors independent of the influence of others. Hierarchical Multiple Regression Modeling, a form of multi-level analysis, is a more &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;38</span></p>
+      <p>&hellip; modeling in SPSS has been used. It is a variant of the basic multiple regression procedure that allows the user <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 82</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;44</span></p>
+      <p>&hellip; Multiple Regression Modeling in SPSS has been used. It is a variant of the basic multiple regression procedure that allows <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of</mark> certain predictors independent of the influence of others. In this hierarchical regression analysis model, the variables have been named as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;38</span></p>
+      <p>&hellip; modeling in SPSS has been used. It is a variant of the basic multiple regression procedure that allows the user <mark class="match">to specify a fixed order of entry for variables in order to control for the effects of covariates or to test the effects of</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 82</h3>
+    <div class="metrics"><span>6 runs, <b>104 words</b> matched, in passages of 173 words (A) and 148 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;44-46</span></p>
+      <p>&hellip; entry for variables in order to control for the effects of covariates or to test the effects of certain predictors <mark class="match">independent of the influence of others. In this hierarchical regression analysis model, the variables have been named as</mark> given in Table-3. Table 3. Variable description Dependent Variables Variable Indicator 1 E-Commerce Implementation ecom_implmnt Independent Variables Variable Indicator 13 Shortage of skilled human resources shortage_skilled_hr <mark class="match">The hierarchical regression model contains thirteen categories of independent variables (obstacles) hereafter referred</mark> as predictors. In this analysis, it has been examined to find out whether the five important problems/ obstacles <mark class="match">(identified in the multiple response analysis – the last five variables shown in</mark> Table- 3) substantially contribute to obstacle in implementation of e-commerce in Kingdom of Saudi Arabia. At the same time it might be <mark class="match">possible that other variables might be associated with obstacles in</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">implementation. To make sure that these variables do not explain away the entire association between the</mark> above mentioned <mark class="match">predictors and obstacles in e-commerce implementation, all other predictors (other than the five selected predictors) have been put into the first model</mark> (Table-4). <mark class="match">This ensures that they will get “credit” for any shared variability</mark> that they may have with the predictor that I am really interested in.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40-41</span></p>
+      <p>certain predictors, <mark class="match">independent of the influence of others. In this hierarchical regression analysis model, the variables have been named as</mark> shown in Table 3. <mark class="match">The hierarchical regression model contains thirteen categories of independent variables (obstacles) hereafter referred</mark> to as predictors. In this analysis, the five most important problems/obstacles <mark class="match">(identified in the multiple response analysis – the last five variables shown in</mark> Table 3) were examined to find out whether they substantially contribute to obstacles in the implementation of ecommerce in Nigeria. At the same time, it is <mark class="match">possible that other variables might be associated with obstacles in</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">implementation. To make sure that these variables do not explain away the entire association between the</mark> above-mentioned <mark class="match">predictors and obstacles in e-commerce implementation, all other predictors (other than the five selected predictors) have been put into the first model</mark> (Table 4). <mark class="match">This ensures that they will get “credit” for any shared variability</mark> they may have with the predictor that is the focus of this paper.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 82</h3>
+    <div class="metrics"><span>3 runs, <b>57 words</b> matched, in passages of 81 words (A) and 87 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;56-58</span></p>
+      <p>&hellip; when first set of predictors are included in the model. Model-2 refers to the second stage in the hierarchy when <mark class="match">predictor “Small size of market for e-commerce” is considered as contributing to obstacles in</mark> ecommerce implementation. Model-3 refers to the third stage in the hierarchy when <mark class="match">set of predictors “Small size of market for</mark> <mark class="match-diff">e-commerce”</mark> <mark class="match">and “Lack of supporting business law for ecommerce” are considered as contributing to obstacles in</mark> ecommerce implementation. Model-4 refers to the fourth stage in the hierarchy when <mark class="match">set of predictors “Small size of market for</mark> <mark class="match-diff">e-commerce”,</mark> <mark class="match">“Lack of supporting business law for ecommerce” and “Concern for</mark> cyber crime, data security &amp; privacy” are considered as contributing to obstacles in ecommerce implementation.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;42-43</span></p>
+      <p>&hellip; of predictors are included in the model. 2. Model 2 refers to the second stage in the hierarchy when the <mark class="match">predictor “small size of market for e-commerce” is considered as contributing to obstacles in</mark> e-commerce implementation. 3. Model 3 refers to the third stage in the hierarchy when the <mark class="match">set of predictors “small size of market for</mark> <mark class="match-diff">ecommerce”</mark> <mark class="match">and “lack of supporting business law for ecommerce” are considered as contributing to obstacles in</mark> e-commerce implementation. 4. Model 4 refers to the fourth stage in the hierarchy when the <mark class="match">set of predictors “small size of market for</mark> <mark class="match-diff">ecommerce,”</mark> <mark class="match">“lack of supporting business law for ecommerce” and “concern for</mark> cyber-crime, data security and privacy” are considered as contributing to obstacles in e-commerce implementation. 5. Model 5 refers to the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>17 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;59</span></p>
+      <p>&hellip; set of predictors “Small size of market for e-commerce”, “Lack of supporting business law for ecommerce”, “Concern for cyber crime, <mark class="match">data security</mark> <mark class="match-diff">&amp;</mark> <mark class="match">privacy” and “Shortage of skilled human resources” are considered as contributing to obstacles in</mark> ecommerce implementation.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43</span></p>
+      <p>&hellip; the set of predictors “small size of market for ecommerce,” “lack of supporting business law for ecommerce,” “concern for cyber-crime, <mark class="match">data security</mark> <mark class="match-diff">and</mark> <mark class="match">privacy” and “shortage of skilled human resources” are considered as contributing to obstacles in</mark> e-commerce implementation. 6. Model 6 refers to the sixth stage in the hierarchy when the set of predictors “small size &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>142 words</b> matched, in passages of 146 words (A) and 149 (B)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;60-62</span></p>
+      <p>&hellip; size of market for e-commerce”, “Lack of supporting business law for ecommerce”, “Concern for cyber crime, data security &amp; privacy”, <mark class="match">“Shortage of skilled human resources” and “Difficulty in integrating e-commerce software with existing system” are considered as contributing to obstacles in</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">implementation. The SPSS output in the form of</mark> Model Summary (Table-4) shows <mark class="match">the percent of “variability in the dependent variable that can be accounted</mark> <mark class="match-diff">for</mark> <mark class="match">by all the predictors together (that’s the interpretation of R-square). In the column labeled R are the values of the multiple correlation coefficients between the predictors and the outcome. The next column gives a value of</mark> <mark class="match-diff">R2</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the predictors. The change in R2 is a way to evaluate how much predictive power was added to the model by the addition of another variable in step 2. In this case, the</mark> <mark class="match-diff">%</mark> <mark class="match">of</mark> <mark class="match-diff">variability</mark> <mark class="match">in the outcome accounted for”, went up from 4.7</mark> % to 26 % – a substantial increase of more than 21%.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43-45</span></p>
+      <p>&hellip; “small size of market for ecommerce,” “lack of supporting business law for ecommerce,” “concern for cyber-crime, data security and privacy,” <mark class="match">“shortage of skilled human resources” and “difficulty in integrating e-commerce software with existing system” are considered as contributing to obstacles in</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">implementation. The SPSS output in the form of</mark> the Model Summary (Table 4) shows that <mark class="match">the percent of “variability in the dependent variable that can be accounted</mark> <mark class="match-diff">for”</mark> <mark class="match">by all the predictors together (that’s the interpretation of R-square). In the column labeled R are the values of the multiple correlation coefficients between the predictors and the outcome. The next column gives a value of</mark> <mark class="match-diff">R2,</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the predictors. The change in R2 is a way to evaluate how much predictive power was added to the model by the addition of another variable in step 2. In this case, the</mark> <mark class="match-diff">percentage</mark> <mark class="match">of</mark> <mark class="match-diff">“variability</mark> <mark class="match">in the outcome accounted for”, went up from 4.7</mark> to 26% – a substantial increase of more than 21%. The “Durbin-Watson” statistic informs about whether the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;80</span></p>
+      <p>&hellip; out of the five predictors, “Lack of supporting business law for ecommerce”, “Concern for cyber crime, data security &amp; privacy”, <mark class="match">and “Difficulty in integrating e-commerce software with existing system” are</mark> having positive standardized Beta values which proves that they affect the implementation of ecommerce while both “Shortage of skilled human &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43</span></p>
+      <p>&hellip; ecommerce,” “lack of supporting business law for ecommerce,” “concern for cyber-crime, data security and privacy,” “shortage of skilled human resources” <mark class="match">and “difficulty in integrating e-commerce software with existing system” are</mark> considered as contributing to obstacles in e-commerce implementation.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;83</span></p>
+      <p>&hellip; out of the five predictors, “Lack of supporting business law for ecommerce”, “Concern for cyber crime, data security &amp; privacy”, <mark class="match">and “Difficulty in integrating e-commerce software with existing system” are</mark> having positive standardized Beta values which proves that they affect the implementation of ecommerce in Kingdom of Saudi Arabia. In &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43</span></p>
+      <p>&hellip; ecommerce,” “lack of supporting business law for ecommerce,” “concern for cyber-crime, data security and privacy,” “shortage of skilled human resources” <mark class="match">and “difficulty in integrating e-commerce software with existing system” are</mark> considered as contributing to obstacles in e-commerce implementation.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;82</span></p>
+      <p>Based on the <mark class="match">value of</mark> <mark class="match-diff">R2</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the</mark> predictors and the Durbin-Watson statistic value is 2.431, which is somewhat closer to the value of adjusted R square , &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;44</span></p>
+      <p>&hellip; R are the values of the multiple correlation coefficients between the predictors and the outcome. The next column gives a <mark class="match">value of</mark> <mark class="match-diff">R2,</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the</mark> predictors.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 82</h3>
+    <div class="metrics"><span>exact run <b>61 words</b></span>
+      <span>LCS <b>0.84</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;48-49</span></p>
+      <p><mark class="match">1 .144a .021 .032 .40254 .125 4.081 8 228 .000 2 .355b .126 .091 .40327 .001 .175 1 227 .676 3 .403c .163 .126 .39560 .037 9.889 1 226 .002 4 .414d .171 .131 .39440 .009 2.382 1 225 .124 5 .415e .172 .128 .39510 .001 .200 1 224 .655 6 .422f .178 .130 .39451 .006 1.672 1 223 .197 1.674</mark> www.ccsenet.org/ijbm International Journal of Business and Management Vol. 7, No. 15; 2012</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;46-48</span></p>
+      <p>&hellip; summary Model R R2 Adj. R2 Std. error of est. Change statistics DurbinWatson R2 change F-change DF1 DF2 Sig. F-change <mark class="match">1 .144a .021 .032 .40254 .125 4.081 8 228 .000 2 .355b .126 .091 .40327 .001 .175 1 227 .676 3 .403c .163 .126 .39560 .037 9.889 1 226 .002 4 .414d .171 .131 .39440 .009 2.382 1 225 .124 5 .415e .172 .128 .39510 .001 .200 1 224 .655 6 .422f .178 .130 .39451 .006 1.672 1 223 .197 1.674</mark> aPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom. bPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;54</span></p>
+      <p>security e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;70</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;71</span></p>
+      <p>e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security, shortage_skilled_hr</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;72</span></p>
+      <p>f. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security, shortage_skilled_hr, difficulty_integrating</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;54</span></p>
+      <p>security e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;70</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 44 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;71</span></p>
+      <p>e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security, shortage_skilled_hr</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 45 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;72</span></p>
+      <p>f. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security, shortage_skilled_hr, difficulty_integrating</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 46 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 47 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;54</span></p>
+      <p>security e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 48 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;70</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 49 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;71</span></p>
+      <p>e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security, shortage_skilled_hr</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 50 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;72</span></p>
+      <p>f. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_ security, shortage_skilled_hr, difficulty_integrating</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>&hellip; highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom,</mark> concern_data_security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 51 of 82</h3>
+    <div class="metrics"><span>7 runs, <b>229 words</b> matched, in passages of 271 words (A) and 268 (B)</span><span>substitutions <b>12</b></span>
+      <span>LCS <b>0.11</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;63-66</span></p>
+      <p>The “Durbin-Watson statistic informs about whether the <mark class="match">assumption of independent errors is tenable. The closer to that the value is, the better, and for these data the value is 2.431, which is somewhat close to the value of adjusted R</mark> <mark class="match-diff">square, hence</mark> <mark class="match">it can stated that the assumption has almost certainly been met.</mark> ANOVA table (Table-5) <mark class="match">reinforces our earlier findings as it tests the acceptability of the model from</mark> <mark class="match">statistical perspective.</mark> <mark class="match-diff">Here</mark> <mark class="match">all the models predicted scores on the Dependent Variable to a statistically significant</mark> <mark class="match-diff">degree</mark> <mark class="match">as the significance values of all the models is less than 0.05.</mark> <mark class="match-diff">Here</mark> <mark class="match">it is important to note that</mark> <mark class="match">value of F defines the accuracy of the regression model. If the value of F is greater than 1 then it can be interpreted that</mark> regression model overcomes the inaccuracy within the model and <mark class="match">SPSS calculates the exact probability of obtaining the value of F by chance. For the initial</mark> model the F– ratio is 4.081 having the p-value of 0.070. So it is not www.ccsenet.org/ijbm International Journal of Business and Management Vol. 7, No. 15; 2012 77 <mark class="match">statistically significant. For the</mark> <mark class="match-diff">2nd model</mark> <mark class="match">the F-ratio is</mark> <mark class="match-diff">3.634</mark> <mark class="match">and it is highly unlikely to have happened by chance (as its p-value is less than 0.05). For the third</mark> <mark class="match-diff">model</mark> <mark class="match">the value of F is 4.388, which is also highly significant (p &lt; 0.05). The value of</mark> F- ratio <mark class="match">of fourth, fifth and sixth models are 4.230, 3.880 and</mark> <mark class="match-diff">3.721 respectively</mark> <mark class="match">and all of them are also highly statistically significant (p &lt; 0.05). From these</mark> <mark class="match-diff">results</mark> <mark class="match">it may be safely interpreted that the final model might count as significant to predict the outcome variable.</mark> Table 5. ANOVA Model Sum of Squares df Mean Square F Sig.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;49-51</span></p>
+      <p><mark class="match">assumption of independent errors is tenable. The closer to that the value is, the better, and for these data the value is 2.431, which is somewhat close to the value of adjusted R</mark> <mark class="match-diff">square; hence,</mark> <mark class="match">it can stated that the assumption has almost certainly been met.</mark> The analysis of variance (ANOVA) as shown in Table 5 <mark class="match">reinforces our earlier findings as it tests the acceptability of the model from</mark> a <mark class="match">statistical perspective.</mark> <mark class="match-diff">Here,</mark> <mark class="match">all the models predicted scores on the dependent variable to a statistically significant</mark> <mark class="match-diff">degree,</mark> <mark class="match">as the significance values of all the models is less than 0.05.</mark> <mark class="match-diff">Here,</mark> <mark class="match">it is important to note that</mark> the <mark class="match">value of F defines the accuracy of the regression model. If the value of F is greater than 1 then it can be interpreted that</mark> the regression model overcomes the inaccuracy within the model and that the <mark class="match">SPSS calculates the exact probability of obtaining the value of F by chance. For the initial</mark> model, the F-ratio is 4.081, having the p-value of 0.070. Therefore, it is not <mark class="match">statistically significant. For the</mark> <mark class="match-diff">second model,</mark> <mark class="match">the F-ratio is</mark> <mark class="match-diff">3.634,</mark> <mark class="match">and it is highly unlikely to have happened by chance (as its p-value is less than 0.05). For the third</mark> <mark class="match-diff">model,</mark> <mark class="match">the value of F is 4.388, which is also highly significant (p &lt; 0.05). The value of</mark> F-ratio <mark class="match">of fourth, fifth and sixth models are 4.230, 3.880 and</mark> <mark class="match-diff">3.721, respectively,</mark> <mark class="match">and all of them are also highly statistically significant (p &lt; 0.05). From these</mark> <mark class="match-diff">results,</mark> <mark class="match">it may be safely interpreted that the final model might count as significant to predict the outcome variable.</mark> The next part of the SPSS 16.0 output (Table 6) is concerned with the parameters of the model. Here, it &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 52 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;82</span></p>
+      <p>&hellip; and the Durbin-Watson statistic value is 2.431, which is somewhat closer to the value of adjusted R square , hence <mark class="match">it can stated that the assumption has almost certainly been met.</mark> As a rule of thumb, Durbin Watson test statistics value in the range of “more than 1” to “less than &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;49</span></p>
+      <p>&hellip; and for these data the value is 2.431, which is somewhat close to the value of adjusted R square; hence, <mark class="match">it can stated that the assumption has almost certainly been met.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 53 of 82</h3>
+    <div class="metrics"><span>6 runs, <b>265 words</b> matched, in passages of 285 words (A) and 287 (B)</span><span>substitutions <b>14</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;78-80</span></p>
+      <p>difficulty_integrating .043 .033 .388 1.293 .027 Here it <mark class="match">more important to look at the final model because it includes all predictors that make a significant contribution to predicting</mark> relationship between predictors and inefficient E-Commerce in Kingdom of Saudi Arabia. <mark class="match">In SPSS 16.0 output, the notation &quot;Beta&quot; is used to refer to Standardized</mark> <mark class="match-diff">Coefficients</mark> <mark class="match">while notation &quot;B&quot; is used to refer to Unstandardized coefficients. The standardized regression</mark> <mark class="match-diff">coefficients,</mark> <mark class="match">represent the change in terms of standard deviations in the dependent variable (that</mark> <mark class="match-diff">is</mark> <mark class="match">implementation of e-commerce in</mark> <mark class="match-diff">KSA)</mark> <mark class="match">that result from a change of one standard deviation in an independent</mark> <mark class="match-diff">variables,</mark> <mark class="match">mentioned in hierarchy of models. The B values tell us about the relationship between</mark> <mark class="match-diff">inefficient</mark> <mark class="match">and each predictor. If the value is</mark> <mark class="match-diff">positive</mark> <mark class="match">it can</mark> tell that there is a positive relationship <mark class="match">between the predictor and the</mark> <mark class="match-diff">outcome</mark> <mark class="match">whereas a negative coefficient represents a negative relationship. Each of these beta values has an associated standard error indicating to what extent these values would vary across different samples. Therefore, if the t-test associated with a B value is significant</mark> (if <mark class="match">the value in the column labeled</mark> <mark class="match-diff">sig.</mark> <mark class="match">is less than</mark> <mark class="match-diff">0.05)</mark> <mark class="match">then that predictor is making a significant contribution to the model. Here it clear from the output that for the final model</mark> (Table-6), <mark class="match">lack of supporting business law (lack_busi_law_ecom, t =2.487, p &lt; 0.05), concern for data security</mark> <mark class="match-diff">&amp;</mark> <mark class="match">privacy (concern_data_ security, t =1.794, p&lt;0.05) and difficulty in integrating</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">software with</mark> <mark class="match">existing system (difficulty_integrating, t =1.293, p &lt; 0.05) are statistically significant in terms of contribution to obstacles in e-commerce implementation as their p-value is lower than 0.05 while “Shortage of skilled human resources” and “Small size of market for</mark> <mark class="match-diff">e-commerce”</mark> <mark class="match">are not statistically</mark> <mark class="match-diff">significant</mark> <mark class="match">as their significance value is higher than 0.05.</mark> Besides, as the standardized beta values (β) are measured in standard deviation units and hence they are directly comparable. Due &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;51-54</span></p>
+      <p>&hellip; next part of the SPSS 16.0 output (Table 6) is concerned with the parameters of the model. Here, it is <mark class="match">more important to look at the final model because it includes all predictors that make a significant contribution to predicting</mark> the relationship between predictors and inefficient e-commerce in Nigeria. <mark class="match">In SPSS 16.0 output, the notation &quot;Beta&quot; is used to refer to standardized</mark> <mark class="match-diff">coefficients,</mark> <mark class="match">while notation &quot;B&quot; is used to refer to unstandardized coefficients. The standardized regression</mark> <mark class="match-diff">coefficients</mark> <mark class="match">represent the change in terms of standard deviations in the dependent variable (that</mark> <mark class="match-diff">is,</mark> <mark class="match">implementation of e-commerce in</mark> <mark class="match-diff">Nigeria)</mark> <mark class="match">that result from a change of one standard deviation in an independent</mark> <mark class="match-diff">variable</mark> <mark class="match">mentioned in hierarchy of models. The B values tell us about the relationship between</mark> <mark class="match-diff">coefficient</mark> <mark class="match">and each predictor. If the value is</mark> <mark class="match-diff">positive,</mark> <mark class="match">it can</mark> be deduced that a positive relationship exist <mark class="match">between the predictor and the</mark> <mark class="match-diff">outcome,</mark> <mark class="match">whereas a negative coefficient represents a negative relationship. Each of these beta values has an associated standard error indicating to what extent these values would vary across different samples. Therefore, if the t-test associated with a B value is significant</mark> and if <mark class="match">the value in the column labeled</mark> <mark class="match-diff">significiant</mark> <mark class="match">is less than</mark> <mark class="match-diff">0.05</mark> <mark class="match">then that predictor is making a significant contribution to the model. Here it clear from the output that for the final model</mark> (Table 6), a <mark class="match">lack of supporting business law (lack_busi_law_ecom, t =2.487, p &lt; 0.05), concern for data security</mark> <mark class="match-diff">and</mark> <mark class="match">privacy (concern_data_ security, t =1.794, p&lt;0.05) and difficulty in integrating</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">software with</mark> an <mark class="match">existing system (difficulty_integrating, t =1.293, p &lt; 0.05) are statistically significant in terms of contribution to obstacles in e-commerce implementation as their p-value is lower than 0.05 while “shortage of skilled human resources” and “small size of market for</mark> <mark class="match-diff">ecommerce”</mark> <mark class="match">are not statistically</mark> <mark class="match-diff">significant,</mark> <mark class="match">as their significance value is higher than 0.05.</mark> Since the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 54 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;80</span></p>
+      <p>&hellip; with existing system” are having positive standardized Beta values which proves that they affect the implementation of ecommerce while both <mark class="match">“Shortage of skilled human resources” and “Small size of market for</mark> e-commerce” are having negative standardized Beta values and hence they may be considered as statistically non significant in contributing to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;54</span></p>
+      <p>&hellip; are statistically significant in terms of contribution to obstacles in e-commerce implementation as their p-value is lower than 0.05 while <mark class="match">“shortage of skilled human resources” and “small size of market for</mark> ecommerce” are not statistically significant, as their significance value is higher than 0.05. Since the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 55 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>78 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.75</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;66-69</span></p>
+      <p>&hellip; these results it may be safely interpreted that the final model might count as significant to predict the outcome variable. <mark class="match">Table 5.</mark> <mark class="match-diff">ANOVA</mark> <mark class="match">Model Sum of Squares df Mean Square F Sig. 1 5.291 8 .661 4.081 .070a 36.945 228 .162 42.236 236 2 5.319 9 .591 3.634 .000b 36.917 227 .163 42.236 236 3 6.867 10 .687 4.388 .000c 35.369 226 .157 42.236 236 4 7.237 11 .658 4.230 .000d 34.999 225 .156 42.236 236 5 7.269 12 .606 3.880 .000e 34.968 224 .156 42.236 236 6 7.529 13 .579 3.721 .000f 34.707 223 .156 42.236 236</mark> a. Predictors: (Constant), lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;55-57</span></p>
+      <p>Adalikwu 11501 <mark class="match">Table 5.</mark> <mark class="match-diff">ANOVA.</mark> <mark class="match">Model Sum of squares DF Mean square F Sig. 1 5.291 8 .661 4.081 .070a 36.945 228 .162 42.236 236 2 5.319 9 .591 3.634 .000b 36.917 227 .163 42.236 236 3 6.867 10 .687 4.388 .000c 35.369 226 .157 42.236 236 4 7.237 11 .658 4.230 .000d 34.999 225 .156 42.236 236 5 7.269 12 .606 3.880 .000e 34.968 224 .156 42.236 236 6 7.529 13 .579 3.721 .000f 34.707 223 .156 42.236 236</mark> aPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom. bPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 56 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.79</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 57 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.73</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;54</span></p>
+      <p>security e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 58 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.73</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;70</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 59 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.75</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;71</span></p>
+      <p>e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security, shortage_skilled_hr</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 60 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;72</span></p>
+      <p>f. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security, shortage_skilled_hr, difficulty_integrating</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom. cPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 61 of 82</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;54-55</span></p>
+      <p>security e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr f. Predictors: (Constant), lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom,</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 62 of 82</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.75</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;71</span></p>
+      <p>e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 63 of 82</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.76</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;72</span></p>
+      <p>f. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr, difficulty_integrating</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 64 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.79</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 65 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.73</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;70</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom. dPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security, shortage_skilled_hr. fPredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 66 of 82</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.76</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;72</span></p>
+      <p>f. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr,</mark> difficulty_integrating</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr,</mark> difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 67 of 82</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;54-55</span></p>
+      <p>security e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr f. Predictors: (Constant), lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom,</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 68 of 82</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.75</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;71</span></p>
+      <p>e. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security,</mark> shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 69 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.79</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 70 of 82</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.73</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;70</span></p>
+      <p>d. Predictors: (Constant), <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;57</span></p>
+      <p>&hellip; lack_busi_law_ecom, concern_data_ security. ePredictors: Constant, lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_ security, shortage_skilled_hr. fPredictors: Constant, <mark class="match">lowreturn_investment, lmt_knowledge_tech, infrastructure_ecom, lack_confidence_ecom, lack_awareness_ecom, resistance_ecom_adption, lack_trust_cust_company, highcost_imple_ecom, small_market_ecom, lack_busi_law_ecom, concern_data_</mark> security, shortage_skilled_hr, difficulty_integrating.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 71 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>69 words</b></span><span>substitutions <b>11</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;80</span></p>
+      <p>&hellip; they are directly comparable. Due to this, they provide a better insight into the ‘importance of predictor in the model. <mark class="match">In this</mark> <mark class="match-diff">model</mark> <mark class="match">out of the five predictors, “Lack of supporting business law for</mark> <mark class="match-diff">ecommerce”,</mark> <mark class="match">“Concern for cyber crime, data security</mark> <mark class="match-diff">&amp; privacy”,</mark> <mark class="match">and “Difficulty in integrating</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">software with existing system”</mark> <mark class="match-diff">are having</mark> <mark class="match">positive standardized Beta</mark> <mark class="match-diff">values</mark> <mark class="match">which proves that they affect the implementation of</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">while both “Shortage of skilled human resources” and “Small size of market for e-commerce”</mark> <mark class="match-diff">are having</mark> <mark class="match">negative standardized Beta values and hence</mark> they may be considered as statistically non significant in contributing to obstacle in ecommerce implementation .</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;58</span></p>
+      <p>standardized beta values (β) are measured in standard deviation units, they are directly comparable. <mark class="match">In this</mark> <mark class="match-diff">model,</mark> <mark class="match">out of the five predictors, “lack of supporting business law for</mark> <mark class="match-diff">e-commerce,”</mark> <mark class="match">“concern for cyber crime, data security</mark> <mark class="match-diff">and privacy,”</mark> <mark class="match">and “difficulty in integrating</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">software with existing system”</mark> <mark class="match-diff">all have</mark> <mark class="match">positive standardized beta</mark> <mark class="match-diff">values,</mark> <mark class="match">which proves that they affect the implementation of</mark> <mark class="match-diff">e-commerce,</mark> <mark class="match">while both “shortage of skilled human resources” and “small size of market for e-commerce”</mark> <mark class="match-diff">all have</mark> <mark class="match">negative standardized beta values and hence</mark> may be considered as statistically non-significant in contributing to obstacles in e-commerce</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 72 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>43 words</b></span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;83</span></p>
+      <p>From the analysis output it is clear that <mark class="match">out of the five predictors, “Lack of supporting business law for</mark> <mark class="match-diff">ecommerce”,</mark> <mark class="match">“Concern for cyber crime, data security</mark> <mark class="match-diff">&amp; privacy”,</mark> <mark class="match">and “Difficulty in integrating</mark> <mark class="match-diff">e-commerce</mark> <mark class="match">software with existing system”</mark> <mark class="match-diff">are having</mark> <mark class="match">positive standardized Beta</mark> <mark class="match-diff">values</mark> <mark class="match">which proves that they affect the implementation of</mark> ecommerce in Kingdom of Saudi Arabia. In the survey, it has been found that lack of supporting business law for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;58</span></p>
+      <p>standardized beta values (β) are measured in standard deviation units, they are directly comparable. In this model, <mark class="match">out of the five predictors, “lack of supporting business law for</mark> <mark class="match-diff">e-commerce,”</mark> <mark class="match">“concern for cyber crime, data security</mark> <mark class="match-diff">and privacy,”</mark> <mark class="match">and “difficulty in integrating</mark> <mark class="match-diff">ecommerce</mark> <mark class="match">software with existing system”</mark> <mark class="match-diff">all have</mark> <mark class="match">positive standardized beta</mark> <mark class="match-diff">values,</mark> <mark class="match">which proves that they affect the implementation of</mark> e-commerce, while both “shortage of skilled human resources” and “small size of market for e-commerce” all have negative standardized beta &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 73 of 82</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;80</span></p>
+      <p>&hellip; are statistically significant in terms of contribution to obstacles in e-commerce implementation as their p-value is lower than 0.05 while <mark class="match">“Shortage of skilled human resources” and “Small size of market for e-commerce”</mark> are not statistically significant as their significance value is higher than 0.05. Besides, as the standardized beta values (β) are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;58</span></p>
+      <p>&hellip; with existing system” all have positive standardized beta values, which proves that they affect the implementation of e-commerce, while both <mark class="match">“shortage of skilled human resources” and “small size of market for e-commerce”</mark> all have negative standardized beta values and hence may be considered as statistically non-significant in contributing to obstacles in e-commerce</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 74 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;81</span></p>
+      <p>&hellip; Following conclusion may be drawn from the SPSS 16.0 output for hierarchical regression modeling confirms for all the GCC nations. <mark class="match">From the Multiple Response Analysis and Hierarchical Regression Modeling of data obtained through</mark> <mark class="match-diff">survey,</mark> <mark class="match">it has been found that the major problem in implementing e-commerce is</mark> because of following obstacles.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;59</span></p>
+      <p>implementation. Conclusion <mark class="match">From the multiple response analysis and hierarchical regression modeling of data obtained through</mark> <mark class="match-diff">surveys,</mark> <mark class="match">it has been found that the major problem in implementing e-commerce is</mark> as a result of the following obstacles:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 75 of 82</h3>
+    <div class="metrics"><span>3 runs, <b>80 words</b> matched, in passages of 83 words (A) and 83 (B)</span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;74-78</span></p>
+      <p>&hellip; Coefficients for the sixth (final) model 6th Model Unstandardized Coefficients Standardized Coefficients t Sig. B Std. Error Beta 6 (Constant) <mark class="match">1.512 .558 2.708 .007 lack_awareness_ecom .184 .065 .018 2.829 .085 lmt_knowledge_tech -.053 .086 -.049 -.612 .541 lack_confidence_ecom .029 .078 .031 .378 .706 highcost_imple_ecom -.206 .118 -.190 -1.753 .081 lack_trust_cust_company .011 .090 .013 .125 .900 infrastructure_ecom .003 .130 .001 .021 .983 resistance_ecom_adption .038 .074 .044 .505 .614 lowreturn_investment</mark> .038 <mark class="match">.107 .040 .356 .722 small_market_ecom .271 .085 .531 -.199 .302 lack_busi_law_ecom .260 .105 .529 2.487 .014</mark> concern_data_ security <mark class="match">.161 .090 .158 1.794 .024 shortage_skilled_hr .028 .076 .350 -.365 .125 difficulty_integrating .043 .033 .388 1.293 .027</mark> Here it more important to look at the final model because it includes all predictors that make a significant contribution &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;61-64</span></p>
+      <p>6th model Unstandardized coefficient Standardized coefficient t Sig. B Std. error Beta Constant <mark class="match">1.512 .558 2.708 .007 lack_awareness_ecom .184 .065 .018 2.829 .085 lmt_knowledge_tech -.053 .086 -.049 -.612 .541 lack_confidence_ecom .029 .078 .031 .378 .706 highcost_imple_ecom -.206 .118 -.190 -1.753 .081 lack_trust_cust_company .011 .090 .013 .125 .900 infrastructure_ecom .003 .130 .001 .021 .983 resistance_ecom_adption .038 .074 .044 .505 .614 lowreturn_investment</mark> . 038 <mark class="match">.107 .040 .356 .722 small_market_ecom .271 .085 .531 -.199 .302 lack_busi_law_ecom .260 .105 .529 2.487 .014</mark> concern_data_security <mark class="match">.161 .090 .158 1.794 .024 shortage_skilled_hr .028 .076 .350 -.365 .125 difficulty_integrating .043 .033 .388 1.293 .027</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 76 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;82</span></p>
+      <p><mark class="match">Based on the value of</mark> <mark class="match-diff">R2</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the</mark> predictors and the Durbin-Watson statistic value is 2.431, which is somewhat closer to the value of adjusted R square , &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;65</span></p>
+      <p>3. Difficulty in integrating e-commerce with an existing system. <mark class="match">Based on the value of</mark> <mark class="match-diff">R2,</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the</mark> predictors, and by the Durbin-Watson statistic value is 2.431, and which is somewhat closer to the value of adjusted R &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 77 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;61</span></p>
+      <p>&hellip; R are the values of the multiple correlation coefficients between the predictors and the outcome. The next column gives a <mark class="match">value of</mark> <mark class="match-diff">R2</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the</mark> predictors.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;65</span></p>
+      <p>3. Difficulty in integrating e-commerce with an existing system. Based on the <mark class="match">value of</mark> <mark class="match-diff">R2,</mark> <mark class="match">which is a measure of how much of the variability in the outcome is accounted for by the</mark> predictors, and by the Durbin-Watson statistic value is 2.431, and which is somewhat closer to the value of adjusted R &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 78 of 82</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;82</span></p>
+      <p>&hellip; much of the variability in the outcome is accounted for by the predictors and the Durbin-Watson statistic value is 2.431, <mark class="match">which is somewhat closer to the value of adjusted R</mark> square , hence it can stated that the assumption has almost certainly been met. As a rule of thumb, Durbin &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;65</span></p>
+      <p>&hellip; the variability in the outcome is accounted for by the predictors, and by the Durbin-Watson statistic value is 2.431, and <mark class="match">which is somewhat closer to the value of adjusted R</mark> square, it can be stated that the assumption has almost certainly been met. As a rule of thumb, Durbin Watson &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 79 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>70 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;82-83</span></p>
+      <p>&hellip; Durbin-Watson statistic value is 2.431, which is somewhat closer to the value of adjusted R square , hence it can <mark class="match">stated that the assumption has almost certainly been met. As a rule of thumb, Durbin Watson test statistics value in the range of “more than 1” to “less than 3” is acceptable.</mark> <mark class="match-diff">Hence</mark> <mark class="match">the obtained value of Durbin-Watson statistic (which is</mark> <mark class="match-diff">2.431),</mark> <mark class="match">is well within the acceptable range. From the analysis</mark> <mark class="match-diff">output</mark> <mark class="match">it is clear that out of the five predictors, “Lack of supporting business law for</mark> <mark class="match-diff">ecommerce”,</mark> <mark class="match">“Concern for</mark> cyber crime, data security &amp; privacy”, and “Difficulty in integrating e-commerce software with existing system” are having positive standardized Beta &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;65-66</span></p>
+      <p>&hellip; Durbin-Watson statistic value is 2.431, and which is somewhat closer to the value of adjusted R square, it can be <mark class="match">stated that the assumption has almost certainly been met. As a rule of thumb, Durbin Watson test statistics value in the range of “more than 1” to “less than 3” is acceptable.</mark> <mark class="match-diff">Hence,</mark> <mark class="match">the obtained value of Durbin-Watson statistic (which is</mark> <mark class="match-diff">2.431)</mark> <mark class="match">is well within the acceptable range. From the analysis</mark> <mark class="match-diff">output,</mark> <mark class="match">it is clear that out of the five predictors, “lack of supporting business law for</mark> <mark class="match-diff">ecommerce,”</mark> <mark class="match">“concern for</mark> cyber-crime, data security and privacy,” and “difficulty in integrating e-commerce software with existing system” have positive standardized beta values, which &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 80 of 82</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;80</span></p>
+      <p>&hellip; comparable. Due to this, they provide a better insight into the ‘importance of predictor in the model. In this model <mark class="match">out of the five predictors, “Lack of supporting business law for</mark> <mark class="match-diff">ecommerce”,</mark> <mark class="match">“Concern for</mark> cyber crime, data security &amp; privacy”, and “Difficulty in integrating e-commerce software with existing system” are having positive standardized Beta &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;66</span></p>
+      <p>From the analysis output, it is clear that <mark class="match">out of the five predictors, “lack of supporting business law for</mark> <mark class="match-diff">ecommerce,”</mark> <mark class="match">“concern for</mark> cyber-crime, data security and privacy,” and “difficulty in integrating e-commerce software with existing system” have positive standardized beta values, which &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 81 of 82</h3>
+    <div class="metrics"><span>2 runs, <b>41 words</b> matched, in passages of 43 words (A) and 42 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;83-84</span></p>
+      <p>&hellip; ecommerce has also been cited as another major obstacle in KSA. In KSA, more than 80% of the business establishments <mark class="match">face the obstacle of absence of supporting business laws in implementation of e-commerce. It assumes greater significance because of the fact that</mark> cyber crimes <mark class="match">are picking up pretty fast in this part of the world.</mark> <mark class="match-diff">Hence</mark> <mark class="match">it can be safely concluded that the</mark> above mentioned three predictors are statistically significant and major contributors in obstacles for e-commerce implementation in Kingdom in Saudi Arabia.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;66-67</span></p>
+      <p>&hellip; has also been cited as another major obstacle in Nigeria. In Nigeria, more than 80% of the business establishments surveyed <mark class="match">face the obstacle of absence of supporting business laws in implementation of e-commerce. It assumes greater significance because of the fact that</mark> cyber-crimes <mark class="match">are picking up pretty fast in this part of the world.</mark> <mark class="match-diff">Hence,</mark> <mark class="match">it can be safely concluded that the</mark> aforementioned three predictors are statistically significant and are major contributors in obstacles for e-commerce implementation in Nigeria.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 82 of 82</h3>
+    <div class="metrics"><span>5 runs, <b>109 words</b> matched, in passages of 131 words (A) and 132 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;85-86</span></p>
+      <p>&hellip; in future an in depth study is carried out to do more precise micro level analysis on case to case <mark class="match">basis. Another important area in which future research is needed is to find out whether some of the problems identified here</mark> <mark class="match-diff">has</mark> <mark class="match">any significant relation with the other parameters viz. size of the firm or</mark> <mark class="match">business nature of the firm. A substantial research effort is needed to examine the differences in problems in implementation of e-commerce by start-up firms and large</mark> multi national firms. 7. <mark class="match">Implication for Managers As three major problems have been identified and found to be statistically significant in</mark> implementation of e-commerce in KSA, a closer look at these problems clearly reflect its managerial significance. <mark class="match">Problem “Difficulty in integrating e-commerce software with existing system” can best be handled at</mark> organizational level <mark class="match">as the solution</mark> <mark class="match-diff">of</mark> <mark class="match">this problem can be initiated within the organization with relevant outside technical assistance.</mark> Another problem “Concern for cyber crime, data security &amp; privacy” again can only be handled and solved by the strengthening &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;68-69</span></p>
+      <p>&hellip; highly appropriate if in future, an in-depth study is carried out to do more precise microlevel analysis on a case-to-case <mark class="match">basis. Another important area in which future research is needed is to find out whether some of the problems identified here</mark> <mark class="match-diff">have</mark> <mark class="match">any significant relation with the other parameters viz. size of the firm or</mark> the <mark class="match">business nature of the firm. A substantial research effort is needed to examine the differences in problems in implementation of e-commerce by start-up firms and large</mark> multinational firms. <mark class="match">Implication for managers As three major problems have been identified and found to be statistically significant in</mark> the implementation of ecommerce in Nigeria, managers should view these problems as significant to their responsibilities. The <mark class="match">problem “difficulty in integrating e-commerce software with existing system” can best be handled at</mark> the organizational level, <mark class="match">as the solution</mark> <mark class="match-diff">to</mark> <mark class="match">this problem can be initiated within the organization with relevant outside technical assistance.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

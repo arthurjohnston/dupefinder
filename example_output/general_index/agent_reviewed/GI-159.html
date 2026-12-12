@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver nanoparticles: mechanism of antim (35 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Silver nanoparticles: mechanism of antimicrobial action, synthesis, medical applications, and toxicity effects &harr; Biosynthesis of Silver Nano Particles by Using Bacteria, Fungi and Plant Extract</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Silver nanoparticles: mechanism of antimicrobial action, synthesis, medical applications, and toxicity effects</h2><p class="meta">Sukumaran Prabhu, Eldho K Poulose &middot; 2012</p><a class="doi" href="https://doi.org/10.1186/2228-5326-2-32">doi.org/10.1186/2228-5326-2-32</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Biosynthesis of Silver Nano Particles by Using Bacteria, Fungi and Plant Extract</h2><p class="meta">Vaishnavi S Kulkarni, Pratik P Joshi, Saikiran K Yewatkar &middot; 2017</p><a class="doi" href="https://doi.org/10.22214/ijraset.2017.4176">doi.org/10.22214/ijraset.2017.4176</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>40%</strong> of the later article (2017) &middot; <strong>17%</strong> of the earlier (2012)</span> <span>matched words <strong>879</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>35</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>35</b> runs found (top 22 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 22</h3>
+    <div class="metrics"><span>3 runs, <b>69 words</b> matched, in passages of 76 words (earlier) and 73 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Abstract Silver nanoparticles are nanoparticles of silver <mark class="match">which are in the range of 1 and 100 nm in size. Silver nanoparticles have unique properties which help in molecular</mark> diagnostics, in therapies, as well as <mark class="match">in devices</mark> <mark class="match-diff">that</mark> <mark class="match">are used in several medical procedures. The major methods used for silver</mark> <mark class="match-diff">nanoparticle</mark> <mark class="match">synthesis are the physical and chemical methods. The</mark> <mark class="match-diff">problem</mark> <mark class="match">with the chemical and physical methods</mark> <mark class="match-diff">is</mark> <mark class="match">that the synthesis is expensive and</mark> can <mark class="match">also have toxic substances absorbed onto them. To overcome this,</mark> the biological method provides a feasible alternative. The major biological systems involved in this are bacteria, fungi, and plant extracts. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>Abstract: Silver nanoparticles are nanoparticles <mark class="match">which are in the range of 1 and 100 nm in size. Silver nanoparticles have unique properties which help in molecular</mark> diagnostics in therapies and <mark class="match">in devices</mark> <mark class="match-diff">which</mark> <mark class="match">are used in several medical procedures. The major methods used for silver</mark> <mark class="match-diff">nanoparticles</mark> <mark class="match">synthesis are the physical and chemical methods. The</mark> <mark class="match-diff">problems</mark> <mark class="match">with the chemical and physical methods</mark> <mark class="match-diff">are</mark> <mark class="match">that the synthesis is expensive and</mark> <mark class="match">also have toxic substances absorbed onto them. To overcome this,</mark> biological methods provides a feasible alternative. The major biological system involved in this is bacteria, fungi and plant extracts. The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>62 words</b> matched, in passages of 63 words (earlier) and 62 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; fungi, and plant extracts. The major applications of silver nanoparticles in the medical field include diagnostic applications and therapeutic applications. <mark class="match">In most of the therapeutic</mark> <mark class="match-diff">applications,</mark> <mark class="match">it is the antimicrobial property that is being majorly</mark> <mark class="match-diff">explored,</mark> <mark class="match">though the anti-inflammatory</mark> <mark class="match-diff">property</mark> <mark class="match">has its fair share of applications. Though silver nanoparticles are</mark> rampantly <mark class="match">used in many medical procedures and devices as well as in various biological fields, they have their drawbacks due to</mark> <mark class="match-diff">nanotoxicity.</mark> <mark class="match">This review provides a comprehensive view on the mechanism of action,</mark> production, applications in the medical field, and the health and environmental concerns that are allegedly caused due to these nanoparticles. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; extracts. The major application of silver nanoparticles in the medical fields includes diagnostics application and therapeutics application. The major and <mark class="match">in most of the therapeutic</mark> <mark class="match-diff">application,</mark> <mark class="match">it is the antimicrobial property that is being majorly</mark> <mark class="match-diff">explored</mark> <mark class="match">though the anti-inflammatory</mark> <mark class="match-diff">properties</mark> <mark class="match">has its fair share of applications. Though silver nanoparticles are</mark> <mark class="match">used in many medical procedures and devices as well as in various biological fields, they have their drawbacks due to</mark> <mark class="match-diff">nontoxicity.</mark> <mark class="match">This review provides a comprehensive view on the mechanism of action,</mark> synthesis and its application. Keywords: Silver nanoparticles, Antimicrobial action, nanoparticle synthesis.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>32 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; silver-based compounds have been used in many antimicrobial applications. Nanoparticles have been known to be used for numerous physical, biological, <mark class="match">and pharmaceutical applications. Silver nanoparticles are being used as antimicrobial agents in many public places such as railway stations and</mark> <mark class="match-diff">elevators</mark> <mark class="match">in China, and they are said to show good antimicrobial action.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>I. INTRODUCTION Nanoparticles have been known to be used for number of physical, biological <mark class="match">and pharmaceutical applications. Silver nanoparticles are being used as antimicrobial agents in many public places such as railway stations and</mark> <mark class="match-diff">lifts</mark> <mark class="match">in china, and they are said to show good antimicrobial action.</mark> Silver is generally used in the nitrate form to induce antimicrobial effect, but when silver nanoparticles are used. There is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>71 words</b> matched, in passages of 72 words (earlier) and 71 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>medical field. <mark class="match">Silver is generally used in the nitrate form to induce antimicrobial effect, but when silver nanoparticles are</mark> <mark class="match-diff">used,</mark> <mark class="match">there is a huge increase in</mark> the <mark class="match">surface area available for the microbe to be exposed to. Though silver nanoparticles</mark> <mark class="match-diff">find</mark> <mark class="match">use in</mark> <mark class="match-diff">many</mark> <mark class="match">antibacterial</mark> <mark class="match-diff">applications,</mark> <mark class="match">the action of</mark> <mark class="match-diff">this</mark> <mark class="match">metal on</mark> <mark class="match-diff">microbes</mark> <mark class="match">is not fully known. It has been hypothesized that silver nanoparticles can cause cell lysis or inhibit cell transduction. There are</mark> various mechanisms involved in cell lysis and growth inhibition.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; many public places such as railway stations and lifts in china, and they are said to show good antimicrobial action. <mark class="match">Silver is generally used in the nitrate form to induce antimicrobial effect, but when silver nanoparticles are</mark> <mark class="match-diff">used.</mark> <mark class="match">There is a huge increase in</mark> <mark class="match">surface area available for the microbe to be exposed to. Though silver nanoparticles</mark> <mark class="match-diff">finds</mark> <mark class="match">use in</mark> <mark class="match-diff">much</mark> <mark class="match">antibacterial</mark> <mark class="match-diff">application,</mark> <mark class="match">the action of</mark> <mark class="match-diff">silver</mark> <mark class="match">metal on</mark> <mark class="match-diff">microorganisms</mark> <mark class="match">is not fully known. It has been hypothesized that silver nanoparticles can cause cell lysis or inhibit cell transduction. There are</mark> many ways designed in various literatures to synthesized silver nanoparticles. These are physical, chemical and biological methods. The physical and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>64 words</b> matched, in passages of 67 words (earlier) and 69 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p><mark class="match">There are many ways</mark> <mark class="match-diff">depicted</mark> <mark class="match">in various literatures to</mark> <mark class="match-diff">synthesize</mark> <mark class="match">silver nanoparticles. These</mark> <mark class="match-diff">include</mark> <mark class="match">physical,</mark> <mark class="match-diff">chemical,</mark> <mark class="match">and biological methods. The physical and chemical methods are numerous in</mark> <mark class="match-diff">number,</mark> <mark class="match">and many of these methods are</mark> expensive or use <mark class="match">toxic substances which are major factors that make them</mark> <mark class="match-diff">‘not</mark> <mark class="match">so</mark> <mark class="match-diff">favored’</mark> <mark class="match">methods of synthesis. An alternate, feasible method to synthesize silver nanoparticles is to employ biological methods of using</mark> microbes and plants. * Correspondence: sprabhu@svce.ac.in Department of Biotechnology, Sri Venkateswara College of Engineering, Sriperumbudur, Tamil Nadu 602105, India</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; microorganisms is not fully known. It has been hypothesized that silver nanoparticles can cause cell lysis or inhibit cell transduction. <mark class="match">There are many ways</mark> <mark class="match-diff">designed</mark> <mark class="match">in various literatures to</mark> <mark class="match-diff">synthesized</mark> <mark class="match">silver nanoparticles. These</mark> <mark class="match-diff">are</mark> <mark class="match">physical,</mark> <mark class="match-diff">chemical</mark> <mark class="match">and biological methods. The physical and chemical methods are numerous in</mark> <mark class="match-diff">number</mark> <mark class="match">and many of these methods are</mark> bit expensive or use of <mark class="match">toxic substances which are major factors that make them</mark> <mark class="match-diff">“not</mark> <mark class="match">so</mark> <mark class="match-diff">favored”</mark> <mark class="match">methods of synthesis. An alternate, feasible method to synthesize silver nanoparticles is to employ biological methods of using</mark> microorganisms and plants Silver nanoparticles find use in many fields and the major applications sensors of zeptomole (10-21) concentration, in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>19 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; (10−21) concentration, in textile engineering, in electronics, in optics, and most importantly in the medical field as a bactericidal and <mark class="match">as a therapeutic</mark> <mark class="match-diff">agent.</mark> <mark class="match">Silver ions are used in the formulation of dental resin</mark> <mark class="match-diff">composites;</mark> <mark class="match">in</mark> <mark class="match-diff">coatings</mark> <mark class="match">of medical</mark> devices; as a bactericidal coating in water filters; as an antimicrobial agent in air sanitizer sprays, pillows, respirators, socks, wet &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; major applications sensors of zeptomole (10-21) concentration, in textile engineering, in electronics, in optics and most importantly in medical fields <mark class="match">as a therapeutic</mark> <mark class="match-diff">agents.</mark> <mark class="match">Silver ions are used in the formulation of dental resin</mark> <mark class="match-diff">composites</mark> <mark class="match">in</mark> <mark class="match-diff">coating</mark> <mark class="match">of medical</mark> devices, as bacterial coating in water filter , as an antimicrobial agent in air sanitizer sprays ,pillows, respirators ,socks, wet &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 29 words (earlier) and 30 (later)</span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">This review provides an idea of the antimicrobial properties silver possesses as a nanoparticle, the various methods</mark> employed <mark class="match">to synthesize silver nanoparticles, and an overview of their applications in</mark> the medical field and also discusses the toxicity of silver nanoparticles. The focus is on the characteristics of silver nanoparticles &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p><mark class="match">This review provides an idea of the antimicrobial properties silver possesses as a nanoparticle, the various methods</mark> used for <mark class="match">to synthesize silver nanoparticles, and an overview of their applications in</mark> various fields.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>66 words</b> matched, in passages of 68 words (earlier) and 67 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p><mark class="match">Biological synthesis of</mark> <mark class="match-diff">silver</mark> <mark class="match">nanoparticles The problem with most of the chemical and</mark> <mark class="match-diff">physical</mark> <mark class="match">methods of nanosilver production is that they are extremely expensive and also</mark> <mark class="match-diff">involve</mark> <mark class="match">the use of</mark> toxic, hazardous <mark class="match">chemicals, which may</mark> <mark class="match-diff">pose</mark> <mark class="match">potential environmental and biological risks. It is an</mark> <mark class="match-diff">unavoidable</mark> <mark class="match">fact that the silver nanoparticles synthesized have to be handled by humans and must be available</mark> <mark class="match-diff">at</mark> <mark class="match">cheaper rates for their effective utilization;</mark> thus, there is a need for an environmentally and economically feasible way to synthesize these nanoparticles. The quest for such &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>II. MATERIAL AND METHODS A. <mark class="match">Biological synthesis of</mark> <mark class="match-diff">sliver</mark> <mark class="match">nanoparticles The problem with most of the chemical and</mark> <mark class="match-diff">physics</mark> <mark class="match">methods of nanosilver production is that they are extremely expensive and also</mark> <mark class="match-diff">involved</mark> <mark class="match">the use of</mark> toxic <mark class="match">chemicals, which may</mark> <mark class="match-diff">create</mark> <mark class="match">potential environmental and biological risks. It is an</mark> <mark class="match-diff">ineluctable</mark> <mark class="match">fact that the silver nanoparticles synthesized have to be handled by humans and must be available</mark> <mark class="match-diff">by</mark> <mark class="match">cheaper rates for their effective utilization;</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>51 words</b> matched, in passages of 60 words (earlier) and 60 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; be handled by humans and must be available at cheaper rates for their effective utilization; thus, there is a need <mark class="match">for an environmentally and economically feasible way to synthesize these nanoparticles. The quest for such</mark> a method has led to the need for biomimetic <mark class="match">production of silver</mark> <mark class="match-diff">nanoparticles</mark> <mark class="match">whereby biological methods</mark> <mark class="match-diff">are</mark> <mark class="match">used to synthesize the silver</mark> <mark class="match-diff">nanoparticles.</mark> <mark class="match">The growing need to</mark> <mark class="match-diff">develop environmentally</mark> <mark class="match">friendly and economically feasible technologies for material synthesis led to the search for</mark> <mark class="match-diff">biomimetic</mark> <mark class="match">methods of</mark> synthesis [23]. In most cases, the chemical synthesis methods lead to some chemically toxic substances being absorbed on the surface &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>©IJRASET: All Rights are Reserved 969 thus, there is <mark class="match">for an environmentally and economically feasible way to synthesize these nanoparticles. The quest for such</mark> method has led to the need for the biometric <mark class="match">production of silver</mark> <mark class="match-diff">nanoparticle</mark> <mark class="match">whereby biological methods</mark> <mark class="match-diff">is</mark> <mark class="match">used to synthesize the silver</mark> <mark class="match-diff">nanoparticle.</mark> <mark class="match">The growing need to</mark> <mark class="match-diff">developed environment</mark> <mark class="match">friendly and economically feasible technologies for material synthesis led to the search for</mark> <mark class="match-diff">biological</mark> <mark class="match">methods of</mark> synthesis, there are three major sources of synthesizing silver nanoparticles by using bacteria, fungi and plant extracts. Biosynthesis of silver &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>42 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>silver nanoparticles: bacteria, fungi, <mark class="match">and plant extracts. Biosynthesis of silver nanoparticles is a bottom-up approach that mostly</mark> <mark class="match-diff">involves</mark> <mark class="match">reduction/oxidation reactions. It is majorly the microbial enzymes or the plant</mark> <mark class="match-diff">phytochemicals</mark> <mark class="match">with</mark> <mark class="match-diff">antioxidant</mark> <mark class="match">or reducing properties that act on the respective compounds and give the desired nanoparticles.</mark> The three major components involved in the preparation of nanoparticles using biological methods are the solvent medium for synthesis, the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; the search for biological methods of synthesis, there are three major sources of synthesizing silver nanoparticles by using bacteria, fungi <mark class="match">and plant extracts. Biosynthesis of silver nanoparticles is a bottom-up approach that mostly</mark> <mark class="match-diff">involved</mark> <mark class="match">reduction/oxidation reactions. It is majorly the microbial enzymes or the plant</mark> <mark class="match-diff">photochemical</mark> <mark class="match">with</mark> <mark class="match-diff">antioxidants</mark> <mark class="match">or reducing properties that act on the respective compounds and give the desired nanoparticles.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>17 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; strain that was isolated from silver mine [25]. There are some microorganisms that can survive metal ion concentrations and can <mark class="match">also grow under those</mark> <mark class="match-diff">conditions,</mark> <mark class="match">and this phenomenon is due to their resistance to that metal. The</mark> mechanisms involved in the resistance are efflux systems, alteration of solubility and toxicity via reduction or oxidation, biosorption, bioaccumulation, extracellular &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>B. Silver nanoparticles synthesizing bacteria There are some microorganisms that can survive metal ion concentration and <mark class="match">also grow under those</mark> <mark class="match-diff">conditions</mark> <mark class="match">and this phenomenon is due to their resistance to that metal. The</mark> most widely accepted mechanisms of silver biosynthesis are the presences of the nitrate reductase enzyme. The enzyme convert nitrate into &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>51 words</b> matched, in passages of 66 words (earlier) and 64 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25</span></p>
+      <p>Silver-synthesizing <mark class="match">fungi When in comparison with bacteria, fungi can produce larger</mark> <mark class="match-diff">amounts</mark> <mark class="match">of nanoparticles because they can secrete larger</mark> <mark class="match-diff">amounts</mark> <mark class="match">of proteins which directly translate to higher productivity of</mark> nanoparticles [40]. The mechanism of silver nanoparticle production by fungi is said to follow the <mark class="match">following steps: trapping of Ag+ ions at the surface of the fungal cells and the subsequent reduction of the silver ions by the</mark> enzymes present in the fungal system [41]. The extracellular enzymes like naphthoquinones and anthraquinones are said to facilitate the reduction. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>©IJRASET: All Rights are Reserved 970 Fig. Synthesis of Silver Nanoparticle E. Silver nanoparticles synthesizing <mark class="match">fungi When in comparison with bacteria, fungi can produce larger</mark> <mark class="match-diff">amount</mark> <mark class="match">of nanoparticles because they can secrete larger</mark> <mark class="match-diff">amount</mark> <mark class="match">of proteins which directly translate to higher productivity of</mark> nanoparticles. The mechanisms of silver nanoparticles production by fungi is said to follow <mark class="match">following steps: trapping of Ag+ ions at the surface of the fungal cells and the subsequent reduction of the silver ions by the</mark> enzyme which is present in the fungal system [5].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>45 words</b> matched, in passages of 47 words (earlier) and 46 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26-27</span></p>
+      <p>Silver-synthesizing plants The major advantage of using plant extracts <mark class="match">for silver nanoparticle synthesis is that they are easily available,</mark> <mark class="match-diff">safe,</mark> <mark class="match">and</mark> <mark class="match-diff">nontoxic</mark> <mark class="match">in most</mark> cases, have <mark class="match">a broad variety of metabolites that can aid in the reduction of silver</mark> <mark class="match-diff">ions,</mark> <mark class="match">and are quicker than</mark> <mark class="match-diff">microbes</mark> <mark class="match">in the synthesis. The main</mark> <mark class="match-diff">mechanism</mark> <mark class="match">considered for the process is</mark> plant-assisted reduction due to phytochemicals. The main phytochemicals involved are terpenoids, flavones, ketones, aldehydes, amides, and carboxylic acids. Flavones, organic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>G. Silver nanoparticle synthesizing plants The major advantages by using a plant extract <mark class="match">for silver nanoparticle synthesis is that they are easily available,</mark> <mark class="match-diff">safe</mark> <mark class="match">and</mark> <mark class="match-diff">non-toxic</mark> <mark class="match">in most</mark> caseshas <mark class="match">a broad variety of metabolites that can aid in the reduction of silver</mark> <mark class="match-diff">ions</mark> <mark class="match">and are quicker than</mark> <mark class="match-diff">microorganisms</mark> <mark class="match">in the synthesis. The main</mark> <mark class="match-diff">mechanisms</mark> <mark class="match">considered for the process is</mark> plant assisted reduction due to phytochemicals. The main phytochemicals involves are terpenoids, flavones, ketones, aldehydes, amindes and carboxylic acids and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p><mark class="match">Action of silver nanoparticles on microbes The</mark> <mark class="match-diff">exact</mark> <mark class="match">mechanism which silver nanoparticles employ to cause antimicrobial effect is not clearly</mark> known and is a debated topic. There are however various theories on the action of silver nanoparticles on microbes to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>H. <mark class="match">Action of Silver nanoparticles on microbes The</mark> <mark class="match-diff">extract</mark> <mark class="match">mechanism which silver nanoparticles employ to cause antimicrobial effect is not clearly</mark> known. There are various theories based on the action of silver nanoparticles on microorganisms to cause the microbicidal effect. The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-11</span></p>
+      <p>&hellip; the nanoparticles [6], and these ions can interact with the thiol groups of many vital enzymes and inactivate them [7]. <mark class="match">The bacterial cells in contact with silver take</mark> <mark class="match-diff">in</mark> <mark class="match">silver</mark> <mark class="match-diff">ions,</mark> <mark class="match">which inhibit several functions in the cell and damage the</mark> cells. Then, there is the generation of reactive oxygen species, which are produced possibly through the inhibition of a respiratory &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; clearly known. There are various theories based on the action of silver nanoparticles on microorganisms to cause the microbicidal effect. <mark class="match">The bacterial cells in contact with silver take</mark> <mark class="match-diff">a</mark> <mark class="match">silver</mark> <mark class="match-diff">ion,</mark> <mark class="match">which inhibit several functions in the cell and damage the</mark> cell. There by causing structural changes in the cell membrane and death of the cell. Silver in a soft acid &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>33 words</b> matched, in passages of 59 words (earlier) and 49 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; are produced possibly through the inhibition of a respiratory enzyme by silver ions and attack the cell itself. Silver is <mark class="match">a soft</mark> <mark class="match-diff">acid,</mark> <mark class="match">and there is a natural tendency of an acid to react with a</mark> base, in this case, a soft acid to react with a soft base [8]. The cells are majorly made up of sulfur and phosphorus which are <mark class="match">soft bases. The action of these nanoparticles on the cell can cause the reaction to take place</mark> and subsequently lead to cell death. Another fact is that the DNA has sulfur and phosphorus as its major components; &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; and damage the cell. There by causing structural changes in the cell membrane and death of the cell. Silver in <mark class="match">a soft</mark> <mark class="match-diff">acid</mark> <mark class="match">and there is a natural tendency of an acid to react with a</mark> soft base. The cells are majorly made up of sulfur as well as phosphorus are the <mark class="match">soft bases. The action of these nanoparticles on the cell can cause the reaction to take place</mark> subsequently lead to the cell death. It is found that the antibacterial effect of silver nanoparticles on both gram-positive as &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>15 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>Prabhu and Poulose International Nano Letters 2012, 2:32 Page 4 of 10 http://www.inl-journal.com/content/2/1/32 <mark class="match">all these are important</mark> <mark class="match-diff">applications</mark> <mark class="match">of silver nanoparticles, perhaps their need is most desired in</mark> the medical field.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; cleaners, as antireflection coating to improve the transfer of heat from collector of solar energy to their fuel tanks. Though <mark class="match">all these are important</mark> <mark class="match-diff">application</mark> <mark class="match">of silver nanoparticles, perhaps their need is most desired in</mark> medical field. The antimicrobial nature of silver nanoparticle is the most exploited nature of silver nanoparticles in the medical field, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>31 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;31</span></p>
+      <p><mark class="match">The antimicrobial nature of silver</mark> <mark class="match-diff">nanoparticles</mark> <mark class="match">is the most exploited nature of silver nanoparticles in the medical field, though the anti-inflammatory nature is also considered immensely useful in the medical field.</mark> Initial studies have suggested that the acceleration of wound healing in the presence of nanoparticles is due to the reduction &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; fuel tanks. Though all these are important application of silver nanoparticles, perhaps their need is most desired in medical field. <mark class="match">The antimicrobial nature of silver</mark> <mark class="match-diff">nanoparticle</mark> <mark class="match">is the most exploited nature of silver nanoparticles in the medical field, though the anti-inflammatory nature is also considered immensely useful in the medical field.</mark> Silver nanoparticles are used in bone cement that is used as artificial joint replacements. The antimicrobial property of silver nanoparticles &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>47 words</b> matched, in passages of 68 words (earlier) and 60 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>Conclusions <mark class="match">Silver has always been an excellent antimicrobial and has been</mark> used for the purpose for ages. The unique physical and chemical properties of silver nanoparticles only increase the efficacy of silver. <mark class="match">Though there are many mechanisms attributed to the antimicrobial activity shown by silver</mark> <mark class="match-diff">nanoparticles,</mark> <mark class="match">the actual and most reliable</mark> <mark class="match-diff">mechanism</mark> <mark class="match">is not fully understood or cannot be generalized as the nanoparticles are found to act on different</mark> organisms in different ways. Chemical and physical methods of silver nanoparticle synthesis were being followed over the decades, but they &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; by observing the color change in the medium, reaction mixture from light yellow to brown after incubation of 24 hours. <mark class="match">Silver has always been an excellent antimicrobial and has been</mark> for ages biosynthesis of metal nanoparticles is a reliable and with ecofriendly protocol. <mark class="match">Though there are many mechanisms attributed to the antimicrobial activity shown by silver</mark> <mark class="match-diff">nanoparticles</mark> <mark class="match">the actual and most reliable</mark> <mark class="match-diff">mechanisms</mark> <mark class="match">is not fully understood or cannot be generalized as the nanoparticles are found to act on different</mark> ways. Though bacterial, fungal and plant extract sources can be used for nanosilver synthesis, the easy availabilities and the advantage &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>15 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; be expensive and the use of various toxic chemicals for their synthesis makes the biological synthesis the more preferred option. <mark class="match">Though bacterial,</mark> <mark class="match-diff">fungal,</mark> <mark class="match">and plant extract sources can be used for nanosilver synthesis, the easy</mark> availability, the nontoxic nature, the various options available, and the advantage of quicker synthesis make plant extracts the best and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; reliable mechanisms is not fully understood or cannot be generalized as the nanoparticles are found to act on different ways. <mark class="match">Though bacterial,</mark> <mark class="match-diff">fungal</mark> <mark class="match">and plant extract sources can be used for nanosilver synthesis, the easy</mark> availabilities and the advantage of quicker synthesis make plant extract the best and the excellent choice for nanosilver synthesis. The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 22</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; of quicker synthesis make plant extracts the best and an excellent choice for nanosilver synthesis. The uses of silver nanoparticles <mark class="match">are varied and many, but the most exploited and desired aspect</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>©IJRASET: All Rights are Reserved 972 nanoparticle <mark class="match">are varied and many, but the most exploited and desired aspect</mark> is their antimicrobial capacity and anti-inflammatory capacity. It can be believed that if utilized properly silver nanoparticles can be a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>71 words</b> matched, in passages of 73 words (earlier) and 71 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p>&hellip; understanding its limitations and taking extreme care that it does not cause any harm to an individual or the environment. <mark class="match">It can be believed that if utilized</mark> <mark class="match-diff">properly,</mark> <mark class="match">silver nanoparticles can be a good friend, but if used</mark> <mark class="match-diff">haphazardly,</mark> <mark class="match">they can become a mighty foe.</mark> <mark class="match-diff">Hence,</mark> <mark class="match">this current review</mark> <mark class="match-diff">concludes</mark> <mark class="match">with a hope</mark> and prayer <mark class="match">that there would be mechanisms devised to</mark> <mark class="match-diff">nullify</mark> <mark class="match">any toxicity caused by</mark> <mark class="match-diff">nanosilver</mark> <mark class="match">to humans and the environment so that the unique properties of this substance can be put to great use for human betterment without any controversies.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; 972 nanoparticle are varied and many, but the most exploited and desired aspect is their antimicrobial capacity and anti-inflammatory capacity. <mark class="match">It can be believed that if utilized</mark> <mark class="match-diff">properly</mark> <mark class="match">silver nanoparticles can be a good friend, but if used</mark> <mark class="match-diff">hazardously,</mark> <mark class="match">they can become a mighty foe.</mark> <mark class="match-diff">Hence</mark> <mark class="match">this current review</mark> <mark class="match-diff">conclude</mark> <mark class="match">with a hope</mark> <mark class="match">that there would be mechanisms devised to</mark> <mark class="match-diff">clear</mark> <mark class="match">any toxicity caused by</mark> <mark class="match-diff">nonsilver</mark> <mark class="match">to humans and the environment so that the unique properties of this substance can be put to great use for human betterment without any controversies.</mark> In the biosynthesis of metal nanoparticle by a fungus, enzymes are produced which reduce a salt to its metallic solid &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>
