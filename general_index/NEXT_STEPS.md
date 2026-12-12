@@ -23,7 +23,11 @@ publishers). Full-text run `pool40_p03` (961 likeliest both-OA pairs; 335 had al
 both PDFs for only 175; 135 real overlap (74% / 80% / 86% at p 0.3-0.4 / 0.4-0.5 / 0.5+). 122 pages written for
 review (13 skipped as byline overlap, several of them misparsed bylines). Published `gi_leads_page.py` ->
 example_output/general_index/leads.html + leads.csv (3,973 pairs at p >= 0.5, unread; 2,672 marked 'authors
-checked: no'; same-work pairs dropped), linked from the GI index and front page. Next: review the 122; once
+checked: no'; same-work pairs dropped), linked from the GI index and front page. AI reviews of the 135 ($10.52):
+113 cross-author/data copying. Published `gi_ai_leads_page.py` -> agent_reviewed_leads.html + agent_reviewed/GI-NN.html
+(711 pairs the agent called cross-author or data copying, no human review yet; text pages, ~44 MB). Re-run both
+page scripts after reviewing: reviewed pairs drop off. NB gi_write_pages.py's default out_dir is the old
+fulltext_pages_s0123; the review CLI reads data/fulltext_pages_s16 (pass it, with --sample-rate 8). Next: review the 122; once
 reviewed, compare their verdicts with the scores (first out-of-sample calibration check).
 
 The top-7 sheet the user asked for: data/top7_unobtained_scored_2026-12-10.xlsx (publisher, journal, subject,
