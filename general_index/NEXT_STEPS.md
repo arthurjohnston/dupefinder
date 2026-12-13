@@ -26,7 +26,10 @@ example_output/general_index/leads.html + leads.csv (3,973 pairs at p >= 0.5, un
 checked: no'; same-work pairs dropped), linked from the GI index and front page. AI reviews of the 135 ($10.52):
 113 cross-author/data copying. Published `gi_ai_leads_page.py` -> agent_reviewed_leads.html + agent_reviewed/GI-NN.html
 (711 pairs the agent called cross-author or data copying, no human review yet; text pages, ~44 MB). Re-run both
-page scripts after reviewing: reviewed pairs drop off. NB gi_write_pages.py's default out_dir is the old
+page scripts after reviewing: reviewed pairs drop off. 2026-12-12: both lists split into order-known / order-unknown
+(Article A/B, no direction) tables; leads page has an abstracts column and DOIs found by Crossref title match
+(gi_resolve_titles.py on the 3,739 no-DOI sides -> gi_meta.sqlite3 meta_alt.resolved_doi; shown at score >= 0.95,
+199 found; spot-check 14/15 right at 0.9+). Main-page bullets show each list's count (gi_site_index.leads_counts). NB gi_write_pages.py's default out_dir is the old
 fulltext_pages_s0123; the review CLI reads data/fulltext_pages_s16 (pass it, with --sample-rate 8). Next: review the 122; once
 reviewed, compare their verdicts with the scores (first out-of-sample calibration check).
 
