@@ -72,6 +72,29 @@ class TestBylineCheck(unittest.TestCase):
         hits = {s for s in gi_verify.surnames(self.lib, 1) if re.search(r"\b" + s + r"\b", opening_b)}
         self.assertTrue({"marsh", "moal"} <= hits)
 
+    def test_short_surname_matched_as_a_name(self):
+        # "Li" is under surnames()' 4-letter floor; a self-reuse pair bylined "G. Li" on both sides was
+        # queued as "no byline overlap" (2026-11-24)
+        self.lib.executescript("""
+            insert into authors values (5, 'Li, Gang'), (6, 'Wu'), (7, 'De Souza, Ana');
+            insert into paper_authors values (1, 5, 3), (1, 6, 4), (1, 7, 5);
+        """)
+        self.assertEqual(gi_verify.short_surnames(self.lib, 1), {("li", "gang")})   # no given name, particle: out
+        page1 = {1: "... Peter Marsh, Gang Li ...", 2: "A FEW THOUGHTS ... G. Li1, R. Quill Example ..."}
+        with mock.patch.object(gi_verify, "pdf_page1", lambda lib, pid: page1[pid]):
+            self.assertIn("li", gi_verify.byline_check(self.lib, 1, 2))
+
+    def test_short_surname_not_matched_as_a_bare_word_or_citation(self):
+        rx = gi_verify.short_name_rx("li", "gang")
+        for text in ("as li et al. showed", "g. li et al. [3]", "m. li, x. wu", "cited by li and wang",
+                     "good li", "li gives"):
+            self.assertIsNone(rx.search(text), text)
+        for text in ("g. li", "g li", "g.-h. li", "gang li", "gang x. li", "li, g.", "li gang", "li, gang"):
+            self.assertIsNotNone(rx.search(text), text)
+        # real false hits of a looser first version: "The, Bertram" and LIGO's "De, S"
+        self.assertIsNone(gi_verify.short_name_rx("the", "bertram").search("the best results"))
+        self.assertIsNone(gi_verify.short_name_rx("de", "s").search("gibran h. de souza"))
+
     def test_paragraphs_alone_would_have_missed_it(self):
         with mock.patch.object(gi_verify, "pdf_page1", lambda lib, pid: ""):
             opening_b = gi_verify.opening(self.lib, 2)

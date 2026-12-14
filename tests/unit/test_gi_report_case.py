@@ -47,6 +47,23 @@ class TestIndex(unittest.TestCase):
             self.assertTrue(json.loads((Path(d) / "cases.json").read_text())["GI-474"]["reported"])
 
 
+    def test_reported_to_shown_and_kept(self):
+        with tempfile.TemporaryDirectory() as d:
+            gi_report.record(d, "GI-474", fd())
+            path = Path(d) / "cases.json"
+            cases = json.loads(path.read_text())
+            when = cases["GI-474"]["reported"]
+            cases["GI-474"]["reported_to"] = ["Elsevier", "Harvard Medical School"]
+            path.write_text(json.dumps(cases))
+            gi_report.record(d, "GI-474", fd())   # republishing keeps who it went to
+            self.assertEqual(json.loads(path.read_text())["GI-474"]["reported_to"],
+                             ["Elsevier", "Harvard Medical School"])
+            self.assertIn(f"Reported to Elsevier and Harvard Medical School {when}",
+                          gi_report.write_index(d).read_text())
+        self.assertEqual(gi_site_index._reported({"reported": "2026-10-17", "reported_to": ["A", "B", "C"]}),
+                         "Reported to A, B and C 2026-10-17")
+        self.assertEqual(gi_site_index._reported({"reported": "2026-10-17"}), "2026-10-17")
+
     def test_groups_data_then_reported_then_not(self):
         with tempfile.TemporaryDirectory() as d:
             gi_report.record(d, "GI-1", fd(pct_later=20.0), reported=False)
@@ -60,9 +77,35 @@ class TestIndex(unittest.TestCase):
             page = gi_report.write_index(d).read_text()
             order = [page.index(f'href="GI-{n}.html"') for n in (4, 3, 2, 5, 1)]
             self.assertEqual(order, sorted(order))
-            self.assertIn("Copied data (2)", page)
-            self.assertLess(page.index("Copied data"), page.index("Reported: copied text"))
-            self.assertLess(page.index("Reported: copied text"), page.index("Not reported (2)"))
+            self.assertIn("Shared data (2)", page)
+            self.assertLess(page.index("Shared data"), page.index("Reported: shared text"))
+            self.assertLess(page.index("Reported: shared text"), page.index("Not reported (2)"))
+
+    def test_unreported_reason_tables(self):
+        with tempfile.TemporaryDirectory() as d:
+            gi_report.record(d, "GI-1", fd(pct_later=90.0), reported=False, unreported=gi_report.UNLIKELY)
+            gi_report.record(d, "GI-2", fd(pct_later=10.0), reported=False, unreported=gi_report.MINOR)
+            gi_report.record(d, "GI-3", fd(pct_later=30.0), reported=False)
+            gi_report.record(d, "GI-2", fd(pct_later=10.0), reported=False)   # rewritten: keeps its reason
+            cases = json.loads((Path(d) / "cases.json").read_text())
+            self.assertEqual([gi_site_index.index_group(cases[f"GI-{n}"]) for n in (1, 2, 3)],
+                             ["unlikely", "minor", "unreported"])
+            page = gi_report.write_index(d).read_text()
+            self.assertLess(page.index("Not reported: substantial overlap (1)"),
+                            page.index("Not reported: limited overlap (1)"))
+            self.assertLess(page.index("Not reported: limited overlap (1)"), page.index("Not reported (1)"))
+            gi_report.record(d, "GI-2", fd())   # reported later: no reason any more
+            self.assertIsNone(json.loads((Path(d) / "cases.json").read_text())["GI-2"]["unreported"])
+
+    def test_unreported_reason_from_flags(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.row_factory = sqlite3.Row
+        f = {"pair_lo": "a", "pair_hi": "b"}
+        self.assertIsNone(gi_report.unreported_reason(db, f))   # no table
+        db.execute("create table review_flags (pair_lo, pair_hi, flag, flagged_at)")
+        db.execute("insert into review_flags values ('a', 'b', 'paper mill', ''), ('a', 'b', 'too minor', '')")
+        self.assertEqual(gi_report.unreported_reason(db, f), gi_report.MINOR)
 
 
 class TestSiteImages(unittest.TestCase):

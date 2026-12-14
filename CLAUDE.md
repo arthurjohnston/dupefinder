@@ -540,6 +540,50 @@ year only when given, never "(authors unknown) · n.d."; the renderer's "Generat
 dropped too. Checked on
 GI-03: 92% / 33%, as in gi.sqlite3.
 
+### `table_values.py` — shared tables found by their values
+
+The shingle matcher only finds a copied table when ten consecutive words of it extract the same on
+both sides, which a results table rarely does: "6.1 ± 3.8" sits between numbers that differ, and a
+table copied with its values re-rounded, truncated or under a new n has no run at all (GI-660, GI-971
+were established by hand and their pages showed no table). `shared_tables()` reads every
+`mean ± SD` / `mean (SD)` pair off each PDF page, with its word boxes, and counts the pairs two pages
+print the same. Two pairs match when both numbers agree once the more precise one is cut to the
+other's decimals by half-up, half-even or truncation (GI-971's later article truncates: 34.353 ->
+34.3). Single numbers are useless evidence (an unrelated pair of clinical papers shares dozens), a mean
+together with its SD isn't: `MIN_PAIRS` = 3 per page pair. Measured on 2026-11-18 over 300 GI pairs:
+300 shuffled unrelated pairings all score 0, 9 real pairs reach 3+, and 5 of the 7 among them that
+had been prepped carry the agent's own `[data]` findings.
+
+A table without a printed "±" is read too (`loose_pairs()`): on a page that mentions SD/±/Std/S.E.M
+anywhere, every two bare numbers side by side on a row (rows found by geometry) count as a pair, for a
+"±" the text layer dropped (GI-23) and for separate Mean and SD columns (GI-438, GI-120). A loose
+match needs 2 significant digits in both numbers, and no word is used in two matches. Over all 1,059 GI
+pairs this took shared-table pairs from 34 to 48, with 2,559 unrelated control pairings no worse than
+printed pairs alone (one at 3). Captions say "pairs of values" rather than "means and SDs" when any
+match is loose, since adjacent columns need not be a mean and its SD.
+
+`write_dupe_reports_screenshots.passage_shots()` puts each one first, as `value-table-K.jpg`: the whole
+table on both sides, matched values highlighted. This is on by default (`--no-value-tables` turns it
+off) and does not depend on `--tables-first` or a ticked `[data]` finding, so the GI site page, the
+PubPeer image and the emails' table attachment always carry it. A run-found table on the same pages is
+dropped as a duplicate. For tables it can't see (converted units, single values, scanned pages) a
+case's `data/dupe_publisher/GI-NN/tables.json` lists the pages by hand
+(`[{"label": "Table 2", "earlier_page": 4, "later_page": 5}]`, 1-based PDF page indexes), which
+`gi_pubpeer.render()` passes as `--tables-json`. `python3 table_values.py A.pdf B.pdf` prints what it
+finds. The opposite case, values that match but aren't copied results (both papers printing the same
+public statistics, GI-266; the later one quoting the earlier's figures with a citation, GI-566), is
+`{"no_value_tables": "<reason>"}` in the same file: `value_tables_off()` switches the automatic matching
+off for that case, and any `"tables": [...]` listed beside it are still shown.
+
+Values altered slightly rather than re-rounded (GI-1079: a Saudi correlation matrix republished as China's,
+all 55 cells within 0.025, the same significance stars) match nothing above. A hand-listed table can carry
+`"values": [[earlier, later], ...]`, each cell's value as printed on both sides, row by row
+(`listed_values()`: found by printed text, the next unused printing in reading order), or `"tolerance": 0.02`
+(`near_values()`: single numbers with a decimal point and 3+ significant digits, one to one, closest first).
+Prefer `values` for a report: in a dense correlation matrix the nearest value is often another cell's, and
+`near_values()` is never used to *find* a table. Captions then say "N values, each within X% of the value in
+the same place" (`gi_pubpeer.near_values_phrase()`), never "the same"; X is the largest listed difference.
+
 ### `text_overlap.py` — accurate-but-unscalable textual overlap checks
 
 Cosine similarity on embeddings is semantic, not textual, and can be fooled by two paragraphs that
@@ -754,6 +798,37 @@ title in the text around the link, and keeps a download only if the title is on 
 Output is staged in `--out-dir` with a `list_manual_downloads.py`-format `_manifest.json` (import with
 `import_manual_downloads.py`) plus a per-author `_report.json`. Pilot results (100 authors, 2026-09-18) are
 in todo.md's "Author homepage/CV retrieval pilot".
+
+### `abstract_scan.py` — find copying leads in a whole field from abstracts alone
+
+Harvests every OpenAlex abstract for a field (`harvest --filter topics.id:...`, ~$0.15 per 280k works), pairs
+abstracts sharing a 20+ word verbatim run (sampled 8-word shingles in a sorted array, then difflib), and sorts
+out the pairs that are not copying: same work (similar titles, translations, preprints), shared author, OpenAlex
+metadata errors (one work's abstract attached to another: about 7k pairs in bioethics alone), same venue (a
+book's description as every chapter's abstract), book reviews, repository copies and hub works. The rest are
+`lead`s. `fulltext` downloads OA copies of both sides and measures them as `gi_verify.py measure` does; `report`
+writes `abstract_scan/<field>/leads.csv`, copying side's country first (US, Europe, other Western). Data lives
+in `abstract_scan/` (git-ignored). The bioethics pilot and its precision (about 30% real overlap where both
+PDFs could be fetched) and the computer-ethics run are in `ABSTRACT_SCAN_PILOT.md`. Confirmed pairs go into the GI
+flow with `general_index/gi_add_abstract_scan_pairs.py` (list in `general_index/abstract_scan_cases.tsv`; run
+`abstract_scan`, pages numbered GI-NN like any other). A pair whose evidence is copied data with too little shared text
+gets a `data_evidence` entry in that list: it goes into gi.sqlite3's `data_evidence` table, `gi_verify.py measure`
+then gives it the verdict `data overlap` instead of `no real overlap`, and every place that treats a pair as a
+case (`gi_db.CASE_VERDICTS`: pages, the review queue, prep, affiliations) takes it like `real overlap`. Its
+tables go in the case's `tables.json` (above).
+
+### `general_index/gi_grants.py`: which cases need reporting to a funding agency
+
+No agents and no API calls, about 45s. It covers every pair a human marked `copying`, every pair an AI review
+marked `decision='problem'`, and every case-verdict fulltext pair (not dismissed) whose later PDF is on disk.
+For each one it takes the later paper's funders from cached metadata (OpenAlex awards/funders, Crossref
+`funder`, Europe PMC `grantsList`) and from the funding sentences in its PDF, then matches them against
+`AGENCIES`, a list of government and large charitable funders with a misconduct-reporting route. Two things it
+discounts, because neither is the copier's own grant: a funding sentence that shares an 8-word run with the
+earlier paper (a copied acknowledgment), and a funder the earlier paper's metadata also lists. It also drops
+OpenAlex's habit of filing NSFC grant numbers under the US NSF. Output goes to
+`general_index/data/grants/case_funding.csv` and `agency_cases.md`, Western agencies first. These are leads,
+not findings. Big-collaboration physics papers list dozens of funders, so read each one's evidence lines.
 
 ## Two databases, deliberately separate
 

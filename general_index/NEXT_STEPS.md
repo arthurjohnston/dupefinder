@@ -4,6 +4,57 @@ Handoff for the next session, written 2026-10-06 ~05:30 after the overnight run.
 (every measurement, each filter rule and why it exists, dead ends) is in `PILOT_FINDINGS.md`; this
 file is the short version.
 
+## In progress: score every lead without the PDFs (2026-12-10)
+
+Goal (the user): publish potential cases worth someone looking into even where the articles are paywalled.
+`gi_lead_score.py` is now a calibrated probability by publisher group and metadata source (its docstring has
+the measurements; top-7 pairs are ~3% hits, so a top-7 score of 0.3 is a rough figure). `gi_score_pool.py`
+runs it over the pool: `select` (tiers 2/4, GI share >= --min-pct, no full-text verdict) -> `works` (OpenAlex
+records, $0.94 for the 40% pool, $3 for every lead at 15%) -> `abstracts [--fill]` -> `score` -> `oa`. Files
+in data/score_pool/. Started on the 40% pool (~570k pairs) on 2026-12-10.
+
+Before publishing: (1) run full-text retrieval first on `oa_pairs_40.txt` (both papers open access) with
+`gi_verify.py select --pairs` + gi_verify.sh; a measured overlap beats a prediction. (2) Shared-author pairs
+(OpenAlex bylines) are excluded, never scored: the model has not seen one. (3) Publish as "text overlap
+measured by the index, not verified", without author names until both papers are read.
+
+Done 2026-12-11: 40% pool scored (512,861 leads, ~19k expected medium/high cases, 80% of them outside top-7/major
+publishers). Full-text run `pool40_p03` (961 likeliest both-OA pairs; 335 had already failed retrieval, 626 tried):
+both PDFs for only 175; 135 real overlap (74% / 80% / 86% at p 0.3-0.4 / 0.4-0.5 / 0.5+). 122 pages written for
+review (13 skipped as byline overlap, several of them misparsed bylines). Published `gi_leads_page.py` ->
+example_output/general_index/leads.html + leads.csv (3,973 pairs at p >= 0.5, unread; 2,672 marked 'authors
+checked: no'; same-work pairs dropped), linked from the GI index and front page. AI reviews of the 135 ($10.52):
+113 cross-author/data copying. Published `gi_ai_leads_page.py` -> agent_reviewed_leads.html + agent_reviewed/GI-NN.html
+(711 pairs the agent called cross-author or data copying, no human review yet; text pages, ~44 MB). Re-run both
+page scripts after reviewing: reviewed pairs drop off. 2026-12-12: both lists split into order-known / order-unknown
+(Article A/B, no direction) tables; leads page has an abstracts column and DOIs found by Crossref title match
+(gi_resolve_titles.py on the 3,739 no-DOI sides -> gi_meta.sqlite3 meta_alt.resolved_doi; shown at score >= 0.95,
+199 found; spot-check 14/15 right at 0.9+). Main-page bullets show each list's count (gi_site_index.leads_counts). NB gi_write_pages.py's default out_dir is the old
+fulltext_pages_s0123; the review CLI reads data/fulltext_pages_s16 (pass it, with --sample-rate 8). Next: review the 122; once
+reviewed, compare their verdicts with the scores (first out-of-sample calibration check).
+
+The top-7 sheet the user asked for: data/top7_unobtained_scored_2026-12-10.xlsx (publisher, journal, subject,
+probability, hubs left out); it covers all top-7 unobtained pairs at any GI share, so scores_40.tsv is a subset.
+
+## Done: funder-reporting check (2026-12-05)
+
+`gi_grants.py` + agent verification of the 46 flagged cases with Western agency funders: none reportable to a funder
+now (GI-941/SNSF a maybe), mostly because ORI's 6-year limit has passed. Six `copying` reviews are the same authors
+(byline flag wrong). Full write-up: `FUNDER_REPORTING.md`.
+
+## In progress: settle every case for a "cases to investigate" list (2026-11-16)
+
+Goal (the user): every case checked by an agent for (1) real plagiarism vs false positive and (2) Western or not,
+then published as "cases to investigate". `gi_case_status.py` writes data/case_status.csv: one row per case, with
+verdict (real / false positive / unsettled), who decided it (you > the case agent's weigh-case recommendation),
+level, Western / non-Western / unknown, and notes where you and the agent disagree. On 2026-11-16: 626 real, 155
+false positive, 278 unsettled (80 never prepped, 168 prepped before weigh-case existed, 30 you marked unsure).
+
+`data/prep_batch/settle_all_2026-11-16.sh` (started 2026-11-16) waits for continuous_2026-11-07.sh to finish, then
+preps the cases still without an agent and runs `gi_prep_batch.py --weigh` (new: weigh-case plus
+author_checks.json on an old prep, no contacts; $0.70 on the GI-993 test) on the 167 left, at $12/5h, then rewrites
+the CSV. Log: data/prep_batch/run_2026-11-16_settle_all.out. Not covered: the 30 you marked unsure.
+
 ## Done: one source of truth for who is Western (2026-11-08)
 
 `author_checks` in gi.sqlite3 holds what a case check established about a copying paper's authors (merge,

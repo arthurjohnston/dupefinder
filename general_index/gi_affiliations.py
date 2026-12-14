@@ -1063,7 +1063,7 @@ def describe(scores, doi, limit=3):
 
 
 def case_dois(db):
-    return [d for r in db.execute("select doi_a, doi_b from fulltext where ft_verdict = 'real overlap'")
+    return [d for r in db.execute("select doi_a, doi_b from fulltext where ft_verdict in ('real overlap', 'data overlap')")
             for d in r]
 
 
@@ -1191,7 +1191,7 @@ def cmd_show(db, args):
 
 def cmd_summary(db, args):
     import gi_write_pages
-    rows = db.execute("""select f.* from fulltext f where f.ft_verdict = 'real overlap'
+    rows = db.execute("""select f.* from fulltext f where f.ft_verdict in ('real overlap', 'data overlap')
                          and f.byline = 'no byline overlap' and f.page_number is not null
                          and not exists (select 1 from reviews r where r.pair_lo = f.pair_lo
                                          and r.pair_hi = f.pair_hi and r.decision is not null)""").fetchall()

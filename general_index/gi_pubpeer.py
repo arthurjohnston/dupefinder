@@ -51,6 +51,29 @@ WHOLE_DOCUMENT_PCT = 90  # above this share of either article, the comparison pa
 EXCERPT_HEAD, EXCERPT_TAIL = 30, 10   # words quoted from the start and end of a long passage
 
 
+def near_values_phrase(n, near, short=False):
+    """What a table's N close-but-not-equal matches are called (table_values.near_values() or a tables.json
+    "values" list; near = the largest relative difference among them): "the 24 values, each within 3% of the
+    value in the same place in the other table". Never "the same": they aren't."""
+    pct = f"{near * 100:.1f}".rstrip("0").rstrip(".") + "%"
+    if short:
+        return f"{n} value{'s' if n > 1 else ''} within {pct} of each other"
+    return (f"the {n} values, each within {pct} of the value in the same place in the other table," if n > 1 else
+            f"the value within {pct} of the value in the same place in the other table,")
+
+
+def value_pairs_phrase(n, loose=0, short=False):
+    """What a value-found table's N matches are called: "the 4 means and standard deviations" when every one
+    was printed as a mean and its SD ("±" or "("); "the 4 pairs of values" when some were two numbers side by
+    side in a row (table_values.loose_pairs()), which may be other columns than a mean and its SD."""
+    if loose:
+        return (f"{n} value pair{'s' if n > 1 else ''}" if short else
+                f"the {n} pairs of values" if n > 1 else "the pair of values")
+    if short:
+        return f"{n} mean{'s' if n > 1 else ''} and SD{'s' if n > 1 else ''}"
+    return f"the {n} means and standard deviations" if n > 1 else "the mean and standard deviation"
+
+
 def pubpeer_url(doi):
     """PubPeer's search for a DOI, which goes to the article's page when PubPeer knows it. None for an
     index-only id (gi:...) that has no DOI."""
@@ -270,7 +293,16 @@ def markdown(fd):
             where = ", ".join(f"{label} PDF p. {'-'.join(str(x) for x in sorted({min(s['pages']), max(s['pages'])}))}"
                               for label, s in ((other_name.lower(), sides.get("other")), ("this article", sides.get("this")))
                               if s and s["pages"])
-        if im["kind"] == "table":
+        if im["kind"] == "table" and im.get("values") is not None:   # found by its values (table_values.py)
+            n = im["values"]
+            if im.get("near"):
+                same = (near_values_phrase(n, im["near"]) + " are highlighted yellow") if n else ""
+            else:
+                same = ((value_pairs_phrase(n, im.get("loose")) + " the two print the same") +
+                        " (to the precision of the less precise) are highlighted yellow" if n else "")
+            lines.append(f"**Shared table {im['n']}** ({where}), as printed in both articles"
+                         + (f"; {same}:" if same else ":"))
+        elif im["kind"] == "table":
             lines.append(f"**Shared table {im['n']}** ({where}), as printed in both articles. Shared words and values are "
                          f"highlighted yellow, those that differ pink:")
         elif im["kind"] == "passage":
@@ -415,6 +447,8 @@ def render(f, case, title_shots=True, whole_document=False, tables_first=False, 
     PDF could be used). title_shots: the page shows both titles and bylines as printed. text_exhibits=False:
     every passage as cropped from both PDFs instead of as a text diff (the project site's pages; whole_document
     has no image form, so it's ignored then)."""
+    # the case's hand-listed shared tables (table_values.py): ones the value matcher can't see, e.g. converted units
+    tables_json = gi_db.DATA / "dupe_publisher" / case / "tables.json"
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         shots_dir = d / "passages"
@@ -426,6 +460,7 @@ def render(f, case, title_shots=True, whole_document=False, tables_first=False, 
                             "--passage-shots", str(shots_dir), "--passage-count", str(PASSAGE_IMAGES),
                             *([] if title_shots else ["--no-title-shots"]),
                             *(["--tables-first"] if tables_first else []),
+                            *(["--tables-json", str(tables_json)] if tables_json.exists() else []),
                             *(["--whole-document"] if whole_document else [])],
                            capture_output=True, text=True)
         pages = sorted(d.glob("*.html"))
@@ -497,11 +532,11 @@ def write_page(db, f, out_dir=OUT_DIR, fd=None, name=None):
     return path, md
 
 
-def shot_section(shot, earlier_known=True, table=False):
-    """The longest passage's image (JPEG bytes), or with `table` the largest shared table's, as an exhibit of its
-    own, for the publisher's page."""
+def shot_section(shot, earlier_known=True, table=False, heading=None):
+    """The longest passage's image (JPEG bytes), or with `table` a shared table's, as an exhibit of its
+    own, for the publisher's page. heading: instead of the default "Largest shared table"."""
     sides = "earlier article left, later right" if earlier_known else "order unknown"
-    what, alt = (("Largest shared table", "The largest shared table") if table else
+    what, alt = (((heading or "Largest shared table"), "A shared table") if table else
                  ("Longest shared passage of running text", "The longest shared passage"))
     return f"""{BOX_STYLE}
 <section class="exhibit">
@@ -527,9 +562,17 @@ def publisher_page(f, fd, images=False):
     page, _, shots = render(f, case_name(f), title_shots=False, whole_document=whole_document(fd), tables_first=data,
                             text_exhibits=not images)
     shot = next((j for e, j in shots["passages"] if not e.get("table")), None)
-    table = next((j for e, j in shots["passages"] if e.get("table")), None)
+    tables = [(e, j) for e, j in shots["passages"] if e.get("table")]
+    table = tables[0][1] if tables else None
     page = add_overlap(page, fd)
-    sections = ([shot_section(table, fd["earlier_known"], table=True)] if table else []) + \
+    # every table found by its values (table_values.py: the copied results), else the largest found by its words
+    shown = [t for t in tables if t[0].get("values") is not None] or tables[:1]
+    sections = [shot_section(j, fd["earlier_known"], table=True,
+                             heading=(f"Shared table {k}" + (f" ({e['label']})" if e.get("label") else "")
+                                      + ((f", {near_values_phrase(e['values'], e['near'], short=True)}" if e.get("near") else
+                                          f", {value_pairs_phrase(e['values'], e.get('loose'), short=True)} the same in both")
+                                         if e.get("values") else "")) if e.get("values") is not None else None)
+                for k, (e, j) in enumerate(shown, 1)] + \
                ([shot_section(shot, fd["earlier_known"])] if shot else [])
     if sections:
         # above the list of matches (its heading), after the papers and the summary figures

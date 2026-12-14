@@ -88,16 +88,31 @@ class TestMenu(unittest.TestCase):
             cli.ask = saved
         self.assertEqual(out, ("problem", "cross-author copying", "medium", "", [], False))
 
-    def test_not_worth_reporting_key(self):
-        answers = iter(["w"])   # one key; nothing else may be asked
+    def _one_key(self, key, pair):
+        answers = iter([key])   # one key; nothing else may be asked
         saved = cli.ask
         cli.ask = lambda prompt: next(answers)
         try:
-            out = cli.review_one({"ai_decision": None, "year_a": 2016, "year_b": 2017}, cli.CHOICES, {})
+            return cli.review_one(pair, cli.CHOICES, {})
         finally:
             cli.ask = saved
-        self.assertEqual(out, ("problem", "cross-author copying", "low", "", ["not worth reporting"], False))
-        self.assertIn(cli.NOT_WORTH[1], cli.SEVERITIES.values())
+
+    def test_wont_be_acted_on_key(self):
+        out = self._one_key("w", {"ai_decision": None, "year_a": 2016, "year_b": 2017})
+        self.assertEqual(out, ("problem", "cross-author copying", "medium", "", ["won't be acted on"], False))
+        # the agent's problem type is kept, as with r
+        out = self._one_key("w", {"ai_decision": "problem", "ai_type": "data copying", "year_a": 2016, "year_b": 2017})
+        self.assertEqual(out[1], "data copying")
+
+    def test_too_minor_key(self):
+        out = self._one_key("i", {"ai_decision": None, "year_a": 2016, "year_b": 2017})
+        self.assertEqual(out, ("problem", "cross-author copying", "low", "", ["too minor"], False))
+        for k in cli.UNREPORTED_KEYS:
+            self.assertIn(cli.UNREPORTED_SEVERITY[k], cli.SEVERITIES.values())
+        self.assertEqual(cli.unreported_flag(["paper mill", "too minor"]), "too minor")
+        self.assertIsNone(cli.unreported_flag(["paper mill"]))
+        import gi_report_case
+        self.assertEqual({cli.FLAGS[k][0] for k in cli.UNREPORTED_KEYS}, set(gi_report_case.UNREPORTED_REASONS))
 
     def test_note(self):
         self.assertEqual(cli.build_note(["the later paper doesn't cite the earlier one"], "  saw it  "),

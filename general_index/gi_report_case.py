@@ -268,24 +268,42 @@ def site_page(f, fd, case_dir, images=None):
     return page
 
 
-def write_site(site_dir, case, page, fd, reported=True):
+def write_site(site_dir, case, page, fd, reported=True, unreported=None):
     """The case's page on the project site (its images under img/<case>/), its cases.json entry and the index;
-    returns {site, index}."""
+    returns {site, index}. unreported: why it isn't reported (record())."""
     site_dir = Path(site_dir)
     site_dir.mkdir(parents=True, exist_ok=True)
     site = site_dir / f"{case}.html"
     site.write_text(externalize_images(page, site_dir, case), encoding="utf-8")
-    record(site_dir, case, fd, reported=reported)
+    record(site_dir, case, fd, reported=reported, unreported=unreported)
     return {"site": site, "index": write_index(site_dir)}
 
 
-def publish_only(db, f, site_dir=SITE_DIR, report_dir=REPORT_DIR, images=None):
+# why a published pair isn't reported: the review_flags flag gi_review_cli.py's w / i keys set, and the value of
+# "unreported" in cases.json (gi_site_index puts each in its own table)
+UNLIKELY = "won't be acted on"   # real copying, but nobody would act: a grad student, an author out of academia,
+                                 # a paper mill, already retracted
+MINOR = "too minor"              # real copying, too little of it to be worth a complaint
+UNREPORTED_REASONS = (UNLIKELY, MINOR)
+
+
+def unreported_reason(db, f):
+    """The pair's UNREPORTED_REASONS flag in review_flags, None when it has neither (or there's no such table)."""
+    if not db.execute("select 1 from sqlite_master where name = 'review_flags'").fetchone():
+        return None
+    flags = {r[0] for r in db.execute("select flag from review_flags where pair_lo = ? and pair_hi = ?",
+                                      (f["pair_lo"], f["pair_hi"]))}
+    return next((r for r in UNREPORTED_REASONS if r in flags), None)
+
+
+def publish_only(db, f, site_dir=SITE_DIR, report_dir=REPORT_DIR, images=None, unreported=None):
     """Only the project-site page and index entry, marked not reported (unless it already was): for a pair you
-    judged not worth reporting (low, say) whose comparison should still be public, and --rebuild-site. No
-    PubPeer page, no emails."""
+    judged not worth reporting whose comparison should still be public, and --rebuild-site. No PubPeer page, no
+    emails. unreported: why (UNREPORTED_REASONS); None reads it from the pair's review flags."""
     fd = case_findings(db, f, report_dir)
     page = site_page(f, fd, Path(report_dir) / pp.case_name(f), images)
-    return write_site(site_dir, pp.case_name(f), page, fd, reported=False)
+    return write_site(site_dir, pp.case_name(f), page, fd, reported=False,
+                      unreported=unreported or unreported_reason(db, f))
 
 
 def skipped_problems(db, site_dir=SITE_DIR):
@@ -474,21 +492,27 @@ def open_drafts(emls, thunderbird="thunderbird"):
             time.sleep(8 if i == 0 else 2)
 
 
-def record(site_dir, case, fd, reported=True):
+def record(site_dir, case, fd, reported=True, unreported=None):
     """Add or update the case in site_dir/cases.json, keeping the date it was first reported (or published).
-    reported=False (publish_only()) leaves "reported" None, unless the case already was reported."""
+    reported=False (publish_only()) leaves "reported" None, unless the case already was reported. "unreported"
+    is why a case that isn't reported isn't (UNREPORTED_REASONS): unreported, else the one it had; None once
+    it's reported."""
     path = Path(site_dir) / "cases.json"
     cases = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     keep = ("title", "year", "doi", "pct", "journal")
     today = datetime.date.today().isoformat()
     old = cases.get(case, {})
-    cases[case] = {"file": f"{case}.html", "reported": old.get("reported") or (today if reported else None),
+    when = old.get("reported") or (today if reported else None)
+    cases[case] = {"file": f"{case}.html", "reported": when,
+                   "unreported": None if when else unreported or old.get("unreported"),
                    "published": old.get("published") or old.get("reported") or today,
                    "earlier_known": fd["earlier_known"], "type": fd.get("type"),
                    "data": fd.get("type") == DATA_TYPE or bool(fd.get("data_extra")),
                    "later": {k: fd["second"].get(k) for k in keep}, "earlier": {k: fd["first"].get(k) for k in keep},
                    "matched_words": fd["matched_words"], "runs": fd["runs"],
                    "longest": fd["passages"][0]["words"] if fd["passages"] else None}
+    if old.get("reported_to"):   # who it was reported to, set by hand from Sent Mail (gi_site_index._reported())
+        cases[case]["reported_to"] = old["reported_to"]
     if fd.get("sources"):   # gi_sources.add_sources(): the paired article and the other sources together
         cases[case].update(fd["sources"])
     path.write_text(json.dumps(cases, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

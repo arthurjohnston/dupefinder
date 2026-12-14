@@ -292,21 +292,8 @@ def mover(db, r, found, histories, need):
 
 
 def pair_features(db, pair_ids):
-    """pair_id -> the inputs gi_lead_score.features() needs."""
-    out = {}
-    pair_ids = sorted(pair_ids)
-    for i in range(0, len(pair_ids), 900):
-        ch = pair_ids[i:i + 900]
-        for r in db.execute(f"""select p.pair_id, case when l.abstracts = 'not checked'
-                                           then coalesce(ac.verdict, l.abstracts) else l.abstracts end,
-                                       p.pct_a, p.pct_b, p.shared, p.shared_common, da.total_5grams, db.total_5grams
-                                from pairs p join leads l using (pair_id)
-                                left join abstract_checks ac on ac.doi_a = lower(l.doi_a) and ac.doi_b = lower(l.doi_b)
-                                left join documents da on da.dkey = p.dkey_a left join documents db on db.dkey = p.dkey_b
-                                where p.pair_id in ({','.join('?' * len(ch))})""", ch):
-            # abstract_checks: gi_abstract_fill.py's verdicts, there before gi_rank_leads.py copies them into leads
-            out[r[0]] = dict(zip(("abstracts", "pct_a", "pct_b", "shared", "shared_common", "tot_a", "tot_b"), r[1:]))
-    return out
+    """pair_id -> the inputs gi_lead_score.features() needs (gi_lead_score.pair_rows(), shared with training)."""
+    return gi_lead_score.pair_rows(db, pair_ids)
 
 
 def main():
@@ -335,12 +322,13 @@ def main():
     counts = author_counts(db, {copying(r).lower() for r in rows}, {int(r["pair_id"]) for r in rows})
     feats = pair_features(db, {int(r["pair_id"]) for r in rows})
     ids = sorted(feats)
-    scores = dict(zip(ids, gi_lead_score.fit().predict_proba(gi_lead_score.features([feats[i] for i in ids]))[:, 1]))
+    scores = dict(zip(ids, gi_lead_score.score([feats[i] for i in ids])))
+    hubs = {str(i) for i, s in scores.items() if s is None}     # gi_lead_score.is_hub(): left out
     kept, dropped = [], set()
     series = {r["pair_id"] for r in rows
               if any(r["title_a"].lower().startswith(c) and r["title_b"].lower().startswith(c) for c in SERIES_COLUMNS)}
     rows_in = len(rows)
-    rows = [r for r in rows if r["pair_id"] not in series]
+    rows = [r for r in rows if r["pair_id"] not in series and r["pair_id"] not in hubs]
     for r in rows:
         n = counts.get(copying(r).lower())
         if n is not None and n > args.max_authors:
@@ -409,6 +397,7 @@ def main():
     write_xlsx(args.out.with_suffix(".xlsx"), fields, out_rows)
     tally = collections.Counter(r["have_pdf"] for r in kept)
     print(f"{rows_in} rows in; {len(series)} pairs within a recurring column left out; "
+          f"{len(hubs)} pairs with a paper in more than {gi_lead_score.HUB_MAX} leads left out; "
           f"{len(dropped)} copying papers with more than {args.max_authors} authors left out; "
           f"{len(kept)} rows ({len(groups)} copying papers) -> {args.out} and .xlsx")
     print(f"author check: {len(not_western)} rows not Western on the paper "

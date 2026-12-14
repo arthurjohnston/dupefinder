@@ -151,5 +151,15 @@ class TestPage(unittest.TestCase):
         self.assertLess(page.index("shared text"), page.index("runs"))
 
 
+class TestNearValuesPhrase(unittest.TestCase):
+    """Values matched as close, not equal (table_values.near_values() / a tables.json "values" list) are never
+    called "the same"."""
+    def test_long_and_short(self):
+        self.assertEqual(pp.near_values_phrase(24, 0.025),
+                         "the 24 values, each within 2.5% of the value in the same place in the other table,")
+        self.assertEqual(pp.near_values_phrase(55, 0.03, short=True), "55 values within 3% of each other")
+        self.assertNotIn("same", pp.near_values_phrase(2, 0.1, short=True))
+
+
 if __name__ == "__main__":
     unittest.main()

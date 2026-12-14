@@ -1,6 +1,7 @@
 """Write neutral HTML comparison pages for full-text-confirmed General Index leads (from gi.sqlite3).
 
-One page per pair in `fulltext` with verdict 'real overlap' and no byline overlap, not reviewed as
+One page per pair in `fulltext` with verdict 'real overlap' (or 'data overlap': a case opened on its data,
+gi_db.data_evidence) and no byline overlap, not reviewed as
 'same paper' (`reviews`), via write_dupe_reports_screenshots.py --paper-ids (no potential_dupes table
 needed): each overlap as crops of both PDFs side by side with the shared words highlighted, images in
 OUT_DIR/img/GI-NN/ (--text-pages: the old text diffs, write_dupe_reports_html.py). With an "Overlap
@@ -141,6 +142,10 @@ def evidence_note(rep, lead, sample_rate, doi_a, res, pdf_a=None, pdf_b=None):
     ranked (primary) row. Both may list the pair in the other order; re-oriented to this page's A.
     rep None (the pair's lead rows are gone, e.g. after the 16-shard rebuild): full-text evidence only."""
     local = ["<strong>Local PDFs</strong>", pdf_line("Paper A (left)", pdf_a), pdf_line("Paper B (right)", pdf_b)]
+    if rep is None and res["run"] == "abstract_scan":
+        return "<br>".join(local + ["<strong>Overlap evidence</strong>"] + fulltext_lines(res)
+                           + ["<strong>How this pair was found</strong>: not from the General Index. The two "
+                              "abstracts (from OpenAlex) share a verbatim run of 20+ words (abstract_scan.py)"])
     if rep is None:
         return "<br>".join(local + ["<strong>Overlap evidence</strong>"] + fulltext_lines(res)
                            + ["<strong>General Index</strong>: no lead row for this pair any more (the ranked "
@@ -210,7 +215,7 @@ def write_index(db, out_dir, pages=None):
             flags.setdefault((r[0], r[1]), []).append(r[2])
     rows = db.execute("""select f.*, r.verdict as human_verdict from fulltext f
                          left join reviews r on r.pair_lo = f.pair_lo and r.pair_hi = f.pair_hi
-                         where f.ft_verdict = 'real overlap' and f.byline = 'no byline overlap'""").fetchall()
+                         where f.ft_verdict in ('real overlap', 'data overlap') and f.byline = 'no byline overlap'""").fetchall()
     entries = []
     for f in rows:
         key = (f["pair_lo"], f["pair_hi"])
@@ -336,7 +341,7 @@ def main():
         write_index(db, args.out_dir)
         return
     same_paper = gi_db.reviewed_same_paper(db)
-    rows = db.execute("""select * from fulltext where ft_verdict = 'real overlap' and byline = 'no byline overlap'
+    rows = db.execute("""select * from fulltext where ft_verdict in ('real overlap', 'data overlap') and byline = 'no byline overlap'
                          order by coalesce(page_number, 1e9), ft_matched_words desc""").fetchall()
     next_n = (db.execute("select max(page_number) from fulltext").fetchone()[0] or 0) + 1
     os.makedirs(args.out_dir, exist_ok=True)

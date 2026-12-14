@@ -479,7 +479,7 @@ def main():
     db = sqlite3.connect(args.db, timeout=300)
     db.row_factory = sqlite3.Row
     ensure_tables(db)
-    where = "f.ft_verdict = 'real overlap'"
+    where = "f.ft_verdict in ('real overlap', 'data overlap')"
     if not args.include_reviewed:
         where += " and not exists (select 1 from reviews r where r.pair_lo = f.pair_lo and r.pair_hi = f.pair_hi)"
     if not args.redo:
