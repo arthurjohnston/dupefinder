@@ -4752,6 +4752,7 @@
  "GI-1061": {
   "file": "GI-1061.html",
   "reported": "2026-11-22",
+  "unreported": null,
   "published": "2026-11-22",
   "earlier_known": true,
   "type": "cross-author copying",
@@ -4773,14 +4774,13 @@
   "matched_words": 1380,
   "runs": 34,
   "longest": 118,
-  "sources": 2,
-  "union_words": 1522,
-  "union_pct": 79.7,
-  "unreported": null,
   "reported_to": [
    "Global Bioethics Enquiry Journal",
    "International Chair in Bioethics"
-  ]
+  ],
+  "sources": 2,
+  "union_words": 1522,
+  "union_pct": 79.7
  },
  "GI-879": {
   "file": "GI-879.html",
@@ -5407,7 +5407,10 @@
   },
   "matched_words": 1389,
   "runs": 38,
-  "longest": 116
+  "longest": 116,
+  "sources": 2,
+  "union_words": 1529,
+  "union_pct": 85.0
  },
  "GI-1063": {
   "file": "GI-1063.html",
