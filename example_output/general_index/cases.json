@@ -5382,5 +5382,57 @@
    "Journal of Arthroscopy and Joint Surgery",
    "University of Leeds"
   ]
+ },
+ "GI-1060": {
+  "file": "GI-1060.html",
+  "reported": null,
+  "unreported": null,
+  "published": "2026-12-14",
+  "earlier_known": true,
+  "type": null,
+  "data": false,
+  "later": {
+   "title": "Ethical, Social and Legal Consequences of Genomic Medicine and Personalized Psychiatry",
+   "year": 2018,
+   "doi": "10.38020/gbe.6.1.2018.1-4",
+   "pct": 77.0,
+   "journal": "Global Bioethics Enquiry Journal"
+  },
+  "earlier": {
+   "title": "Ethical, Legal, and Social Implications of Genomic Medicine",
+   "year": 2003,
+   "doi": "10.1056/nejmra012577",
+   "pct": 37.0,
+   "journal": "New England Journal of Medicine"
+  },
+  "matched_words": 1389,
+  "runs": 38,
+  "longest": 116
+ },
+ "GI-1063": {
+  "file": "GI-1063.html",
+  "reported": null,
+  "unreported": null,
+  "published": "2026-12-14",
+  "earlier_known": true,
+  "type": null,
+  "data": false,
+  "later": {
+   "title": "Ethics and medical legislation in retrospective experimental studies. The role and importance of the legislative aspect",
+   "year": 2024,
+   "doi": "10.62610/rjor.2024.1.16.27",
+   "pct": 12.0,
+   "journal": "Romanian Journal of Oral Rehabilitation"
+  },
+  "earlier": {
+   "title": "Informed Consent In Research",
+   "year": 2010,
+   "doi": "gi:openalex:W1545151610",
+   "pct": 11.0,
+   "journal": null
+  },
+  "matched_words": 416,
+  "runs": 11,
+  "longest": 116
  }
 }
