@@ -76,9 +76,33 @@ import fitz  # PyMuPDF
 
 import db
 
+# The heading line alone, optionally section-numbered ("8. References", "VII. REFERENCES") and with a trailing
+# colon or period ("References:"). Before 2026-12-18 only the bare word matched: on 45 pairs tested against
+# OpenAlex's GROBID parses, 6 of 8 papers with no references extracted had one of these headings, and the
+# other 2 had none at all (see NUMBERED_LIST_START_RE).
 REFERENCES_HEADING_RE = re.compile(
-    r"^\s*(references|bibliography|works cited|reference list)\s*$", re.IGNORECASE
+    r"^\s*(?:(?:\d{1,2}|[ivxlc]{1,6}|[a-h])[.)]?\s+)?"
+    r"(references|bibliography|works cited|reference list|literature cited|references cited|cited literature"
+    r"|references and notes|bibliographic references|referencias|referencias bibliogr[aá]ficas|bibliograf[ií]a"
+    r"|refer[eê]ncias|refer[eê]ncias bibliogr[aá]ficas|r[eé]f[eé]rences|r[eé]f[eé]rences bibliographiques"
+    r"|literatur|literaturverzeichnis|daftar pustaka|kaynaklar)\s*[:.\-–]*\s*$", re.IGNORECASE
 )
+LETTERSPACED_RE = re.compile(r"^\s*(?:[A-Za-z] ){3,}[A-Za-z]\s*$")   # "R E F E R E N C E S" (Wiley)
+
+
+def heading_lines(lines, i):
+    """How many lines from i make a references heading: 1, 2 (a heading wrapped onto two lines, "Literature" /
+    "Cited"), or 0."""
+    one = lambda l: LETTERSPACED_RE.sub(lambda m: m.group(0).replace(" ", ""), l)
+    if REFERENCES_HEADING_RE.match(one(lines[i])):
+        return 1
+    if i + 1 < len(lines) and REFERENCES_HEADING_RE.match(lines[i].strip() + " " + lines[i + 1].strip()):
+        return 2
+    return 0
+
+
+# A reference list with no heading at all (physics journals' style): it starts at a line opening "[1] ...".
+NUMBERED_LIST_START_RE = re.compile(r"^\s*\[1\]\s*\S")
 NUMBERED_CITATION_RE = re.compile(r"\n(?=\s*(\[\d+\]|\d{1,3}[.)]\s))")
 LABEL_ONLY_RE = re.compile(r"^\[?\d{1,3}\]?[.)]?\s*$")
 MIN_PARAGRAPH_LEN = 150
@@ -145,11 +169,25 @@ def normalize_whitespace(text: str) -> str:
 def find_references_split(lines):
     """Return the index of the line where the references section starts,
     searching from the end (so a stray "References" mention mid-body
-    doesn't trigger a false split), or None if no heading is found."""
+    doesn't trigger a false split), or None if no heading is found.
+
+    With no heading, falls back to the last line opening "[1]" that is followed by lines opening "[2]" and
+    "[3]", in the document's second half: an unheaded numbered list. That line is the list's first entry, not
+    a heading, so extract_paper() keeps it (ref_start())."""
     for i in range(len(lines) - 1, -1, -1):
-        if REFERENCES_HEADING_RE.match(lines[i]):
+        if heading_lines(lines, i):
             return i
+    for i in range(len(lines) - 1, len(lines) // 2 - 1, -1):
+        if NUMBERED_LIST_START_RE.match(lines[i]):
+            rest = lines[i + 1:]
+            if any(re.match(r"\s*\[2\]", l) for l in rest) and any(re.match(r"\s*\[3\]", l) for l in rest):
+                return i
     return None
+
+
+def ref_start(lines, split_idx):
+    """First line of the reference text: after a heading, or the split line itself for an unheaded list."""
+    return split_idx + heading_lines(lines, split_idx)
 
 
 def split_citations(ref_text: str):
@@ -241,7 +279,7 @@ def extract_paper(pdf_path: Path):
         body_text, ref_text = raw, ""
     else:
         body_text = "\n".join(lines[:split_idx])
-        ref_text = "\n".join(lines[split_idx + 1:])
+        ref_text = "\n".join(lines[ref_start(lines, split_idx):])
 
     paragraphs, num_deduped = dedupe_paragraphs(split_paragraphs(body_text))
     return paragraphs, split_citations(ref_text), num_deduped

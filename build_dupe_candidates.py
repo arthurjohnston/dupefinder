@@ -60,6 +60,7 @@ import argparse
 import logging
 import re
 import time
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -82,7 +83,22 @@ logger = logging.getLogger("build_dupe_candidates")
 # scan_candidate_pairs docstring) since incrementally-scanned pairs already rejected under the old,
 # higher threshold won't otherwise be re-examined.
 DEFAULT_THRESHOLD = 0.85
-CITATION_WORD_OVERLAP = 0.7
+# cites(): a reference entry cites a title when stretches of 3+ of the title's words in a row, in the title's
+# order, cover CITATION_WORD_OVERLAP of it, and those stretches sit together in the entry (CITATION_MAX_SPREAD).
+# Before 2026-12-18 it was any 70% of the title's words anywhere in the entry. Once extract_papers.py found the
+# reference lists it used to miss, 35 agent-reviewed pairs flipped to "cites", and reading them (plus 30 pairs
+# the old rule called cited) showed it accepting 31 of 31 different papers with similar titles ("Rhomboid
+# excision and Limberg flap for managing pilonidal sinus" for "Limberg Flap Reconstruction for Pilonidal
+# Sinus") and blocks of several entries run together. On those 65 hand-labelled cases this rule finds 31 of 34
+# real citations with 6 false: 3 missed are a catalogue title with the journal name prepended, a typo in the
+# catalogue title, and an entry cut short. Words are compared with line-break hyphens rejoined ("poten- tial"),
+# a plural "s" dropped and spelling variants folded (_citation_tokens()). A 90%-of-words rule found 18 of 34 on
+# the same cases. On 30 more pairs read afterwards, not used to choose the rule: 15 of 17 real citations found,
+# 2 of 13 non-citations called cited (similar titles: "Urinary tract infections during pregnancy" for
+# "Prevalence Of Urinary Tract Infection During Pregnancy").
+CITATION_WORD_OVERLAP = 0.8
+CITATION_MIN_RUN = 3
+CITATION_MAX_SPREAD = 1.5   # entry words from the first matched word to the last, per matched word
 STOPWORDS = {
     "the", "a", "an", "of", "in", "on", "for", "and", "or", "to", "with",
     "via", "towards", "toward", "using", "from", "into", "under", "over",
@@ -228,17 +244,40 @@ def significant_words(text):
     return set(WORD_RE.findall(text.lower())) - STOPWORDS
 
 
+def _citation_tokens(text):
+    """Words compared by consonant skeleton past the first letter, repeats collapsed and a plural "s" dropped,
+    so spelling variants and one-vowel typos match: paediatric/pediatric, remodelling/remodeling, steam/stem."""
+    text = re.sub(r"(\w)-\s+(\w)", r"\1\2", text.lower())     # a word hyphenated across a line break
+    out = []
+    for w in re.findall(r"[a-z0-9]+", text):
+        if len(w) < 2 or w in STOPWORDS:
+            continue
+        if len(w) > 3 and w.endswith("s"):
+            w = w[:-1]
+        if len(w) >= 4 and not w.isdigit():
+            w = re.sub(r"(.)\1+", r"\1", w[0] + re.sub(r"[aeiouy]", "", w[1:]))
+        out.append(w)
+    return out
+
+
 def cites(title, citation_texts):
-    """Heuristic: does any raw citation string plausibly reference a paper
-    with this title? Same spirit as retrieve_papers.py's Crossref title
-    matching, but word-overlap instead of SequenceMatcher since a citation
-    string also contains authors/venue/year the title won't match against."""
-    title_words = significant_words(title)
-    if len(title_words) < 3:
+    """Heuristic: does any raw citation string reference a paper with this title? The title's words must
+    appear in order, in stretches of CITATION_MIN_RUN+ words that cover CITATION_WORD_OVERLAP of it, close
+    together in one entry. A citation reproduces the title; a different paper on the same topic shares
+    scattered words with it (see CITATION_WORD_OVERLAP's comment for how this was chosen)."""
+    t = _citation_tokens(title)
+    if len(t) < 3:
         return False
     for raw in citation_texts:
-        overlap = title_words & significant_words(raw)
-        if len(overlap) / len(title_words) >= CITATION_WORD_OVERLAP:
+        r = _citation_tokens(raw)
+        if not r:
+            continue
+        blocks = [b for b in SequenceMatcher(None, t, r, autojunk=False).get_matching_blocks()
+                  if b.size >= min(CITATION_MIN_RUN, len(t))]
+        matched = sum(b.size for b in blocks)
+        if matched / len(t) < CITATION_WORD_OVERLAP:
+            continue
+        if (blocks[-1].b + blocks[-1].size - blocks[0].b) / matched <= CITATION_MAX_SPREAD:
             return True
     return False
 

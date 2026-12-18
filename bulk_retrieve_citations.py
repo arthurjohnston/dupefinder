@@ -65,7 +65,7 @@ WELLFORMED_RE = re.compile(r"(19|20)\d{2}")
 MIN_LEN, MAX_LEN = 25, 400
 
 DEFAULT_MAX_CITATIONS = 1000
-DEFAULT_MIN_OVERLAP = 0.6  # looser than build_dupe_candidates.CITATION_WORD_OVERLAP (0.7) --
+DEFAULT_MIN_OVERLAP = 0.6  # looser than build_dupe_candidates.cites()'s word coverage --
                             # here we're scoring a returned *title* against the citation's full
                             # raw text (author/venue/year clutter included), not the other way
                             # around, so a slightly looser bar avoids rejecting good matches.

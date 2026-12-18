@@ -296,3 +296,40 @@ class TestSameAuthorNameVariants(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCites(unittest.TestCase):
+    """cites(): the shapes found reading the 35 pairs that flipped on 2026-12-18."""
+
+    def test_exact_title_in_entry(self):
+        self.assertTrue(bdc.cites(
+            "Femtocell networks: a survey",
+            ["[13] Chandrasekhar V, Andrews J. 2008. Femtocell networks: a survey. IEEE Commun Mag 46(9)."]))
+
+    def test_similar_title_of_another_paper_is_not_a_citation(self):
+        self.assertFalse(bdc.cites(
+            "Limberg Flap Reconstruction for Pilonidal Sinus",
+            ["18. Akin M, et al. Rhomboid excision and Limberg flap for managing pilonidal sinus: long-term results "
+             "in 411 patients. Colorectal Dis 2008; 10:945-8."]))
+
+    def test_title_split_by_line_break_hyphen(self):
+        self.assertTrue(bdc.cites(
+            "Alpha-lipoic acid as a dietary supplement: Molecular mechanisms and therapeutic potential",
+            ["3. Shay KP, Moreau RF, Hagen TM, et al. Alpha-lipoic acid as a dietary supplement: Molecular "
+             "mechanisms and therapeutic poten- tial. Biochim Biophys Acta. 2009; 1790:1149-1160."]))
+
+    def test_spelling_variants(self):
+        self.assertTrue(bdc.cites(
+            "Maxillofacial Injuries in the Pediatric Patient: An Overview",
+            ["[16] Singh RB, et al. Maxillofacial Injuries in the Paediatric Patient: An Overview. World J Dent. 2011."]))
+
+    def test_exact_title_inside_a_long_entry(self):
+        self.assertTrue(bdc.cites(
+            "3D Face Modeling Using the Multi-Deformable Method",
+            ['[17] Hwang J, et al. "3D face modeling using the multi-deformable method." Sensors 12.10 (2012). '
+             + "Authors: biography text. " * 60]))
+
+    def test_title_words_scattered_over_a_block_of_entries(self):
+        block = ("1. Jones A. Cytological survey of maize. 2. Lee B. Studies in rice. 3. Kim C. West African "
+                 "trade. 4. Diallo D. Diploid wheat. 5. Smith E. Solanum tuberosum. 6. Roy F. Melongena pests.")
+        self.assertFalse(bdc.cites("Cytological Studies in West African Diploid Solanum melongena", [block]))

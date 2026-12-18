@@ -169,7 +169,10 @@ Reads every `status='downloaded'` row out of `state.sqlite3` (not `starting.json
 extracts text with PyMuPDF's block-level layout analysis (`pdf_to_text()` — replaced `pdftotext`, which
 either merged whole pages into one "paragraph" or, with `-layout`, garbled two-column text), takes title/authors/year/doi from `state.sqlite3` (Crossref-verified — more
 reliable than re-parsing noisy PDF header text), locates the References/Bibliography section by heading
-match (searched from the end of the document, to avoid a false hit on an in-body mention) and splits it
+match (searched from the end of the document, to avoid a false hit on an in-body mention; a numbered,
+colon-ended, letter-spaced or two-line heading counts, and with no heading at all a final `[1]`/`[2]`/`[3]`
+list does: before 2026-12-18 only the bare word matched, and 14 of 90 papers checked against OpenAlex's
+GROBID parses got no references at all) and splits it
 into raw citation strings, and splits the remaining body into paragraphs (dehyphenates wrapped words,
 merges fragments split across page/column breaks, filters out headers/short fragments).
 `--recompute` re-extracts every downloaded paper from scratch and rewrites `paragraphs.jsonl` — use it
@@ -296,9 +299,12 @@ from 0.90 after the project's own best-documented ground-truth case, Saxby/Taro,
   two `authors` rows under different name orders; `backfill_same_author()` corrects older rows every run.
 - `earlier_paper_id`/`later_paper_id` — resolved by `year`; both NULL when years are equal/missing rather
   than guessed. NULL for same-paper pairs too.
-- `later_cites_earlier` — heuristic (significant-word overlap, `CITATION_WORD_OVERLAP = 0.7`, similar in
-  spirit to `retrieve_papers.py`'s Crossref title matching) for whether the later paper's `citations` rows
-  reference the earlier paper. NULL whenever chronology itself is NULL.
+- `later_cites_earlier` — heuristic (`cites()`) for whether the later paper's `citations` rows reference the
+  earlier paper: the earlier title's words must appear in order, in stretches of 3+ covering 80% of it,
+  close together in one entry (spelling variants and line-break hyphens folded). NULL whenever chronology
+  itself is NULL. Until 2026-12-18 it was any 70% of the title's words, which called a different paper with
+  a similar title "cited" nearly every time; the rule and its hand-checked accuracy are in the comment on
+  `CITATION_WORD_OVERLAP`. Shared with `gi_agent_review.py`'s citation check.
 - `status` — `unreviewed` (default) / `confirmed` / `false_positive` / `unsure` / `boilerplate` / `citation`.
   `review_dupes.py` is the CLI that reads from and writes back to this column (todo.md's "UX" section;
   the second UX it asks for, a webpage, doesn't exist yet).
