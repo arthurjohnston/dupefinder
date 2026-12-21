@@ -5489,5 +5489,31 @@
   "matched_words": 1554,
   "runs": 34,
   "longest": 191
+ },
+ "GI-1220": {
+  "file": "GI-1220.html",
+  "reported": "2026-12-20",
+  "unreported": null,
+  "published": "2026-12-20",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Stressors Influence on Salmonella enterica Serovar Enteritidis Colonization in Broilers",
+   "year": 2009,
+   "doi": "10.3844/ajavsp.2009.42.48",
+   "pct": 62.0,
+   "journal": "American Journal of Animal and Veterinary Sciences"
+  },
+  "earlier": {
+   "title": "Influence of Stressors on Normal Intestinal Microbiota, Intestinal Morphology, and Susceptibility to Salmonella Enteritidis Colonization in Broilers",
+   "year": 2008,
+   "doi": "10.3382/ps.2008-00107",
+   "pct": 46.0,
+   "journal": "Poultry Science"
+  },
+  "matched_words": 2148,
+  "runs": 79,
+  "longest": 86
  }
 }
