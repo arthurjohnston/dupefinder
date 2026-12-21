@@ -56,7 +56,11 @@ def leads_html(prefix="", site_dir=SITE_DIR):
             f'<li><a href="{prefix}leads.html">Leads not yet read in full</a>'
             f' ({count(n_leads) + "; " if n_leads is not None else ""}<a href="{prefix}leads.csv">CSV</a>):'
             " pairs the index shows sharing a large share of text that have not been checked against the articles,"
-            " usually because one is paywalled.</li>\n</ul>")
+            " usually because one is paywalled.</li>\n"
+            + (f'<li><a href="{prefix}openalex_run_2026-12.html">The OpenAlex full-text run, December 2026</a>:'
+               " what opening paywalled pairs through OpenAlex found, and what was reported.</li>\n"
+               if (Path(site_dir) / "openalex_run_2026-12.html").exists() else "")
+            + "</ul>")
 
 INTRO_HTML = """<p>Found by scanning the <a href="https://archive.org/details/GeneralIndex">General Index</a>
 (word n-grams from over 100 million articles), then checked against both articles' full text. Each page shows

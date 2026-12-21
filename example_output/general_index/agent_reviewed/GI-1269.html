@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Male form of persistent Mullerian duct s (44 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Male form of persistent Mullerian duct syndrome type I (hernia uteri inguinalis) presenting as an obstructed inguinal hernia: a case report &harr; Hysterectomy in a male? A rare case report</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Male form of persistent Mullerian duct syndrome type I (hernia uteri inguinalis) presenting as an obstructed inguinal hernia: a case report</h2><p class="meta">Nishikant N Gujar, Ravikumar K Choudhari, Geeta R Choudhari, Nasheen M Bagali, Harish S Mane, Jilani S Awati, Vipin Balachandran &middot; 2011</p><a class="doi" href="https://doi.org/10.1186/1752-1947-5-586">doi.org/10.1186/1752-1947-5-586</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Hysterectomy in a male? A rare case report</h2><p class="meta">Sherwani, Afak Yusuf, Shah, Abdul Qayoom, Wani, Abdul Majeed, Bashir, Ahmad Chalkoo, Bashir, Ahmad Khan, Sofi, Farooq Ahmad, Wani, Ashfaq Amin, Lone, Wasim, Sherwani, Ab Hamid, Sheikh, Mehmood Rashid, Sharma, Raj Reshi &middot; 2014</p><a class="doi" href="https://doi.org/10.1016/j.ijscr.2014.10.020">doi.org/10.1016/j.ijscr.2014.10.020</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>48%</strong> of the later article (2014) &middot; <strong>33%</strong> of the earlier (2011)</span> <span>matched words <strong>766</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>44</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>44</b> runs found (top 32 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 32</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.90</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; Jilani S Awati1 and Vipin Balachandran4 Abstract Introduction: Persistent Mullerian duct syndrome is a rare form of male pseudo-hermaphroditism characterized <mark class="match">by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man; only a few cases have been reported in the worldwide literature.</mark> We report the case of a 30-year-old man with unilateral cryptorchidism on the right side and a left-sided obstructed inguinal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p><mark class="match">by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man; only a few cases have been reported in the worldwide literature.</mark> A great variety</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 32</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>PMDS is a rare form of male pseudo-hermaphroditism characterized <mark class="match">by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man [3]. The exact cause of PMDS is not known, however it is thought to result from the defect of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p><mark class="match">by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man; only a few cases have been reported in the worldwide literature. A great variety</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 32</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Conclusions PMDS is a rare form of male pseudo-hermaphroditism characterized <mark class="match">by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man. The patient with PMDS has unilateral or bilateral cryptorchidism and is usually assigned to the male sex at birth &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p><mark class="match">by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man; only a few cases have been reported in the worldwide literature. A great variety</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p><mark class="match">PMDS is usually coincidently detected during surgical operation, as</mark> <mark class="match-diff">in our patient’s</mark> <mark class="match">case. However pre-operative ultrasonography, computerized tomography and MRI allow possible pre-operative</mark> diagnosis [3]. The prognosis depends upon the integrity of the testicular tissue and successful correction of cryptorchidism, which is often &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>during an operation for an obstructed left inguinal hernia. DISCUSSION: <mark class="match">PMDS is usually coincidently detected during surgical operation, as</mark> <mark class="match-diff">was in our</mark> <mark class="match">case. However pre-operative ultrasonography, computerized tomography and MRI allow possible pre-operative</mark> diagnosis.3 CONCLUSION: In cases of unilateral or bilateral cryptorchidism associated with hernia, as in our patient’s case,</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 32</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.92</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>In summary, <mark class="match">in cases of unilateral or bilateral cryptorchidism associated with hernia, as in our patient’s case, the possibility of PMDS should be kept in mind.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4-5</span></p>
+      <p>pre-operative ultrasonography, computerized tomography and MRI allow possible pre-operative diagnosis.3 CONCLUSION: <mark class="match">In cases of unilateral or bilateral cryptorchidism associated with hernia, as in our patient’s case, the possibility of PMDS should be kept in mind.</mark> © 2014 Published by Elsevier Ltd. on behalf of Surgical Associates Ltd. This is an open access article under</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>37 words</b> matched, in passages of 50 words (earlier) and 48 (later)</span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2-3</span></p>
+      <p><mark class="match">Introduction Persistent Mullerian duct syndrome (PMDS) was first described by Nilson in</mark> 1939 [1]. Subsequently, approximately 150 cases have been reported in the literature [2]. <mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man [3]. The exact cause of PMDS is not known, however it is thought to result from the defect of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6-7</span></p>
+      <p>the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/3.0/). 1. <mark class="match">Introduction Persistent Mullerian duct syndrome (PMDS) was first described by Nilson in</mark> 1939.1 Subsequently, approximately 150 cases have been reported in the literature.2 <mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man.3 It is characterized by the persistence of the uterus, fallopian tubes and upper vagina in otherwise normally virilized boys. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 32</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Conclusions <mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man. The patient with PMDS has unilateral or bilateral cryptorchidism and is usually assigned to the male sex at birth &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man.3 It is characterized by the persistence of the uterus, fallopian tubes and upper vagina in otherwise normally virilized boys. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 32</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; R Choudhari2, Nasheen M Bagali3, Harish S Mane3, Jilani S Awati1 and Vipin Balachandran4 Abstract Introduction: Persistent Mullerian duct syndrome <mark class="match">is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man; only a few cases have been reported in the worldwide literature. We report the case of a 30-year-old man &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>PMDS <mark class="match">is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man.3 It is characterized by the persistence of the uterus, fallopian tubes and upper vagina in otherwise normally virilized boys. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 32</h3>
+    <div class="metrics"><span>exact run <b>34 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; from the defect of the synthesis or release of Mullerian inhibiting factor (MIF) or from a MIF receptor defect [2]. <mark class="match">The persistence of a large uterus-like paramesonephric duct in a man is in itself clinically unusual, but when it forms a part of the contents of a hernial sac, it must be considered a</mark> rarity [4]. Hernia uteri inguinalis (male form of PMDS type I) is one of the rare causes of male pseudo-hermaphroditism &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; müllerian structures do not regress either due to absence of Müllerian Inhibiting Substance (MIS) or lack of response to it. <mark class="match">The persistence of a large uterus-like paramesonephric duct in a man is in itself clinically unusual, but when it forms a part of the contents of a hernial sac, it must be considered a</mark> rarity.4</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 32</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.63</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; and a left obstructed inguinal hernia containing a uterus and fallopian tube (that is, hernia uteri inguinalis; type I male <mark class="match">form of PMDS) coincidentally detected during an operation for an obstructed left inguinal hernia with right cryptorchidism.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>∗Corresponding author. Tel.: +91 01952234369. E-mail address: afaksherwani@gmail.com (A.Y. Sherwani). <mark class="match">form of PMDS) coincidentally detected during an operation for an obstructed left inguinal hernia with right cryptorchidism.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 32</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; containing a uterus and fallopian tube (that is, hernia uteri inguinalis; type I male form of persistent Mullerian duct syndrome) <mark class="match">coincidentally detected during an operation for an obstructed left inguinal</mark> hernia. Case presentation: A 30-year-old South Indian man was admitted to our facility with a left-sided obstructed inguinal hernia of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>∗Corresponding author. Tel.: +91 01952234369. E-mail address: afaksherwani@gmail.com (A.Y. Sherwani). form of PMDS) <mark class="match">coincidentally detected during an operation for an obstructed left inguinal</mark> hernia with right cryptorchidism.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 32</h3>
+    <div class="metrics"><span>3 runs, <b>51 words</b> matched, in passages of 58 words (earlier) and 68 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.14</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8-9</span></p>
+      <p>He had no history of recurrent hematuria or family history of such disorders. A <mark class="match">general physical examination revealed a man of</mark> <mark class="match-diff">muscular build</mark> <mark class="match">with well developed secondary sexual</mark> <mark class="match-diff">characteristics.</mark> <mark class="match">His urethra and penis were fully developed with a poorly developed right hemi-scrotum</mark> (Figure 1) <mark class="match">and no palpable right testis in the scrotum or inguinal canal.</mark> There was a non-reducible, tense, <mark class="match">tender swelling measuring approximately 10 × 8 cm in the left inguinal</mark> region. A cough impulse was absent. Other examinations and routine investigations were normal. Our patient was prepared and taken for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; He had been married for fifty years and was having 4 children, the youngest one being 38 year old female. <mark class="match">General physical examination revealed a man of</mark> <mark class="match-diff">sub-average built</mark> <mark class="match">with well developed secondary sexual</mark> <mark class="match-diff">characters.</mark> <mark class="match">His urethra and penis were fully developed with a poorly developed right hemi-scrotum</mark> <mark class="match">and no palpable right testis in the scrotum or inguinal canal.</mark> The left hemiscrotum was well developed and left testis was palpable in scrotum. There was a non-reducible, <mark class="match">tender swelling measuring approximately 10 × 8 cm in the left inguinal</mark> region with absent cough impulse. Baseline investigations were normal. Patient was prepared for surgery after obtaining a written consent. Exploration &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 32</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; features. Local physical examination revealed a left-sided obstructed inguinal hernia with an absence of the right testis in the scrotum. <mark class="match">Exploration of the inguinal canal revealed an indirect inguinal hernia containing</mark> omentum, the left corner of the uterus and a left fallopian tube. Extension of the incision revealed a well formed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; inguinal region with absent cough impulse. Baseline investigations were normal. Patient was prepared for surgery after obtaining a written consent. <mark class="match">Exploration of the inguinal canal revealed an indirect inguinal hernia containing</mark> a globular structure resembling uterus, fallopian tubes with an</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 32</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">Exploration of the inguinal canal revealed an indirect inguinal hernia containing</mark> omentum, the left corner of the uterus and a left fallopian tube. Extension of the incision revealed a well formed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; inguinal region with absent cough impulse. Baseline investigations were normal. Patient was prepared for surgery after obtaining a written consent. <mark class="match">Exploration of the inguinal canal revealed an indirect inguinal hernia containing</mark> a globular structure resembling uterus, fallopian tubes with an</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 32</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; testis embedded in the broad ligament (Figures 2 and 3). Total excision of the uterus with bilateral fallopian tubes and <mark class="match">right testis was performed and the operation was completed with left inguinal</mark> herniorraphy. Though the left testis was atrophic, a biopsy was taken and it was left in place to sustain hormone &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; pelvis with a thick fibrous band [Figs. 1 and 2]. Total excision of the uterus with fallopian tubes and atrophic <mark class="match">right testis was performed and the operation was completed with left inguinal</mark> hernioplasty [Figs. 3 and 4]. Our patient had an uneventful postoperative period. Grossly, the specimens removed were identified as a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>38 words</b> matched, in passages of 42 words (earlier) and 39 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">Grossly, the specimens removed were identified as a uterus with patent endometrial and endocervical linings and two fallopian</mark> tubes with no ovaries. <mark class="match">The right testis measuring</mark> <mark class="match-diff">1</mark> <mark class="match">× 1 × 1 cm, was atrophic and embedded in the right broad ligament. The</mark> left testicular biopsy specimen measured 0.5 × 0.5 × 0.5 cm.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; and the operation was completed with left inguinal hernioplasty [Figs. 3 and 4]. Our patient had an uneventful postoperative period. <mark class="match">Grossly, the specimens removed were identified as a uterus with patent endometrial and endocervical linings and two fallopian</mark> tubes. <mark class="match">The right testis measuring</mark> <mark class="match-diff">2</mark> <mark class="match">× 1 × 1 cm, was atrophic and embedded in the right broad ligament. The</mark> specimen was sent for histopathological examination which revealed uterine muscular tissue with its cavity lined by endometrial tissue and congested &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 32</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>Gujar et al. Journal of Medical Case Reports 2011, 5:586 http://www.jmedicalcasereports.com/content/5/1/586 Page 2 of 5 (Figure 7). <mark class="match">No evidence of malignancy was seen in tissue samples from</mark> either testicle.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; fallopian tubes. No ovarian tissue was seen. Sections from right testes showed atrophic semineferous tubules, Sertoli cells and Leydig cells. <mark class="match">No evidence of malignancy was seen in tissue samples from</mark> testicle. Post-operative karyotype analyses of the patient revealed 46, XY.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 32</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; [6]. In female pseudo-hermaphrodites, the gonads are ovaries, but male tendencies are seen in the organ of reproduction [7]. Conversely, <mark class="match">male pseudo-hermaphroditism is a condition in which the gonads are testes but the internal genitalia are not completely virilized.</mark> Male intersex may present (1) with masculine external genitalia with fully</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; 2. Picture showing right testis in the broad ligament, fallopian tube and uterus extending toward midline. Fig. 3. 3. Discussion <mark class="match">Male pseudo-hermaphroditism is a condition in which the gonads are testes but the internal genitalia are not completely virilized.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 32</h3>
+    <div class="metrics"><span>2 runs, <b>40 words</b> matched, in passages of 42 words (earlier) and 41 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>It is possible for pseudo-hermaphroditism to be undetected until puberty [9]. <mark class="match">PMDS is a rare form of internal male</mark> <mark class="match-diff">pseudo-hermaphroditism</mark> <mark class="match">in which Mullerian duct derivatives are seen in men. It was first described by Nilson in</mark> 1939 [1]. <mark class="match">Subsequently, approximately 150 cases have been reported. A familial association has been found in some</mark> cases [2].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>It is possible for pseudo-hermaphroditism to be undetected until puberty.6 <mark class="match">PMDS is a rare form of internal male</mark> <mark class="match-diff">pseudohermaphroditism</mark> <mark class="match">in which Mullerian duct derivatives are seen in men. It was first described by Nilson in</mark> 1939.1 <mark class="match">Subsequently, approximately 150 cases have been reported. A familial association has been found in some</mark> cases.2 The exact cause of PMDS is not known, however it is thought to result from a defect of the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 32</h3>
+    <div class="metrics"><span>4 runs, <b>105 words</b> matched, in passages of 140 words (earlier) and 107 (later)</span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23-24</span></p>
+      <p><mark class="match">The exact cause of PMDS is not known, however it is thought to result from a defect of the synthesis or release of MIF, or from defects in the MIF receptor.</mark> MIF is released by the Sertoli cells in fetal tissue from seven weeks of gestation onwards, and is responsible for the regression of the Mullerian duct in the male fetus. <mark class="match">Defects in the MIF gene lead to the persistence of a uterus and fallopian tube in males. It is likely that remnant Mullerian structures lead to cryptorchidism by hindering the normal testicular descent</mark> mechanism [2]. individual. <mark class="match">Patients with PMDS usually have normal development of external genitalia and secondary sexual</mark> characteristics [5]. <mark class="match">The typical patient with PMDS has unilateral or bilateral cryptorchidism and is assigned to the male sex at birth without hesitation, as they have normal male genotypes and</mark> phenotypes [2]. Two anatomic variants of PMDS have been described: male and female. The male form is encountered in 80% &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16-17</span></p>
+      <p>&hellip; by Nilson in 1939.1 Subsequently, approximately 150 cases have been reported. A familial association has been found in some cases.2 <mark class="match">The exact cause of PMDS is not known, however it is thought to result from a defect of the synthesis or release of MIF, or from defects in the MIF receptor.</mark> <mark class="match">Defects in the MIF gene lead to the persistence of a uterus and fallopian tube in males. It is likely that remnant Mullerian structures lead to cryptorchidism by hindering the normal testicular descent</mark> mechanism.2 <mark class="match">Patients with PMDS usually have normal development of external genitalia and secondary sexual</mark> characteristics.5 <mark class="match">The typical patient with PMDS has unilateral or bilateral cryptorchidism and is assigned to the male sex at birth without hesitation, as they have normal male genotypes and</mark> phenotypes.2 Two anatomic variants of PMDS have been described: male and female. The male form is encountered in 80–90% of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man [3]. <mark class="match">The exact cause of PMDS is not known, however it is thought to result from</mark> <mark class="match-diff">the</mark> <mark class="match">defect of the synthesis or release of</mark> Mullerian inhibiting factor (MIF) or from a MIF receptor defect [2]. The persistence of a large uterus-like paramesonephric duct in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; by Nilson in 1939.1 Subsequently, approximately 150 cases have been reported. A familial association has been found in some cases.2 <mark class="match">The exact cause of PMDS is not known, however it is thought to result from</mark> <mark class="match-diff">a</mark> <mark class="match">defect of the synthesis or release of</mark> MIF, or from defects in the MIF receptor. Defects in the MIF gene lead to the persistence of a uterus &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 32</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man. The <mark class="match">patient with PMDS has unilateral or bilateral cryptorchidism and is</mark> usually assigned to the male sex at birth without hesitation. Since patients are phenotypically male, the diagnosis is usually not &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>Patients with PMDS usually have normal development of external genitalia and secondary sexual characteristics.5 The typical <mark class="match">patient with PMDS has unilateral or bilateral cryptorchidism and is</mark> assigned to the male sex at birth without hesitation, as they have normal male genotypes and phenotypes.2 Two anatomic variants &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 32</h3>
+    <div class="metrics"><span>3 runs, <b>85 words</b> matched, in passages of 88 words (earlier) and 87 (later)</span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.71</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; and is assigned to the male sex at birth without hesitation, as they have normal male genotypes and phenotypes [2]. <mark class="match">Two anatomic variants of PMDS have been described: male and female. The male form is encountered in</mark> 80% to 90% <mark class="match">of cases, characterized by unilateral cryptorchidism with contralateral inguinal hernia, and can be one of</mark> <mark class="match">two types: the first type is hernia uteri inguinalis, which is characterized by one descended testis and herniation of the ipsilateral corner of uterus and fallopian tube into the inguinal canal. The second type is crossed testicular ectopia, which is characterized by herniation of both testes and the entire uterus with both fallopian</mark> tubes [5].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; cryptorchidism and is assigned to the male sex at birth without hesitation, as they have normal male genotypes and phenotypes.2 <mark class="match">Two anatomic variants of PMDS have been described: male and female. The male form is encountered in</mark> 80–90% <mark class="match">of cases, characterized by unilateral cryptorchidism with contralateral inguinal hernia, and can be one of</mark> the <mark class="match">two types: the first type is hernia uteri inguinalis, which is characterized by one descended testis and herniation of the ipsilateral corner of uterus and fallopian tube into the inguinal canal. The second type is crossed testicular ectopia, which is characterized by herniation of both testes and the entire uterus with both fallopian</mark> tubes.5</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 32</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; such as infertility and malignant change. Hernia uteri inguinalis is the type I male form of persistent Mullerian duct syndrome, <mark class="match">characterized by one descended testis and herniation of the ipsilateral corner of</mark> the uterus and fallopian tube into the inguinal canal.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; contralateral inguinal hernia, and can be one of the two types: the first type is hernia uteri inguinalis, which is <mark class="match">characterized by one descended testis and herniation of the ipsilateral corner of</mark> uterus and fallopian tube into the inguinal canal. The second type is crossed testicular ectopia, which is characterized by herniation &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 32</h3>
+    <div class="metrics"><span>3 runs, <b>81 words</b> matched, in passages of 85 words (earlier) and 83 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;26-27</span></p>
+      <p><mark class="match">Clinically, the persistence of a uterus and fallopian tubes leads to either cryptorchidism or inguinal hernia depending on whether or not Mullerian derivatives can be mobilized during testicular</mark> descent [3]. <mark class="match">If the uterus and fallopian tube are mobile, they may descend into the inguinal canal during testicular descent. However, if the Mullerian structures are relatively immobile testicular descent may be</mark> impeded [5,10,11]. <mark class="match">PMDS is usually coincidently detected during surgical operation, as in our patient’s case. However pre-operative ultrasonography, computerized tomography and MRI allow possible pre-operative</mark> diagnosis [3]. The prognosis depends upon the integrity of the testicular tissue and successful correction of cryptorchidism, which is often &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19-20</span></p>
+      <p>1287 <mark class="match">Clinically, the persistence of a uterus and fallopian tubes leads to either cryptorchidism or inguinal hernia depending on whether or not Mullerian derivatives can be mobilized during testicular</mark> descent.3 <mark class="match">If the uterus and fallopian tube are mobile, they may descend into the inguinal canal during testicular descent. However, if the Mullerian structures are relatively immobile testicular descent may be</mark> impeded.5,7,8 <mark class="match">PMDS is usually coincidently detected during surgical operation, as in our patient’s case. However pre-operative ultrasonography, computerized tomography and MRI allow possible pre-operative</mark> diagnosis.3 Management of PMDS is controversial. An element of deciding on intervention is largely based on reducing risk of malignancy, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 32</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>Conclusions <mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man.</mark> The patient with PMDS has unilateral or bilateral cryptorchidism and is usually assigned to the male sex at birth without &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>rare malignancies including adenocarcinomas of the mullerian duct associated with retained mullerian structures.10,11 4. Conclusion <mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man.</mark> Since patients are phenotypically male, the diagnosis is usually not suspected until surgery is performed for cryptorchidism or hernia repair. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 32</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p><mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man [3]. The exact cause of PMDS is not known, however it is thought to result from the defect of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>rare malignancies including adenocarcinomas of the mullerian duct associated with retained mullerian structures.10,11 4. Conclusion <mark class="match">PMDS is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man. Since patients are phenotypically male, the diagnosis is usually not suspected until surgery is performed for cryptorchidism or hernia &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 32</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; R Choudhari2, Nasheen M Bagali3, Harish S Mane3, Jilani S Awati1 and Vipin Balachandran4 Abstract Introduction: Persistent Mullerian duct syndrome <mark class="match">is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man; only a few cases have been reported in the worldwide literature. We report the case of a 30-year-old man &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>rare malignancies including adenocarcinomas of the mullerian duct associated with retained mullerian structures.10,11 4. Conclusion PMDS <mark class="match">is a rare form of male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal</mark> man. Since patients are phenotypically male, the diagnosis is usually not suspected until surgery is performed for cryptorchidism or hernia &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 32</h3>
+    <div class="metrics"><span>exact run <b>110 words</b></span>
+      <span>LCS <b>0.85</b></span><span>5-gram Jaccard <b>0.73</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36-38</span></p>
+      <p>&hellip; patient with PMDS has unilateral or bilateral cryptorchidism and is usually assigned to the male sex at birth without hesitation. <mark class="match">Since patients are phenotypically male, the diagnosis is usually not suspected until surgery is performed for cryptorchidism or hernia repair. Hernia uteri inguinalis is type I of the male form of PMDS, characterized by one descended testis and the herniation of the ipsilateral corner of the uterus and fallopian tube into the inguinal canal. In order to prevent further complications such as infertility and malignant change, the surgeon should be aware of PMDS while dealing with patients who present with unilateral or bilateral cryptorchidism. In summary, in cases of unilateral or bilateral cryptorchidism associated with hernia, as in our patient’s case, the possibility of PMDS should be kept in mind.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; male pseudo-hermaphroditism characterized by the presence of Mullerian duct structures in an otherwise phenotypically, as well as genotypically, normal man. <mark class="match">Since patients are phenotypically male, the diagnosis is usually not suspected until surgery is performed for cryptorchidism or hernia repair. Hernia uteri inguinalis is type I of the male form of PMDS, characterized by one descended testis and the herniation of the ipsilateral corner of the uterus and fallopian tube into the inguinal canal. In order to prevent further complications such as infertility and malignant change, the surgeon should be aware of PMDS while dealing with patients who present with unilateral or bilateral cryptorchidism. In summary, in cases of unilateral or bilateral cryptorchidism associated with hernia, as in our patient’s case, the possibility of PMDS should be kept in mind.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 32</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; Hernia uteri inguinalis is the type I male form of persistent Mullerian duct syndrome, characterized by one descended testis and <mark class="match">herniation of the ipsilateral corner of the uterus and fallopian tube into the inguinal canal.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; repair. Hernia uteri inguinalis is type I of the male form of PMDS, characterized by one descended testis and the <mark class="match">herniation of the ipsilateral corner of the uterus and fallopian tube into the inguinal canal.</mark> In order to prevent further complications such as infertility and malignant change, the surgeon should be aware of PMDS while &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 32</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; with inguinal hernia, as in our patient’s case, the possibility of persistent Mullerian duct syndrome should be kept in mind <mark class="match">in order to prevent further complications such as infertility and malignant</mark> change. Hernia uteri inguinalis is the type I male form of persistent Mullerian duct syndrome, characterized by one descended testis &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; one descended testis and the herniation of the ipsilateral corner of the uterus and fallopian tube into the inguinal canal. <mark class="match">In order to prevent further complications such as infertility and malignant</mark> change, the surgeon should be aware of PMDS while dealing with patients who present with unilateral or bilateral cryptorchidism. In &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 32</h3>
+    <div class="metrics"><span>near-exact run <b>15 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39</span></p>
+      <p>Consent <mark class="match">Written informed consent was obtained from the patient for publication of</mark> <mark class="match-diff">this</mark> <mark class="match">case report and</mark> any accompanying images. A copy of the written consent is available for review by the Editor-in-Chief of this journal.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; part of academic exercise in the hospital. Ethical approval Ethical approval given by the Academic Committee District Hospital Baramulla. A <mark class="match">written informed consent was obtained from the patient for publication of</mark> <mark class="match-diff">the</mark> <mark class="match">case report and</mark> various images which may be used with the same. The patient being a major gave a written consent of the &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

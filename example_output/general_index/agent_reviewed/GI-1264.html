@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethnobotany, diverse food uses, claimed  (38 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Ethnobotany, diverse food uses, claimed health benefits and implications on conservation of barley landraces in North Eastern Ethiopia highlands &harr; Revisit to Ethiopian Traditional Barley-Based Food</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Ethnobotany, diverse food uses, claimed health benefits and implications on conservation of barley landraces in North Eastern Ethiopia highlands</h2><p class="meta">Hailemichael Shewayrga, Peter A Sopade &middot; 2011</p><a class="doi" href="https://doi.org/10.1186/1746-4269-7-19">doi.org/10.1186/1746-4269-7-19</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Revisit to Ethiopian Traditional Barley-Based Food</h2><p class="meta">Mohammed, Jemal, Seleshi, Semeneh, Nega, Fetene, Lee, Mooha &middot; 2016</p><a class="doi" href="https://doi.org/10.1016/j.jef.2016.06.001">doi.org/10.1016/j.jef.2016.06.001</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>18%</strong> of the later article (2016) &middot; <strong>9%</strong> of the earlier (2011)</span> <span>matched words <strong>885</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>38</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>38</b> runs found (top 25 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 25</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>Hailemichael Shewayrga1* and Peter A Sopade2,3 Abstract Background: <mark class="match">Barley is the number one food crop in the highland parts of North Eastern Ethiopia produced by subsistence farmers grown as landraces.</mark> Information on the ethnobotany, food utilization and maintenance of barley landraces is valuable to design and plan germplasm conservation strategies &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>a b s t r a c t <mark class="match">Barley is the number one food crop in the highland parts of North Eastern Ethiopia produced by subsistence farmers grown as landraces.</mark> Barley producers in Ethiopia have given it the name gebs ye ehil nigus, which means barley is the king of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>35 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; for diverse uses with more than 20 types of barley dishes and beverages reportedly prepared in the study area. The <mark class="match">products are prepared from either</mark> <mark class="match-diff">boiled/roasted</mark> <mark class="match">whole grain,</mark> <mark class="match-diff">raw-</mark> <mark class="match">and roasted-milled grain, or cracked grain as main, side, ceremonial, and recuperating dishes. The various</mark> <mark class="match-diff">barley</mark> <mark class="match">traditional foods have perceived qualities and health benefits by the</mark> farmers. Fifteen diverse barley landraces were reported by farmers, and the ethnobotany of the landraces reflects key quantitative and qualitative &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; dabo, kolo, genfo, beso, chuko, shamet, tihlo, kinch, and shorba are the most commonly known traditional Ethiopian barley-based foods. These <mark class="match">products are prepared from either</mark> <mark class="match-diff">roasted</mark> <mark class="match">whole grain,</mark> <mark class="match-diff">raw</mark> <mark class="match">and roasted-milled grain, or cracked grain as main, side, ceremonial, and recuperating dishes. The various</mark> <mark class="match-diff">barley-based</mark> <mark class="match">traditional foods have perceived qualities and health benefits by the</mark> consumers. For example, genfo is served to breast-feeding mothers with the belief that it enhances breast milk production and serves &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 25</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p><mark class="match">Farmers store barley grains and seeds in a well-prepared underground pit to protect</mark> from weevils and molds damage as well as other physiological changes that cause loss of viability. Produces from different landraces &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; Ethiopia. However, it performs best at the higher elevations in the northern and central regions of the country [2]. Ethiopian <mark class="match">farmers store barley grains and seeds in a well-prepared underground pit to protect</mark> them from weevils and molds damage as well as from other physiological changes that cause loss of viability [7]. Barley &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>mixtures. From interviews, <mark class="match">barley grains can be stored for</mark> <mark class="match-diff">5-25</mark> <mark class="match">years depending on the storage conditions, with dry and cold places being ideal for</mark> long storage. However, nowadays farmers hardly produce any surplus that can be stored for more than a year. Very small &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; protect them from weevils and molds damage as well as from other physiological changes that cause loss of viability [7]. <mark class="match">Barley grains can be stored for</mark> <mark class="match-diff">5e25</mark> <mark class="match">years depending on the storage conditions, with dry and cold places being ideal for</mark> long-term storage [8].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 25</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;73</span></p>
+      <p>&hellip; or shrubs are observed (e.g. Figure 3). Only barley can be planted in these areas. By the farmers’ estimates, about <mark class="match">90% of the produce is used for home consumption, of which about 10% is for local beverages</mark> while the rest is for food. This figure is higher than 40% [7] and 79% [24] quoted earlier for national &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; malting, and brewing, in developing countries like Ethiopia, it is produced mainly as a food crop. It is estimated that <mark class="match">90% of the produce is used for home consumption, of which about 10% is for local beverages</mark> [2]. Furthermore, barley is a popular hunger breaker or relief crop during periods of food shortage in some parts of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 25</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; in Ethiopia are Oromiya, Amhara and Tigray Regional States, which account for about 87% of the national barley production [1]. <mark class="match">Therefore, barley holds an important position in the food security of Ethiopia.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4</span></p>
+      <p>&hellip; is an early harvested crop and is also used as a substitute crop for wheat when wheat prices are high. <mark class="match">Therefore, barley holds an important position in the food security of Ethiopia.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>13 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;76</span></p>
+      <p>&hellip; study areas. The expression “barley is the king of crops (”gebs ye ehil nigus”)” emphasizes its suitability for diverse use. <mark class="match">More than 20 types of traditional barley foods and beverages</mark> <mark class="match-diff">were</mark> <mark class="match">described by</mark> farmers. Some of these dishes and beverages like beso, shamia, tihlo, korefe and genfo are exclusively prepared from barley. Some &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; their socioeconomic and cultural roles are not well recorded and documented like most of the Ethiopian cultural foods. At present, <mark class="match">more than 20 types of traditional barley foods and beverages</mark> <mark class="match-diff">are</mark> <mark class="match">described by</mark> farmers [7].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>31 words</b> matched, in passages of 50 words (earlier) and 37 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2-3</span></p>
+      <p>&hellip; designated for food. However, in Ethiopia and many developing countries, barley is produced mainly as a food crop, and it <mark class="match">is the fifth most important cereal crop in Ethiopia after</mark> <mark class="match-diff">tef,</mark> <mark class="match">maize,</mark> <mark class="match-diff">sorghum</mark> <mark class="match">and wheat</mark> [1]. The country is recognized as the secondary centre of diversity for barley [2], and the Ethiopian barley germplasm <mark class="match">has been important worldwide as a source of useful genes for traits such as disease resistance</mark> [3,4]. The crop is produced by subsistence farmers mostly grown as landraces with little or no application of fertilizers, pesticides &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11-12</span></p>
+      <p>emphasize its suitability for preparing many of the known traditional dishes and beverages of Ethiopians [7]. Barley <mark class="match">is the fifth most important cereal crop in Ethiopia after</mark> <mark class="match-diff">teff,</mark> <mark class="match">maize,</mark> <mark class="match-diff">sorghum,</mark> <mark class="match">and wheat</mark> [10]. The Ethiopian barley germ plasm <mark class="match">has been important worldwide as a source of useful genes for traits such as disease resistance</mark> [11,12]. Under extreme marginal conditions of drought, frost, and poor soil fertility, barely is the most dependable cereal and is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>15 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; barley is done either by special stone mill (traditional hand-grind grains using a stone grinder) or motorised mill. The flour <mark class="match">can be stored from 6 months to 10 years depending on the</mark> <mark class="match-diff">temperature</mark> <mark class="match">of the</mark> area with high temperature storage places increasing the rate of deterioration. Containers made of clay (pots) or mud and/or animal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; motorized mill, the temperatures have been measured to reach up to 75C [15]. The flour from the traditional stone grinder <mark class="match">can be stored from 6 months to 10 years depending on the</mark> <mark class="match-diff">climate</mark> <mark class="match">of the</mark> area, with the rate of deterioration</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>35 words</b> matched, in passages of 36 words (earlier) and 35 (later)</span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; (Figure 4). The food value of barley as sources of energy is highly acknowledged by the farmers. Some dishes are <mark class="match">served to breast-feeding mothers with the belief that they enhance breast milk production. Besides, some dishes are claimed to be a remedy for gastritis, while</mark> some <mark class="match">others are reported to be a good substitute for breast</mark> milk; good to heal broken bones and fractures. For foods prepared from flour, the milling of barley is done either &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; are prepared as main, side, and ceremonial dishes (wedding and annual festivals). Sometimes they are primed as recuperating dishes and <mark class="match">served to breast-feeding mothers with the belief that they enhance breast milk production. Besides, some dishes are claimed to be a remedy for gastritis, while</mark> <mark class="match">others are reported to be a good substitute for breast</mark> milk or good to heal broken bones and fractures.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 25</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; if time is limited, the dough can be fermented for only one or two days. The injera from well fermented <mark class="match">dough makes a better sourer taste and has good storability.</mark> The higher is the altitude, the longer is the fermentation time required as temperature would be lower. Lactic acid bacteria &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; the altitude, the longer the fermentation time required, as the temperature would be lower [7]. Injera from well- and longfermented <mark class="match">dough makes a better sourer taste and has good storability.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 25</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; thickness of a pizza base) compared to injera. It is served either with butter, milk, or linseed paste. It is <mark class="match">instant bread usually prepared for immediate consumption for children or as an emergency food when no injera or kolo is available.</mark> The term kita is used for any product prepared from unfermented dough with or without qualifying it. Dabo is leavened &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; Kita Kita is a dry, thin, flat bread with a chew consistency similar to a chewy pretzel. It is an <mark class="match">instant bread usually prepared for immediate consumption for children or as an emergency food when no injera or kolo is available.</mark> Sometimes by topping with sugar it is used to train children to eat properly [19]. Undeniably, if market bakery (dabo) &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>62 words</b> matched, in passages of 72 words (earlier) and 83 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46-47</span></p>
+      <p>For making <mark class="match">kita, the flour is mixed with water and kneaded by hand with a pinch of salt to make thick unfermented dough.</mark> <mark class="match-diff">Then, it is</mark> <mark class="match">baked immediately on both sides using a clay pan (mitad) or iron pan</mark> (biret mitad) by turning after being baked on one side. <mark class="match">Kita is a relatively thicker and harder bread but smaller in size (about the size and thickness of a pizza base) compared</mark> <mark class="match-diff">to</mark> <mark class="match">injera. It</mark> is served either with butter, milk, or linseed paste. It is instant bread usually prepared for immediate consumption for children &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p>To make <mark class="match">kita, the flour is mixed with water and kneaded by hand with a pinch of salt to make thick unfermented dough.</mark> <mark class="match-diff">It is then</mark> <mark class="match">baked immediately on both sides using a clay pan (mitad) or iron pan</mark> (biret-mitad). When one side is baked enough, it is turned inside out, so as to allow the other side to bake. <mark class="match">Kita is a relatively thicker and harder bread but smaller in size (about the size and thickness of a pizza base) compared</mark> <mark class="match-diff">with</mark> <mark class="match">injera. It</mark> can be served either alone or with butter, milk, and linseed paste.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>54 words</b> matched, in passages of 72 words (earlier) and 60 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; available. The term kita is used for any product prepared from unfermented dough with or without qualifying it. Dabo is <mark class="match">leavened homemade bread, which is much thicker and softer than kita. The dough is prepared thick with salt added for an overnight fermentation. A leaven (ersho) is added as</mark> <mark class="match-diff">a starter</mark> <mark class="match">of fermentation, which is also the case</mark> for injera. The ersho is usually obtained by saving a small amount of the previous injera dough. Dabo <mark class="match">is baked on both sides by burning fire on both sides after covering the top with</mark> leaves/mud/clay. It is usually prepared for holidays or cultural gatherings. Although wheat is the preferred crop for dabo, barley is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>4.1.3. Dabo Dabo is a <mark class="match">leavened homemade bread, which is much thicker and softer than kita. The dough is prepared thick with salt added for an overnight fermentation. A leaven (ersho) is added as</mark> <mark class="match-diff">an initiator</mark> <mark class="match">of fermentation, which is also the case</mark> with injera. Dabo or Ethiopians bread <mark class="match">is baked on both sides by burning fire on both sides after covering the top with</mark> leaves and mud/clay. It is usually prepared for holidays or cultural gatherings.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>32 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;57</span></p>
+      <p>&hellip; using mortar and pestle or hand rubbed to remove the remaining hulls followed by final blowing. Kolo is consumed sole <mark class="match">or mixed with</mark> <mark class="match-diff">roasted</mark> <mark class="match">field pea, faba bean,</mark> <mark class="match-diff">safflower or</mark> <mark class="match">chickpea. It is usually consumed as a snack dish served before the main dish, and during coffee ceremony and other cultural occasions.</mark> Kolo is also a good travelling food as it stores well. Temej, Nechita and Ginbote are the preferred landraces for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p>This popular local snack, kolo, is consumed either alone <mark class="match">or mixed with</mark> <mark class="match-diff">peanuts,</mark> <mark class="match">field pea, faba bean,</mark> <mark class="match-diff">sunflower, and</mark> <mark class="match">chickpea. It is usually consumed as a snack dish served before the main dish, and during coffee ceremony and other cultural occasions.</mark> As it is already known, coffee is the most common social drink that is shared with neighbors and at that &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;76</span></p>
+      <p>&hellip; and urban areas) to prepare barley flour for genfo for an expectant mother and barley is the crop of choice. <mark class="match">A postnatal mother eats genfo with spiced butter for breakfast and her guests are also served genfo.</mark> <mark class="match-diff">Neighbours</mark> <mark class="match">and close relatives usually prepare barley genfo and</mark> take to the new mother. Besides, tela is sold in small towns and cities as a source of income for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37-38</span></p>
+      <p>&hellip; habit to prepare genfo for an expectant mother. For this purpose, barley grain is the number one crop to choose. <mark class="match">A postnatal mother eats genfo with spiced butter for breakfast and her guests are also served genfo.</mark> <mark class="match-diff">Neighbors</mark> <mark class="match">and close relatives usually prepare barley genfo and</mark> give it to the new mother. In addition, genfo is also considered as an appropriate complementary food for children aged &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>24 words</b> matched, in passages of 29 words (earlier) and 31 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;60-61</span></p>
+      <p>&hellip; starch in the grain due to roasting. Gelatinized starch generally absorbs more water, and swells more than non-gelatinised starch [21]. <mark class="match">The lightly roasted grain is milled and sieved to remove</mark> remaining hull. The flour is <mark class="match">added with some salt in boiled water and cooked with</mark> <mark class="match-diff">occasional</mark> <mark class="match">stirring. Genfo is</mark> served hot either in the pot or in a bowl with spiced butter, honey, berbere (spiced paprika/chilli) or linseed paste. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>During the preparation of genfo, <mark class="match">the lightly roasted grain is milled and sieved to remove</mark> the remaining hull. The flour is then <mark class="match">added with some salt in boiled water and cooked with</mark> <mark class="match-diff">frequent</mark> <mark class="match">stirring. Genfo is</mark> usually prepared with a recipe made up of glutinous ingredients like butter mixed with berbere, honey, or linseed paste [8]. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>46 words</b> matched, in passages of 47 words (earlier) and 49 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;67</span></p>
+      <p>&hellip; first and partially dehull with mortar and pestle before coarse milling and sieving followed by fine milling and subsequent sieving. <mark class="match">Beso is prepared using cold or hot water to moisten the flour on a bowl in such a way that it can be balled/rolled using hand and</mark> served. <mark class="match">Salt is usually added in the water, but sugar or melted spiced butter can also be</mark> <mark class="match-diff">added</mark> <mark class="match">if available.</mark> According to the farmers, beso cures gastritis. It also helps to alleviate food shortages during September - November because the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p><mark class="match">Beso is prepared using cold or hot water to moisten the flour on a bowl in such a way that it can be balled/rolled using hand and</mark> served (Fig. 3B). <mark class="match">Salt is usually added in the water, but sugar or melted spiced butter can also be</mark> <mark class="match-diff">added,</mark> <mark class="match">if available.</mark> Beso can also be prepared by mixing the flour with cold water and sugar, and served immediately in a cup &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>49 words</b> matched, in passages of 50 words (earlier) and 51 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;67</span></p>
+      <p>&hellip; used for preparing beso. Tihlo is prepared in Wag Hemra zone. The processing of barley for tihlo is similar to <mark class="match">beso but the grain is completely dehulled and the milling requires extra care to avoid mixing with flours from other</mark> <mark class="match-diff">crops</mark> <mark class="match">which might decrease the quality.</mark> Also, <mark class="match">more water is used to prepare tihlo than beso. Tihlo is usually balled by hand and served with freshly made hot shiro wot</mark> (sauce made from pulses flour and spices).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;48</span></p>
+      <p>&hellip; as a side dish, especially by Tigray communities. The processing of barley for tihlo is similar to that followed for <mark class="match">beso but the grain is completely dehulled and the milling requires extra care to avoid mixing with flours from other</mark> <mark class="match-diff">crops,</mark> <mark class="match">which might decrease the quality.</mark> In addition, <mark class="match">more water is used to prepare tihlo than beso. Tihlo is usually balled by hand and served with freshly made hot shiro wot</mark> (a sauce made from pulses flour and spices).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>126 words</b> matched, in passages of 147 words (earlier) and 153 (later)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.14</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;68-69</span></p>
+      <p>&hellip; prepared from cracked barley grains with Nechita and Ginbote as the preferred landraces. For kinche, the grain is dehulled using <mark class="match">mortar and pestle, roasted very lightly, cracked into four or five parts,</mark> <mark class="match-diff">sieved</mark> <mark class="match">and cooked in boiled water with occasional stirring to get a thick consistency.</mark> Sugar is added and kinche is served when it is cold, and spiced butter, if available, <mark class="match">can also be added.</mark> <mark class="match-diff">It</mark> <mark class="match">is considered as a luxury</mark> <mark class="match-diff">food and, therefore,</mark> <mark class="match">prepared occasionally for changing diet and/or as an alternative dish when other dishes are not readily available. The preparation of barley for</mark> <mark class="match-diff">shorba (soup)</mark> <mark class="match">is the same</mark> <mark class="match-diff">to</mark> <mark class="match">that of kinche except that more water is added to shorba. Thus, it is a drink served hot in a cup or using</mark> spoon in a bowl. It <mark class="match">can be mixed with some vegetables and pulses but it is usually served</mark> <mark class="match-diff">sole</mark> <mark class="match">with sugar,</mark> <mark class="match-diff">salt</mark> <mark class="match">and spiced butter (if available). It is a very important dish during Ramadan, when it might be prepared daily.</mark> v) Traditional Beverages Tela, filtered tela, korefe, bukre and areke are the various beverages locally prepared from barley . Tela &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49-50</span></p>
+      <p>4.3.4. Kinche and shorba For the preparation of kinche (Fig. 4A), the grain is dehulled using a <mark class="match">mortar and pestle, roasted very lightly, cracked into four or five parts,</mark> <mark class="match-diff">sieved,</mark> <mark class="match">and cooked in boiled water with occasional stirring to get a thick consistency.</mark> After adding salt and sugar, it is served when it becomes cold and, if available, spiced butter or ghee <mark class="match">can also be added.</mark> <mark class="match-diff">Kinche</mark> <mark class="match">is considered as a luxury</mark> <mark class="match-diff">food, and therefore</mark> <mark class="match">prepared occasionally for changing diet and/or as an alternative dish when other dishes are not readily available. The preparation of barley for</mark> <mark class="match-diff">soup, shorba,</mark> <mark class="match">is the same</mark> <mark class="match-diff">as</mark> <mark class="match">that of kinche except that more water is added to shorba. Thus, it is a drink served hot in a cup or using</mark> a spoon in a bowl. Shorba (Fig. 4B) <mark class="match">can be mixed with some vegetables and pulses but it is usually served</mark> <mark class="match-diff">alone</mark> <mark class="match">with sugar,</mark> <mark class="match-diff">salt,</mark> <mark class="match">and spiced butter (if available). It is a very important dish during Ramadan, when it might be prepared daily.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;79</span></p>
+      <p>&hellip; are believed to have scientific basis, which is well documented [31-37]. Barley contains b-glucan soluble fibre and antioxidants, vitamins, minerals, <mark class="match">and phytonutrients such as phenolics and lignans, which can reduce the risk of coronary heart disease, cholesterol absorption,</mark> <mark class="match-diff">diabetes</mark> <mark class="match">and certain cancers.</mark> Such health benefits have created a renewed interest in barley for food. For example, the USA Food and Drug Administration &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;52</span></p>
+      <p>&hellip; contains b-glucan soluble fiber and antioxidants, vitamins (vitamins A and E, niacin, and folate), minerals (calcium, magnesium, phosphorus, and potassium), <mark class="match">and phytonutrients such as phenolics and lignans, which can reduce the risk of coronary heart disease, cholesterol absorption,</mark> <mark class="match-diff">diabetes,</mark> <mark class="match">and certain cancers.</mark> Barley products rich in indigestible carbohydrates (dietary fiber and resistant starch) facilitate glycemic regulation through a mechanism involving fermentation by &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 25</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;79</span></p>
+      <p>&hellip; diabetes and certain cancers. Such health benefits have created a renewed interest in barley for food. For example, the USA <mark class="match">Food and Drug Administration has issued a health benefit endorsement for barley based on b-glucan effects on lowering blood cholesterol and reducing the risk of heart disease</mark> [38].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;52</span></p>
+      <p>&hellip; (soluble fiber), their health benefits have created a renewed interest in using it as a functional food. The United States <mark class="match">Food and Drug Administration has issued a health benefit endorsement for barley based on b-glucan effects on lowering blood cholesterol and reducing the risk of heart disease</mark> [26]. The medical use of barley has been reported by Mohammad et al [27].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>72 words</b> matched, in passages of 91 words (earlier) and 77 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;79</span></p>
+      <p>Health benefits of barley dishes In addition to the food values, the farmers often emphasised <mark class="match">the medicinal properties and health benefits of the different dishes prepared from</mark> <mark class="match-diff">barley.</mark> <mark class="match">For example,</mark> <mark class="match-diff">shamia</mark> <mark class="match">is believed to be a remedy for</mark> gastritis; muk can serve as a substitute for mother’s milk for children. Muk, genfo, kinche and other barley foods <mark class="match">are believed to heal broken bones and damaged body parts. Besides, these dishes are considered smooth and easily digestible to serve to</mark> <mark class="match">sick person who cannot take another form of food for quick recovery. The tradition of preparing genfo for postnatal mothers is related to the benefit of barley</mark> for quick recovery from the effect of child birth. The farmers also mentioned that barley is often fed to broken &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;56</span></p>
+      <p>In addition to the food values, the Ethiopian barley producers emphasized <mark class="match">the medicinal properties and health benefits of the different dishes prepared from</mark> <mark class="match-diff">it.</mark> <mark class="match">For example,</mark> <mark class="match-diff">beso</mark> <mark class="match">is believed to be a remedy for</mark> gastritis. Genfo and kinche <mark class="match">are believed to heal broken bones and damaged body parts. Besides, these dishes are considered smooth and easily digestible to serve to</mark> a <mark class="match">sick person who cannot take another form of food for quick recovery. The tradition of preparing genfo for postnatal mothers is related to the benefit of barley</mark> in providing quick recovery from the effect of child birth. Some of the health benefit claims about barley foods by &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;79</span></p>
+      <p>&hellip; that barley is often fed to broken or rested ox, a valuable asset for ploughing the land, for quick recovery. <mark class="match">Some of the health benefit claims about barley foods by the</mark> <mark class="match-diff">farmers</mark> <mark class="match">are believed to have scientific basis, which is well documented</mark> [31-37]. Barley contains b-glucan soluble fibre and antioxidants, vitamins, minerals, and phytonutrients such as phenolics and lignans, which can reduce &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;56</span></p>
+      <p>&hellip; for postnatal mothers is related to the benefit of barley in providing quick recovery from the effect of child birth. <mark class="match">Some of the health benefit claims about barley foods by the</mark> <mark class="match-diff">consumers</mark> <mark class="match">are believed to have scientific basis, which is well documented</mark> [34e39].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>78 words</b> matched, in passages of 95 words (earlier) and 82 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;87</span></p>
+      <p>&hellip; sieving, roasting) is very tiresome and time consuming. The manual processing and removal of the hull have also an acknowledged <mark class="match">wastage of some grains and it is also likely to have a negative effect on the nutritive value. It is important to investigate how</mark> to adapt for Ethiopia the various studies conducted elsewhere on barley as a food with a view <mark class="match">to mechanizing many</mark> <mark class="match-diff">labour-intensive</mark> <mark class="match">manual operations with simple utensils to maximize the benefits of barley as a food. Moreover,</mark> <mark class="match">various spices and sauces are</mark> <mark class="match-diff">used with the</mark> <mark class="match">different barley</mark> <mark class="match-diff">dishes. Although</mark> <mark class="match">these ingredients or additives are known to improve taste, no information is available on their effects on the nutritive values of each dish.</mark> There are many nutritional and health benefits of barley, and exploring these for the various Ethiopian traditional foods and beverages &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;57</span></p>
+      <p>&hellip; sieving, roasting), which are very tiresome and time consuming. During the manual processing and removal of the hull, there is <mark class="match">wastage of some grains and it is also likely to have a negative effect on the nutritive value. It is important to investigate how</mark> Ethiopia can adapt <mark class="match">to mechanizing many</mark> <mark class="match-diff">labor-intensive</mark> <mark class="match">manual operations with simple utensils to maximize the benefits of barley as a food. Moreover,</mark> although <mark class="match">various spices and sauces are</mark> <mark class="match-diff">also used with</mark> <mark class="match">different barley</mark> <mark class="match-diff">dishes and</mark> <mark class="match">these ingredients or additives are known to improve taste, no information is available on their effects on the nutritive values of each dish.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

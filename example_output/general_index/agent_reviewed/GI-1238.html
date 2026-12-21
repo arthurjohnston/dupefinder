@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long term results of arthroscopic bankar (57 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Long term results of arthroscopic bankart repair for traumatic anterior shoulder instability &harr; RETRACTED: Early outcome of arthroscopic Bankart&#x27;s repair for Recurrent traumatic anterior shoulder instability</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Long term results of arthroscopic bankart repair for traumatic anterior shoulder instability</h2><p class="meta">Gerard WW Ee, Sedeek Mohamed, Andrew HC Tan &middot; 2011</p><a class="doi" href="https://doi.org/10.1186/1749-799x-6-28">doi.org/10.1186/1749-799x-6-28</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>RETRACTED: Early outcome of arthroscopic Bankart&#x27;s repair for Recurrent traumatic anterior shoulder instability</h2><p class="meta">Saccomanni, Bernardino &middot; 2013</p><a class="doi" href="https://doi.org/10.1016/j.jcot.2013.05.001">doi.org/10.1016/j.jcot.2013.05.001</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>81%</strong> of the later article (2013) &middot; <strong>85%</strong> of the earlier (2011)</span> <span>matched words <strong>2,859</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>57</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 1, 12 value pairs the same in both, as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1238/4e3b77cbd40f7b20.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>57</b> runs found (top 13 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 13</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">the use of bio-absorbable suture anchors for patients that were followed up for at least two years from the date of surgery.</mark> Methods From 2004 to 2008, a total of 79 shoulders in 74 patients underwent arthroscopic Bankart repair for recurrent anterior &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-2</span></p>
+      <p>literature. In this context, we report the outcome of arthroscopic Bankart repair in anterior shoulder instability, with <mark class="match">the use of bio-absorbable suture anchors for patients that were followed up for at least two years from the date of surgery.</mark> The arthroscopic method offers a less invasive technique of Bankart repair for trau- matic anterior shoulder instability. We would like &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 13</h3>
+    <div class="metrics"><span>7 runs, <b>218 words</b> matched, in passages of 252 words (earlier) and 254 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0-3</span></p>
+      <p>Abstract Background: <mark class="match">The arthroscopic method offers a less invasive technique of Bankart repair for</mark> traumatic anterior shoulder instability. We would like to report the 2 year <mark class="match">clinical outcomes of bio-absorbable suture anchors used in traumatic anterior dislocations of the shoulder. Methods: Data from 79 shoulders in 74 patients were collected over 4 years</mark> (2004 - 2008). Each patient was followed-up <mark class="match">over a period of 2 years. The patients underwent arthroscopic Bankart repair using bio-absorbable suture anchors for their</mark> <mark class="match">shoulder instability. These surgeries were performed at a single institution by a single surgeon over the time period. The patients were assessed with two different outcome measurement tools. The University of California at Los Angeles (UCLA) shoulder rating scale and the Simple Shoulder Test (SST) score. The scores were calculated before surgery and at the 2-year follow-up. The recurrence rates, range of motion as well post-operative function and</mark> return <mark class="match">to sporting activities were evaluated. Results: SST results from the 12 domains showed a significant improvement from a mean of 6.1</mark> <mark class="match-diff">±</mark> <mark class="match">3.1 to 11.1</mark> <mark class="match-diff">±</mark> <mark class="match">1.8 taken at the 2-year follow-up</mark> (p <mark class="match">&lt; 0.0001). Data from the UCLA scale showed a Pre and</mark> Post Operative Mean of 20.2 ± 5.0 and 32.4 ± 4.6 respectively (p <mark class="match">&lt; 0.0001). 34 had excellent post-operative scores, 35 had good scores, 1 had fair score and 3 had poor scores. 75% of the patients returned to sports while 7.6% developed a recurrence of shoulder dislocation or subluxation. Conclusion: Arthroscopic Bankart repair with the use of suture anchors is a reliable</mark> treatment method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2-10</span></p>
+      <p>followed up for at least two years from the date of surgery. <mark class="match">The arthroscopic method offers a less invasive technique of Bankart repair for</mark> trau- matic anterior shoulder instability. We would like to report the 2-year <mark class="match">clinical outcomes of bio-absorbable suture anchors used in traumatic anterior dislocations of the shoulder. Methods: Data from 79 shoulders in 74 patients were collected over 4 years</mark> (2005e2009). Each patient was followed up <mark class="match">over a period of 2 years. The patients underwent arthroscopic Bankart repair using bio-absorbable suture anchors for their</mark> anterior <mark class="match">shoulder instability. These surgeries were performed at a single institution by a single surgeon over the time period. The patients were assessed with two different outcome measurement tools. The University of California at Los Angeles (UCLA) shoulder rating scale and the Simple Shoulder Test (SST) score. The scores were calculated before surgery and at the 2-year follow-up. The recurrence rates, range of motion as well post-operative function and</mark> re- turn <mark class="match">to sporting activities were evaluated. Results: SST results from the 12 domains showed a significant improvement from a mean of 6.1</mark> <mark class="match-diff"></mark> <mark class="match">3.1 to 11.1</mark> <mark class="match-diff"></mark> <mark class="match">1.8 taken at the 2-year follow-up</mark> ( p <mark class="match">&lt; 0.0001). Data from the UCLA scale showed a pre and</mark> post-operative mean of 20.2  5.0 and 32.4  4.6 respectively ( p <mark class="match">&lt; 0.0001). 34 had excellent post-operative scores, 35 had good scores, 1 had fair score and 3 had poor scores. 75% of the patients returned to sports while 7.6% developed a recurrence of shoulder dislocation or subluxation. Conclusion: Arthroscopic Bankart repair with the use of suture anchors is a reliable</mark> treat- ment method, with good clinical outcomes, excellent post-operative shoulder motion and</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 13</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>Conclusions <mark class="match">Arthroscopic Bankart repair with the use of suture anchors is a reliable</mark> treatment method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>shoulder dislocation or subluxation. Conclusion: <mark class="match">Arthroscopic Bankart repair with the use of suture anchors is a reliable</mark> treat- ment method, with good clinical outcomes, excellent post-operative shoulder motion and</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 13</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>Conclusion: Arthroscopic Bankart repair with the use of suture anchors is a reliable treatment <mark class="match">method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10-11</span></p>
+      <p>shoulder dislocation or subluxation. Conclusion: Arthroscopic Bankart repair with the use of suture anchors is a reliable treat- ment <mark class="match">method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark> Copyright a 2013, Delhi Orthopaedic Association. All rights reserved. RETRACTED * Tel.: þ39 3208007854. E-mail address: bernasacco@yahoo.it.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 13</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>Conclusions Arthroscopic Bankart repair with the use of suture anchors is a reliable treatment <mark class="match">method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10-11</span></p>
+      <p>shoulder dislocation or subluxation. Conclusion: Arthroscopic Bankart repair with the use of suture anchors is a reliable treat- ment <mark class="match">method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark> Copyright a 2013, Delhi Orthopaedic Association. All rights reserved. RETRACTED * Tel.: þ39 3208007854. E-mail address: bernasacco@yahoo.it.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 13</h3>
+    <div class="metrics"><span>3 runs, <b>209 words</b> matched, in passages of 213 words (earlier) and 211 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.76</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4-7</span></p>
+      <p><mark class="match">Introduction Recurrent shoulder dislocation or instability is common in young athletes. These injuries often occur during sports, preventing the individual from returning to these activities. The stability of the glenohumeral joint is maintained by the glenoid labrum. This labrum creates a socket-deepening effect hence preventing any shoulder dislocations. An avulsion of this anterior inferior labrum from the glenoid rim was first described by Perthes and Bankart in the early twentieth</mark> century [1,2]. <mark class="match">Since then, several open and arthroscopic techniques have been described to address anterior shoulder instability. These procedures address both capsuloligamentous laxity and labral pathologies via a variety of instruments, suture passages, knot-tying techniques and fixation devices. With the debate continuing regarding the indications for arthroscopic shoulder stabilization, recent studies have shown</mark> <mark class="match-diff">favorable</mark> <mark class="match">outcomes with regards to the arthroscopic</mark> method [3,4]. <mark class="match">Moreover, with continuing criticisms with regards to the wide dissection, loss of external rotation, and</mark> <mark class="match-diff">post-op</mark> <mark class="match">pain associated with the open repair, the demand for arthroscopic surgery has increased over the last two decade. However, despite advances in the understanding and techniques of arthroscopic surgery, failure rates have reported to be as high as 30%. As arthroscopic techniques have continued to evolve over the last decade, it is important to evaluate if these new techniques have resulted in an improved outcome.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-16</span></p>
+      <p>0976-5662/$ e see front matter Copyright a 2013, Delhi Orthopaedic Association. All rights reserved. http://dx.doi.org/10.1016/j.jcot.2013.05.001 1. <mark class="match">Introduction Recurrent shoulder dislocation or instability is common in young athletes. These injuries often occur during sports, preventing the individual from returning to these activities. The stability of the glenohumeral joint is maintained by the glenoid labrum. This labrum creates a socket-deepening effect hence preventing any shoulder dislocations. An avulsion of this anterior inferior labrum from the glenoid rim was first described by Perthes and Bankart in the early twentieth</mark> century.1,2 <mark class="match">Since then, several open and arthroscopic techniques have been described to address anterior shoulder instability. These procedures address both capsuloligamentous laxity and labral pathologies via a variety of instruments, suture passages, knot-tying techniques and fixation devices. With the debate continuing regarding the indications for arthroscopic shoulder stabilization, recent studies have shown</mark> <mark class="match-diff">favourable</mark> <mark class="match">outcomes with regards to the arthroscopic</mark> method.3,4 <mark class="match">Moreover, with continuing criticisms with regards to the wide dissection, loss of external rotation, and</mark> <mark class="match-diff">post-operative</mark> <mark class="match">pain associated with the open repair, the demand for arthroscopic surgery has increased over the last two decade. However, despite advances in the understanding and techniques of arthroscopic surgery, failure rates have reported to be as high as 30%. As arthroscopic techniques have continued to evolve over the last decade, it is important to evaluate if these new techniques have resulted in an improved outcome.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 13</h3>
+    <div class="metrics"><span>13 runs, <b>664 words</b> matched, in passages of 688 words (earlier) and 692 (later)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.14</b></span><span>5-gram Jaccard <b>0.68</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-13</span></p>
+      <p><mark class="match">the use of bio-absorbable suture anchors for patients that were followed up for at least two years from the date of surgery.</mark> <mark class="match">Methods From</mark> <mark class="match-diff">2004</mark> <mark class="match">to</mark> <mark class="match-diff">2008,</mark> <mark class="match">a total of 79 shoulders in 74 patients underwent arthroscopic Bankart repair for recurrent anterior glenohumeral instability by a single surgeon at our institution. Five patients</mark> <mark class="match-diff">had</mark> <mark class="match">bilateral shoulders</mark> repaired. We hence <mark class="match">conducted a retrospective analysis of a prospectively collected data after approval was sought for our study protocol from our hospital’s ethics committee. 5 patients were lost to follow-up for UCLA analysis and 6 patients did not complete the SST</mark> <mark class="match">questionnaire. Inclusion criteria for surgery included recurrent anterior glenohumeral subluxation or dislocation after an initial episode of traumatic anterior shoulder dislocation, a Bankart lesion confirmed by arthroscopic examination or ultrasound or Magnetic resonance imaging (MRI) and arthroscopic Bankart repair done using bio-absorbable suture anchors. The exclusion criteria were posterior instability, multidirectional instability, Hill-Sachs lesions more than 25% of the humeral head and bony Bankart lesion more than 25%. The degree of structural bony lesions was evaluated during arthroscopy, and patients demonstrating an engaging hill sacs or an inverted pear glenoid were taken to have significant bony</mark> loss [5]. <mark class="match">All patients demonstrated a positive apprehension test as well as a load and shift test. All patients had</mark> <mark class="match-diff">pre-operative</mark> <mark class="match">radiographs with an anterior-posterior, lateral, axillary and scapular-Y views taken. Magnetic resonance arthrograms were performed</mark> <mark class="match">patients with</mark> <mark class="match-diff">equovical</mark> <mark class="match">findings. The patients were included in the study after obtaining written, informed consent. Two different outcome scoring measures were used to evaluate the effectiveness of the arthroscopic Bankart repair. The shoulder rating scale of University of California Los Angeles</mark> (UCLA) [6] and the simple shoulder test (SST) [7]. <mark class="match">The SST consisted of a series of 12</mark> <mark class="match-diff">yesno</mark> <mark class="match">questions, measuring pain and function of the shoulder through assessing the patient’s ability to perform 12 simple tasks with the affected shoulder. The maximum total score was 12 points, with a higher score indicating better function. The UCLA was used to evaluate the patient’s pain, function, forward flexion, strength and patient satisfaction. These five items are rated on ordinal scales of different lengths and scoring points. The maximum total score possible is 35, with a higher score indicating better shoulder function. We assigned a score of</mark> <mark class="match-diff">34-35</mark> <mark class="match">points as excellent,</mark> <mark class="match-diff">29-33</mark> <mark class="match">points as good,</mark> <mark class="match-diff">21-28</mark> <mark class="match">as mild, and 20 or less as poor. The UCLA and SST were chosen based on reproducibility, practicability, ease of use and ease of incorporation in clinical practice. We believe that they were the most responsive scoring systems and also most accurately reflect the outcomes of the surgery by assessing the tasks the patients are able to perform with the</mark> shoulder [8]. <mark class="match">The UCLA has also shown to have a low inter-observer</mark> variability [9], <mark class="match">while the SST has also been shown to satisfy the American Shoulder and Elbow Surgeons recommended attributes for a shoulder function assessment</mark> form [10]. <mark class="match">Furthermore, these 2 outcome scores have also been used on numerous occasions in evaluating instability of the</mark> shoulder [11]. <mark class="match">Data analysis comparing the pre-operative and</mark> <mark class="match-diff">postoperative</mark> <mark class="match">UCLA scores were done using the Wilcoxon matched pairs test and data comparing the before and after surgery outcomes for the SST were done using the Unpaired T test. A value of p &lt; 0.001 was taken as significant. All patients were followed up in clinic at 2 weeks, 1 month and then at 6 monthly intervals. All patients had a minimum of 2 years follow-up. Pre and</mark> post operative <mark class="match">range of motion, function and return to sports were recorded. Treatment failure was regarded as recurrent shoulder dislocation, any sensation of subluxation, or instability preventing return to full activity or requiring a further stabilizing procedure.</mark> <mark class="match">Surgical procedure All operations were performed with the use of a standardised technique by the same surgeon. After induction of a general anaesthesia, the patient was placed in a beach chair position and a thorough examination under anaesthesia was performed to assess the magnitude and direction of instability. The shoulder was prepared and draped in a sterile manner, and the bony landmarks were marked carefully to maintain orientation throughout the procedure. A standard posterior</mark> viewing portal was established approximately 2 cm inferior and one cm medial to the acromial angle. Two anterior portals were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17-22</span></p>
+      <p>&hellip; examination for concomitant pathology, surgical techniques and the postoperative therapy programme for a successful outcome of arthroscopic Bankart repair with <mark class="match">the use of bio-absorbable suture anchors for patients that were followed up for at least two years from the date of surgery.</mark> 2. Materials and <mark class="match">methods From</mark> <mark class="match-diff">2005</mark> <mark class="match">to</mark> <mark class="match-diff">2009,</mark> <mark class="match">a total of 79 shoulders in 74 patients underwent arthroscopic Bankart repair for recurrent anterior glenohumeral instability by a single surgeon at our institution. Five patients</mark> <mark class="match-diff">underwent</mark> <mark class="match">bilateral shoulders</mark> stabilization. We <mark class="match">conducted a retrospective analysis of a prospectively collected data after approval was sought for our study protocol from our hospital’s ethics committee. 5 patients were lost to follow-up for UCLA analysis and 6 patients did not complete the SST</mark> questionnaire because at last the patients refused the <mark class="match">questionnaire. Inclusion criteria for surgery included recurrent anterior glenohumeral subluxation or dislocation after an initial episode of traumatic anterior shoulder dislocation, a Bankart lesion confirmed by arthroscopic examination or ultrasound or Magnetic resonance imaging (MRI) and arthroscopic Bankart repair done using bio-absorbable suture anchors. The exclusion criteria were posterior instability, multidirectional instability, Hill-Sachs lesions more than 25% of the humeral head and bony Bankart lesion more than 25%. The degree of structural bony lesions was evaluated during arthroscopy, and patients demonstrating an engaging hill sacs or an inverted pear glenoid were taken to have significant bony</mark> loss.5 <mark class="match">All patients demonstrated a positive apprehension test as well as a load and shift test. All patients had</mark> <mark class="match-diff">preoperative</mark> <mark class="match">radiographs with an anterior-posterior, lateral, axillary and scapular-Y views taken. Magnetic resonance arthrograms were performed</mark> in <mark class="match">patients with</mark> <mark class="match-diff">equivocal</mark> <mark class="match">findings. The patients were included in the study after obtaining written, informed consent. Two different outcome scoring measures were used to evaluate the effectiveness of the arthroscopic Bankart repair. The shoulder rating scale of University of California Los Angeles</mark> (UCLA)6 and the simple shoulder test (SST).7 <mark class="match">The SST consisted of a series of 12</mark> <mark class="match-diff">yeseno</mark> <mark class="match">questions, measuring pain and function of the shoulder through assessing the patient’s ability to perform 12 simple tasks with the affected shoulder. The maximum total score was 12 points, with a higher score indicating better function. The UCLA was used to evaluate the patient’s pain, function, forward flexion, strength and patient satisfaction. These five items are rated on ordinal scales of different lengths and scoring points. The maximum total score possible is 35, with a higher score indicating better shoulder function. We assigned a score of</mark> <mark class="match-diff">34e35</mark> <mark class="match">points as excellent,</mark> <mark class="match-diff">29e33</mark> <mark class="match">points as good,</mark> <mark class="match-diff">21e28</mark> <mark class="match">as mild, and 20 or less as poor. The UCLA and SST were chosen based on reproducibility, practicability, ease of use and ease of incorporation in clinical practice. We believe that they were the most responsive scoring systems and also most accurately reflect the outcomes of the surgery by assessing the tasks the patients are able to perform with the</mark> shoulder.8 <mark class="match">The UCLA has also shown to have a low inter-observer</mark> variability,9 <mark class="match">while the SST has also been shown to satisfy the American Shoulder and Elbow Surgeons recommended attributes for a shoulder function assessment</mark> form.10 <mark class="match">Furthermore, these 2 outcome scores have also been used on numerous occasions in evaluating instability of the</mark> shoulder.11 <mark class="match">Data analysis comparing the pre-operative and</mark> <mark class="match-diff">post-operative</mark> <mark class="match">UCLA scores were done using the Wilcoxon matched pairs test and data comparing the before and after surgery outcomes for the SST were done using the Unpaired t test. A value of p &lt; 0.001 was taken as significant. All patients were followed up in clinic at 2 weeks, 1 month and then at 6 monthly intervals. All patients had a minimum of 2 years follow-up. Pre and</mark> post-operative <mark class="match">range of motion, function and return to sports were recorded. Treatment failure was regarded as recurrent shoulder dislocation, any sensation of subluxation, or instability preventing return to full activity or requiring a further stabilizing procedure.</mark> 2.1. <mark class="match">Surgical procedure All operations were performed with the use of a standardised technique by the same surgeon. After induction of a general anaesthesia, the patient was placed in a beach chair position and a thorough examination under anaesthesia was performed to assess the magnitude and direction of instability. The shoulder was prepared and draped in a sterile manner, and the bony landmarks were marked carefully to maintain orientation throughout the procedure. A standard posterior</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 13</h3>
+    <div class="metrics"><span>10 runs, <b>846 words</b> matched, in passages of 884 words (earlier) and 863 (later)</span><span>substitutions <b>17</b></span>
+      <span>LCS <b>0.10</b></span><span>5-gram Jaccard <b>0.67</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-21</span></p>
+      <p>&hellip; in a sterile manner, and the bony landmarks were marked carefully to maintain orientation throughout the procedure. A standard posterior <mark class="match">viewing portal was established approximately 2 cm inferior and</mark> <mark class="match-diff">one</mark> <mark class="match">cm medial to the acromial angle. Two anterior portals were established using outside-in technique with a spinal needle to establish the most appropriate placement of the cannulas. The anterosuperior portal was made in the rotator interval just inferior to the anterior edge of the acromion, and the anterior</mark> <mark class="match-diff">midglenoid</mark> <mark class="match">portal was made just over the superior border of the subscapularis tendon. A small cannula was inserted into the anterosuperior portal, and a</mark> <mark class="match-diff">large-diameter</mark> <mark class="match">threaded cannula was placed in the anterior midglenoid portal. Complete diagnostic arthroscopy was done through the posterior and anterior portals, with assessment of the glenoid labrum, capsule, rotator cuff and the humeral head for possible Hill-Sachs lesions. Rotator interval closure was not performed and any other tears of the glenoid labrum were repaired. The Bankart lesion was mobilised from the anterior glenoid surface using a periosteal elevator. The goal was</mark> Ee et al. Journal of Orthopaedic Surgery and Research 2011, 6:28 http://www.josr-online.com/content/6/1/28 Page 2 of 6 <mark class="match">to mobilise the labrum such that it could be shifted superiorly and laterally. The glenoid neck was lightly abraded using a rasper. All suture anchors used were from obtained from Arthrex. The Bio-suture Tak is a 3 mm diameter by 13 mm long</mark> <mark class="match-diff">bio-absorbable</mark> <mark class="match">“push-in” anchor with a</mark> <mark class="match-diff">molded-in</mark> <mark class="match">suture eyelet ideally suited for soft tissue attachment to bone in the shoulder joint where a small anchor profile with high pull-out strength is required. This suture anchor is</mark> <mark class="match-diff">molded</mark> <mark class="match">from PLDLA poly (L-lactide-co-D, L-lactide), a non-crystalline, bioabsorbable copolymer.</mark> <mark class="match-diff">Figure</mark> <mark class="match">1 demonstrates the suture anchor used. The first anchor was placed at the 5.30 o’clock position, on the glenoid articular surface 3 mm from the articular edge. We believe this is essential in recreating the labral bumper,</mark> re-establishing the concavity compression <mark class="match">effect and also tensioning the inferior glenohumeral ligament. The most inferior placement would ideally be placed at the 6 o’clock</mark> <mark class="match-diff">position</mark> <mark class="match">however this often is not possible due to limitations in the placement angle. The suture anchor used requires drilling a pilot hole or using a punch to create the pilot hole prior to impaction of the implant to a countersunk position in the bone. A suture passer is then passed under the Bankart lesion. The suture strand of the suture anchor nearer the labrum was brought out through the anterosuperior portal, and in turn through the labrum in a retrograde fashion using the suture passer and retrieved from the</mark> <mark class="match-diff">midglenoid</mark> <mark class="match">portal. This suture limb remained as the post during suture tying and this would ensure that the knot rest of the capsular side of the glenoid labrum and not on the articular side. This technique would effectively push the labrum up towards the glenoid socket, restoring labral</mark> height [12] <mark class="match">and thereby recreating the labral bumper. Lazarus et al showed in a cadaveric study that by reducing the labral height by 80%, the resultant stability of the joint was</mark> <mark class="match-diff">decrease</mark> <mark class="match">by 60% and that restoring of the labral height was paramount in restoring stability of the glenohumeral</mark> joint [13]. <mark class="match">Hence our goal through the above techniques described through anatomical restoration of labral complex we hope to restoring tension in the anterior inferior glenohumeral ligament and achieve stability of the glenohumeral joint. The second and third suture anchors were done at the 4.30 and 3.30</mark> <mark class="match-diff">clock</mark> <mark class="match">positions in the same manner. The sutures were tied using the Tennessee slider knot, which is easy to tie, has a</mark> low profile and possesses good holding strength [14]. <mark class="match">When there was evidence of anteroinferior capsular laxity, the suture passer would be passed through the perilabral capsule one cm anterior and one cm inferior to the Bankart lesion to plicate the redundant capsule. This laxity is assessed by the ability to pass the arthroscope between the humeral head and the glenoid at the level</mark> <mark class="match">anterior band of the inferior glenohumeral ligament. This drive-through sign is considered to be diagnostic of shoulder laxity or</mark> instability [15]. Postoperatively, <mark class="match">the patients were placed in a sling for six weeks. They were allowed to do pendular motion exercises for the first three weeks, followed by elevating the elbow to shoulder level (forward active flexion to</mark> <mark class="match-diff">90°)</mark> <mark class="match">from the third to the sixth week. They were also taught to do isometric rotator cuff exercises during these six weeks. Full shoulder mobilisation was allowed after six weeks. Sport activities were allowed at three months and contact sports at four months.</mark> Biostatistics <mark class="match">Table 1 demonstrates the biostatistics of the patients in this study. There were no complications with regards to the arthroscopic technique. No bleeding, infection, compartment syndrome or neurological compromise</mark> <mark class="match-diff">were</mark> <mark class="match">observed</mark> <mark class="match-diff">post-operatively.</mark> <mark class="match">The most common associated injury was a</mark> <mark class="match-diff">Hill-Sach’s</mark> <mark class="match">lesion. This occurs as the posterior aspect of the humeral head impacts against the anterior glenoid, when the shoulder is</mark> discloated anteriorly. <mark class="match">Results The Simple Shoulder test (SST) showed a total of 73 responses out of the 79 shoulders that were operated on. The SST showed statistically significant improvement (P &lt; 0.0001) from the pre-operative scores from a mean and standard deviation (SD) of 6.06</mark> <mark class="match-diff">±</mark> <mark class="match">3.12 with a range from 0 to 8 to a mean and SD of 11.08</mark> <mark class="match-diff">±</mark> <mark class="match">1.78 and a range from 4 to 12. Table 2 demonstrates the scores from The UCLA evaluated the patient’s pain, function, active forward</mark> Figure 1 Demonstrates the suture anchor used. Ee et al. Journal of Orthopaedic Surgery and Research 2011, 6:28 http://www.josr-online.com/content/6/1/28</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23-30</span></p>
+      <p>&hellip; t r a u m a 4 ( 2 0 1 3 ) 1 2 9 e1 3 4 130 <mark class="match">viewing portal was established approximately 2 cm inferior and</mark> <mark class="match-diff">1</mark> <mark class="match">cm medial to the acromial angle. Two anterior portals were established using outside-in technique with a spinal needle to establish the most appropriate placement of the cannulas. The anterosuperior portal was made in the rotator interval just inferior to the anterior edge of the acromion, and the anterior</mark> <mark class="match-diff">mid-glenoid</mark> <mark class="match">portal was made just over the superior border of the subscapularis tendon. A small cannula was inserted into the anterosuperior portal, and a</mark> <mark class="match-diff">largediameter</mark> <mark class="match">threaded cannula was placed in the anterior midglenoid portal. Complete diagnostic arthroscopy was done through the posterior and anterior portals, with assessment of the glenoid labrum, capsule, rotator cuff and the humeral head for possible Hill-Sachs lesions. Rotator interval closure was not performed and any other tears of the glenoid labrum were repaired. The Bankart lesion was mobilised from the anterior glenoid surface using a periosteal elevator. The goal was</mark> <mark class="match">to mobilise the labrum such that it could be shifted superiorly and laterally. The glenoid neck was lightly abraded using a rasper. All suture anchors used were from obtained from Arthrex. The Bio-suture Tak is a 3 mm diameter by 13 mm long</mark> <mark class="match-diff">bioabsorbable</mark> <mark class="match">“push-in” anchor with a</mark> <mark class="match-diff">moulded-in</mark> <mark class="match">suture eyelet ideally suited for soft tissue attachment to bone in the shoulder joint where a small anchor profile with high pull-out strength is required. This suture anchor is</mark> <mark class="match-diff">moulded</mark> <mark class="match">from PLDLA poly (L-lactide-co-D, L-lactide), a non-crystalline, bioabsorbable copolymer.</mark> <mark class="match-diff">Fig.</mark> <mark class="match">1 demonstrates the suture anchor used. The first anchor was placed at the 5.30 o’clock position, on the glenoid articular surface 3 mm from the articular edge. We believe this is essential in recreating the labral bumper,</mark> reestablishing the concavity-compression <mark class="match">effect and also tensioning the inferior glenohumeral ligament. The most inferior placement would ideally be placed at the 6 o’clock</mark> <mark class="match-diff">position;</mark> <mark class="match">however this often is not possible due to limitations in the placement angle. The suture anchor used requires drilling a pilot hole or using a punch to create the pilot hole prior to impaction of the implant to a countersunk position in the bone. A suture passer is then passed under the Bankart lesion. The suture strand of the suture anchor nearer the labrum was brought out through the anterosuperior portal, and in turn through the labrum in a retrograde fashion using the suture passer and retrieved from the</mark> <mark class="match-diff">mid-glenoid</mark> <mark class="match">portal. This suture limb remained as the post during suture tying and this would ensure that the knot rest of the capsular side of the glenoid labrum and not on the articular side. This technique would effectively push the labrum up towards the glenoid socket, restoring labral</mark> height12 <mark class="match">and thereby recreating the labral bumper. Lazarus et al showed in a cadaveric study that by reducing the labral height by 80%, the resultant stability of the joint was</mark> <mark class="match-diff">decreased</mark> <mark class="match">by 60% and that restoring of the labral height was paramount in restoring stability of the glenohumeral</mark> joint.13 <mark class="match">Hence our goal through the above techniques described through anatomical restoration of labral complex we hope to restoring tension in the anterior inferior glenohumeral ligament and achieve stability of the glenohumeral joint. The second and third suture anchors were done at the 4.30 and 3.30</mark> <mark class="match-diff">o’clock</mark> <mark class="match">positions in the same manner. The sutures were tied using the Tennessee slider knot, which is easy to tie, has a</mark> low-profile and possesses good holding strength.14 <mark class="match">When there was evidence of anteroinferior capsular laxity, the suture passer would be passed through the perilabral capsule one cm anterior and one cm inferior to the Bankart lesion to plicate the redundant capsule. This laxity is assessed by the ability to pass the arthroscope between the humeral head and the glenoid at the level</mark> of <mark class="match">anterior band of the inferior glenohumeral ligament. This drive-through sign is considered to be diagnostic of shoulder laxity or</mark> instability.15 Post-operatively, <mark class="match">the patients were placed in a sling for six weeks. They were allowed to do pendular motion exercises for the first three weeks, followed by elevating the elbow to shoulder level (forward active flexion to</mark> <mark class="match-diff">90)</mark> <mark class="match">from the third to the sixth week. They were also taught to do isometric rotator cuff exercises during these six weeks. Full shoulder mobilisation was allowed after six weeks. Sport activities were allowed at three months and contact sports at four months.</mark> <mark class="match">Table 1 demonstrates the biostatistics of the patients in this study. There were no complications with regards to the arthroscopic technique. No bleeding, infection, compartment syndrome or neurological compromise</mark> <mark class="match-diff">was</mark> <mark class="match">observed</mark> <mark class="match-diff">postoperatively.</mark> <mark class="match">The most common associated injury was a</mark> <mark class="match-diff">HilleSach’s</mark> <mark class="match">lesion. This occurs as the posterior aspect of the humeral head impacts against the anterior glenoid, when the shoulder is</mark> dislocated anteriorly. 3. <mark class="match">Results The Simple Shoulder test (SST) showed a total of 73 responses out of the 79 shoulders that were operated on. The SST showed statistically significant improvement (p &lt; 0.0001) from the pre-operative scores from a mean and standard deviation (SD) of 6.06</mark> <mark class="match-diff"></mark> <mark class="match">3.12 with a range from 0 to 8 to a mean and SD of 11.08</mark> <mark class="match-diff"></mark> <mark class="match">1.78 and a range from 4 to 12. Table 2 demonstrates the scores from the UCLA evaluated the patient’s pain, function, active forward</mark> flexion, strength of Fig. 1 e Demonstrates the suture anchor used.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 13</h3>
+    <div class="metrics"><span>7 runs, <b>396 words</b> matched, in passages of 421 words (earlier) and 408 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.67</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22-26</span></p>
+      <p>Page 3 of 6 flexion, strength of <mark class="match">forward flexion and satisfaction of the patient. Total UCLA score showed an improvement from a mean and SD of 20.21</mark> <mark class="match-diff">±</mark> <mark class="match">4.98 before surgery to 32.44</mark> <mark class="match-diff">±</mark> <mark class="match">4.60 post surgery, with 69 shoulders achieving excellent or good scores (94.5%), 1 having a fair score (1.5%), and 3 having poor scores (4.1%). All patients demonstrated good range of motion with a mean and SD external rotation of 81.39</mark> ± 8.12 degrees. <mark class="match">A total of 6 shoulders in 5 patients had a recurrence of shoulder instability. Of the 6, 4 of the recurrence of dislocation were due to sporting activities, while the causes of dislocation of 2 shoulders were unknown. 75% of the patients returned to previous sporting activities, while the remainder felt they could not return because they were afraid of a recurrence. All of the patients apart from those who developed a recurrence demonstrated a negative load and shift as well as a negative anterior apprehension test on post-operative clinical examination. Patients were also asked to rate the feeling of stability of their shoulder pre and</mark> post operation on a scale of 0 to 10, <mark class="match">with 10 being the most unstable. Mean shoulder instability score was 7.33 before surgery and 1.89 after surgery. No correlation could be established between the age, gender, frequency of dislocation, duration from first dislocation to surgery and the rate of recurrence. Although Voos and his colleagues found associated ligamentous laxity and age under 25 to be risk factors for recurrence, these factors could not be established in our</mark> <mark class="match-diff">study [16].</mark> <mark class="match">Discussion Historically, arthroscopic repair for the treatment of the Bankart lesion has been less satisfactory than the open</mark> technique [4]. <mark class="match">However, many of these arthroscopic techniques described were using transglenoid sutures or bio-absorbable</mark> tacks [17]. <mark class="match">In last few years, newer techniques involving suture anchor fixation and capsular pilacation have started to evolve, with promising results. These suture anchors have increasingly been use in laberal repair and capsulolabral</mark> reconstruction [18]. <mark class="match">Our study has shown that patients undergoing arthroscopic repair with these suture anchors have excellent clinical outcomes and similar recurrence rates as compared to open surgery. Suture anchors are low-profile fixation devices that minimize articular surface damage of the humeral head, offering anatomic reconstruction of the glenoid labrum as well as the glenohumeral</mark> ligament complex. These suture anchors may be <mark class="match">inserted either open or arthroscopically, with the aim of</mark> <mark class="match-diff">re-attaching</mark> <mark class="match">the anterior inferior labrum along with the ligaments to the glenoid labrum. Knots are placed on the capsular side of the Bankart lesion, recreating the socket-deepening bumper</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-36</span></p>
+      <p>&hellip; t r a u m a 4 ( 2 0 1 3 ) 1 2 9 e1 3 4 131 <mark class="match">forward flexion and satisfaction of the patient. Total UCLA score showed an improvement from a mean and SD of 20.21</mark> <mark class="match-diff"></mark> <mark class="match">4.98 before surgery to 32.44</mark> <mark class="match-diff"></mark> <mark class="match">4.60 post surgery, with 69 shoulders achieving excellent or good scores (94.5%), 1 having a fair score (1.5%), and 3 having poor scores (4.1%). All patients demonstrated good range of motion with a mean and SD external rotation of 81.39</mark>  8.12. <mark class="match">A total of 6 shoulders in 5 patients had a recurrence of shoulder instability. Of the 6, 4 of the recurrence of dislocation were due to sporting activities, while the causes of dislocation of 2 shoulders were unknown. 75% of the patients returned to previous sporting activities, while the remainder felt they could not return because they were afraid of a recurrence. All of the patients apart from those who developed a recurrence demonstrated a negative load and shift as well as a negative anterior apprehension test on post-operative clinical examination. Patients were also asked to rate the feeling of stability of their shoulder pre and</mark> post-operation on a scale of 0e10, <mark class="match">with 10 being the most unstable. Mean shoulder instability score was 7.33 before surgery and 1.89 after surgery. No correlation could be established between the age, gender, frequency of dislocation, duration from first dislocation to surgery and the rate of recurrence. Although Voos and his colleagues found associated ligamentous laxity and age under 25 to be risk factors for recurrence, these factors could not be established in our</mark> <mark class="match-diff">study.16 4.</mark> <mark class="match">Discussion Historically, arthroscopic repair for the treatment of the Bankart lesion has been less satisfactory than the open</mark> technique.4 <mark class="match">However, many of these arthroscopic techniques described were using transglenoid sutures or bio-absorbable</mark> tacks.17 <mark class="match">In last few years, newer techniques involving suture anchor fixation and capsular pilacation have started to evolve, with promising results. These suture anchors have increasingly been use in laberal repair and capsulolabral</mark> reconstruction.18 <mark class="match">Our study has shown that patients undergoing arthroscopic repair with these suture anchors have excellent clinical outcomes and similar recurrence rates as compared to open surgery. Suture anchors are low-profile fixation devices that minimize articular surface damage of the humeral head, offering anatomic reconstruction of the glenoid labrum as well as the glenohumeral</mark> ligamentcomplex.Thesesutureanchorsmaybe <mark class="match">inserted either open or arthroscopically, with the aim of</mark> <mark class="match-diff">reattaching</mark> <mark class="match">the anterior inferior labrum along with the ligaments to the glenoid labrum. Knots are placed on the capsular side of the Bankart lesion, recreating the socket-deepening bumper</mark> effect of the labrum and hence restoring the concavity-compression mechanism of the glenoid labrum on the humeral head.19 Any redundant &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 13</h3>
+    <div class="metrics"><span>2 runs, <b>40 words</b> matched, in passages of 49 words (earlier) and 44 (later)</span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34-35</span></p>
+      <p>&hellip; 6 effect of the labrum and hence restoring the concavitycompression mechanism of the glenoid labrum on the humeral head [19]. <mark class="match">Any redundant or lose capsule is also addressed during the same operation, allowing one to address any capsular laxity, restoring tension in the</mark> anterior-inferior glenohumeral ligament and stability to the glenohumeral joint. <mark class="match">The arthroscopic Bankart repair offers many advantages when compared to the open technique. It offers a minimally</mark> invasive approach with less surgical trauma and blood loss, with improvements in operating time, perioperative mobidity, narcotic use, hospital stay, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-37</span></p>
+      <p>&hellip; socket-deepening bumper effect of the labrum and hence restoring the concavity-compression mechanism of the glenoid labrum on the humeral head.19 <mark class="match">Any redundant or lose capsule is also addressed during the same operation, allowing one to address any capsular laxity, restoring tension in the</mark> anteriorinferior glenohumeral ligamentandstabilitytothe glenohumeraljoint. <mark class="match">The arthroscopic Bankart repair offers many advantages when compared to the open technique. It offers a minimally</mark> Table 1 e Biostatistics of the patients who underwent Arthroscopic Bankart repair.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 13</h3>
+    <div class="metrics"><span>near-exact run <b>72 words</b></span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27-29</span></p>
+      <p>Table 1 Bio-statistics <mark class="match">of the patients who underwent Arthroscopic Bankart</mark> <mark class="match-diff">repair</mark> <mark class="match">Average Age (range) (years) 24.85</mark> <mark class="match-diff">(13-44)</mark> <mark class="match">Gender Male 74 Female 1 Number of shoulders* 79 (5) Mean number of dislocations before surgery (range) 11.17</mark> <mark class="match-diff">(1-100)</mark> <mark class="match">Mean duration of operative time (range) 64.56</mark> <mark class="match-diff">(35-145)</mark> <mark class="match">Mean pre-operative range of external rotation (range) 79.60</mark> <mark class="match-diff">(60-90)</mark> <mark class="match">Mean post-operative range of external rotation (range) 81.39</mark> <mark class="match-diff">(60-90)</mark> <mark class="match">Mean number of suture anchors (range) 2.87</mark> <mark class="match-diff">(2-3)</mark> <mark class="match">Operative finding (Number of shoulders)</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37-40</span></p>
+      <p>&hellip; arthroscopic Bankart repair offers many advantages when compared to the open technique. It offers a minimally Table 1 e Biostatistics <mark class="match">of the patients who underwent Arthroscopic Bankart</mark> <mark class="match-diff">repair.</mark> <mark class="match">Average Age (range) (years) 24.85</mark> <mark class="match-diff">(13e44)</mark> <mark class="match">Gender Male 74 Female 1 Number of shoulders* 79 (5) Mean number of dislocations before surgery (range) 11.17</mark> <mark class="match-diff">(1e100)</mark> <mark class="match">Mean duration of operative time (range) 64.56</mark> <mark class="match-diff">(35e145)</mark> <mark class="match">Mean pre-operative range of external rotation (range) 79.60</mark> <mark class="match-diff">(60e90)</mark> <mark class="match">Mean post-operative range of external rotation (range) 81.39</mark> <mark class="match-diff">(60e90)</mark> <mark class="match">Mean number of suture anchors (range) 2.87</mark> <mark class="match-diff">(2e3)</mark> <mark class="match">Operative finding (Number of shoulders)</mark> Bankart lesion 79 Hill-Sachs lesion (mild grade) 10 Chondrolabral lesion 1 Bony Bankart lesion &gt;25% 0 SLAP lesion 2 Lax &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 13</h3>
+    <div class="metrics"><span>9 runs, <b>379 words</b> matched, in passages of 419 words (earlier) and 404 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;35-40</span></p>
+      <p>The arthroscopic Bankart repair offers many advantages when compared to the open technique. It offers a minimally <mark class="match">invasive approach with less surgical trauma and blood loss, with improvements in operating time,</mark> <mark class="match-diff">perioperative mobidity,</mark> <mark class="match">narcotic use, hospital stay, time loss from work and decrease number of complications together with a lower cost of</mark> surgery [20]. <mark class="match">We have also shown that post-operative range of motion is not sacrificed for the sake of stability, with a mean and standard deviation of 81.39</mark> ± 8.12 degrees <mark class="match">of external rotation. This allows the patients to return to sports or return to physically demanding jobs. The introduction of bioabsorable suture anchors also simplifies any revision surgery, reducing concerns regarding infected</mark> implants [21] and anchor migration leading to articular cartilage damage [22]. <mark class="match">During surgery, either two or three suture anchors are inserted, depending on the size of the Bankart lesion. Our results showed that patients who had only two suture anchors did not have a higher rate of recurrence. Patients with anteroinferior capsular laxity were treated accordingly by pinch tuck capsular</mark> <mark class="match-diff">placation</mark> <mark class="match">as described earlier. Although some studies have shown that the presence of capsular laxity may affect the outcome of arthroscopic</mark> stabilization [23], <mark class="match">while others have suggested that the elastic deformation of the glenohumeral ligament at the time of injury prevents the same degree of structural</mark> damage [24], <mark class="match">we do not consider Bankart lesions associated with capsular laxity a contraindication to arthroscopic surgery. On the contrary, capsular placation can be done arthroscopically to address the issue of anteroinferior capsular laxity and this significantly augments the stability achieved with Bankart repair. The majority of our patients were young physically active individuals, who engage</mark> <mark class="match-diff">of</mark> <mark class="match">either vigorous sports or high demand jobs. Satisfactory range of motion, especially external rotation allows for performance during sports as well as proper functioning for activities during daily living. Several other studies published also reported a good range of motion after arthroscopic repair, often even better than repair with the open</mark> technique [25]. <mark class="match">The recurrence rate in our study was 7.6%, which is similar to other published studies. Recurrence rates using the open technique ranged from</mark> 0-22% [26]. <mark class="match">Warner et al initially published discouraging results with the arthroscopic techniques for contact sport</mark> athletics back in 1997 [27], however with modern arthroscopic techniques, extremely strong suture anchors and secure <mark class="match">repair techniques allowing the patients to undergo extensive rehabilitation our study and other supporting studies have shown early return to competitive sporting</mark> <mark class="match-diff">activities [28,29].</mark> <mark class="match">Conclusions Arthroscopic Bankart repair with the use of suture anchors is a reliable treatment method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43-47</span></p>
+      <p>&hellip; t r a u m a 4 ( 2 0 1 3 ) 1 2 9 e1 3 4 132 <mark class="match">invasive approach with less surgical trauma and blood loss, with improvements in operating time,</mark> <mark class="match-diff">peri-operative morbidity,</mark> <mark class="match">narcotic use, hospital stay, time loss from work and decrease number of complications together with a lower cost of</mark> surgery.20 <mark class="match">We have also shown that post-operative range of motion is not sacrificed for the sake of stability, with a mean and standard deviation of 81.39</mark>  8.12 <mark class="match">of external rotation. This allows the patients to return to sports or return to physically demanding jobs. The introduction of bioabsorable suture anchors also simplifies any revision surgery, reducing concerns regarding infected</mark> implants21 and anchor migration leading to articular cartilage damage.22 <mark class="match">During surgery, either two or three suture anchors are inserted, depending on the size of the Bankart lesion. Our results showed that patients who had only two suture anchors did not have a higher rate of recurrence. Patients with anteroinferior capsular laxity were treated accordingly by pinch tuck capsular</mark> <mark class="match-diff">plication</mark> <mark class="match">as described earlier. Although some studies have shown that the presence of capsular laxity may affect the outcome of arthroscopic</mark> stabilization,23 <mark class="match">while others have suggested that the elastic deformation of the glenohumeral ligament at the time of injury prevents the same degree of structural</mark> damage,24 <mark class="match">we do not consider Bankart lesions associated with capsular laxity a contraindication to arthroscopic surgery. On the contrary, capsular placation can be done arthroscopically to address the issue of anteroinferior capsular laxity and this significantly augments the stability achieved with Bankart repair. The majority of our patients were young physically active individuals, who engage</mark> <mark class="match-diff">in</mark> <mark class="match">either vigorous sports or high demand jobs. Satisfactory range of motion, especially external rotation allows for performance during sports as well as proper functioning for activities during daily living. Several other studies published also reported a good range of motion after arthroscopic repair, often even better than repair with the open</mark> technique.25 <mark class="match">The recurrence rate in our study was 7.6%, which is similar to other published studies. Recurrence rates using the open technique ranged from</mark> 0 to 22%.26 <mark class="match">Warner et al initially published discouraging results with the arthroscopic techniques for contact sport</mark> athletes27; however with modern arthroscopictechniques, extremely strongsutureanchorsandsecure <mark class="match">repair techniques allowing the patients to undergo extensive rehabilitation our study and other supporting studies have shown early return to competitive sporting</mark> <mark class="match-diff">activities.28,29 5.</mark> <mark class="match">Conclusions Arthroscopic Bankart repair with the use of suture anchors is a reliable treatment method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 13</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.96</b></span><span>5-gram Jaccard <b>0.88</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>Conclusion: <mark class="match">Arthroscopic Bankart repair with the use of suture anchors is a reliable treatment method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>5. Conclusions <mark class="match">Arthroscopic Bankart repair with the use of suture anchors is a reliable treatment method, with good clinical outcomes, excellent post-operative shoulder motion and low recurrence rates.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

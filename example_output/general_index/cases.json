@@ -5462,7 +5462,12 @@
   },
   "matched_words": 1137,
   "runs": 44,
-  "longest": 81
+  "longest": 81,
+  "reported_to": [
+   "European Journal of Cancer Supplements",
+   "A.O.R.N. Cardarelli, Naples",
+   "A.O.R. San Carlo, Potenza"
+  ]
  },
  "GI-1252": {
   "file": "GI-1252.html",
@@ -5488,7 +5493,11 @@
   },
   "matched_words": 1554,
   "runs": 34,
-  "longest": 191
+  "longest": 191,
+  "reported_to": [
+   "Teesside University",
+   "Libyan Academy for Postgraduate Studies"
+  ]
  },
  "GI-1220": {
   "file": "GI-1220.html",
@@ -5514,7 +5523,12 @@
   },
   "matched_words": 2148,
   "runs": 79,
-  "longest": 86
+  "longest": 86,
+  "reported_to": [
+   "American Journal of Animal and Veterinary Sciences",
+   "Tuskegee University",
+   "Suez Canal University"
+  ]
  },
  "GI-1266": {
   "file": "GI-1266.html",
@@ -5540,7 +5554,10 @@
   },
   "matched_words": 832,
   "runs": 40,
-  "longest": 86
+  "longest": 86,
+  "reported_to": [
+   "Saudi Pharmaceutical Journal"
+  ]
  },
  "GI-1224": {
   "file": "GI-1224.html",
@@ -5566,7 +5583,11 @@
   },
   "matched_words": 1353,
   "runs": 38,
-  "longest": 130
+  "longest": 130,
+  "reported_to": [
+   "Advances in Materials",
+   "Wayne State University"
+  ]
  },
  "GI-1233": {
   "file": "GI-1233.html",
@@ -5592,7 +5613,15 @@
   },
   "matched_words": 730,
   "runs": 9,
-  "longest": 179
+  "longest": 179,
+  "reported_to": [
+   "Journal of Drug Delivery and Therapeutics",
+   "Macquarie University",
+   "Koringa College of Pharmacy",
+   "Avanthi Institute of Pharmaceutical Sciences",
+   "MAM College of Pharmacy",
+   "Hindu College of Pharmacy"
+  ]
  },
  "GI-1279": {
   "file": "GI-1279.html",
@@ -5650,7 +5679,12 @@
   "longest": 51,
   "sources": 3,
   "union_words": 600,
-  "union_pct": 17.6
+  "union_pct": 17.6,
+  "reported_to": [
+   "Organogenesis",
+   "Stanford University",
+   "BG Klinikum Bergmannstrost Halle"
+  ]
  },
  "GI-1272": {
   "file": "GI-1272.html",
@@ -5676,7 +5710,14 @@
   },
   "matched_words": 743,
   "runs": 41,
-  "longest": 39
+  "longest": 39,
+  "reported_to": [
+   "Current Obesity Reports",
+   "King's College London",
+   "Imperial College London",
+   "University of Warwick",
+   "Ulster University"
+  ]
  },
  "GI-1372": {
   "file": "GI-1372.html",
@@ -5702,7 +5743,13 @@
   },
   "matched_words": 307,
   "runs": 16,
-  "longest": 36
+  "longest": 36,
+  "reported_to": [
+   "Intensive Care Medicine",
+   "Università Cattolica del Sacro Cuore",
+   "Policlinico Gemelli",
+   "Emory University"
+  ]
  },
  "GI-1315": {
   "file": "GI-1315.html",
@@ -5731,7 +5778,13 @@
   "longest": 101,
   "sources": 3,
   "union_words": 2025,
-  "union_pct": 46.2
+  "union_pct": 46.2,
+  "reported_to": [
+   "Journal of Andrology",
+   "University of Basel",
+   "University of Bern",
+   "Royan Institute"
+  ]
  },
  "GI-1314": {
   "file": "GI-1314.html",
@@ -5746,7 +5799,7 @@
    "year": 2013,
    "doi": "10.1016/j.jesf.2013.03.003",
    "pct": 41.0,
-   "journal": "Journal of Exercise Science &amp; Fitness"
+   "journal": "Journal of Exercise Science & Fitness"
   },
   "earlier": {
    "title": "Mitochondrial function as a determinant of life span",
@@ -5760,7 +5813,11 @@
   "longest": 91,
   "sources": 2,
   "union_words": 1878,
-  "union_pct": 56.2
+  "union_pct": 56.2,
+  "reported_to": [
+   "Journal of Exercise Science & Fitness",
+   "Texas A&M University-Corpus Christi"
+  ]
  },
  "GI-1221": {
   "file": "GI-1221.html",
@@ -5786,7 +5843,14 @@
   },
   "matched_words": 2127,
   "runs": 68,
-  "longest": 103
+  "longest": 103,
+  "reported_to": [
+   "Journal of the Turkish German Gynecological Association",
+   "Justus-Liebig-Universität Gießen",
+   "Klinikum Leverkusen",
+   "Prof. Dr. Cemil Taşcıoğlu City Hospital",
+   "İstanbul University-Cerrahpaşa"
+  ]
  },
  "GI-1257": {
   "file": "GI-1257.html",
@@ -5812,6 +5876,11 @@
   },
   "matched_words": 1224,
   "runs": 18,
-  "longest": 209
+  "longest": 209,
+  "reported_to": [
+   "Frontiers in Bioscience",
+   "University of Catania",
+   "King Faisal Specialist Hospital & Research Centre"
+  ]
  }
 }
