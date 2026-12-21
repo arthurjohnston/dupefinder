@@ -5651,5 +5651,31 @@
   "sources": 3,
   "union_words": 600,
   "union_pct": 17.6
+ },
+ "GI-1272": {
+  "file": "GI-1272.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Potential Hormone Mechanisms of Bariatric Surgery",
+   "year": 2017,
+   "doi": "10.1007/s13679-017-0276-5",
+   "pct": 13.0,
+   "journal": "Current Obesity Reports"
+  },
+  "earlier": {
+   "title": "The effect of bariatric surgery on gastrointestinal and pancreatic peptide hormones",
+   "year": 2015,
+   "doi": "10.1016/j.peptides.2015.08.013",
+   "pct": 9.0,
+   "journal": "Peptides"
+  },
+  "matched_words": 743,
+  "runs": 41,
+  "longest": 39
  }
 }
