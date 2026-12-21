@@ -5677,5 +5677,31 @@
   "matched_words": 743,
   "runs": 41,
   "longest": 39
+ },
+ "GI-1372": {
+  "file": "GI-1372.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Professional medical societies: do we have any conflict of interest with industry?",
+   "year": 2018,
+   "doi": "10.1007/s00134-018-5304-8",
+   "pct": 18.0,
+   "journal": "Intensive Care Medicine"
+  },
+  "earlier": {
+   "title": "Industry working with physicians through professional medical associations",
+   "year": 2011,
+   "doi": "10.1016/j.jvs.2011.04.068",
+   "pct": 7.0,
+   "journal": "Journal of Vascular Surgery"
+  },
+  "matched_words": 307,
+  "runs": 16,
+  "longest": 36
  }
 }
