@@ -5463,5 +5463,31 @@
   "matched_words": 1137,
   "runs": 44,
   "longest": 81
+ },
+ "GI-1252": {
+  "file": "GI-1252.html",
+  "reported": "2026-12-20",
+  "unreported": null,
+  "published": "2026-12-20",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Key Performance Indicators for Sustainable Production Evaluation in Oil and Gas Sector",
+   "year": 2017,
+   "doi": "10.1016/j.promfg.2017.07.172",
+   "pct": 52.0,
+   "journal": "Procedia Manufacturing"
+  },
+  "earlier": {
+   "title": "Key Performance Indicators for Sustainable Manufacturing Evaluation in Cement Industry",
+   "year": 2015,
+   "doi": "10.1016/j.procir.2014.07.173",
+   "pct": 55.0,
+   "journal": "Procedia CIRP"
+  },
+  "matched_words": 1554,
+  "runs": 34,
+  "longest": 191
  }
 }
