@@ -5567,5 +5567,31 @@
   "matched_words": 1353,
   "runs": 38,
   "longest": 130
+ },
+ "GI-1233": {
+  "file": "GI-1233.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": true,
+  "later": {
+   "title": "Carbamazepine Induced Drug Rash with Eosinophilia and Systemic Symptoms",
+   "year": 2019,
+   "doi": "10.22270/jddt.v9i1-s.2330",
+   "pct": 55.0,
+   "journal": "Journal of Drug Delivery and Therapeutics"
+  },
+  "earlier": {
+   "title": "Drug Reaction with Eosinophilia and Systemic Symptom (DRESS) induced by carbamazepine: a case report and literature review",
+   "year": 2014,
+   "doi": "10.11604/pamj.2014.18.9.3799",
+   "pct": 41.0,
+   "journal": "Pan African Medical Journal"
+  },
+  "matched_words": 730,
+  "runs": 9,
+  "longest": 179
  }
 }
