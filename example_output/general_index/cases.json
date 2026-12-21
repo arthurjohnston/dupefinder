@@ -5541,5 +5541,31 @@
   "matched_words": 832,
   "runs": 40,
   "longest": 86
+ },
+ "GI-1224": {
+  "file": "GI-1224.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": true,
+  "later": {
+   "title": "Tazdik Patwary Plateau. Evaluation of Tensile Strength of Jute Fiber Reinforced Polypropylene Composite",
+   "year": 2017,
+   "doi": "10.11648/j.am.20170606.15",
+   "pct": 68.0,
+   "journal": "Advances in Materials"
+  },
+  "earlier": {
+   "title": "Effects of Process Parameters on Tensile Strength of Jute Fiber Reinforced Thermoplastic Composites",
+   "year": 2006,
+   "doi": "10.3329/jname.v3i1.923",
+   "pct": 55.0,
+   "journal": "Journal of Naval Architecture and Marine Engineering"
+  },
+  "matched_words": 1353,
+  "runs": 38,
+  "longest": 130
  }
 }
