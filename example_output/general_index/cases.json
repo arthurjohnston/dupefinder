@@ -5622,5 +5622,34 @@
   "sources": 3,
   "union_words": 1106,
   "union_pct": 61.1
+ },
+ "GI-1345": {
+  "file": "GI-1345.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Wnt Signaling During Cutaneous Wound Healing",
+   "year": 2015,
+   "doi": "10.1080/15476278.2015.1086052",
+   "pct": 13.0,
+   "journal": "Organogenesis"
+  },
+  "earlier": {
+   "title": "Cutaneous wound healing: recruiting developmental pathways for regeneration",
+   "year": 2012,
+   "doi": "10.1007/s00018-012-1152-9",
+   "pct": 4.0,
+   "journal": "Cellular and Molecular Life Sciences"
+  },
+  "matched_words": 438,
+  "runs": 14,
+  "longest": 51,
+  "sources": 3,
+  "union_words": 600,
+  "union_pct": 17.6
  }
 }
