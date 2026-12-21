@@ -5787,5 +5787,31 @@
   "matched_words": 2127,
   "runs": 68,
   "longest": 103
+ },
+ "GI-1257": {
+  "file": "GI-1257.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Clinical biomarkers in esophageal adenocarcinoma",
+   "year": 2010,
+   "doi": "10.2741/e107",
+   "pct": 47.0,
+   "journal": "Frontiers in Bioscience"
+  },
+  "earlier": {
+   "title": "Biomarkers of Esophageal Adenocarcinoma and Barrett's Esophagus",
+   "year": 2004,
+   "doi": "10.1158/0008-5472.CAN-03-2438",
+   "pct": 22.0,
+   "journal": "Cancer Research"
+  },
+  "matched_words": 1224,
+  "runs": 18,
+  "longest": 209
  }
 }
