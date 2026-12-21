@@ -5703,5 +5703,34 @@
   "matched_words": 307,
   "runs": 16,
   "longest": 36
+ },
+ "GI-1315": {
+  "file": "GI-1315.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Genetic Investigations of CFTR Mutations in Congenital Absence of Vas Deferens, Uterus, and Vagina as a Cause of Infertility",
+   "year": 2008,
+   "doi": "10.2164/jandrol.108.005074",
+   "pct": 31.0,
+   "journal": "Journal of Andrology"
+  },
+  "earlier": {
+   "title": "CFTR mutations and polymorphisms in male infertility",
+   "year": 2004,
+   "doi": "10.1111/j.1365-2605.2004.00485.x",
+   "pct": 37.0,
+   "journal": "International Journal of Andrology"
+  },
+  "matched_words": 1344,
+  "runs": 55,
+  "longest": 101,
+  "sources": 3,
+  "union_words": 2025,
+  "union_pct": 46.2
  }
 }
