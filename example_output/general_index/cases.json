@@ -5437,5 +5437,31 @@
   "matched_words": 416,
   "runs": 11,
   "longest": 116
+ },
+ "GI-1318": {
+  "file": "GI-1318.html",
+  "reported": "2026-12-20",
+  "unreported": null,
+  "published": "2026-12-20",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Target therapy in metastatic renal cell carcinoma",
+   "year": 2008,
+   "doi": "10.1016/j.ejcsup.2008.06.022",
+   "pct": 59.0,
+   "journal": "European Journal of Cancer Supplements"
+  },
+  "earlier": {
+   "title": "Renal Cell Carcinoma: New Developments in Molecular Biology and Potential for Targeted Therapies",
+   "year": 2007,
+   "doi": "10.1634/theoncologist.12-12-1404",
+   "pct": 19.0,
+   "journal": "The Oncologist"
+  },
+  "matched_words": 1137,
+  "runs": 44,
+  "longest": 81
  }
 }
