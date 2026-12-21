@@ -5515,5 +5515,31 @@
   "matched_words": 2148,
   "runs": 79,
   "longest": 86
+ },
+ "GI-1266": {
+  "file": "GI-1266.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "The therapeutic usage of botulinum toxin (Botox) in non-cosmetic head and neck conditions – An evidence based review",
+   "year": 2016,
+   "doi": "10.1016/j.jsps.2016.04.024",
+   "pct": 14.0,
+   "journal": "Saudi Pharmaceutical Journal"
+  },
+  "earlier": {
+   "title": "An evidence-based review of botulinum toxin (Botox) applications in non-cosmetic head and neck conditions",
+   "year": 2013,
+   "doi": "10.1177/2042533312472115",
+   "pct": 26.0,
+   "journal": "JRSM Short Reports"
+  },
+  "matched_words": 832,
+  "runs": 40,
+  "longest": 86
  }
 }
