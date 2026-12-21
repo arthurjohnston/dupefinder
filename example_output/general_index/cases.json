@@ -5761,5 +5761,31 @@
   "sources": 2,
   "union_words": 1878,
   "union_pct": 56.2
+ },
+ "GI-1221": {
+  "file": "GI-1221.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Diagnosis and treatment of deep-vein thrombosis and approach to venous thromboembolism in obstetrics and gynecology",
+   "year": 2011,
+   "doi": "10.5152/jtgga.2011.39",
+   "pct": 42.0,
+   "journal": "Journal of the Turkish German Gynecological Association"
+  },
+  "earlier": {
+   "title": "Diagnosis and treatment of deep-vein thrombosis",
+   "year": 2006,
+   "doi": "10.1503/cmaj.060366",
+   "pct": 59.0,
+   "journal": "Canadian Medical Association Journal"
+  },
+  "matched_words": 2127,
+  "runs": 68,
+  "longest": 103
  }
 }
