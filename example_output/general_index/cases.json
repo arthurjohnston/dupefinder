@@ -5732,5 +5732,34 @@
   "sources": 3,
   "union_words": 2025,
   "union_pct": 46.2
+ },
+ "GI-1314": {
+  "file": "GI-1314.html",
+  "reported": "2026-12-21",
+  "unreported": null,
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Effect of aerobic exercise on mitochondrial DNA and aging",
+   "year": 2013,
+   "doi": "10.1016/j.jesf.2013.03.003",
+   "pct": 41.0,
+   "journal": "Journal of Exercise Science &amp; Fitness"
+  },
+  "earlier": {
+   "title": "Mitochondrial function as a determinant of life span",
+   "year": 2009,
+   "doi": "10.1007/s00424-009-0724-5",
+   "pct": 20.0,
+   "journal": "Pflügers Archiv - European Journal of Physiology"
+  },
+  "matched_words": 1370,
+  "runs": 54,
+  "longest": 91,
+  "sources": 2,
+  "union_words": 1878,
+  "union_pct": 56.2
  }
 }
