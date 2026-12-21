@@ -5593,5 +5593,34 @@
   "matched_words": 730,
   "runs": 9,
   "longest": 179
+ },
+ "GI-1279": {
+  "file": "GI-1279.html",
+  "reported": null,
+  "unreported": "too minor",
+  "published": "2026-12-21",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Management of traumatic blunt IVC injury",
+   "year": 2016,
+   "doi": "10.1016/j.ijscr.2016.09.003",
+   "pct": 31.0,
+   "journal": "International Journal of Surgery Case Reports"
+  },
+  "earlier": {
+   "title": "Nonoperative management of traumatic suprahepatic inferior vena cava pseudoaneurysms",
+   "year": 2011,
+   "doi": "10.1016/j.jvs.2011.07.053",
+   "pct": 35.0,
+   "journal": "Journal of Vascular Surgery"
+  },
+  "matched_words": 555,
+  "runs": 19,
+  "longest": 68,
+  "sources": 3,
+  "union_words": 1106,
+  "union_pct": 61.1
  }
 }
