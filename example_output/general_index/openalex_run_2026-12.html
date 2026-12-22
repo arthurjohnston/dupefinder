@@ -48,42 +48,32 @@ are paywalled. OpenAlex's API serves its own cached copies of many of them as PD
 this project used it to fetch both articles of as many flagged pairs as it could. This page sums up what that got: how
 many pairs it could open, how many turned out to be copying, and what was reported.</p>
 
-<h2>Pairs scoring 0.1 or more</h2>
-<p>The likelihood model scores every flagged pair from 0 to 1 for how likely it is to be copying. The run checked the
-pairs it scored 0.1 or more in two parts: first those whose copying article has a Western author or is from one of the
-seven largest publishers, then every other pair that could be looked up.</p>
+<h2>What the run found</h2>
+<p>The run had two parts. The <b>pilot</b> covered a sample of 249 flagged pairs that OpenAlex found it held both
+articles for, and every flagged pair whose copying article has a Western author or is from one of the seven largest
+publishers, at any score. The <b>rest of the index</b> covered every other flagged pair that the likelihood model,
+which scores each pair from 0 to 1 for how likely it is to be copying, scored 0.1 or more.</p>
 <div class="table-wrap"><table>
-<tr><th>Step</th><th>Western or big-seven</th><th>All other pairs</th><th>Total</th></tr>
-<tr><td>Flagged pairs scoring 0.1 or more, checked against OpenAlex</td><td class="num">8,321</td><td class="num">44,235</td><td class="num">52,556</td></tr>
-<tr><td>Both articles available as PDFs through the OpenAlex API</td><td class="num">160</td><td class="num">710</td><td class="num">870</td></tr>
-<tr><td>Measured on both PDFs</td><td class="num">133</td><td class="num">545</td><td class="num">678</td></tr>
-<tr><td>Real shared text</td><td class="num">92</td><td class="num">249</td><td class="num">341</td></tr>
-<tr><td>Judged copying from another author's work by an AI reviewer</td><td class="num">73</td><td class="num">203</td><td class="num">276</td></tr>
-<tr><td>Worth reporting (medium or high), after the full case preparation</td><td class="num">40</td><td class="num">in progress</td><td class="num"></td></tr>
-<tr><td>Reported</td><td class="num">4</td><td class="num">0</td><td class="num">4</td></tr>
+<tr><th>Step</th><th>Pilot</th><th>Rest of the index (0.1 or more)</th><th>Total</th></tr>
+<tr><td>Flagged pairs checked against OpenAlex</td><td class="num">32,762</td><td class="num">44,235</td><td class="num">76,997</td></tr>
+<tr><td>Both articles available as PDFs through the OpenAlex API</td><td class="num">1,456</td><td class="num">710</td><td class="num">2,166</td></tr>
+<tr><td>Measured on both PDFs</td><td class="num">963</td><td class="num">545</td><td class="num">1,508</td></tr>
+<tr><td>Real shared text</td><td class="num">240</td><td class="num">249</td><td class="num">489</td></tr>
+<tr><td>Judged copying from another author's work by an AI reviewer</td><td class="num">125</td><td class="num">203</td><td class="num">328</td></tr>
+<tr><td>Prepared in full (both PDFs read, other sources traced, contacts found)</td><td class="num">105</td><td class="num">in progress</td><td class="num"></td></tr>
+<tr><td>Worth reporting (medium or high)</td><td class="num">69</td><td class="num">in progress</td><td class="num"></td></tr>
+<tr><td>Reported</td><td class="num">13</td><td class="num">0</td><td class="num">13</td></tr>
 </table></div>
-<p>So of the pairs scoring 0.1 or more, 870 had both papers available through the API, 276 looked like copying to an
-AI reviewer, and 4 have been reported so far (GI-1252, GI-1257, GI-1266, GI-1272). The 9 other reports below came from
-pairs scoring under 0.1, or from the first trial set. The first part leaves out particle physics, where large
-collaborations reuse their own text under different author lists.</p>
-<p>The second part found far fewer pairs than its size suggests. In 37,641 of its 44,235 pairs, one article is known
-to the index only by a title taken from its text, with no DOI, so OpenAlex can't be asked for it. A search for those
-titles' DOIs is under way. The 203 copying pairs from the second part are being prepared in full (192 of them; the
-other 11 share an author surname or are physics). Most of their copying articles are from smaller open-access journals
-outside the West.</p>
+<p>The pilot left out particle physics, where large collaborations reuse their own text under different author
+lists, and of the 249-pair sample it measured only the Western and big-seven pairs. Its reports so far are the
+Western and major-journal cases; the rest of its 69 cases worth reporting are mostly from smaller journals outside
+the West.</p>
+<p>The rest of the index found far fewer pairs than its size suggests. In 37,641 of its 44,235 pairs, one article is
+known to the index only by a title taken from its text, with no DOI, so OpenAlex can't be asked for it. A search for
+those titles' DOIs is under way. Its 203 copying pairs are being prepared in full (192 of them; the other 11 share an
+author surname or are physics). Most of their copying articles are from smaller open-access journals outside the
+West.</p>
 
-<h2>The Western and big-seven lists</h2>
-<div class="table-wrap"><table>
-<tr><th>Step</th><th>Pairs</th></tr>
-<tr><td>Flagged pairs with a Western author or big-seven publisher on the copying side</td><td class="num">32,518</td></tr>
-<tr><td>Both articles available as PDFs through the OpenAlex API</td><td class="num">1,212</td></tr>
-<tr><td>Measured on both PDFs (particle physics left out)</td><td class="num">about 960</td></tr>
-<tr><td>Real shared text</td><td class="num">about 240</td></tr>
-<tr><td>Judged copying from another author's work by an AI reviewer</td><td class="num">about 125</td></tr>
-<tr><td>Prepared in full (both PDFs read, other sources traced, contacts found)</td><td class="num">105</td></tr>
-<tr><td>Worth reporting (medium or high)</td><td class="num">69</td></tr>
-<tr><td>Reported, Western and major-journal cases first</td><td class="num">13</td></tr>
-</table></div>
 <p>The pairs that weren't reported, and the prepared cases still waiting, are on the
 <a href="agent_reviewed_leads.html">agent-reviewed leads</a> page: an AI reviewer judged them to be copying, but no
 person has reviewed them yet. They are leads, not findings.</p>
@@ -107,12 +97,13 @@ person has reviewed them yet. They are leads, not findings.</p>
 </table></div>
 
 <h2>Cost</h2>
-<p>For the Western and big-seven lists, about $26 of OpenAlex credit for availability checks and PDF downloads,
-and about $26 of Anthropic API usage for the quick AI reviews. For the other pairs, about $14 of OpenAlex credit and
+<p>For the pilot, about $26 of OpenAlex credit for availability checks and PDF downloads,
+and about $26 of Anthropic API usage for the quick AI reviews. For the rest of the index, about $14 of OpenAlex credit and
 $19 of API usage. Preparing cases in full runs on a Claude subscription.</p>
 
 <h2>What this says about the rest</h2>
-<p>The 1,212 pairs OpenAlex could open are under 4% of the 32,518. Of the pairs measured on both PDFs, an AI reviewer
+<p>Outside its 249-pair sample, the pilot found both articles on OpenAlex for under 4% of the pairs it asked about
+(1,212 of 32,518). Of the pairs measured on both PDFs, an AI reviewer
 judged about 44% of those scoring 0.1 to 0.2 to be copying, rising to about 77% at 0.5 and above; under 0.03 it was
 2%. Applied across all
 flagged pairs, that suggests very roughly 20,000 to 30,000 reportable cases in the whole index, most of them in pairs
