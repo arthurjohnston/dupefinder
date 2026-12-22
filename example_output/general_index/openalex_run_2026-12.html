@@ -42,27 +42,37 @@ td.art { min-width: 18rem; }
 <main>
 <p><a href="index.html">&larr; General Index checked pairs</a></p>
 <h1>The OpenAlex full-text run, December 2026</h1>
-<p>Most pairs the General Index flags can't be checked because one of the two articles is paywalled. In December 2026
-OpenAlex started serving full-text PDFs through its API, at $0.01 a file. This page sums up what that got: how many of
-the flagged pairs it could open, how many turned out to be real copying, and what was reported.</p>
+<p>Most pairs the General Index flags have never been checked, because one of the two articles couldn't be
+downloaded. Many of those articles are free to read, but their publishers' sites refuse automated downloads; others
+are paywalled. OpenAlex's API serves its own cached copies of many of them as PDFs, at $0.01 a file. In December 2026
+this project used it to fetch both articles of as many flagged pairs as it could. This page sums up what that got: how
+many pairs it could open, how many turned out to be copying, and what was reported.</p>
 
 <h2>Pairs scoring 0.1 or more</h2>
-<p>The likelihood model scores every flagged pair from 0 to 1. These are the pairs it scored 0.1 or more, where the
-copying article has a Western author or is from one of the seven largest publishers.</p>
+<p>The likelihood model scores every flagged pair from 0 to 1 for how likely it is to be copying. The run checked the
+pairs it scored 0.1 or more in two parts: first those whose copying article has a Western author or is from one of the
+seven largest publishers, then every other pair that could be looked up.</p>
 <div class="table-wrap"><table>
-<tr><th>Step</th><th>Pairs</th></tr>
-<tr><td>Flagged pairs scoring 0.1 or more</td><td class="num">8,321</td></tr>
-<tr><td>Both articles available as PDFs through the OpenAlex API</td><td class="num">160</td></tr>
-<tr><td>Measured, leaving out particle physics (collaboration papers reusing their own text)</td><td class="num">133</td></tr>
-<tr><td>Real shared text when measured on both PDFs</td><td class="num">92</td></tr>
-<tr><td>Judged copying from another author's work by an AI reviewer</td><td class="num">73</td></tr>
-<tr><td>Worth reporting (medium or high), after the full case preparation</td><td class="num">40</td></tr>
+<tr><th>Step</th><th>Western or big-seven</th><th>All other pairs</th><th>Total</th></tr>
+<tr><td>Flagged pairs scoring 0.1 or more, checked against OpenAlex</td><td class="num">8,321</td><td class="num">44,235</td><td class="num">52,556</td></tr>
+<tr><td>Both articles available as PDFs through the OpenAlex API</td><td class="num">160</td><td class="num">710</td><td class="num">870</td></tr>
+<tr><td>Measured on both PDFs</td><td class="num">133</td><td class="num">545</td><td class="num">678</td></tr>
+<tr><td>Real shared text</td><td class="num">92</td><td class="num">249</td><td class="num">341</td></tr>
+<tr><td>Judged copying from another author's work by an AI reviewer</td><td class="num">73</td><td class="num">203</td><td class="num">276</td></tr>
+<tr><td>Worth reporting (medium or high), after the full case preparation</td><td class="num">40</td><td class="num">in progress</td><td class="num"></td></tr>
+<tr><td>Reported</td><td class="num">4</td><td class="num">0</td><td class="num">4</td></tr>
 </table></div>
-<p>So of the 8,321 pairs scoring 0.1 or more, 160 had both papers available through the API, 73 looked like real
-copying, and 4 have been reported so far (GI-1252, GI-1257, GI-1266, GI-1272). The 9 other reports below came from
-pairs scoring under 0.1, or from the first trial set.</p>
+<p>So of the pairs scoring 0.1 or more, 870 had both papers available through the API, 276 looked like copying to an
+AI reviewer, and 4 have been reported so far (GI-1252, GI-1257, GI-1266, GI-1272). The 9 other reports below came from
+pairs scoring under 0.1, or from the first trial set. The first part leaves out particle physics, where large
+collaborations reuse their own text under different author lists.</p>
+<p>The second part found far fewer pairs than its size suggests. In 37,641 of its 44,235 pairs, one article is known
+to the index only by a title taken from its text, with no DOI, so OpenAlex can't be asked for it. A search for those
+titles' DOIs is under way. The 203 copying pairs from the second part are being prepared in full (192 of them; the
+other 11 share an author surname or are physics). Most of their copying articles are from smaller open-access journals
+outside the West.</p>
 
-<h2>The whole run</h2>
+<h2>The Western and big-seven lists</h2>
 <div class="table-wrap"><table>
 <tr><th>Step</th><th>Pairs</th></tr>
 <tr><td>Flagged pairs with a Western author or big-seven publisher on the copying side</td><td class="num">32,518</td></tr>
@@ -83,7 +93,7 @@ person has reviewed them yet. They are leads, not findings.</p>
 <tr><th>Case</th><th>Later article</th><th>Evidence</th><th>Later article shared</th><th>Reported to</th></tr>
 <tr><td class="num"><a href="GI-1220.html">GI-1220</a></td><td class="art">Stressors Influence on Salmonella enterica Serovar Enteritidis Colonization in Broilers (2009), <i>American Journal of Animal and Veterinary Sciences</i></td><td>copied data</td><td class="num">62%</td><td class="rep">American Journal of Animal and Veterinary Sciences, Tuskegee University and Suez Canal University, 2026-12-20</td></tr>
 <tr><td class="num"><a href="GI-1221.html">GI-1221</a></td><td class="art">Diagnosis and treatment of deep-vein thrombosis and approach to venous thromboembolism in obstetrics and gynecology (2011), <i>Journal of the Turkish German Gynecological Association</i></td><td>copied text</td><td class="num">42%</td><td class="rep">Journal of the Turkish German Gynecological Association, Justus-Liebig-Universität Gießen, Klinikum Leverkusen, Prof. Dr. Cemil Taşcıoğlu City Hospital and İstanbul University-Cerrahpaşa, 2026-12-21</td></tr>
-<tr><td class="num"><a href="GI-1224.html">GI-1224</a></td><td class="art">Tazdik Patwary Plateau. Evaluation of Tensile Strength of Jute Fiber Reinforced Polypropylene Composite (2017), <i>Advances in Materials</i></td><td>copied data</td><td class="num">68%</td><td class="rep">Advances in Materials and Wayne State University, 2026-12-21</td></tr>
+<tr><td class="num"><a href="GI-1224.html">GI-1224</a></td><td class="art">Evaluation of Tensile Strength of Jute Fiber Reinforced Polypropylene Composite (2017), <i>Advances in Materials</i></td><td>copied data</td><td class="num">68%</td><td class="rep">Advances in Materials and Wayne State University, 2026-12-21</td></tr>
 <tr><td class="num"><a href="GI-1233.html">GI-1233</a></td><td class="art">Carbamazepine Induced Drug Rash with Eosinophilia and Systemic Symptoms (2019), <i>Journal of Drug Delivery and Therapeutics</i></td><td>copied data</td><td class="num">55%</td><td class="rep">Journal of Drug Delivery and Therapeutics, Macquarie University, Koringa College of Pharmacy, Avanthi Institute of Pharmaceutical Sciences, MAM College of Pharmacy and Hindu College of Pharmacy, 2026-12-21</td></tr>
 <tr><td class="num"><a href="GI-1252.html">GI-1252</a></td><td class="art">Key Performance Indicators for Sustainable Production Evaluation in Oil and Gas Sector (2017), <i>Procedia Manufacturing</i></td><td>copied text</td><td class="num">52%</td><td class="rep">Teesside University and Libyan Academy for Postgraduate Studies, 2026-12-20</td></tr>
 <tr><td class="num"><a href="GI-1257.html">GI-1257</a></td><td class="art">Clinical biomarkers in esophageal adenocarcinoma (2010), <i>Frontiers in Bioscience</i></td><td>copied text</td><td class="num">47%</td><td class="rep">Frontiers in Bioscience, University of Catania and King Faisal Specialist Hospital &amp; Research Centre, 2026-12-21</td></tr>
@@ -92,19 +102,21 @@ person has reviewed them yet. They are leads, not findings.</p>
 <tr><td class="num"><a href="GI-1314.html">GI-1314</a></td><td class="art">Effect of aerobic exercise on mitochondrial DNA and aging (2013), <i>Journal of Exercise Science &amp; Fitness</i></td><td>copied text</td><td class="num">41%</td><td class="rep">Journal of Exercise Science &amp; Fitness and Texas A&amp;M University-Corpus Christi, 2026-12-21</td></tr>
 <tr><td class="num"><a href="GI-1315.html">GI-1315</a></td><td class="art">Genetic Investigations of CFTR Mutations in Congenital Absence of Vas Deferens, Uterus, and Vagina as a Cause of Infertility (2008), <i>Journal of Andrology</i></td><td>copied text</td><td class="num">31%</td><td class="rep">Journal of Andrology, University of Basel, University of Bern and Royan Institute, 2026-12-21</td></tr>
 <tr><td class="num"><a href="GI-1318.html">GI-1318</a></td><td class="art">Target therapy in metastatic renal cell carcinoma (2008), <i>European Journal of Cancer Supplements</i></td><td>copied text</td><td class="num">59%</td><td class="rep">European Journal of Cancer Supplements, A.O.R.N. Cardarelli, Naples and A.O.R. San Carlo, Potenza, 2026-12-20</td></tr>
-<tr><td class="num"><a href="GI-1345.html">GI-1345</a></td><td class="art">Wnt Signaling During Cutaneous Wound Healing (2015), <i>Organogenesis</i></td><td>copied text</td><td class="num">13%</td><td class="rep">Organogenesis, Stanford University and BG Klinikum Bergmannstrost Halle, 2026-12-21</td></tr>
+<tr><td class="num"><a href="GI-1345.html">GI-1345</a></td><td class="art">Wnt Signaling During Cutaneous Wound Healing (2015), <i>Organogenesis</i></td><td>copied text</td><td class="num">13%</td><td class="rep">Organogenesis and Stanford University, 2026-12-21 (the email to BG Klinikum Bergmannstrost Halle bounced)</td></tr>
 <tr><td class="num"><a href="GI-1372.html">GI-1372</a></td><td class="art">Professional medical societies: do we have any conflict of interest with industry? (2018), <i>Intensive Care Medicine</i></td><td>copied text</td><td class="num">18%</td><td class="rep">Intensive Care Medicine, Università Cattolica del Sacro Cuore, Policlinico Gemelli and Emory University, 2026-12-21</td></tr>
 </table></div>
 
 <h2>Cost</h2>
-<p>About $26 of OpenAlex credit for availability checks and PDF downloads, and about $26 of Anthropic API usage for
-the quick AI reviews. Preparing the 105 cases ran on a Claude subscription.</p>
+<p>For the Western and big-seven lists, about $26 of OpenAlex credit for availability checks and PDF downloads,
+and about $26 of Anthropic API usage for the quick AI reviews. For the other pairs, about $14 of OpenAlex credit and
+$19 of API usage. Preparing cases in full runs on a Claude subscription.</p>
 
 <h2>What this says about the rest</h2>
-<p>The 1,212 pairs OpenAlex could open are under 4% of the 32,518. Measured on both PDFs, about 44% of pairs scoring
-0.1 to 0.2 were real copying, rising to about 77% at 0.5 and above; under 0.03 it was 2%. Applied across all
+<p>The 1,212 pairs OpenAlex could open are under 4% of the 32,518. Of the pairs measured on both PDFs, an AI reviewer
+judged about 44% of those scoring 0.1 to 0.2 to be copying, rising to about 77% at 0.5 and above; under 0.03 it was
+2%. Applied across all
 flagged pairs, that suggests very roughly 20,000 to 30,000 reportable cases in the whole index, most of them in pairs
-whose articles are still paywalled. Those rates come from open-access pairs, which may not behave like the rest.</p>
+whose articles still can't be downloaded. Those rates come from open-access pairs, which may not behave like the rest.</p>
 </main>
 </body>
 </html>
