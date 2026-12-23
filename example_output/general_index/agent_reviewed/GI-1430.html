@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prostate Cancer: Multiparametric MR Imag (74 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Prostate Cancer: Multiparametric MR Imaging for Detection, Localization, and Staging &harr; Role of multiparametric MRI in detection of prostatic lesions; of evaluation contrast enhanced MRI, diffusion weighted imaging and MR spectroscopy in malignant and benign prostatic lesions</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Prostate Cancer: Multiparametric MR Imaging for Detection, Localization, and Staging</h2><p class="meta">Hoeks, Caroline M. A., Barentsz, Jelle O., Hambrock, Thomas, Yakar, Derya, Somford, Diederik M., Heijmink, Stijn W. T. P. J., Scheenen, Tom W. J., Vos, Pieter C., Huisman, Henkjan, van Oort, Inge M., Witjes, J. Alfred, Heerschap, Arend, Fütterer, Jurgen J. &middot; 2011</p><a class="doi" href="https://doi.org/10.1148/radiol.11091822">doi.org/10.1148/radiol.11091822</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Role of multiparametric MRI in detection of prostatic lesions; of evaluation contrast enhanced MRI, diffusion weighted imaging and MR spectroscopy in malignant and benign prostatic lesions</h2><p class="meta">Pratiksha Yadav, Rajul Bhargava &middot; 2016</p><a class="doi" href="https://doi.org/10.18203/2320-6012.ijrms20163784">doi.org/10.18203/2320-6012.ijrms20163784</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>48%</strong> of the later article (2016) &middot; <strong>12%</strong> of the earlier (2011)</span> <span>matched words <strong>1,772</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>74</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>74</b> runs found (top 22 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 22</h3>
+    <div class="metrics"><span>3 runs, <b>58 words</b> matched, in passages of 64 words (earlier) and 60 (later)</span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>MR Imaging Techniques Anatomic T2-weighted MR Imaging <mark class="match">T2-weighted MR imaging is the workhorse of prostate MR imaging.</mark> T2- weighted <mark class="match">MR images have high spatial resolution and, thus, can clearly differentiate the normal intermediate- to high-signal-intensity peripheral zone from the low-signal-intensity central and transition zones in young male</mark> subjects ( 13 ). <mark class="match">In the aging man, owing to variable extension of the transition zone due to BPH, the size and signal intensity</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>International Journal of Research in Medical Sciences | November 2016 | Vol 4 | Issue 11 Page 4880 DISCUSSION <mark class="match">T2-weighted MR imaging is the workhorse of prostate MR imaging.</mark> T2-weighted <mark class="match">MR images have high spatial resolution and, thus, can clearly differentiate the normal intermediate- to high-signal-intensity peripheral zone from the low-signal-intensity central and transition zones in young male</mark> subjects.8 <mark class="match">In the aging man, owing to variable extension of the transition zone due to BPH, the size and signal intensity</mark> of the prostate transition zone may vary.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 22</h3>
+    <div class="metrics"><span>9 runs, <b>219 words</b> matched, in passages of 266 words (earlier) and 241 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;39-40</span></p>
+      <p>High-spatial-resolution T2-weighted rapid acquisition with refocused echo sequences with a small fi eld <mark class="match">of view, performed with endorectal and/or external body</mark> <mark class="match-diff">phased-array</mark> <mark class="match">coils, are generally used to depict prostate anatomy. T1-weighted contrast in the prostate is very low. Therefore, it is not possible to appreciate the different anatomic zones on T1-weighted images. On T2-weighted images, prostate cancer can appear as an area of low signal intensity within the high signal intensity of a normal peripheral zone.</mark> An example of this fi nding is shown In Figure 1a . <mark class="match">The degree of signal intensity decrease may differ with the Gleason score: Higher Gleason score components 4 or 5 have shown lower signal intensities than do lower Gleason score components 2 and</mark> 3 ( 14 ). <mark class="match">The density and the growth pattern of the cancer may also</mark> infl uence <mark class="match">T2- weighted signal intensity. Cancers in the peripheral zone, which grow thinly scattered into the surrounding normal tissue, have shown no</mark> signifi cant <mark class="match">difference in quantitative T2 values with normal peripheral zone. On the other hand, densely growing cancers do show lower quantitative T2</mark> values ( 15 ). <mark class="match">A limitation of T2-weighted imaging is that focal areas of low signal intensity in the peripheral zone do not always represent cancer. Benign abnormalities such as chronic prostatitis, atrophy, scars,</mark> postirradiation or hormonal treatment effects, hyperplasia, and postbiopsy hemorrhage may mimic tumor tissue ( 16 ). Low-signal-intensity <mark class="match">lesions with a wedge shape and a diffuse extension without mass may be reliable signs of</mark> benignity ( 17 ). <mark class="match">Hemorrhage may be differentiated on the basis of its high signal intensity on</mark> T1- weighted <mark class="match">images. When methemoglobin is present in hemorrhagic regions, its paramagnetic characteristics result</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25-27</span></p>
+      <p>High spatial-resolution T2-weighted rapid acquisition, refocused echo sequences with a small field <mark class="match">of view, performed with endorectal and/or external body</mark> <mark class="match-diff">phasedarray</mark> <mark class="match">coils, are generally used to depict prostate anatomy. T1-weighted contrast in the prostate is very low. Therefore, it is not possible to appreciate the different anatomic zones on T1-weighted images. On T2-weighted images, prostate cancer can appear as an area of low signal intensity within the high signal intensity of a normal peripheral zone.</mark> <mark class="match">The degree of signal intensity decrease may differ with the Gleason score: Higher Gleason score components 4 or 5 have shown lower signal intensities than do lower Gleason score components 2 and</mark> 3.9 <mark class="match">The density and the growth pattern of the cancer may also</mark> influence <mark class="match">T2- weighted signal intensity. Cancers in the peripheral zone, which grow thinly scattered into the surrounding normal tissue, have shown no</mark> significant <mark class="match">difference in quantitative T2 values with normal peripheral zone. On the other hand, densely growing cancers do show lower quantitative T2</mark> values.10 <mark class="match">A limitation of T2-weighted imaging is that focal areas of low signal intensity in the peripheral zone do not always represent cancer. Benign abnormalities such as chronic prostatitis, atrophy, scars,</mark> post irradiation or hormonal treatment effects, hyperplasia, and post biopsy hemorrhage may mimic tumor tissue.11 Low-signalintensity <mark class="match">lesions with a wedge shape and a diffuse extension without mass may be reliable signs of</mark> benignity.12 <mark class="match">Hemorrhage may be differentiated on the basis of its high signal intensity on</mark> T1-weighted <mark class="match">images. When methemoglobin is present in hemorrhagic regions, its paramagnetic characteristics result</mark> in high signal intensity on T1-weighted MR images.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 22</h3>
+    <div class="metrics"><span>13 runs, <b>246 words</b> matched, in passages of 310 words (earlier) and 275 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.11</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33-37</span></p>
+      <p><mark class="match">in high signal intensity on T1-weighted MR images. Preferably, MR imaging of patients suspected of having prostate cancer should be avoided for 8 weeks after prostate biopsy to allow reduction of artifacts due to postbiopsy</mark> hemorrhage ( 18 ). <mark class="match">Owing to the presence of BPH, cancer in central and transition zones is more</mark> diffi cult <mark class="match">to discern. BPH may have signal intensity similar to that of prostate cancer on T2-weighted images. However, it has been reported that features such as homogeneously low T2-weighted signal</mark> intensity ( Fig 1b ), ill-defi ned <mark class="match">irregular edges of the suspicious lesion, invasion into the urethra or the anterior</mark> fi bromuscular stroma ( Fig 1b ), <mark class="match">and lenticular shape are helpful signs for detection of malignancy in the transition</mark> zone ( 19 ). Combined T1-weighted and T2- weighted <mark class="match">MR imaging should be used for all clinical prostate cancer indications to evaluate anatomy and possible</mark> <mark class="match-diff">postbiopsy</mark> <mark class="match">hematoma artifacts.</mark> Dynamic Contrast-enhanced MR Imaging <mark class="match">Angiogenesis in prostate cancer tissue is induced by secretion of vascular growth factors in reaction to the presence of local hypoxia or lack of</mark> nutrients ( 20 ). <mark class="match">Resultant changes in vascular characteristics can be studied well with</mark> dynamic contrast-enhanced MR imaging ( Fig 2 ). This technique exploits the dynamic <mark class="match">uptake and rapid washout of a gadolinium chelate contrast agent to show the typical pharmacokinetics of cancerous tissue. Because the prostate as a whole is highly vascularized, a simple comparison of pre- and</mark> <mark class="match-diff">postgadolinium</mark> <mark class="match">images is usually</mark> insuffi cient to discern prostate cancer ( 21,22 ). <mark class="match">A fast and direct method to characterize prostatic vascular pharmacokinetic features is</mark> high-temporal-resolution dynamic <mark class="match">contrast-enhanced MR imaging. Dynamic contrast-enhanced MR imaging consists of a series of fast</mark> T1- weighted <mark class="match">sequences covering the entire prostate before and after rapid injection (2–4 mL/sec) of a bolus of a</mark> lowmolecular-weight <mark class="match">gadolinium chelate such as gadoterate meglumine or gadopentetate dimeglumine (concentration,</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;27-31</span></p>
+      <p>&hellip; basis of its high signal intensity on T1-weighted images. When methemoglobin is present in hemorrhagic regions, its paramagnetic characteristics result <mark class="match">in high signal intensity on T1-weighted MR images. Preferably, MR imaging of patients suspected of having prostate cancer should be avoided for 8 weeks after prostate biopsy to allow reduction of artifacts due to postbiopsy</mark> hemorrhage.13 <mark class="match">Owing to the presence of BPH, cancer in central and transition zones is more</mark> difficult <mark class="match">to discern. BPH may have signal intensity similar to that of prostate cancer on T2-weighted images. However, it has been reported that features such as homogeneously low T2-weighted signal</mark> intensity, ill-defined <mark class="match">irregular edges of the suspicious lesion, invasion into the urethra or the anterior</mark> fibromuscular stroma, <mark class="match">and lenticular shape are helpful signs for detection of malignancy in the transition</mark> zone.14 Combined T1-weighted and T2-weighted <mark class="match">MR imaging should be used for all clinical prostate cancer indications to evaluate anatomy and possible</mark> <mark class="match-diff">post-biopsy</mark> <mark class="match">hematoma artifacts.</mark> <mark class="match">Angiogenesis in prostate cancer tissue is induced by secretion of vascular growth factors in reaction to the presence of local hypoxia or lack of</mark> nutrients.15 <mark class="match">Resultant changes in vascular characteristics can be studied well with</mark> contrast-enhanced MR imaging. This technique exploits the <mark class="match">uptake and rapid washout of a gadolinium chelate contrast agent to show the typical pharmacokinetics of cancerous tissue. Because the prostate as a whole is highly vascularized, a simple comparison of pre- and</mark> <mark class="match-diff">post-gadolinium</mark> <mark class="match">images is usually</mark> insufficient to discern prostate cancer.16,17 <mark class="match">A fast and direct method to characterize prostatic vascular pharmacokinetic features is</mark> high-temporalresolution <mark class="match">contrast-enhanced MR imaging. Dynamic contrast-enhanced MR imaging consists of a series of fast</mark> T1-weighted <mark class="match">sequences covering the entire prostate before and after rapid injection (2–4 mL/sec) of a bolus of a</mark> low molecular- weight <mark class="match">gadolinium chelate such as gadoterate meglumine or gadopentetate dimeglumine (concentration,</mark> 0.1–0.2 mmol/kg).18,19 In addition to the most frequently used fast sequences, which have a high temporal resolution (a short period &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 22</h3>
+    <div class="metrics"><span>4 runs, <b>116 words</b> matched, in passages of 131 words (earlier) and 127 (later)</span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29-30</span></p>
+      <p>0.1–0.2 mmol/kg) ( 23,24 ). <mark class="match">In addition to the most frequently used fast sequences, which have a high temporal resolution (a short period of 1–4 seconds between measurements), slow sequences (temporal resolution, 30 seconds with higher spatial resolution) have also been used. Depending on the area of anatomic coverage, the acquisition times, potential susceptibility artifacts, and desired T1 sensitivity, a choice for a faster or slower sequence must be</mark> made ( 25 ). <mark class="match">On one hand, fast sequences may improve tissue characterization because the prostate enhances quickly with T1-weighted</mark> dynamic contrast-enhanced MR sequences. With fast sequences, accurate quantifi cation <mark class="match">of different pharmacokinetic enhancement parameters is possible. On the other hand, fast</mark> T1-weighted <mark class="match">sequences have trade-offs, including reduced spatial resolution and/or anatomic coverage. Optimal spatial and temporal resolutions based on clinical indications remain subjects of future research.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-32</span></p>
+      <p>&hellip; of a bolus of a low molecular- weight gadolinium chelate such as gadoterate meglumine or gadopentetate dimeglumine (concentration, 0.1–0.2 mmol/kg).18,19 <mark class="match">In addition to the most frequently used fast sequences, which have a high temporal resolution (a short period of 1–4 seconds between measurements), slow sequences (temporal resolution, 30 seconds with higher spatial resolution) have also been used. Depending on the area of anatomic coverage, the acquisition times, potential susceptibility artifacts, and desired T1 sensitivity, a choice for a faster or slower sequence must be</mark> made.20 <mark class="match">On one hand, fast sequences may improve tissue characterization because the prostate enhances quickly with T1-weighted</mark> contrast-enhanced MR sequences. With fast sequences, accurate quantification <mark class="match">of different pharmacokinetic enhancement parameters is possible. On the other hand, fast</mark> T1- weighted <mark class="match">sequences have trade-offs, including reduced spatial resolution and/or anatomic coverage. Optimal spatial and temporal resolutions based on clinical indications remain subjects of future research.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 22</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32</span></p>
+      <p><mark class="match">Assessment of signal intensity changes on T1-weighted dynamic contrast-enhanced MR images in order to estimate contrast agent uptake in vivo can be performed qualitatively,</mark> semiquantitatively or quantitatively. Qualitative analysis of signal intensity changes can be achieved by assessing the shape of the signal intensity–time &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p><mark class="match">Assessment of signal intensity changes on T1-weighted dynamic contrast-enhanced MR images in order to estimate contrast agent uptake in vivo can be performed qualitatively,</mark> semi quantitatively or quantitatively. Prostate cancer tends to enhance earlier, faster, and to a greater extent and shows earlier contrast &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>33 words</b> matched, in passages of 41 words (earlier) and 37 (later)</span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; K trans equals the permeability surface area product per unit volume of tissue, which is the case in prostate cancer. <mark class="match">Prostate cancer tends to enhance earlier, faster, and to a greater extent and shows earlier contrast agent washout, as compared with healthy prostate</mark> tissue ( 23,33 ). This characteristic makes dynamic <mark class="match">contrast-enhanced MR imaging a sensitive technique for prostate cancer localization.</mark> Estimated quantitative parameters can be presented to the radiologist as coloroverlay maps on anatomic T2-weighted MR images to relate dynamic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; contrast-enhanced MR images in order to estimate contrast agent uptake in vivo can be performed qualitatively, semi quantitatively or quantitatively. <mark class="match">Prostate cancer tends to enhance earlier, faster, and to a greater extent and shows earlier contrast agent washout, as compared with healthy prostate</mark> tissue.18,21 This characteristic makes <mark class="match">contrast-enhanced MR imaging a sensitive technique for prostate cancer localization.</mark> Prostate cancer diagnostics for clinical indications such as local staging can then be improved by better prostate cancer localization characteristics &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 22</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; 261: Number 1—October 2011 n radiology.rsna.org 49 STATE OF THE ART: Multiparametric MR Imaging of Prostate Cancer Hoeks et al <mark class="match">clinical indications such as local staging can then be improved by better prostate cancer localization characteristics obtained with</mark> dynamic contrastenhanced MR imaging. This advantage will be addressed in the Clinical Questions section.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; healthy prostate tissue.18,21 This characteristic makes contrast-enhanced MR imaging a sensitive technique for prostate cancer localization. Prostate cancer diagnostics for <mark class="match">clinical indications such as local staging can then be improved by better prostate cancer localization characteristics obtained with</mark> contrast enhanced MR imaging. One of the limitations of contrast-</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>54 words</b> matched, in passages of 58 words (earlier) and 55 (later)</span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;42</span></p>
+      <p>One of the limitations of dynamic contrast-enhanced <mark class="match">MR imaging is related to discrimination of cancer from prostatitis in the peripheral zone and from highly vascularized BPH nodules in the transition</mark> zone ( 34 ). <mark class="match">Other shortcomings are a limited use of standardized approaches for calibration and analysis, the shortage of uniform commercially available tools for pharmacokinetic analysis, and the lack of consensus in acquisition protocols.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>enhanced <mark class="match">MR imaging is related to discrimination of cancer from prostatitis in the peripheral zone and from highly vascularized BPH nodules in the transition</mark> zone.22 <mark class="match">Other shortcomings are a limited use of standardized approaches for calibration and analysis, the shortage of uniform commercially available tools for pharmacokinetic analysis, and the lack of consensus in acquisition protocols.</mark> In multiparametric MR imaging examination, the high sensitivity of dynamic contrastenhanced MR may be used for initial evaluation of potential &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; an accurate functional MR imaging technique that can be used for all clinical indications discussed in this article. In a <mark class="match">multiparametric MR imaging examination, the high sensitivity of dynamic</mark> <mark class="match-diff">contrast-enhanced</mark> <mark class="match">MR may be used for initial evaluation of potential tumor locations.</mark> Other functional MR imaging techniques may subsequently be added to increase specifi city for prostate cancer localization, because sensitivity of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; analysis, the shortage of uniform commercially available tools for pharmacokinetic analysis, and the lack of consensus in acquisition protocols. In <mark class="match">multiparametric MR imaging examination, the high sensitivity of dynamic</mark> <mark class="match-diff">contrastenhanced</mark> <mark class="match">MR may be used for initial evaluation of potential tumor locations.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 22</h3>
+    <div class="metrics"><span>3 runs, <b>46 words</b> matched, in passages of 59 words (earlier) and 56 (later)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p>DW Imaging <mark class="match">In DW imaging, proton diffusion properties in water are used to produce image contrast. Images that</mark> refl ect proton diffusion are acquired by applying motionencoding <mark class="match">gradients, which cause phase shifts in moving protons, depending on the direction and quantity of their</mark> movement ( 36 ). <mark class="match">The attenuation of the MR signal in DW imaging is expressed with the Stejskal-Tanner</mark> equation ( 36 ). The b value and the apparent diffusion coeffi cient (ADC) are components in</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p><mark class="match">In DW imaging, proton diffusion properties in water are used to produce image contrast. Images that</mark> reflect proton diffusion are acquired by applying motion encoding <mark class="match">gradients, which cause phase shifts in moving protons, depending on the direction and quantity of their</mark> movement.23 <mark class="match">The attenuation of the MR signal in DW imaging is expressed with the Stejskal-Tanner</mark> equation.23</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 22</h3>
+    <div class="metrics"><span>6 runs, <b>89 words</b> matched, in passages of 147 words (earlier) and 110 (later)</span>
+      <span>LCS <b>0.12</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;54-55</span></p>
+      <p>&hellip; ADC depend on the specifi c pulse sequence parameters (especially the b values), the specifi c MR systems used, and <mark class="match">this equation. While the b value expresses the amount of diffusion weighting, ADC</mark> refl ects the movement of the water molecules within the interpulse time. Because ADC quantifi es the fl ow <mark class="match">as well as the distance a water molecule has moved, it represents both capillary perfusion and diffusion</mark> characteristics ( 37 ). Fitting the Stejskal-Tanner equation for every pixel on two or more DW images acquired with different b values results in an ADC map. <mark class="match">For prostate cancer, DW imaging b values between 500 and 800 sec/mm 2 are typically</mark> used ( 38 ). <mark class="match">b Values of 1000 and even 2000 sec/mm 2 may increase the accuracy of prostate cancer</mark> detection ( 39 ). <mark class="match">Especially within the transition zone, high b values may help improve differentiation of BPH from prostate</mark> cancer ( 40 ). <mark class="match">Healthy prostate tissue in the peripheral zone, which is rich in tubular</mark> Figure 2 Figure 2: Dynamic contrast-enhanced MR imaging of prostate cancer in 65-year-old man with PSA level of 8.3 ng/mL, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37-38</span></p>
+      <p>The b value and the apparent diffusion coefficient (ADC) are components in <mark class="match">this equation. While the b value expresses the amount of diffusion weighting, ADC</mark> reflects the movement of the water molecules within the inter pulse time. Because ADC quantifies the flow <mark class="match">as well as the distance a water molecule has moved, it represents both capillary perfusion and diffusion</mark> characteristics.24 <mark class="match">For prostate cancer, DW imaging b values between 500 and 800 sec/mm 2 are typically</mark> used.25 <mark class="match">b Values of 1000 and even 2000 sec/mm 2 may increase the accuracy of prostate cancer</mark> detection.26 <mark class="match">Especially within the transition zone, high b values may help improve differentiation of BPH from prostate</mark> cancer.27 <mark class="match">Healthy prostate tissue in the peripheral zone, which is rich in tubular</mark> structures, allows extensive diffusion of water molecules within the gland tubules. Consequently, ADCs in healthy peripheral zone tissues can be &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>66 words</b> matched, in passages of 70 words (earlier) and 67 (later)</span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;53</span></p>
+      <p><mark class="match">structures, allows extensive diffusion of water molecules within the gland tubules. Consequently, ADCs in healthy peripheral zone tissues can be high. Prostate cancer tissue destroys the normal glandular structure of the prostate and replaces ducts. It also has a higher cellular density than does healthy prostate peripheral zone</mark> tissue ( 38 ). <mark class="match">On ADC maps, therefore, prostate cancer often shows lower ADCs in comparison to surrounding healthy peripheral zone prostate</mark> tissue ( 41 ). Examples of this are presented in Figure 3 . Recently, 3 T DW imaging ADCs were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38-39</span></p>
+      <p>&hellip; help improve differentiation of BPH from prostate cancer.27 Healthy prostate tissue in the peripheral zone, which is rich in tubular <mark class="match">structures, allows extensive diffusion of water molecules within the gland tubules. Consequently, ADCs in healthy peripheral zone tissues can be high. Prostate cancer tissue destroys the normal glandular structure of the prostate and replaces ducts. It also has a higher cellular density than does healthy prostate peripheral zone</mark> tissue.25 <mark class="match">On ADC maps, therefore, prostate cancer often shows lower ADCs in comparison to surrounding healthy peripheral zone prostate</mark> tissue.28 Because the acquired ADC depend on the specific pulse sequence parameters (especially the b values), the specific MR systems &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 22</h3>
+    <div class="metrics"><span>exact run <b>36 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p>&hellip; Number 1—October 2011 STATE OF THE ART: Multiparametric MR Imaging of Prostate Cancer Hoeks et al the magnetic fi eld <mark class="match">strength, the ADCs of healthy and cancerous tissue have varied among reported studies. Furthermore, there is an overlap in the ADCs of healthy tissue and those of prostate cancer, within and between subjects, which limits the</mark> determina tion of a single threshold ADC for malignancy ( 43 ).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39-40</span></p>
+      <p>&hellip; depend on the specific pulse sequence parameters (especially the b values), the specific MR systems used, and the magnetic field <mark class="match">strength, the ADCs of healthy and cancerous tissue have varied among reported studies. Furthermore, there is an overlap in the ADCs of healthy tissue and those of prostate cancer, within and between subjects, which limits the</mark> determination of a single threshold ADC for malignancy.29 DW imaging is a fast, simple, and readily available MR imaging technique &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 22</h3>
+    <div class="metrics"><span>exact run <b>42 words</b></span>
+      <span>LCS <b>1.00</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52</span></p>
+      <p><mark class="match">DW imaging is a fast, simple, and readily available MR imaging technique for prostate cancer. Nevertheless, DW imaging of the prostate has the limitation of low in-plane spatial resolution, even at 3 T. Consequently, DW imaging is not a preferred technique for</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; and those of prostate cancer, within and between subjects, which limits the determination of a single threshold ADC for malignancy.29 <mark class="match">DW imaging is a fast, simple, and readily available MR imaging technique for prostate cancer. Nevertheless, DW imaging of the prostate has the limitation of low in-plane spatial resolution, even at 3 T. Consequently, DW imaging is not a preferred technique for</mark> prostate cancer staging.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>50 words</b> matched, in passages of 51 words (earlier) and 52 (later)</span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63</span></p>
+      <p>prostate cancer staging. However, DW imaging does refl ect <mark class="match">cellular density, which makes the technique potentially suitable to determine tumor aggressiveness. DW imaging, being a technique for measuring proton motion, is very sensitive to motion artifacts.</mark> Singleshot <mark class="match">echo-planar MR imaging is used to decrease motion artifacts by acquiring images in less than 1 second. Because the phase-encoding bandwidth per pixel</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-42</span></p>
+      <p>However, DW imaging does reflect <mark class="match">cellular density, which makes the technique potentially suitable to determine tumor aggressiveness. DW imaging, being a technique for measuring proton motion, is very sensitive to motion artifacts.</mark> Single shot <mark class="match">echo-planar MR imaging is used to decrease motion artifacts by acquiring images in less than 1 second. Because the phase-encoding bandwidth per pixel</mark> is very small, echo-planar imaging is very sensitive to magnetic field inhomogeneity. As a result, artifacts occur in areas with &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>55 words</b> matched, in passages of 58 words (earlier) and 57 (later)</span>
+      <span>LCS <b>0.73</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58</span></p>
+      <p><mark class="match">is very small, echo-planar imaging is very sensitive to magnetic</mark> fi eld inhomogeneities. <mark class="match">As a result, artifacts occur in areas with large variations in magnetic susceptibility, such as in tissue-air interfaces (air in the rectum or endorectal coil) or in chemical shift in areas with water-fat interfaces. Parallel imaging and short-imaging-time protocols are used to overcome these off-resonance</mark> artifacts ( 46 ).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p>Because the phase-encoding bandwidth per pixel <mark class="match">is very small, echo-planar imaging is very sensitive to magnetic</mark> field inhomogeneity. <mark class="match">As a result, artifacts occur in areas with large variations in magnetic susceptibility, such as in tissue-air interfaces (air in the rectum or endorectal coil) or in chemical shift in areas with water-fat interfaces. Parallel imaging and short-imaging-time protocols are used to overcome these off-resonance</mark> artifacts.30 Of all functional MR imaging techniques DW imaging is the most practical and simple in its use. DW imaging &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 22</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;60</span></p>
+      <p><mark class="match">Of all functional MR imaging techniques DW imaging is the most practical and simple in its use.</mark> Within a multiparametric MR imaging examination DW imaging may be used for all clinical indications discussed in this article. DW &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p>&hellip; in chemical shift in areas with water-fat interfaces. Parallel imaging and short-imaging-time protocols are used to overcome these off-resonance artifacts.30 <mark class="match">Of all functional MR imaging techniques DW imaging is the most practical and simple in its use.</mark> DW imaging has the disadvantages of being susceptible to motion and to magnetic field inhomogeneity.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 22</h3>
+    <div class="metrics"><span>3 runs, <b>72 words</b> matched, in passages of 78 words (earlier) and 75 (later)</span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>Proton MR Spectroscopic Imaging In MR spectroscopic imaging, spectral profi les <mark class="match">are measured in two or three spatial dimensions. These spectral</mark> profi les refl ect <mark class="match">resonance frequencies that are unique for protons in different metabolites present at the sampled location. The</mark> specifi c <mark class="match">resonance frequencies or chemical shifts are given relative to a reference frequency in parts per million (ppm). In human prostate examinations, MR spectroscopic imaging is usually performed in a volume that covers the whole prostate, which is subdivided up into a three-dimensional grid of multiple voxels.</mark> With the introduction of the endorectal coil for prostate MR examinations, it became possible to obtain in vivo MR spectroscopic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43</span></p>
+      <p>In MR spectroscopic imaging, spectral profiles <mark class="match">are measured in two or three spatial dimensions. These spectral</mark> profiles reflect <mark class="match">resonance frequencies that are unique for protons in different metabolites present at the sampled location. The</mark> specific <mark class="match">resonance frequencies or chemical shifts are given relative to a reference frequency in parts per million (ppm). In human prostate examinations, MR spectroscopic imaging is usually performed in a volume that covers the whole prostate, which is subdivided up into a three-dimensional grid of multiple voxels.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 22</h3>
+    <div class="metrics"><span>exact run <b>38 words</b></span>
+      <span>LCS <b>0.66</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;61</span></p>
+      <p>&hellip; small voxels in the prostate (less than 1 cm 3 ) with suffi cient signal to noise ( 47–49 ). <mark class="match">The dominant peaks observed in these spectra are from protons in citrate (approximately 2.60 ppm), creatine (3.04 ppm) and choline compounds (approximately 3.20 ppm). Polyamine signals (mostly from spermine) also may be observed (approximately 3.15 ppm) at various</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p><mark class="match">The dominant peaks observed in these spectra are from protons in citrate (approximately 2.60 ppm), creatine (3.04 ppm) and choline compounds (approximately 3.20 ppm). Polyamine signals (mostly from spermine) also may be observed (approximately 3.15 ppm) at various</mark> relative intensities, depending on the acquisition conditions. Compared with healthy peripheral tissue or BPH tissue, citrate signals are reduced and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 22</h3>
+    <div class="metrics"><span>6 runs, <b>272 words</b> matched, in passages of 296 words (earlier) and 305 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56-57</span></p>
+      <p>&hellip; 261: Number 1—October 2011 n radiology.rsna.org 51 STATE OF THE ART: Multiparametric MR Imaging of Prostate Cancer Hoeks et al <mark class="match">relative intensities, depending on the acquisition conditions. Compared with healthy peripheral tissue or BPH tissue, citrate signals are reduced and those of choline compounds are often increased in prostate cancer</mark> tissue ( Fig 4 ) ( 50 ). <mark class="match">Citrate is produced in epithelial cells as an intermediate product in the Krebs cycle due to aconitase inhibition. It then accumulates in the luminal space of the prostate. The lower citrate peak in cancer tissue may thus be caused by altered metabolism, as well as by a reduction of luminal space, which commonly occur in prostate cancer. Choline compounds are involved in the biosynthesis and degradation of phospholipids, which are required for the build-up and maintenance of cell membranes. An increased cell-turnover in prostate</mark> can cer <mark class="match">results in an increased concentration of free choline-containing molecules within the cytosol and the prostate interstitial tissue. Because differentiation of choline peaks from creatine peaks on spectra obtained at common clinical</mark> fi eld <mark class="match">strengths is often hampered by their bandwidths and by weaker signals from polyamines between them, the choline plus creatine–to-citrate ratio is mostly used as a metabolic biomarker for prostate cancer.</mark> An example of this is presented in Figure 4 . <mark class="match">In the analysis of patient data, it should be taken into account that different anatomic zones of the healthy prostate have different amplitudes for citrate, creatine, and choline, which are</mark> refl ected <mark class="match">in different choline plus</mark> <mark class="match-diff">creatine–to-citrate</mark> <mark class="match">ratios. High citrate concentrations are found in the glandular tissues of the prostate such as the peripheral zone, which contains epithelial cells and secretory ducts. Therefore, citrate concentrations are highest in the peripheral zone and lower in the central zone. In the transition zone, the citrate concentration may be higher in case of glandular proliferation and lower in the case of stromal</mark> proliferation ( 51 ). Furthermore, because of the sensitivity profi le of the surface coil, the spectral signal intensity will &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44-49</span></p>
+      <p>&hellip; and choline compounds (approximately 3.20 ppm). Polyamine signals (mostly from spermine) also may be observed (approximately 3.15 ppm) at various <mark class="match">relative intensities, depending on the acquisition conditions. Compared with healthy peripheral tissue or BPH tissue, citrate signals are reduced and those of choline compounds are often increased in prostate cancer</mark> tissue.31 <mark class="match">Citrate is produced in epithelial cells as an intermediate product in the Krebs cycle due to aconitase inhibition. It then accumulates in the luminal space of the prostate. The lower citrate peak in cancer tissue may thus be caused by altered metabolism, as well as by a reduction of luminal space, which commonly occur in prostate cancer. Choline compounds are involved in the biosynthesis and degradation of phospholipids, which are required for the build-up and maintenance of cell membranes. An increased cell-turnover in prostate</mark> cancer <mark class="match">results in an increased concentration of free choline-containing molecules within the cytosol and the prostate interstitial tissue. Because differentiation of choline peaks from creatine peaks on spectra obtained at common clinical</mark> Yadav P et al. Int J Res Med Sci. 2016 Nov;4(11):4877-4883 International Journal of Research in Medical Sciences | November 2016 | Vol 4 | Issue 11 Page 4882 field <mark class="match">strengths is often hampered by their bandwidths and by weaker signals from polyamines between them, the choline plus creatine–to-citrate ratio is mostly used as a metabolic biomarker for prostate cancer.</mark> <mark class="match">In the analysis of patient data, it should be taken into account that different anatomic zones of the healthy prostate have different amplitudes for citrate, creatine, and choline, which are</mark> reflected <mark class="match">in different choline plus</mark> <mark class="match-diff">creatine–tocitrate</mark> <mark class="match">ratios. High citrate concentrations are found in the glandular tissues of the prostate such as the peripheral zone, which contains epithelial cells and secretory ducts. Therefore, citrate concentrations are highest in the peripheral zone and lower in the central zone. In the transition zone, the citrate concentration may be higher in case of glandular proliferation and lower in the case of stromal</mark> proliferation.32 Three-dimensional MR spectroscopic imaging sequences are currently preferred over twodimensional sequences because of the possibility of complete coverage of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 22</h3>
+    <div class="metrics"><span>6 runs, <b>96 words</b> matched, in passages of 117 words (earlier) and 107 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;69</span></p>
+      <p>&hellip; are necessary. Spectral-spatial pulses have the advantage of increased bandwidth, which results in decreased chemical shift– dependent localization errors. Threedimensional <mark class="match">MR spectroscopic imaging sequences are currently preferred over</mark> <mark class="match-diff">two-dimensional</mark> <mark class="match">sequences because of the possibility of complete coverage of the entire prostate</mark> gland ( 47,54 ). Three-dimensional <mark class="match">acquisitions can be performed in approximately 10–15 minutes with a resolution as low as 0.4 cm 3 with</mark> suffi cient signal-to-noise ratio at 1.5 T ( 54 ). <mark class="match">MR spectroscopic imaging has several limitations. Spectral quality depends on magnetic</mark> fi eld <mark class="match">homogeneity, which must be optimized for each patient by shimming. Considerable local magnetic</mark> fi eld <mark class="match">distortions may occur due to hemorrhage, which is why the examination should be performed with</mark> suffi cient <mark class="match">delay from the time of biopsy. The clinical performance of MR spectroscopic imaging of the prostate can be</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49</span></p>
+      <p>&hellip; the citrate concentration may be higher in case of glandular proliferation and lower in the case of stromal proliferation.32 Three-dimensional <mark class="match">MR spectroscopic imaging sequences are currently preferred over</mark> <mark class="match-diff">twodimensional</mark> <mark class="match">sequences because of the possibility of complete coverage of the entire prostate</mark> gland.33,34 Threedimensional <mark class="match">acquisitions can be performed in approximately 10–15 minutes with a resolution as low as 0.4 cm 3 with</mark> sufficient signal-to-noise ratio at 1.5 T.33 <mark class="match">MR spectroscopic imaging has several limitations. Spectral quality depends on magnetic</mark> field <mark class="match">homogeneity, which must be optimized for each patient by shimming. Considerable local magnetic</mark> field <mark class="match">distortions may occur due to hemorrhage, which is why the examination should be performed with</mark> sufficient <mark class="match">delay from the time of biopsy. The clinical performance of MR spectroscopic imaging of the prostate can be</mark> improved by optimizing field shimming or by means of correction procedures, in addition to better signal-to-noise ratio and chemical shift &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 22</h3>
+    <div class="metrics"><span>4 runs, <b>104 words</b> matched, in passages of 120 words (earlier) and 116 (later)</span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66-67</span></p>
+      <p>improved by optimizing fi eld <mark class="match">shimming or by means of correction procedures, in addition to better signal-to-noise ratio and chemical shift</mark> dispersion , by using stronger magnetic fi elds ( 55 ). <mark class="match">Currently, the interpretation of MR spectroscopic imaging results requires special expertise and is time consuming. Automated measurement procedures, rapid display of examination results, and proper training of clinical users are important to transform MR spectroscopic imaging into a practical and widespread clinical tool.</mark> <mark class="match">To this day, these requirements are generally not met. MR spectroscopic imaging is an accurate technique that may be used for all clinical indications mentioned in this article.</mark> MR spectroscopic imaging needs, however, <mark class="match">relatively more time and expertise than do other functional MR imaging techniques, which limits its clinical applicability.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49-50</span></p>
+      <p>&hellip; the time of biopsy. The clinical performance of MR spectroscopic imaging of the prostate can be improved by optimizing field <mark class="match">shimming or by means of correction procedures, in addition to better signal-to-noise ratio and chemical shift</mark> dispersion, by using stronger magnetic fields.35 <mark class="match">Currently, the interpretation of MR spectroscopic imaging results requires special expertise and is time consuming. Automated measurement procedures, rapid display of examination results, and proper training of clinical users are important to transform MR spectroscopic imaging into a practical and widespread clinical tool.</mark> CONCLUSION <mark class="match">To this day, these requirements are generally not met. MR spectroscopic imaging is an accurate technique that may be used for all clinical indications mentioned in this article.</mark> However MR spectroscopic imaging needs <mark class="match">relatively more time and expertise than do other functional MR imaging techniques, which limits its clinical applicability.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

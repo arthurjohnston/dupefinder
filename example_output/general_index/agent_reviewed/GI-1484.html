@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antimicrobial properties of allicin from (35 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Antimicrobial properties of allicin from garlic &harr; Medicinal values of Garlic (Allium sativum L.) in Human Life: An Overview Medicinal values of Garlic (Allium sativum L.) in Human Life: An Overview</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Antimicrobial properties of allicin from garlic</h2><p class="meta">Serge Ankri, David Mirelman &middot; 1999</p><a class="doi" href="https://doi.org/10.1016/s1286-4579(99)80003-3">doi.org/10.1016/s1286-4579(99)80003-3</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Medicinal values of Garlic (Allium sativum L.) in Human Life: An Overview Medicinal values of Garlic (Allium sativum L.) in Human Life: An Overview</h2><p class="meta">Papu Singh, Jaivir Singh, Sweta Singh, B R Singh, Singh Papu, Singh Jaivir, Singh Sweta, Singh, Ph D Scholar &middot; 2014</p><a class="doi" href="https://doi.org/10.15580/gjas.2014.6.031914151">doi.org/10.15580/gjas.2014.6.031914151</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>14%</strong> of the later article (2014) &middot; <strong>46%</strong> of the earlier (1999)</span> <span>matched words <strong>1,299</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>35</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>35</b> runs found (top 9 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 9</h3>
+    <div class="metrics"><span>near-exact run <b>48 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>2. <mark class="match">Antibacterial activity of allicin The antibacterial properties of crushed garlic have been known for a long time. Various garlic preparations have been shown to exhibit a wide spectrum of antibacterial activity against</mark> <mark class="match-diff">Gram-negative</mark> <mark class="match">and Gram-positive bacteria including species of Escherichia, Salmonella, Staphylococcus, Streptococcus, Klebsiella, Proteus, Bacillus, and Clostridium.</mark> Even acid-fast bacteria such as Mycobacterium tuberculosis are sensitive to garlic [10]. Garlic extracts are also effective against Helicobacter pylori, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32</span></p>
+      <p><mark class="match">Antibacterial activity of allicin The antibacterial properties of crushed garlic have been known for a long time. Various garlic preparations have been shown to exhibit a wide spectrum of antibacterial activity against</mark> <mark class="match-diff">Gramnegative</mark> <mark class="match">and Gram-positive bacteria including species of Escherichia, Salmonella, Staphylococcus, Streptococcus, Klebsiella, Proteus, Bacillus, and Clostridium.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 9</h3>
+    <div class="metrics"><span>9 runs, <b>284 words</b> matched, in passages of 317 words (earlier) and 324 (later)</span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-13</span></p>
+      <p>3. <mark class="match">Antifungal activity of allicin Garlic extracts also have a strong antifungal effect and inhibit the formation of mycotoxins like the aflatoxin of Aspergillus parasiticus</mark> [17]. <mark class="match">Allicin was assumed to be the main component responsible for the inhibition of fungal growth. A concentrated garlic extract containing 34% allicin, 44% total thiosulfinates, and 20% vinyldithiins possessed potent in vitro fungistatic and fungicidal activity against three different isolates of Cryptococcus neoformans. The minimum inhibitory concentration of the concentrated garlic extract against</mark> 1 × 105 organisms of C. neoformans ranged from 6 to 12 <mark class="match">μg/mL. In addition, in vitro synergistic fungistatic activity with amphotericin B was demonstrated against all isolates of C. neoformans</mark> [18]. <mark class="match">Pure allicin was found to have a high anticandidal activity with a minimum inhibitory concentration of 7 μg/mL</mark> [19]. Yamada and Azuma [20] <mark class="match">report that pure allicin was effective in vitro against species of Candida, Cryptococcus, Trichophyton, Epidermophyton, and Microsporum at low concentration (minimal inhibitory concentrations of allicin was between 1.57 and 6.25 μg/mL). Allicin inhibits both germination of spores and growth of hyphae</mark> [20]. <mark class="match">The sensitivities of various clinically important yeasts to a pure preparation of allicin were determined and found to be very significant</mark> (table II) <mark class="match">(Mirelman et al., unpublished results). The mode of action of allicin on the fungal cell has not yet been elucidated but it is assumed to function on thiol enymes as in other microorganisms (see below).</mark> 4. <mark class="match">Antiparasitic properties of allicin The antiparasitic effects of freshly crushed garlic</mark> were known by many ancient cultures. Albert Schweizer used to <mark class="match">treat people suffering from dysentery or intestinal worms with freshly crushed garlic. One of the traditional Chinese medical treatments for intestinal diseases is an alcoholic extract of crushed garlic cloves. Several years ago we found out that Entamoeba histolytica, the human intestinal protozoan parasite, is very sensitive to allicin, as only 30 μg/mL of allicin totally inhibits the growth of amoeba cultures</mark> [21]. More recently we have found that at lower concentrations (5 μg/mL), allicin inhibited by 90% the virulence of trophozoites &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33-35</span></p>
+      <p><mark class="match">Antifungal activity of allicin Garlic extracts also have a strong antifungal effect and inhibit the formation of mycotoxins like the aflatoxin of Aspergillus parasiticus</mark> (Lawson L.D., 1996). <mark class="match">Allicin was assumed to be the main component responsible for the inhibition of fungal growth. A concentrated garlic extract containing 34% allicin, 44% total thiosulfinates, and 20% vinyldithiins possessed potent in vitro fungistatic and fungicidal activity against three different isolates of Cryptococcus neoformans. The minimum inhibitory concentration of the concentrated garlic extract against</mark> 1×105 organisms of C. neoformans ranged from 6 to12 <mark class="match">μg/mL. In addition, in vitro synergistic fungistatic activity with amphotericin B was demonstrated against all isolates of C. neoformans</mark> (Davis L.E., Shen J., Royer R.E., 1994). <mark class="match">Pure allicin was found to have a high anticandidal activity with a minimum inhibitory concentration of 7 μg/mL</mark> (Hugges B.G., Lawson L.D., 1991). (Yamada and Azuma (Yamada Y., Azuma K., 1997) <mark class="match">report that pure allicin was effective in vitro against species of Candida, Cryptococcus, Trichophyton, Epidermophyton, and Microsporum at low concentration (minimal inhibitory concentrations of allicin was between 1.57 and 6.25 μg/mL). Allicin inhibits both germination of spores and growth of hyphae</mark> (Yamada Y., Azuma K., 1997). <mark class="match">The sensitivities of various clinically important yeasts to a pure preparation of allicin were determined and found to be very significant</mark> <mark class="match">(Mirelman et al., unpublished results). The mode of action of allicin on the fungal cell has not yet been elucidated but it is assumed to function on thiol enymes as in other microorganisms (see below).</mark> Antiparasitic prope <mark class="match">Antiparasitic properties of allicin The antiparasitic effects of freshly crushed garlic</mark> wereto <mark class="match">treat people suffering from dysentery or intestinal worms with freshly crushed garlic. One of the traditional Chinese medical treatments for intestinal diseases is an alcoholic extract of crushed garlic cloves. Several years ago we found out that Entamoeba histolytica, the human intestinal protozoan parasite, is very sensitive to allicin, as only 30 μg/mL of allicin totally inhibits the growth of amoeba cultures</mark> (Mirelman D., Monheit D., Varon S., 1987). More</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 9</h3>
+    <div class="metrics"><span>exact run <b>35 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; is very sensitive to allicin, as only 30 μg/mL of allicin totally inhibits the growth of amoeba cultures [21]. More <mark class="match">recently we have found that at lower concentrations (5 μg/mL), allicin inhibited by 90% the virulence of trophozoites of E. histolytica as determined by their inability to destroy monolayers of tissue-cultured mammalian cells in vitro</mark> [22].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36</span></p>
+      <p>Papu et al / Greener Journal of Agricultural Sciences 271 <mark class="match">recently we have found that at lower concentrations (5 μg/mL), allicin inhibited by 90% the virulence of trophozoites of E. histolytica as determined by their inability to destroy monolayers of tissue-cultured mammalian cells in vitro</mark> (Ankri S., Miron T., Rabinkov A., Wilchek M., Mirelman D., 1997). Allicin (30 μg/mL) also very efficiently inhibited the growth &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 9</h3>
+    <div class="metrics"><span>9 runs, <b>347 words</b> matched, in passages of 357 words (earlier) and 420 (later)</span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.63</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14-16</span></p>
+      <p><mark class="match">Allicin (30 μg/mL) also very efficiently inhibited the growth of other protozoan parasites such as Giardia lamblia, Leishmania major, Leptomonas colosoma, and Crithidia fasciculata (Mirelman et al., unpublished results). Some allicin toxicity towards tissue-cultured mammalian cells was observed at concentrations above 100 μM</mark> [22]. <mark class="match">Interestingly however, at these high allicin concentrations no damage to the mammalian cells was seen if the incubations were done in the presence of</mark> amoebic trophozoites, <mark class="match">suggesting that the affinity of the allicin molecules is towards the parasite targets. The reason for microbial cells’ higher sensitivity to allicin than that of mammalian cells is that most of the microbial cells do not have, or have very small amounts of, glutathione (or its equivalent thiol molecules such as trypanothione) and thus lack the ability to reactivate the essential SH-enzymes that are thiolated by allicin (see below).</mark> 5. <mark class="match">Antiviral activity of allicin Fresh garlic extracts in which allicin is known to be the main active component have been shown to have in vitro and in vivo antiviral activity. Among the viruses which are sensitive to garlic extracts are the human cytomegalovirus, influenza B, herpes simplex virus type 1, herpes simplex virus type 2, parainfluenza virus type 3, vaccinia virus, vesicular stomatitis virus, and human rhinovirus type 2</mark> [23]. <mark class="match">The allicin condensation product, ajoene, seems to have in general more antiviral activity than allicin. Ajoene was found to block the integrin-dependent processes in a human immunodeficiency virus-infected cell system</mark> [24]. <mark class="match">Interestingly, there are some viruses like the garlic plant virus X which are resistant to the antiviral effects of garlic extracts</mark> [25]. 6. <mark class="match">Mechanism of action of allicin Inhibition of certain thiol-containing enzymes in the microorganisms by the rapid reaction of thiosulfinates with thiol groups was assumed to be the main mechanism involved in the antibiotic effect</mark> [3]. <mark class="match">Recently, we have studied the mechanism of action of pure allicin molecules with thiol groups in more detail</mark> [14]. <mark class="match">This study confirmed the ability of allicin to react with a model thiol compound (L-cysteine) to form the S-thiolation product, S-allylmercaptocysteine. The identification of the thiolation product was proven by nuclear magnetic resonance as well as by mass spectroscopy.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-39</span></p>
+      <p>&hellip; to destroy monolayers of tissue-cultured mammalian cells in vitro (Ankri S., Miron T., Rabinkov A., Wilchek M., Mirelman D., 1997). <mark class="match">Allicin (30 μg/mL) also very efficiently inhibited the growth of other protozoan parasites such as Giardia lamblia, Leishmania major, Leptomonas colosoma, and Crithidia fasciculata (Mirelman et al., unpublished results). Some allicin toxicity towards tissue-cultured mammalian cells was observed at concentrations above 100 μM</mark> (Ankri S., Miron T., Rabinkov A., Wilchek M., Mirelman D., 1997). <mark class="match">Interestingly however, at these high allicin concentrations no damage to the mammalian cells was seen if the incubations were done in the presence of</mark> amoebictrophozoites, <mark class="match">suggesting that the affinity of the allicin molecules is towards the parasite targets. The reason for microbial cells’ higher sensitivity to allicin than that of mammalian cells is that most of the microbial cells do not have, or have very small amounts of, glutathione (or its equivalent thiol molecules such as trypanothione) and thus lack the ability to reactivate the essential SH-enzymes that are thiolated by allicin (see below).</mark> <mark class="match">Antiviral activity of allicin Fresh garlic extracts in which allicin is known to be the main active component have been shown to have in vitro and in vivo antiviral activity. Among the viruses which are sensitive to garlic extracts are the human cytomegalovirus, influenza B, herpes simplex virus type 1, herpes simplex virus type 2, parainfluenza virus type 3, vaccinia virus, vesicular stomatitis virus, and human rhinovirus type 2</mark> (Tsai Y., Cole L.L., Davis I.E., Lockwood S.J., Simmons V., Wild G.C., 1985). <mark class="match">The allicin condensation product, ajoene, seems to have in general more antiviral activity than allicin. Ajoene was found to block the integrin-dependent processes in a human immunodeficiency virus-infected cell system</mark> (Tararintsev A.V., Vrzhets P.V., Ershov D.E., Turgiev A.S., Karamov E.V., Kornilaeva G.V., Makarova T.V., Fedorov N.A., Varfolomeev S.D., 1992). <mark class="match">Interestingly, there are some viruses like the garlic plant virus X which are resistant to the antiviral effects of garlic extracts</mark> (Song S.I., Song J.T., Chang M.U., Lee J.S., Choi Y.D., 1997). <mark class="match">Mechanism of action of allicin Inhibition of certain thiol-containing enzymes in the microorganisms by the rapid reaction of thiosulfinates with thiol groups was assumed to be the main mechanism involved in the antibiotic effect</mark> (Cavallito C., Bailey J.H., 1944). <mark class="match">Recently, we have studied the mechanism of action of pure allicin molecules with thiol groups in more detail</mark> (Rabinko A., Miron T., Konstantinovski L., Wilchek M., Mirelman D., Weiner L., 1998). <mark class="match">This study confirmed the ability of allicin to react with a model thiol compound (L-cysteine) to form the S-thiolation product, S-allylmercaptocysteine. The identification of the thiolation product was proven by nuclear magnetic resonance as well as by mass spectroscopy.</mark> known by many ancient cultures. Albert Schweizer used The main antimicrobial effect of allicin is due to its interaction with &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 9</h3>
+    <div class="metrics"><span>9 runs, <b>314 words</b> matched, in passages of 326 words (earlier) and 388 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18-20</span></p>
+      <p>Antimicrobial properties of allicin from garlic Review Microbes and Infection 1999, 125-129 127 <mark class="match">The main antimicrobial effect of allicin is due to its interaction with important thiol-containing enzymes.</mark> In the <mark class="match">amoeba parasite, allicin was found to strongly inhibit the cysteine proteinases, alcohol dehydrogenases</mark> [22], <mark class="match">as well as the thioredoxin reductases (Ankri et al., unpublished results) which are critical for maintaining the correct redox state within the parasite. Inhibition of these enzymes was observed at rather low concentrations (&lt; 10 μg/mL). Allicin also irreversibly inhibited the well known thiol-protease papain, the NADP+-dependent</mark> alcohol dehydrogenase <mark class="match">from Thermoanaerobium brockii, and the NAD+-dependent alcohol dehydrogenase from horse liver. Interestingly, all three enzymes could be reactivated with thiol-containing compounds such as DTT, mercaptoethanol, and glutathione</mark> [14] At concentrations <mark class="match">that are at least a log higher (&gt; 100 μg/mL), allicin was also found to be toxic to</mark> <mark class="match-diff">tissue-cultured</mark> <mark class="match">mammalian cells</mark> [22]. <mark class="match">As mentioned above, the significant difference in sensitivity between the microbial and mammalian cells may be explained by the much higher concentrations of glutathione that the mammalian cells possess. Allicin also specifically inhibits other bacterial enzymes such as the</mark> <mark class="match-diff">acetyl-CoA-forming</mark> <mark class="match">system, consisting of acetate kinase and phosphotransacetyl-CoA synthetase</mark> [26]. <mark class="match">The inhibition is noncovalent and reversible. (14C) acetate incorporation into fatty acids of isolated plastids was inhibited by allicin with a 50% inhibitory concentration (I50 value) lower than 10 mM. Furthermore, allicin at bacteriostatic concentrations (0.2 to 0.5 mM) was found to partially inhibit, in Salmonella typhimurium, the DNA and protein synthesis, but the effect on RNA synthesis was immediate, suggesting that this could be a primary target of allicin action</mark> [27]. <mark class="match">E. coli RNA polymerase, in its alpha-subunit, contains a single sulfhydryl group which was shown to react with the monomercuric derivative of fluorescein, a specific reagent for thiol groups (fluorescein monomercuracetate)</mark> [28]. <mark class="match">This suggests that RNA polymerase could also be a target for allicin. The condensation product of allicin, ajoene, which has a similar oxygenated sulfur group, has been shown to inhibit the proliferation of Trypanosoma cruzi, possibly by inhibition of phosphatidylcholine biosynthesis</mark> [29]. Ajoene was also recently shown to inhibit phosphatidylcholine biosynthesis in the human pathogenic fungus Paracoccidioides brasiliensis [30]. The inhibition &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; was proven by nuclear magnetic resonance as well as by mass spectroscopy. known by many ancient cultures. Albert Schweizer used <mark class="match">The main antimicrobial effect of allicin is due to its interaction with important thiol-containing enzymes.</mark> Inthe <mark class="match">amoeba parasite, allicin was found to strongly inhibit the cysteine proteinases, alcohol dehydrogenases</mark> (Ankri S., Miron T., Rabinkov A., Wilchek M., Mirelman D., 1997), <mark class="match">as well as the thioredoxin reductases (Ankri et al., unpublished results) which are critical for maintaining the correct redox state within the parasite. Inhibition of these enzymes was observed at rather low concentrations (&lt; 10 μg/mL). Allicin also irreversibly inhibited the well known thiol-protease papain, the NADP+-dependent</mark> alcoholdehydrogenase <mark class="match">from Thermoanaerobium brockii, and the NAD+-dependent alcohol dehydrogenase from horse liver. Interestingly, all three enzymes could be reactivated with thiol-containing compounds such as DTT, mercaptoethanol, and glutathione</mark> At (Rabinko A., Miron T., Konstantinovski L., Wilchek M., Mirelman D., Weiner L., 1998) . oncentrations <mark class="match">that are at least a log higher (&gt; 100 μg/mL), allicin was also found to be toxic to</mark> <mark class="match-diff">tissuecultured</mark> <mark class="match">mammalian cells</mark> (Ankri S., Miron T., Rabinkov A., Wilchek M., Mirelman D., 1997) . <mark class="match">As mentioned above, the significant difference in sensitivity between the microbial and mammalian cells may be explained by the much higher concentrations of glutathione that the mammalian cells possess. Allicin also specifically inhibits other bacterial enzymes such as the</mark> <mark class="match-diff">acetylCoA-forming</mark> <mark class="match">system, consisting of acetate kinase and phosphotransacetyl-CoA synthetase</mark> (Focke M., Feld A., Lichrenthaler K., 1990). <mark class="match">The inhibition is noncovalent and reversible. (14C) acetate incorporation into fatty acids of isolated plastids was inhibited by allicin with a 50% inhibitory concentration (I50 value) lower than 10 mM. Furthermore, allicin at bacteriostatic concentrations (0.2 to 0.5 mM) was found to partially inhibit, in Salmonella typhimurium, the DNA and protein synthesis, but the effect on RNA synthesis was immediate, suggesting that this could be a primary target of allicin action</mark> (Feldberg R.S., Chang S.C., Kotik A.N., Nsdler M., Neuwirrt Z., Sundsttom D.C., Thompson N.H., 1988). <mark class="match">E. coli RNA polymerase, in its alpha-subunit, contains a single sulfhydryl group which was shown to react with the monomercuric derivative of fluorescein, a specific reagent for thiol groups (fluorescein monomercuracetate)</mark> (Ozolin O.N., Uteshev T.A., Kim I.A., Deev A.A., Kamzolova S.G., 1990). <mark class="match">This suggests that RNA polymerase could also be a target for allicin. The condensation product of allicin, ajoene, which has a similar oxygenated sulfur group, has been shown to inhibit the proliferation of Trypanosoma cruzi, possibly by inhibition of phosphatidylcholine biosynthesis</mark> (Urbina J.A., Marchan E., Lazardi K., Visbal G., Apitz Castro R., Gil F., Aguirre T., Piras M.M., Piras R., 1993). &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 9</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; antiparasitic activity, including some major human intestinal protozoan parasites such as Entamoeba histolytica and Giardia lamblia; and iv) antiviral activity. <mark class="match">The main antimicrobial effect of allicin is due to its</mark> chemical reaction with thiol groups of various enzymes, e.g. alcohol dehydrogenase, thioredoxin reductase, and RNA polymerase, which can affect essential &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; was proven by nuclear magnetic resonance as well as by mass spectroscopy. known by many ancient cultures. Albert Schweizer used <mark class="match">The main antimicrobial effect of allicin is due to its</mark> interaction with important thiol-containing enzymes. Inthe amoeba parasite, allicin was found to strongly inhibit the cysteine proteinases, alcohol dehydrogenases (Ankri &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 9</h3>
+    <div class="metrics"><span>near-exact run <b>261 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.81</b></span><span>5-gram Jaccard <b>0.86</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20-22</span></p>
+      <p>&hellip; phosphatidylcholine biosynthesis [29]. Ajoene was also recently shown to inhibit phosphatidylcholine biosynthesis in the human pathogenic fungus Paracoccidioides brasiliensis [30]. <mark class="match">The inhibition capacities shown for ajoene clearly suggest that additional microbe-specific enzymes may also be targets for allicin. It is reasonable to conclude, therefore, that the widespectrum antimicrobial effects of allicin (and ajoene) are due to the multiple inhibitory effects they may have on various thiol-dependent enzymatic systems. It is difficult at this stage to state which are the more lethal targets. It could very well be that the effect of allicin may be at different levels. Some enzymes such as the thiol proteases, which cause severe damage to the host tissues, may be inhibited at the lowest concentrations. At low concentrations the inhibition of these enzymes may not be lethal, but sufficient to block the microbe’s virulence. At slightly higher concentrations other enzymes such as the dehydrogenases or thioredoxin reductases may be affected, and even partial inhibition of these enzymes could be lethal for the microorganism. All the above descriptions on the wide range of biological activities that allicin has been found to have should have propelled this molecule into becoming a prime candidate for therapeutical use. Unfortunately, until now pharmaceutical companies have not become interested in investing in the development of this antimicrobial molecule as a drug and in performing the necessary preclinical and clinical efficacy trials. The reasons for this unfortunate situation are that no patents can be submitted on allicin due to its</mark> <mark class="match-diff">long-standing</mark> <mark class="match">presence in the public domain. This is not the first time that economic considerations will prevent a natural compound with superb medicinal properties to reach those patients that could most benefit from it.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>272 Papu et al / Greener Journal of Agricultural Sciences biosynthesis in the human pathogenic fungus Paracoccidioides brasiliensis. <mark class="match">The inhibition capacities shown for ajoene clearly suggest that additional microbe-specific enzymes may also be targets for allicin. It is reasonable to conclude, therefore, that the widespectrum antimicrobial effects of allicin (and ajoene) are due to the multiple inhibitory effects they may have on various thiol-dependent enzymatic systems. It is difficult at this stage to state which are the more lethal targets. It could very well be that the effect of allicin may be at different levels. Some enzymes such as the thiol proteases, which cause severe damage to the host tissues, may be inhibited at the lowest concentrations. At low concentrations the inhibition of these enzymes may not be lethal, but sufficient to block the microbe’s virulence. At slightly higher concentrations other enzymes such as the dehydrogenases or thioredoxin reductases may be affected, and even partial inhibition of these enzymes could be lethal for the microorganism. All the above descriptions on the wide range of biological activities that allicin has been found to have should have propelled this molecule into becoming a prime candidate for therapeutical use. Unfortunately, until now pharmaceutical companies have not become interested in investing in the development of this antimicrobial molecule as a drug and in performing the necessary preclinical and clinical efficacy trials. The reasons for this unfortunate situation are that no patents can be submitted on allicin due to its</mark> <mark class="match-diff">longstanding</mark> <mark class="match">presence in the public domain. This is not the first time that economic considerations will prevent a natural compound with superb medicinal properties to reach those patients that could most benefit from it.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>45 words</b> matched, in passages of 52 words (earlier) and 67 (later)</span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; were known by many ancient cultures. Albert Schweizer used to treat people suffering from dysentery or intestinal worms with freshly <mark class="match">crushed garlic. One of the traditional Chinese medical treatments for intestinal diseases is an alcoholic extract of crushed garlic cloves.</mark> Several years ago we found out that <mark class="match">Entamoeba histolytica, the human intestinal protozoan parasite, is very sensitive to allicin, as only 30 μg/mL of allicin totally inhibits the growth of amoeba cultures</mark> [21]. More recently we have found that at lower concentrations (5 μg/mL), allicin inhibited by 90% the virulence of trophozoites &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;62</span></p>
+      <p>&hellip; recommend garlic as a treat-ment for intestinal parasites. In some cultures, children infested with helminthes are treated with enemas containing <mark class="match">crushed garlic. One of the traditional Chinese medical treatments for intestinal diseases is an alcoholic extract of crushed garlic cloves.</mark> Allicin exhibits anti-parasitic activity against major human intestinal parasites such as Entamoeba histolytica, Ascaris lumbricoides and Giardia lamblia (Kalyesa et al., 1975). <mark class="match">Entamoeba histolytica, the human intestinal protozoan parasite, is very sensitive to allicin, as only 30 μg/ml of allicin totally inhibits the growth of amoeba cultures</mark> (Mirelman et al., 1987). Moreover, researchers have found that at lower concentrations (5 μg/ml), allicin inhibited 90% the virulence of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 9</h3>
+    <div class="metrics"><span>2 runs, <b>32 words</b> matched, in passages of 33 words (earlier) and 32 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; sensitive to allicin, as only 30 μg/mL of allicin totally inhibits the growth of amoeba cultures [21]. More recently we <mark class="match">have found that at lower concentrations (5 μg/mL), allicin inhibited</mark> by <mark class="match">90% the virulence of trophozoites of E. histolytica as determined by their inability to destroy</mark> <mark class="match-diff">monolayers</mark> <mark class="match">of tissue-cultured mammalian cells in vitro</mark> [22].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;62</span></p>
+      <p>&hellip; allicin, as only 30 μg/ml of allicin totally inhibits the growth of amoeba cultures (Mirelman et al., 1987). Moreover, researchers <mark class="match">have found that at lower concentrations (5 μg/ml), allicin inhibited</mark> <mark class="match">90% the virulence of trophozoites of E. histolytica as determined by their inability to destroy</mark> <mark class="match-diff">mono-layers</mark> <mark class="match">of tissue-cultured mammalian cells in vitro</mark> (Ankri et al., 1997).</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

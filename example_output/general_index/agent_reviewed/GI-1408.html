@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noninvasive molecular biomarkers for the (84 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Noninvasive molecular biomarkers for the detection of colorectal cancer &harr; Biomarkers for Colorectal Cancer</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Noninvasive molecular biomarkers for the detection of colorectal cancer</h2><p class="meta">Hye-Jung Kim, Myeong-Hee Yu, Hoguen Kim, Jonghoe Byun, Cheolju Lee &middot; 2008</p><a class="doi" href="https://doi.org/10.5483/bmbrep.2008.41.10.685">doi.org/10.5483/bmbrep.2008.41.10.685</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Biomarkers for Colorectal Cancer</h2><p class="meta">Tanaka, Takuji, Tanaka, Mayu, Tanaka, Takahiro, Ishigamori, Rikako &middot; 2010</p><a class="doi" href="https://doi.org/10.3390/ijms11093209">doi.org/10.3390/ijms11093209</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>47%</strong> of the later article (2010) &middot; <strong>51%</strong> of the earlier (2008)</span> <span>matched words <strong>2,141</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>84</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>84</b> runs found (top 21 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Colorectal cancer (CRC) is the third most common <mark class="match">malignancy in the world.</mark> <mark class="match-diff">Because</mark> <mark class="match">CRC develops slowly from removable precancerous lesions, detection of the</mark> <mark class="match-diff">disease</mark> <mark class="match">at an early stage</mark> <mark class="match-diff">during</mark> <mark class="match">regular health examinations can reduce</mark> both the incidence and mortality of the disease. Although sigmoidoscopy offers significant improvements in the detection rate of CRC, its &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; / Accepted: 3 September 2010 / Published: 13 September 2010 Abstract: Colorectal cancer (CRC) is the third most common epithelial <mark class="match">malignancy in the world.</mark> <mark class="match-diff">Since</mark> <mark class="match">CRC develops slowly from removable precancerous lesions, detection of the</mark> <mark class="match-diff">lesion</mark> <mark class="match">at an early stage</mark> <mark class="match-diff">by</mark> <mark class="match">regular health examinations can reduce</mark> the incidence and mortality of this malignancy. Colonoscopy significantly improves the detection rate of CRC, but the examination is expensive &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 43 words (earlier) and 41 (later)</span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; there is a compelling need for the identification of noninvasive biomarkers that can enable earlier detection of CRC. Accordingly, many <mark class="match">validation studies have been conducted to evaluate genetic, epigenetic or protein markers</mark> that can be detected in the stool or in serum. Currently, the fecal-occult <mark class="match">blood test is the most widely used method of screening for CRC. However, advances in genomics and proteomics</mark> combined with developments in other relevant fields will lead to the discovery of novel non invasive biomarkers whose usefulness will &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; inconvenient. Therefore, we need novel biomarkers that are non-invasive to enable us to detect CRC quite early. A number of <mark class="match">validation studies have been conducted to evaluate genetic, epigenetic or protein markers</mark> for identification in the stool and/or serum. Currently, the fecal occult <mark class="match">blood test is the most widely used method of screening for CRC. However, advances in genomics and proteomics</mark> will lead to the discovery of novel non-invasive biomarkers.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 21</h3>
+    <div class="metrics"><span>6 runs, <b>162 words</b> matched, in passages of 190 words (earlier) and 189 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2-3</span></p>
+      <p>Introduction <mark class="match">Colorectal cancer (CRC) is the third most common malignancy in the world. In addition, there are approximately 1,000,000 new cases of CRC and 500,000 deaths associated with CRC each year. Indeed, CRC represents one of the primary causes of cancer deaths in Europe and the</mark> USA (1). In Korea, <mark class="match">CRC is the fourth leading cause of mortality by cancer, and its incidence is increasing</mark> (2). CRC is believed to develop <mark class="match">slowly via a progressive accumulation of genetic</mark> <mark class="match-diff">mutations;</mark> <mark class="match">therefore, the risk of recurrence and subsequent death due to CRC is closely related to the stage of the disease at the time of</mark> primary <mark class="match">diagnosis. Recent studies have shown that shifting the detection of the disease to an earlier stage via mass screening and intervening at</mark> <mark class="match-diff">this</mark> <mark class="match">stage can reduce the risk of death from CRC</mark> (3, 4). These findings strongly demonstrate <mark class="match">the clinical need for biomarkers for early detection of CRC. Biomarkers are</mark> substances that are used as indicators of a biological state. Accordingly, <mark class="match">biomarkers have characteristics that enable them to be objectively measured and evaluated as indicators of normal biological processes, pathogenic processes, or pharmacologic responses to a therapeutic</mark> intervention (5). One of the key requirements of a test for CRC is that it must allow detection of the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7-8</span></p>
+      <p><mark class="match">Colorectal cancer (CRC) is the third most common malignancy in the world. In addition, there are approximately 1,000,000 new cases of CRC and 500,000 deaths associated with CRC each year. Indeed, CRC represents one of the primary causes of cancer deaths in Europe and the</mark> United States [1]. In Asia, including Japan, <mark class="match">CRC is the fourth leading cause of mortality by cancer, and its incidence is increasing</mark> [2]. CRC develops <mark class="match">slowly via a progressive accumulation of genetic</mark> <mark class="match-diff">mutations.</mark> <mark class="match">Therefore, the risk of recurrence and subsequent death due to CRC is closely related to the stage of the disease at the time of</mark> the first <mark class="match">diagnosis. Recent studies have shown that shifting the detection of the disease to an earlier stage via mass screening and intervening at</mark> <mark class="match-diff">early</mark> <mark class="match">stage can reduce the risk of death from CRC</mark> [3,4]. These findings thus suggest <mark class="match">the clinical need for biomarkers for early detection of CRC. Biomarkers are</mark> used as indicators of a biological state of tissues. Therefore, <mark class="match">biomarkers have characteristics that enable them to be objectively measured and evaluated as indicators of normal biological processes, pathogenic processes, or pharmacologic responses to a therapeutic</mark> intervention. One of the key requirements of biomarkers for detecting CRC is that it must allow detection of the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 21</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p><mark class="match">Colorectal cancer (CRC) is the third most common malignancy in the world.</mark> Because CRC develops slowly from removable precancerous lesions, detection of the disease at an early stage during regular health examinations &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">Colorectal cancer (CRC) is the third most common malignancy in the world.</mark> In addition, there are approximately 1,000,000 new cases of CRC and 500,000 deaths associated with CRC each year. Indeed, CRC &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>50 words</b> matched, in passages of 55 words (earlier) and 53 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; the potential to greatly enhance screening acceptance. Several noninvasive tests for CRC detection are available, of which the fecal-occult blooding <mark class="match">test (FOBT) is the most commonly used</mark> <mark class="match-diff">(8-10).</mark> <mark class="match">However, this</mark> <mark class="match-diff">method</mark> <mark class="match">lacks sensitivity as well as specificity for screening an average risk population.</mark> As a result, new cancer <mark class="match">biomarkers that will further enhance the detection of the disease and trigger follow-up colonoscopies when necessary</mark> <mark class="match-diff">must</mark> <mark class="match">be developed. In addition to such</mark> <mark class="match-diff">screening</mark> <mark class="match">biomarkers, prognostic markers</mark> that predict the likely course of the cancer, stratification markers that predict the likely response to a drug prior to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; potential to greatly enhance screening acceptance. Several non-invasive tests for detecting CRC are available, of which the fecal occult blood <mark class="match">test (FOBT) is the most commonly used</mark> <mark class="match-diff">[6,7].</mark> <mark class="match">However, this</mark> <mark class="match-diff">test</mark> <mark class="match">lacks sensitivity as well as specificity for screening an average risk population.</mark> Thus, novel CRC <mark class="match">biomarkers that will further enhance the detection of the disease and trigger follow-up colonoscopies when necessary</mark> <mark class="match-diff">should</mark> <mark class="match">be developed. In addition to such</mark> <mark class="match-diff">detection</mark> <mark class="match">biomarkers, prognostic markers</mark> which can predict the likely course of the cancer, stratification markers which can predict the likely response to drugs prior &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>41 words</b> matched, in passages of 53 words (earlier) and 48 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; beginning treatment, and efficacy markers that monitor the efficacy of drug treatment may eventually reduce the mortality rate of CRC. <mark class="match">Recent advances in genomics and proteomics have contributed to our understanding of</mark> pathways that control the growth, differentiation, and death of cells. Genomic techniques <mark class="match">such as DNA microarray analysis and proteomic</mark> <mark class="match-diff">methods such as</mark> <mark class="match">2-dimensional electrophoresis and mass</mark> <mark class="match-diff">spectrometry</mark> <mark class="match">are now commonly used to evaluate the expression profiles of genes and proteins in</mark> cells, tissues, and bodily fluids (11, 12).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">Recent advances in genomics and proteomics have contributed to our understanding of</mark> the natural history of cancers. Genomic techniques, <mark class="match">such as DNA microarray analysis and proteomic</mark> <mark class="match-diff">methods, for example,</mark> <mark class="match">2-dimensional electrophoresis and mass</mark> <mark class="match-diff">spectrometry,</mark> <mark class="match">are now commonly used to evaluate the expression profiles of genes and proteins in</mark> cancer cells, their surrounding tissues, and body</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">Identification of genes</mark> <mark class="match-diff">or</mark> <mark class="match">proteins that are characteristic of the development of cancer can potentially uncover biomarkers that will aid in the diagnosis of</mark> CRCs. This review will focus on potential biomarkers that have recently been discovered and may be used in the future &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>Int. J. Mol. Sci. 2010, 11 3212 fluids [8]. <mark class="match">Identification of genes</mark> <mark class="match-diff">and/or</mark> <mark class="match">proteins that are characteristic of the development of cancer can potentially uncover biomarkers that will aid in the diagnosis of</mark> CRC. In this review, we will focus on potential non-biomarkers which have recently been discovered and non-invasive biomarkers which are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>60 words</b> matched, in passages of 63 words (earlier) and 61 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>&hellip; immunologically (14). Enzymatic FOBT measures the peroxidase-like activity of hemoglobin that originates from any source; therefore, it is susceptible to <mark class="match">both colorectal and upper gastrointestinal</mark> <mark class="match-diff">bleeding.</mark> <mark class="match">In addition, the ingestion of certain foods (red meats, fruits and vegetables) and medicines (non-steroidal anti-inflammatory drugs)</mark> <mark class="match-diff">can</mark> <mark class="match">also</mark> <mark class="match-diff">yield</mark> <mark class="match">false-positive results. Immunological FOBT</mark> <mark class="match-diff">uses</mark> <mark class="match">antibodies</mark> <mark class="match-diff">that</mark> <mark class="match">specifically detect human</mark> hemoglobin; therefore, it <mark class="match">is not impacted by plant peroxidase in the diet. An important limitation of the FOBT is</mark> <mark class="match-diff">its</mark> <mark class="match">relatively poor sensitivity at detecting early-stage lesions.</mark> In addition, FOBT shows low sensitivity for the detection of both adenomas (~10%) and CRCs (40-85%). Finally, large randomized clinical &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; Enzymatic FOBT measures the peroxidase-like activity of hemoglobin originating from any source. Therefore, enzymatic FOBT is susceptible to bleeding from <mark class="match">both colorectal and upper gastrointestinal</mark> <mark class="match-diff">tracts.</mark> <mark class="match">In addition, the ingestion of certain foods (red meats, fruits and vegetables) and medicines (non-steroidal anti-inflammatory drugs)</mark> <mark class="match-diff">led</mark> <mark class="match">also</mark> <mark class="match-diff">to</mark> <mark class="match">false-positive results. Immunological FOBT</mark> <mark class="match-diff">using</mark> <mark class="match">antibodies</mark> <mark class="match-diff">which</mark> <mark class="match">specifically detect human</mark> hemoglobin <mark class="match">is not impacted by plant peroxidase in the diet. An important limitation of the FOBT is</mark> <mark class="match-diff">the</mark> <mark class="match">relatively poor sensitivity at detecting early-stage lesions.</mark> Low sensitivity of the FOBT for the detection of colorectal neoplasms is reported to be ~10% of adenomas and 40~85% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 21</h3>
+    <div class="metrics"><span>4 runs, <b>82 words</b> matched, in passages of 104 words (earlier) and 100 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; reduce cancer mortality by only 30% (3, 15). Genes and epigenetic markers Colonocytes, which are shed into the fecal stream, <mark class="match">provide informative</mark> <mark class="match-diff">material</mark> <mark class="match">that can be used to detect genes and epigenetic markers in feces</mark> <mark class="match-diff">(16).</mark> <mark class="match">Unlike fecal blood,</mark> which is shed only intermittently, it is believed that colonocytes are shed continuously. Furthermore, the shedding of colonocytes <mark class="match">from CRC occurs more frequently than from normal colonic epithelium. Fecal</mark> colonocytes are <mark class="match">assessed by analyzing DNA mutations for targets such as K-ras, p53, and adenomatous polyposis coli (APC), by analyzing epigenetic markers such as microsatellite instability (MSI), or by measuring unfragmented long-form DNA (L-DNA). K-ras,</mark> which encodes <mark class="match">a Ras family protein, functions as a guanine nucleotide binding protein that is involved in a signal transduction pathway</mark> that includes the phosphatidylinositol-3-kinase and serine/threonine protein kinase B pathways (17). K-ras mutations have been found in 40-50% of sporadic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-16</span></p>
+      <p>2.2. Genes and Epigenetic Markers Cryptal cells (colonocytes) are shed into the fecal stream and <mark class="match">provide informative</mark> <mark class="match-diff">materials</mark> <mark class="match">that can be used to detect genes and epigenetic markers in feces</mark> <mark class="match-diff">[12].</mark> <mark class="match">Unlike fecal blood,</mark> cryptal cells are shed continuously. Furthermore, the shedding of cancer cells <mark class="match">from CRC occurs more frequently than from normal colonic epithelium. Fecal</mark> cells including cancer cells can be <mark class="match">assessed by analyzing DNA mutations for targets such as K-ras, p53, and adenomatous polyposis coli (APC), by analyzing epigenetic markers such as microsatellite instability (MSI), or by measuring unfragmented long-form DNA (L-DNA). K-ras,</mark> encoding <mark class="match">a Ras family protein, functions as a guanine nucleotide binding protein that is involved in a signal transduction pathway</mark> including the phosphatidylinositol-3-kinase and serine/threonine protein kinase B pathways [13]. K-ras mutations are found in 40–50% of sporadic colon cancers &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 21</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; of all CRC cases (19-21), which suggests that K-ras mutations may be an important early event in tumorogenesis. p53 encodes <mark class="match">a tumor suppressor protein</mark> <mark class="match-diff">that</mark> <mark class="match">regulates the expression of genes involved in apoptosis, angiogenesis, the cell cycle and maintenance of the genome</mark> (22). Approximately 50% of all human cancers contain mutated p53 genes, and 30-60% of</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>p53 encoding <mark class="match">a tumor suppressor protein</mark> <mark class="match-diff">which</mark> <mark class="match">regulates the expression of genes involved in apoptosis, angiogenesis, the cell cycle and maintenance of the genome</mark> [19]. Approximately half of human cancers contain mutated p53 genes, and 30–60% of CRCs have mutations in the gene [20]. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 21</h3>
+    <div class="metrics"><span>9 runs, <b>328 words</b> matched, in passages of 458 words (earlier) and 440 (later)</span><span>substitutions <b>14</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-11</span></p>
+      <p>&hellip; only a modest impact on outcome. Therefore, the relatively low mutation rate of p53 in early-stage tumors limits its sole <mark class="match">use in DNA-based detection of CRC. APC protein is another tumor suppressor</mark> <mark class="match-diff">that</mark> <mark class="match">assembles on a scaffold protein, axin, with</mark> <mark class="match-diff">β-catenin</mark> <mark class="match">and glycogen synthase kinase</mark> <mark class="match-diff">3β</mark> <mark class="match">to coordinate the regulation of</mark> <mark class="match-diff">β-catenin</mark> <mark class="match">signaling</mark> <mark class="match-diff">(24).</mark> <mark class="match">Inactivation of the APC protein is responsible for both inherited and sporadic</mark> <mark class="match-diff">forms</mark> <mark class="match">of CRC. Like K-ras,</mark> mutation of APC appears to be an early-genetic event in the progression from adenoma to carcinoma, which indicates <mark class="match">its potential for use as a screening</mark> <mark class="match-diff">marker.</mark> <mark class="match">However, unlike K-ras, the mutations are distributed throughout the coding region, thereby making it technically difficult and time consuming to detect all of the potential mutations during screening</mark> programs for CRC (21, 25, 26). Microsatellites are stretches of short DNA sequences that contain a motif of 1-5 nucleotides that are tandemly repeated (27). <mark class="match">The most common microsatellite in human DNA is a dinucleotide repeat of cytosine and adenine. These tandem repeats occur throughout the human genome. MSI occurs when microsatellites undergo</mark> a change in length that covers approximately 15% of the CRC. MSI tumors show a better prognosis than stage-matched microsatellite stable tumors (28). In sporadic CRCs, the development of <mark class="match">MSI most commonly occurs due to epigenetic silencing of the DNA mismatch repair gene, MLH1</mark> <mark class="match-diff">(29).</mark> <mark class="match">There are several MSI markers, among which BAT26 is probably the most widely used. Shedding of</mark> colonocytes is a normal consequence of exfoliation (30). Untransformed colonocytes <mark class="match">are shed continuously from the colonic mucosa. These cells usually undergo</mark> apoptosis, which is characterized by DNA fragmentation and laddering. Conversely, malignant colonocytes shed from CRC tumors have a decreased rate of apoptosis relative to normal colonocytes, which facilitates <mark class="match">detection of intact genomic DNA (L-DNA) as a potential stool-based marker. Boynton</mark> et al. (31) <mark class="match">amplified six genomic fragments of different length from each of four different genetic loci (APC, p53, BRCA1, and BRCA2) using fecal specimens collected from 25 CRC patients and 77 controls. In</mark> <mark class="match-diff">their</mark> <mark class="match">study, when a positive L-DNA was defined as &gt;18 bands detected from a possible 24 bands (4 loci × 6 fragments), the specificity for CRC detection was 97% and the sensitivity was 57%. A large population-based study</mark> conducted by Imperiale et al. <mark class="match">revealed that a fecal DNA panel consisting of 21 mutations</mark> <mark class="match-diff">(3</mark> <mark class="match">in the K-ras gene, 10 in the APC gene, and</mark> <mark class="match-diff">8</mark> <mark class="match">in the p53 gene; the MSI</mark> marker BAT-26; and L-DNA) detects a greater proportion of important colorectal neoplasia <mark class="match">than FOBT without compromising specificity</mark> <mark class="match-diff">(32).</mark> <mark class="match">In addition, the sensitivity of the fecal DNA panel was 52% for invasive</mark> <mark class="match-diff">caners</mark> <mark class="match">and 41% for invasive</mark> <mark class="match-diff">cancers</mark> <mark class="match">plus adenomas with high-grade dysplasia, whereas that of the FOBT was 13% for the former and 14% for the latter. In subjects with negative findings on colonoscopy, the DNA panel had a specificity of 94%, whereas</mark> FOBT had a specificity of 95%. Taken together, the results of this study clearly demonstrate that the DNA panel has &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18-22</span></p>
+      <p>&hellip; Mol. Sci. 2010, 11 3213 outcome of CRC. Therefore, the relatively low mutation rate of p53 at early-stage limits the <mark class="match">use in DNA-based detection of CRC. APC protein is another tumor suppressor</mark> <mark class="match-diff">which</mark> <mark class="match">assembles on a scaffold protein, axin, with</mark> <mark class="match-diff">-catenin</mark> <mark class="match">and glycogen synthase kinase</mark> <mark class="match-diff">3</mark> <mark class="match">to coordinate the regulation of</mark> <mark class="match-diff">-catenin</mark> <mark class="match">signaling</mark> <mark class="match-diff">[21].</mark> <mark class="match">Inactivation of the APC protein is responsible for both inherited and sporadic</mark> <mark class="match-diff">types</mark> <mark class="match">of CRC. Like K-ras,</mark> APC mutation appears to be an early-genetic event during the progression from adenoma to adenocarcinoma, suggesting <mark class="match">its potential for use as a screening</mark> <mark class="match-diff">biomarker.</mark> <mark class="match">However, unlike K-ras, the mutations are distributed throughout the coding region, thereby making it technically difficult and time consuming to detect all of the potential mutations during screening</mark> for CRC [22,23]. Microsatellites are stretches of short DNA sequences which contain a motif of 1–5 nucleotides with tandem repeats [24]. <mark class="match">The most common microsatellite in human DNA is a dinucleotide repeat of cytosine and adenine. These tandem repeats occur throughout the human genome. MSI occurs when microsatellites undergo</mark> changes in length. MSI is observed in approximately 15% of the CRC tumors. Tumors with MSI have better prognosis than stage-matched tumors with stable microsatellite [25]. In sporadic CRC, <mark class="match">MSI most commonly occurs due to epigenetic silencing of the DNA mismatch repair gene, MLH1</mark> <mark class="match-diff">[26].</mark> <mark class="match">There are several MSI markers, among which BAT26 is probably the most widely used. Shedding of</mark> cryptal cells is a normal consequence of exfoliation [27]. Untransformed cryptal cells <mark class="match">are shed continuously from the colonic mucosa. These cells usually undergo</mark> apoptosis. Conversely, malignant CRC cells shed from tumor mass have a decreased rate of apoptosis relative to normal cryptal cells, which facilitate <mark class="match">detection of intact genomic DNA (L-DNA) as a potential stool-based marker. Boynton</mark> [28] <mark class="match">amplified six genomic fragments of different length from each of four different genetic loci (APC, p53, BRCA1, and BRCA2) using fecal specimens collected from 25 CRC patients and 77 controls. In</mark> <mark class="match-diff">this</mark> <mark class="match">study, when a positive L-DNA was defined as &gt;18 bands detected from a possible 24 bands (4 loci × 6 fragments), the specificity for CRC detection was 97% and the sensitivity was 57%. A large population-based study</mark> <mark class="match">revealed that a fecal DNA panel consisting of 21 mutations</mark> <mark class="match-diff">(three</mark> <mark class="match">in the K-ras gene, 10 in the APC gene, and</mark> <mark class="match-diff">eight</mark> <mark class="match">in the p53 gene; the MSI</mark> markers of BAT-26; and L-DNA) detects a greater proportion of CRC <mark class="match">than FOBT without compromising specificity</mark> <mark class="match-diff">[29].</mark> <mark class="match">In addition, the sensitivity of the fecal DNA panel was 52% for invasive</mark> <mark class="match-diff">CRC</mark> <mark class="match">and 41% for invasive</mark> <mark class="match-diff">CRC</mark> <mark class="match">plus adenomas with high-grade dysplasia, whereas that of the FOBT was 13% for the former and 14% for the latter. In subjects with negative findings on colonoscopy, the DNA panel had a specificity of 94%, whereas</mark> the FOBT had a specificity of 95%. The results of the study clearly indicate that the DNA panel has a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 21</h3>
+    <div class="metrics"><span>3 runs, <b>62 words</b> matched, in passages of 68 words (earlier) and 74 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>Serum or blood markers <mark class="match">CEA Carcinoembryonic antigen (CEA) is a high molecular weight glycoprotein</mark> that belongs <mark class="match">to the immunoglobulin superfamily. The carboxy-terminal of CEA contains a hydrophobic region</mark> <mark class="match-diff">that</mark> <mark class="match">is modified to provide a glycosyl phosphatidylinositol link to the cell membrane.</mark> Although its presence can <mark class="match">be determined in biopsy samples, it is usually identified in serum. This protein has been used for many years as a biomarker of</mark> <mark class="match-diff">CRCs</mark> <mark class="match">as well as</mark> for other cancers (33). Specifically, high CEA levels are associated with cancer progression, and levels of the marker are expected &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23-24</span></p>
+      <p>3. Serum or Blood Markers 3.1. <mark class="match">CEA Carcinoembryonic antigen (CEA) is a high molecular weight glycoprotein</mark> belonging <mark class="match">to the immunoglobulin superfamily. The carboxy-terminal of CEA contains a hydrophobic region</mark> <mark class="match-diff">which</mark> <mark class="match">is modified to provide a glycosyl phosphatidylinositol link to the cell membrane.</mark> While the presence can Int. J. Mol. Sci. 2010, 11 3214 <mark class="match">be determined in biopsy samples, it is usually identified in serum. This protein has been used for many years as a biomarker of</mark> <mark class="match-diff">CRC</mark> <mark class="match">as well as</mark> cancers developing in other tissues [30]. High CEA levels are specifically associated with CRC progression, and increased levels of the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>34 words</b> matched, in passages of 55 words (earlier) and 55 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; levels are associated with cancer progression, and levels of the marker are expected to fall following cancer surgery (34). However, <mark class="match">in the absence of cancer, high CEA levels may also occur in response to</mark> <mark class="match-diff">other conditions</mark> <mark class="match">such as hepatitis, inflammatory bowel</mark> disease, pancreatitis, and obstructive pulmonary disease. Furthermore, CEA may not be detected when cancer is in advanced stages. As a result, <mark class="match">CEA does not provide sufficient sensitivity and reliability for the early detection of</mark> cancer. Indeed, using a cut-off point of 2.5 ng/ml results in the sensitivity of CEA for early CRC (i.e., Dukes’ &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p>&hellip; associated with CRC progression, and increased levels of the marker are expected to fall following CRC surgery [31]. However, even <mark class="match">in the absence of cancer, high CEA levels may also occur in response to</mark> <mark class="match-diff">inflammatory conditions,</mark> <mark class="match">such as hepatitis, inflammatory bowel</mark> disease (IBD), pancreatitis, and obstructive pulmonary disease. In addition, CEA may not be elevated when CRC is at advanced stage. Thus, <mark class="match">CEA does not provide sufficient sensitivity and reliability for the early detection of</mark> CRC. The potential value of the CEA test lies in its use to measure the course of the progression of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 21</h3>
+    <div class="metrics"><span>7 runs, <b>134 words</b> matched, in passages of 234 words (earlier) and 188 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.10</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-15</span></p>
+      <p>&hellip; of 87% (9). Therefore, the NIH does not recommend that CEA be used to screen for early CRC (33). Instead, <mark class="match">the potential value of the CEA test lies in its use to measure the course of the progression of cancer as a prognostic</mark> marker once it has been diagnosed, with higher CEA levels being indicative of greater disease severity and a poorer prognosis. CA 19-9 Carbohydrate antigen 19-9 (CA 19-9), <mark class="match">which is the second most investigated gastrointestinal tumor marker, is known to be a sialylated Lewis-a antigen</mark> <mark class="match-diff">(35).</mark> <mark class="match">CA 19-9 was originally defined by a monoclonal antibody produced by</mark> a hybridoma prepared from the spleen cells of a mouse that had been immunized with the human colorectal carcinoma <mark class="match">cell line, SW 1116. Although CA 19-9 is the best marker available for pancreatic adenocarcinoma,</mark> it is less sensitive than CEA for CRC and provides less information than CEA when used for monitoring patients that have already been diagnosed with CRC (36). <mark class="match">Other carbohydrate</mark> <mark class="match-diff">antigens</mark> <mark class="match">such as CA 50, CA 195, CA 242, CA M26, CA M25, CA M43 and CA</mark> <mark class="match-diff">72-4</mark> <mark class="match">have also been evaluated extensively</mark> <mark class="match-diff">(37); however,</mark> <mark class="match">due to their</mark> observed <mark class="match">sensitivity, stage dependency and specificity, these antigens are not useful markers for the detection of CRC.</mark> <mark class="match">Tissue inhibitor of metalloproteinase type 1 Tissue inhibitor of metalloproteinase type</mark> 1 (TIMP-1) is a mul- Noninvasive molecular biomarkers for the detection of colorectal cancer Hye Jung Kim, et al. 688 BMB reports http://bmbreports.org tifunctional glycoprotein that <mark class="match">inhibits most matrix metalloproteinases (MMPs). The total levels of TIMP-1</mark> have been shown to be significantly higher in patients with both colonic and rectal cancers, while healthy blood donors have &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24-26</span></p>
+      <p>&hellip; CRC is at advanced stage. Thus, CEA does not provide sufficient sensitivity and reliability for the early detection of CRC. <mark class="match">The potential value of the CEA test lies in its use to measure the course of the progression of cancer as a prognostic</mark> marker. CRC patients with higher CEA levels have poorer prognosis. 3.2. CA 19-9 Carbohydrate antigen (CA) 19-9, <mark class="match">which is the second most investigated gastrointestinal tumor marker, is known to be a sialylated Lewis-a antigen</mark> <mark class="match-diff">[32].</mark> <mark class="match">CA 19-9 was originally defined by a monoclonal antibody produced by</mark> hybridoma prepared from the spleen cells of mice immunized with the human CRC <mark class="match">cell line, SW 1116. Although CA 19-9 is the best marker available for pancreatic adenocarcinoma,</mark> CA 19-9 is less sensitive than CEA for CRC and also gives less information than CEA [33]. <mark class="match">Other carbohydrate</mark> <mark class="match-diff">antigens,</mark> <mark class="match">such as CA 50, CA 195, CA 242, CA M26, CA M25, CA M43 and CA</mark> <mark class="match-diff">72-4,</mark> <mark class="match">have also been evaluated extensively</mark> <mark class="match-diff">[34], but,</mark> <mark class="match">due to their</mark> <mark class="match">sensitivity, stage dependency and specificity, these antigens are not useful markers for the detection of CRC.</mark> 3.3. <mark class="match">Tissue Inhibitor of Metalloproteinase Type 1 Tissue inhibitor of metalloproteinase type</mark> (TIMP)-1 is a multifunctional glycoprotein which <mark class="match">inhibits most matrix metalloproteinases (MMPs). The total levels of TIMP-1</mark> in patients with CRC are significantly greater when compared to that of healthy blood donors who have a very narrow &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 21</h3>
+    <div class="metrics"><span>4 runs, <b>58 words</b> matched, in passages of 95 words (earlier) and 85 (later)</span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; of these studies revealed that elevated levels of TIMP-1 were not restricted to advanced stages of CRC alone; therefore, larger <mark class="match">studies are required to validate the use of TIMP-1 for</mark> early diagnosis and evaluation of the prognosis of CRC. Five- serum-marker panel (spondin-2, DcR3, Trail-R2, Reg IV, MIC 1) diaDexus Inc. recently evaluated <mark class="match">four serum biomarkers, spondin-2, tumor necrosis factor receptor superfamily member 6B (DcR3), TRAIL receptor 2 (TRAIL-R2) and Reg IV</mark> in 600 serum samples in collaboration with the Mayo Clinic (43). <mark class="match">All four markers, as well as a fifth marker, macrophage inhibitory cytokine 1 (MIC1), were</mark> found to be <mark class="match">elevated in patients with CRC when compared to normal controls and patients with benign</mark> disease. In addition, this five-serum marker panel offers better sensitivity and specificity than CEA. Accordingly, the company is currently developing &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26-27</span></p>
+      <p>&hellip; [38,39]. The results of these studies, however, indicated that elevation of TIMP-1 was restricted to advanced stages of CRC. Additional <mark class="match">studies are required to validate the use of TIMP-1 for</mark> both early diagnosis and evaluation of the prognosis of CRC. 3.4. Five-Serum-Marker Panel (Spondin-2, DcR3, Trail-R2, Reg IV, MIC 1) <mark class="match">Four serum biomarkers, spondin-2, tumor necrosis factor receptor superfamily member 6B (DcR3), TRAIL receptor 2 (TRAIL-R2) and Reg IV</mark> were recently evaluated in 600 serum samples. <mark class="match">All four markers, as well as a fifth marker, macrophage inhibitory cytokine 1 (MIC1), were</mark> <mark class="match">elevated in patients with CRC when compared to normal controls and patients with benign</mark> diseases. Additionally, this five-serum biomarker panel may have better sensitivity and specificity than CEA to improve the detection rate of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 21</h3>
+    <div class="metrics"><span>6 runs, <b>157 words</b> matched, in passages of 202 words (earlier) and 180 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.12</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-18</span></p>
+      <p>&hellip; to analyze 16 matched CRC and adjacent normal tissue samples. Proteins found to be elevated in cancer tissue were then <mark class="match">further validated with serum samples. Elevated levels of nicotinamide</mark> <mark class="match-diff">N-methyltransferase</mark> <mark class="match">(NNMT) and proteasome activator complex subunit 3 (PSME3), which are not predicted to be secreted, were found in serum from patients with CRC</mark> (44, 45). <mark class="match">Validation studies using 109 CRC samples, 317 healthy control samples, and 87 samples from patients with benign</mark> <mark class="match">bowel diseases revealed that the diagnostic accuracy of PSME3 was similar to that of CEA, and that NNMT was better than CEA at detecting CRC.</mark> However, the abundance of PSME3 is less stage-dependent than CEA. cer cell lines and subsequent validation in human samples is plausible (46, 47). <mark class="match">By analyzing the secretomes of 21 cancer cell lines derived from 12 cancer types,</mark> Wu et al. identified collapsin response mediator protein-2 (CRMP-2) and evaluated it as <mark class="match">a potential CRC biomarker in the serums of 201 CRC patients and 210 healthy controls</mark> <mark class="match-diff">(48).</mark> <mark class="match">The use of CRMP-2 alone showed better</mark> <mark class="match-diff">sensitivity</mark> <mark class="match">but poorer specificity than CEA.</mark> However, combined detection using CEA and CRMP-2 <mark class="match">produced better sensitivity (77%) and specificity (95%) than detection using either of these markers alone (43 and 61% sensitivity, respectively; 87 and 65% specificity, respectively).</mark> <mark class="match-diff">Therefore,</mark> <mark class="match">CRMP-2</mark> <mark class="match-diff">may</mark> <mark class="match">be a valuable serum marker when used in combination with CEA.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-29</span></p>
+      <p>&hellip; tissue samples, two-dimensional gel electrophoresis and mass spectrometry were used. Then proteins found to be elevated in cancer tissue were <mark class="match">further validated with serum samples. Elevated levels of nicotinamide</mark> <mark class="match-diff">N-methyl-transferase</mark> <mark class="match">(NNMT) and proteasome activator complex subunit 3 (PSME3), which are not predicted to be secreted, were found in serum from patients with CRC</mark> [40,41]. <mark class="match">Validation studies using 109 CRC samples, 317 healthy control samples, and 87 samples from patients with benign</mark> large <mark class="match">bowel diseases revealed that the diagnostic accuracy of PSME3 was similar to that of CEA, and that NNMT was better than CEA at detecting CRC.</mark> 3.6. Collapsin Response Mediator Protein-2 <mark class="match">By analyzing the secretomes of 21 cancer cell lines derived from 12 cancer types,</mark> collapsin response mediator protein-2 (CRMP-2) was identified to be <mark class="match">a potential CRC biomarker in the serums of 201 CRC patients and 210 healthy controls</mark> <mark class="match-diff">[42].</mark> <mark class="match">The use of CRMP-2 alone showed better</mark> <mark class="match-diff">sensitivity,</mark> <mark class="match">but poorer specificity than CEA.</mark> Combined detection using CEA and CRMP-2 however <mark class="match">produced better sensitivity (77%) and specificity (95%) than detection using either of these markers alone (43 and 61% sensitivity, respectively; 87 and 65% specificity, respectively).</mark> <mark class="match-diff">Thus,</mark> <mark class="match">CRMP-2</mark> <mark class="match-diff">might</mark> <mark class="match">be a valuable serum marker when used in combination with CEA.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>53 words</b> matched, in passages of 55 words (earlier) and 54 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; while the use of CEA to evaluate the same sample set showed 54% sensitivity and 93% specificity. Habermann et al. <mark class="match">demonstrated that C3a-desArg is present at significantly higher levels in serum from patients with colorectal adenomas and carcinomas than in serum from healthy individuals</mark> <mark class="match-diff">(51).</mark> <mark class="match">Specifically, in a blinded validation study (n = 59), the use of C3a-desArg alone predicted the presence of</mark> colorectal malignancy <mark class="match">with a sensitivity of 97% and a specificity of 96%.</mark> C3a-desArg and other proteins corresponding to SELDI peaks are common serum proteins, and changes in their concentrations most likely reflect &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34</span></p>
+      <p>Int. J. Mol. Sci. 2010, 11 3217 5. Other Potential Biomarkers Habermann <mark class="match">demonstrated that C3a-desArg is present at significantly higher levels in serum from patients with colorectal adenomas and carcinomas than in serum from healthy individuals</mark> <mark class="match-diff">[75].</mark> <mark class="match">Specifically, in a blinded validation study (n = 59), the use of C3a-desArg alone predicted the presence of</mark> CRC <mark class="match">with a sensitivity of 97% and a specificity of 96%.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>62 words</b> matched, in passages of 67 words (earlier) and 65 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>α-Defensins Two independent approaches using SELDI-TOF to analyze <mark class="match">the protein profiles of colon cancer serum and protein profiles of CRC tumors demonstrated that human neutrophil peptides (HNP)-1, HNP-2 and HNP-3, also known as</mark> <mark class="match-diff">α-defensin-1, α-defensin-2,</mark> <mark class="match">and</mark> <mark class="match-diff">α-defensin-3,</mark> <mark class="match">are up-regulated in</mark> patients with CRC (52, 53). <mark class="match">Indeed, the HNP1-3 level in the serum of 48 CRC patients and 42 normal controls was capable of identifying CRC with a sensitivity of 69% and a specificity of 100%.</mark> However, a larger study is required to refine and validate the diagnostic accuracy of these findings.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35</span></p>
+      <p>Analyzing <mark class="match">the protein profiles of colon cancer serum and protein profiles of CRC tumors demonstrated that human neutrophil peptides (HNP)-1, HNP-2 and HNP-3, also known as</mark> <mark class="match-diff">a-defensin-1, adefensin-2,</mark> <mark class="match">and</mark> <mark class="match-diff">a-defensin-3,</mark> <mark class="match">are up-regulated in</mark> CRC patients [76.77]. <mark class="match">Indeed, the HNP1-3 level in the serum of 48 CRC patients and 42 normal controls was capable of identifying CRC with a sensitivity of 69% and a specificity of 100%.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 21</h3>
+    <div class="metrics"><span>6 runs, <b>207 words</b> matched, in passages of 237 words (earlier) and 227 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21-24</span></p>
+      <p>&hellip; colorectal cancer Hye Jung Kim, et al. 689 http://bmbreports.org BMB reports Macrophage migration inhibitory factor Based on an observation that <mark class="match">the gene expression level of macrophage migration inhibitory factor (MIF) is elevated in CRC tissues,</mark> our group has evaluated <mark class="match">the use of the protein as a potential biomarker for CRC. In an analysis of serum samples of 129 patients with colon cancer and 53 healthy control subjects, the serum MIF level was found to be significantly increased in patients with CRC</mark> <mark class="match-diff">(54).</mark> <mark class="match">Although the specificity of MIF is not as high as that of CEA (90.6% vs. 100.0%), MIF is more sensitive during early cancer detection (47.3% vs. 29.5%), which suggests that MIF may be used as a diagnostic marker in CRC.</mark> Macrophage-colony stimulating factor <mark class="match">The serum levels of both macrophage-colony stimulating factor (M-CSF) and granulocyte-colony stimulating factor are significantly higher in CRC patients than in healthy subjects</mark> (55, 56). <mark class="match">In addition, serum levels of M-CSF are more associated with lymph node metastasis than CEA and CA 19-9, which suggests that serum M-CSF elevation in CRC patients might help predict the risk of lymph node metastasis of this tumor.</mark> Finally, M-CSF appears to <mark class="match">offer additional information to that presented by classic prognostic factors. Prolactin</mark> Prolactin, which is a hormone with multiple biological actions that is synthesized by the anterior pituitary gland, <mark class="match">is elevated in patients with CRC. A study that evaluated 47 CRC patients and 51 healthy controls revealed that prolactin can predict CRC with a sensitivity and specificity of 77% and 98%, respectively</mark> <mark class="match-diff">(57).</mark> <mark class="match">M2-pyruvate kinase</mark> M2-pyruvate kinase is an isoform of glycolytic enzyme pyruvate kinase. Although the protein is a cytosolic enzyme, it is liberated &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;36-39</span></p>
+      <p><mark class="match">The gene expression level of macrophage migration inhibitory factor (MIF) is elevated in CRC tissues,</mark> suggesting <mark class="match">the use of the protein as a potential biomarker for CRC. In an analysis of serum samples of 129 patients with colon cancer and 53 healthy control subjects, the serum MIF level was found to be significantly increased in patients with CRC</mark> <mark class="match-diff">[78].</mark> <mark class="match">Although the specificity of MIF is not as high as that of CEA (90.6% vs. 100.0%), MIF is more sensitive during early cancer detection (47.3% vs. 29.5%), which suggests that MIF may be used as a diagnostic marker in CRC.</mark> <mark class="match">The serum levels of both macrophage-colony stimulating factor (M-CSF) and granulocyte-colony stimulating factor are significantly higher in CRC patients than in healthy subjects</mark> [79,80]. <mark class="match">In addition, serum levels of M-CSF are more associated with lymph node metastasis than CEA and CA 19-9, which suggests that serum M-CSF elevation in CRC patients might help predict the risk of lymph node metastasis of this tumor.</mark> M-CSF may <mark class="match">offer additional information to that presented by classic prognostic factors. Prolactin</mark> that is synthesized by the anterior pituitary gland is a hormone with multiple biological actions and <mark class="match">is elevated in patients with CRC. A study that evaluated 47 CRC patients and 51 healthy controls revealed that prolactin can predict CRC with a sensitivity and specificity of 77% and 98%, respectively</mark> <mark class="match-diff">[81].</mark> <mark class="match">M2-pyruvate kinase</mark> is an isoform of glycolytic enzyme pyruvate kinase. Although this protein is a cytosolic enzyme, it is liberated into circulation &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 21</h3>
+    <div class="metrics"><span>18 runs, <b>440 words</b> matched, in passages of 588 words (earlier) and 517 (later)</span><span>substitutions <b>17</b></span>
+      <span>LCS <b>0.07</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24-28</span></p>
+      <p>M2-pyruvate kinase <mark class="match">M2-pyruvate kinase is an isoform of glycolytic enzyme pyruvate kinase. Although</mark> <mark class="match-diff">the</mark> <mark class="match">protein is a cytosolic enzyme, it is liberated into circulation via</mark> a mechanism that is not yet known. However, it has been <mark class="match">suggested that M2-pyruvate kinase is released into circulation from dying cancer cells.</mark> <mark class="match-diff">Therefore, M2-pyruvate may</mark> <mark class="match">be a useful marker for the detection of CRC.</mark> In addition, <mark class="match">two independent studies revealed that the use of M2-pyruvate kinase for the detection of CRC has a sensitivity of 48-58% and a specificity of</mark> <mark class="match-diff">90-95%. Furthermore,</mark> <mark class="match">when combined with CEA, the sensitivity of M2-pyruvate increases without decreasing the specificity</mark> (58, 59). Methylated septin-9 DNA <mark class="match">The assessment of epigenetic events is one of the most promising means of identifying biomarker candidates for the early detection of cancer. DNA</mark> <mark class="match-diff">methylation</mark> <mark class="match">in which cytosines within the palindromic dinucleotide 5&#x27;-CpG-3&#x27; sequence are</mark> <mark class="match-diff">methylated</mark> <mark class="match">shapes the chromatin structure of DNA according to its functional state</mark> <mark class="match-diff">(60).</mark> <mark class="match">The cancer genome is frequently characterized by hypermethylation of specific genes. Therefore, Epigenomics AG has developed a</mark> blood-test <mark class="match">for CRC that is based on methylation of SEPT9, NGFR and TMEEF2</mark> (61). To evaluate this test, free-floating DNA was <mark class="match">extracted from plasma samples of 133 CRC patients and 179 healthy</mark> <mark class="match-diff">controls</mark> <mark class="match">in the same age range,</mark> and the methylation levels were then measured using restriction enzyme-based qPCR. The biomarker with the highest performance was found to be <mark class="match">SEPT9, which was capable of detecting CRC with a specificity and sensitivity of 95% and 52%, respectively, when a cutoff of 0.011</mark> <mark class="match-diff">μg/L</mark> <mark class="match">of methylated SEPT9 DNA was used.</mark> Five gene markers in whole blood <mark class="match">Gene expression patterns in the peripheral blood reflect changes that occur within the cells and tissues of the body</mark> (62). Han et al. <mark class="match">extracted total RNA from the white blood cells of peripheral blood and identified differentially regulated genes using a</mark> microarray (63). <mark class="match">Specifically, they used a panel comprised of five genes including B-cell scaffold protein with ankyrin repeats 1</mark> <mark class="match-diff">(BANK1),</mark> <mark class="match">B-cell novel protein 1</mark> <mark class="match-diff">(BCNP1),</mark> <mark class="match">cytidine deaminase (CDS), FERM domain containing 3 (MGC20553), and membrane-spanning 4-domains, subfamily A, member 1</mark> <mark class="match-diff">(MS4A1)</mark> <mark class="match">to detect</mark> CRC and found that <mark class="match">this test had a sensitivity of 88-94% and a specificity of</mark> 64-77%. Other markers <mark class="match">Three proteins, colon cancer-specific antigen (CCSA)-2, CCSA-3 and CCSA-4, have shown promise as markers for the detection of CRC.</mark> Getzenberg et al. identified several nuclear matrix proteins from CRC cell lines and tested some of them to determine if they would be useful as cancer biomarkers (64). <mark class="match">Using a cutoff value of 2</mark> <mark class="match-diff">μg/ml</mark> <mark class="match">for CCSA-3, both CRC and advanced adenoma were detected with 89% sensitivity and 82%</mark> specificity. In addition, the sensitivity and specificity was 85% and 91%, respectively, <mark class="match">when CCSA-4 was used with a cutoff value of 0.3</mark> μg/ml. Finally, <mark class="match">the use of CCSA-2 at a cutoff of 10.8</mark> <mark class="match-diff">μg/ml</mark> <mark class="match">had an overall specificity of 78% and sensitivity of 97% when used</mark> <mark class="match-diff">to</mark> <mark class="match">separate individuals with advanced adenomas and CRC from normal,</mark> hyperplastic, and nonadvanced adenoma populations (65). Although the initial studies have had promising outcomes, the molecular identities of the three proteins have not yet been publically disclosed. <mark class="match">Remodeling of the extracellular matrix is important in the development of</mark> cancers, <mark class="match">and several extracellular matrix proteins that can be liberated into circulation have been evaluated as potential biomarkers. The results of these evaluations have revealed that the serum levels of MMP9 and MMP7 depend on the presence of</mark> colorectal malignancy (66, 67). In addition, it has been suggested that <mark class="match">serum laminin and MMP7 can be used as independent prognostic markers of CRC</mark> (67, 68).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39-44</span></p>
+      <p><mark class="match">M2-pyruvate kinase is an isoform of glycolytic enzyme pyruvate kinase. Although</mark> <mark class="match-diff">this</mark> <mark class="match">protein is a cytosolic enzyme, it is liberated into circulation via</mark> an unknown mechanism. It is <mark class="match">suggested that M2-pyruvate kinase is released into circulation from dying cancer cells.</mark> <mark class="match-diff">M2-pyruvate may thus</mark> <mark class="match">be a useful marker for the detection of CRC.</mark> <mark class="match">Two independent studies revealed that the use of M2-pyruvate kinase for the detection of CRC has a sensitivity of 48-58% and a specificity of</mark> <mark class="match-diff">90–95%. Further,</mark> <mark class="match">when combined with CEA, the sensitivity of M2-pyruvate increases without decreasing the specificity</mark> [82,83]. Recent evidence suggests that <mark class="match">the assessment of epigenetic events is one of the most promising means of identifying biomarker candidates for the early detection of cancer. DNA</mark> <mark class="match-diff">methylation,</mark> <mark class="match">in which cytosines within the palindromic dinucleotide 5&#x27;-CpG-3&#x27; sequence are</mark> <mark class="match-diff">methylated,</mark> <mark class="match">shapes the chromatin structure of DNA according to its functional state</mark> <mark class="match-diff">[84,85].</mark> <mark class="match">The cancer genome is frequently characterized by hypermethylation of specific genes. Therefore, epigenomics AG has developed a</mark> blood test <mark class="match">for CRC that is based on methylation of SEPT9, NGFR and TMEEF2</mark> [86]. The evaluation study of this test, using free-floating DNA <mark class="match">extracted from plasma samples of 133 CRC patients and 179 healthy</mark> <mark class="match-diff">controls,</mark> <mark class="match">in the same age range,</mark> to determine the methylation levels, using restriction Int. J. Mol. Sci. 2010, 11 3218 enzyme-based qPCR, revealed that the biomarker with the highest performance was <mark class="match">SEPT9, which was capable of detecting CRC with a specificity and sensitivity of 95% and 52%, respectively, when a cutoff of 0.011</mark> <mark class="match-diff">g/L</mark> <mark class="match">of methylated SEPT9 DNA was used.</mark> <mark class="match">Gene expression patterns in the peripheral blood reflect changes that occur within the cells and tissues of the body</mark> [86]. Han [87] <mark class="match">extracted total RNA from the white blood cells of peripheral blood and identified differentially regulated genes using a</mark> microarray. <mark class="match">Specifically, they used a panel comprised of five genes including B-cell scaffold protein with ankyrin repeats 1</mark> <mark class="match-diff">(BANKI),</mark> <mark class="match">B-cell novel protein 1</mark> <mark class="match-diff">(BCNPI),</mark> <mark class="match">cytidine deaminase (CDS), FERM domain containing 3 (MGC20553), and membrane-spanning 4-domains, subfamily A, member 1</mark> <mark class="match-diff">(MS4AI),</mark> <mark class="match">to detect</mark> CRC. <mark class="match">This test had a sensitivity of 88-94% and a specificity of</mark> 64–77%. <mark class="match">Three proteins, colon cancer-specific antigen (CCSA)-2, CCSA-3 and CCSA-4, have shown promise as markers for the detection of CRC.</mark> <mark class="match">Using a cutoff value of 2</mark> <mark class="match-diff">g/mL</mark> <mark class="match">for CCSA-3, both CRC and advanced adenoma were detected with 89% sensitivity and 82%</mark> specificity [88]. <mark class="match">When CCSA-4 was used with a cutoff value of 0.3</mark> g/mL, the sensitivity and specificity was 85% and 91%, respectively. <mark class="match">The use of CCSA-2 at a cutoff of 10.8</mark> <mark class="match-diff">g/mL</mark> <mark class="match">had an overall specificity of 78% and sensitivity of 97% when used</mark> <mark class="match-diff">on</mark> <mark class="match">separate individuals with advanced adenomas and CRC from normal,</mark> hyperplastic polyp, and adenoma populations [89]. <mark class="match">Remodeling of the extracellular matrix is important in the development of</mark> epithelial malignancies, <mark class="match">and several extracellular matrix proteins that can be liberated into circulation have been evaluated as potential biomarkers. The results of these evaluations have revealed that the serum levels of MMP9 and MMP7 depend on the presence of</mark> CRC [90,91]. In addition, <mark class="match">serum laminin and MMP7 can be used as independent prognostic markers of CRC</mark> [91,92].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 21</h3>
+    <div class="metrics"><span>3 runs, <b>101 words</b> matched, in passages of 120 words (earlier) and 103 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29-30</span></p>
+      <p>Conclusion and perspectives FOBT is currently <mark class="match">the only screening modality for CRC. DNA-based fecal markers are promising but are not widely</mark> Noninvasive molecular biomarkers for the detection of colorectal cancer Hye Jung Kim, et al. 690 BMB reports http://bmbreports.org <mark class="match">used in clinical settings. In addition, a lack of sensitivity and specificity preclude the use of all existing serum markers for the early detection of CRC. CEA is used to monitor therapy in advanced CRC, and the</mark> <mark class="match-diff">preoperative</mark> <mark class="match">level of CEA is used to provide prognostic information. However, there is insufficient evidence for routine use of other classic serum markers such as carbohydrate antigens and TIMP-1. Therefore,</mark> large-scale <mark class="match">validation studies are required to evaluate the potential for the use of biomarkers that have recently been discovered through</mark> omics technology. Genomics, proteomics, and a combination of both of these methods play major roles in the discovery of biomarkers. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;45</span></p>
+      <p>&hellip; as monitoring of response to therapy. Types of biomarkers include serum/blood markers, fecal markers and miRNA. Currently, the FOBT is <mark class="match">the only screening modality for CRC. DNA-based fecal markers are promising but are not widely</mark> <mark class="match">used in clinical settings. In addition, a lack of sensitivity and specificity preclude the use of all existing serum markers for the early detection of CRC. CEA is used to monitor therapy in advanced CRC, and the</mark> <mark class="match-diff">pre-operative</mark> <mark class="match">level of CEA is used to provide prognostic information. However, there is insufficient evidence for routine use of other classic serum markers such as carbohydrate antigens and TIMP-1. Therefore,</mark> large scale <mark class="match">validation studies are required to evaluate the potential for the use of biomarkers that have recently been discovered through</mark> ‘–omics’ technology. Within clinical research, oncology is expected to have the largest gains from biomarkers over the next five to &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

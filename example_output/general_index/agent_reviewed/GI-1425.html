@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Technology and Computer Scie (31 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Information Technology and Computer Science &harr; Internal Combustion Engine Control Based on CFM Strategy</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Information Technology and Computer Science</h2><p class="meta">Farzin Piltan &middot; 2013</p><a class="doi" href="https://doi.org/10.5815/ijitcs.2013.04.09">doi.org/10.5815/ijitcs.2013.04.09</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Internal Combustion Engine Control Based on CFM Strategy</h2><p class="meta">Ali Reza Zarei, Mohammad Sadegh Dahideh, Mohammad Najafi, Mehran Afshar, Yaser Barmayeh &middot; 2015</p><a class="doi" href="https://doi.org/10.14257/ijhit.2015.8.2.05">doi.org/10.14257/ijhit.2015.8.2.05</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>72%</strong> of the later article (2015) &middot; <strong>58%</strong> of the earlier (2013)</span> <span>matched words <strong>1,822</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>31</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>31</b> runs found (top 21 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 21</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>Abstract— <mark class="match">Internal combustion (IC) engines are optimized to meet exhaust emission requirements with the best fuel economy.</mark> Closed loop combustion control is a key technology that is used to optimize the engine combustion process to achieve this &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>Yaser Barmayeh Department of Electrical Engineering, Delvar Branch, Islamic Azad University, Delvar, Iran Yaser.barmayeh2014@gmail.com Abstract <mark class="match">Internal combustion (IC) engines are optimized to meet exhaust emission requirements with the best fuel economy.</mark> The mean-value engine model can be used to validate control strategies for different types of controllers that are model-based. The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>171 words</b> matched, in passages of 174 words (earlier) and 173 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.70</b></span><span>5-gram Jaccard <b>0.65</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; is to maintain the fuel ratio at stoichiometry and the fuel ratio to a desired value between zero and one. <mark class="match">The performance of the baseline computed fuel controller is compared with that of a baseline proportional, integral, and derivative (PID) controller.</mark> Index Terms— IC <mark class="match">engine, fuel ratio, port fuel injection, direct injection, baseline controller, computed fuel</mark> <mark class="match-diff">controller. I.</mark> <mark class="match">Introduction The internal combustion (IC) engine is designed to produce power from the energy that is contained in its fuel. More specifically, its fuel contains chemical energy and together with air, this mixture is burned to output mechanical power. There are various types of fuels that can be used in IC engines which include petroleum, bio-fuels, and hydrogen. In an internal combustion engine, a piston moves up and down in a cylinder and power is transferred through a connecting rod to a crank shaft. The continual motion of the piston and rotation of the crank shaft as air and fuel enter and exit the cylinder through the intake and exhaust valves is known as an engine cycle. The first and most significant engine among all internal combustion engines is the Otto engine, which was developed by</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1-2</span></p>
+      <p>&hellip; for a complete engine operational map and a mean value engine model can produce real world engine parameters and conditions. <mark class="match">The performance of the baseline computed fuel controller is compared with that of a baseline proportional, integral, and derivative (PID) controller.</mark> Keywords: C <mark class="match">engine, fuel ratio, port fuel injection, direct injection, baseline controller, computed fuel</mark> <mark class="match-diff">controller 1.</mark> <mark class="match">Introduction The internal combustion (IC) engine is designed to produce power from the energy that is contained in its fuel. More specifically, its fuel contains chemical energy and together with air, this mixture is burned to output mechanical power. There are various types of fuels that can be used in IC engines which include petroleum, bio-fuels, and hydrogen. In an internal combustion engine, a piston moves up and down in a cylinder and power is transferred through a connecting rod to a crank shaft. The continual motion of the piston and rotation of the crank shaft as air and fuel enter and exit the cylinder through the intake and exhaust valves is known as an engine cycle. The first and most significant engine among all internal combustion engines is the Otto engine, which was developed by</mark> Nicolaus A. Otto in 1876 [1- 8]. In his engine, Otto created a unique engine cycle that consisted of four &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 21</h3>
+    <div class="metrics"><span>5 runs, <b>717 words</b> matched, in passages of 724 words (earlier) and 735 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.82</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-13</span></p>
+      <p>Nicolaus A. Otto in 1876 [1-8]. <mark class="match">In his engine, Otto created a unique engine cycle that consisted of four piston strokes. These strokes are: 1. Intake stroke 2. Compression stroke 3. Expansion stroke 4. Exhaust stroke</mark> <mark class="match">Modeling of an entire IC engine is a very important and complicated process because engines are nonlinear, multi inputs-multi outputs and time variant. One purpose of accurate modeling is to save development costs of real engines and minimizing the risks of damaging an engine when validating controller designs. Nevertheless, developing a small model, for specific controller design purposes, can be done and then validated on a larger, more complicated model. Analytical dynamic nonlinear modeling of internal combustion engine is carried out using elegant</mark> <mark class="match-diff">EulerLagrange</mark> <mark class="match">method compromising accuracy and complexity</mark> [9-12]. <mark class="match">An empirical dynamic nonlinear model of the system is then developed on the bases of neural network and/or neuro-fuzzy. The developed models are verified using several testing approaches such as overlapping, power spectral density and correlation tests</mark> [3], [4], [5], [9-16]. <mark class="match">The sum of the fuel that is injected into the cylinder by the port fuel injector and the direct fuel injector is the total fuel ̇ . The amount of fuel injected by one injector divided by the sum of the two is the fuel ratio of to . The fuel ratio can be used to determine which fuel system should have a larger impact on how much fuel is injected into the cylinder. Since a direct fuel injector has immediate injection of its fuel with significant charge cooling effect, it can have a quicker response to the desired amount of fuel that is needed by an engine. Although a port fuel injector may have a slower response due to its wall-wetting dynamics, the fuel ratio will impact the combustion characteristics of an engine. Fuel ratio also can be used to regulate or control two fuel types. For example, an engine may have the ability to run on gasoline and ethanol. The gasoline could be injected by a port fuel injector, while the ethanol could be injected by a direct injector. Although, implementation of this may require to separate fuel lines and separate fuel tanks, the ratio of gasoline to ethanol, or two other types of fuels, may be of interest to future engine control designers</mark> <mark class="match-diff">[17-19].</mark> <mark class="match">Controller is a device which can sense information from linear or nonlinear system (e.g., IC engine) to improve the systems performance</mark> <mark class="match-diff">[20-22].</mark> <mark class="match">The main targets in designing control systems are stability, good disturbance rejection, and small tracking</mark> error[5, 23-40]. <mark class="match">Several IC engine are controlled by linear methodologies (e.g., Proportional-Derivative (PD) controller, Proportional- Integral (PI) controller or Proportional- Integral-Derivative (PID) controller), but when IC engine works in various situation and have uncertainty in dynamic models this technique has limitations. Strong mathematical tools used in new control methodologies to design nonlinear robust controller with an acceptable performance (e.g., minimum error, good trajectory, disturbance rejection). Baseline computed fuel controller (BCFC) is an influential nonlinear controller to certain and partly uncertain systems which it is based on feedback linearization and computes the required outputs using the nonlinear feedback control law. When all dynamic and physical parameters are known, BCFC works superbly. There have been several engine controller designs over the past 40 years in which the goal is to improve the efficiency and exhaust emissions of the automotive engine. A key development in the evolution was the introduction of a closed loop fuel injection control algorithm by Rivard in the 1973 [7]. This strategy was followed by an innovative linear quadratic control method in 1980 by Cassidy [8] and an optimal control and Kalman filtering design by Powers [9]. Although the theoretical design of these controllers was valid, at that time it was not realistic to implement such complex designs. Therefore, the production of these designs did not exist and engine designers did adopt the methods</mark> <mark class="match-diff">[41-47].</mark> <mark class="match">Due to the increased production of the microprocessor in the 1990&#x27;s, it became practical to use these microprocessors in developing more complex control and estimation algorithms that could potentially be used in production automotive engines. Specific applications of fuel ratio control based on observer measurements in the intake manifold</mark> <mark class="match-diff">was</mark> <mark class="match">developed by Benninger in 1991 [10]. Another approach was to base the observer on measurements of exhaust gases measured by the oxygen sensor and on the throttle position, which was researched by Onder</mark> [11]. These observer ideas used linear observer theory. Hedrick also used the measurements of the oxygen sensor to develop a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2-5</span></p>
+      <p>&hellip; among all internal combustion engines is the Otto engine, which was developed by Nicolaus A. Otto in 1876 [1- 8]. <mark class="match">In his engine, Otto created a unique engine cycle that consisted of four piston strokes. These strokes are: 1. Intake stroke 2. Compression stroke 3. Expansion stroke 4. Exhaust stroke</mark> International Journal of Hybrid Information Technology Vol.8, No.2 (2015) 52 Copyright c 2015 SERSC <mark class="match">Modeling of an entire IC engine is a very important and complicated process because engines are nonlinear, multi inputs-multi outputs and time variant. One purpose of accurate modeling is to save development costs of real engines and minimizing the risks of damaging an engine when validating controller designs. Nevertheless, developing a small model, for specific controller design purposes, can be done and then validated on a larger, more complicated model. Analytical dynamic nonlinear modeling of internal combustion engine is carried out using elegant</mark> <mark class="match-diff">Euler-Lagrange</mark> <mark class="match">method compromising accuracy and complexity</mark> [9- 12]. <mark class="match">An empirical dynamic nonlinear model of the system is then developed on the bases of neural network and/or neuro-fuzzy. The developed models are verified using several testing approaches such as overlapping, power spectral density and correlation tests</mark> [13-15]. <mark class="match">The sum of the fuel that is injected into the cylinder by the port fuel injector and the direct fuel injector is the total fuel ̇ . The amount of fuel injected by one injector divided by the sum of the two is the fuel ratio of to . The fuel ratio can be used to determine which fuel system should have a larger impact on how much fuel is injected into the cylinder. Since a direct fuel injector has immediate injection of its fuel with significant charge cooling effect, it can have a quicker response to the desired amount of fuel that is needed by an engine. Although a port fuel injector may have a slower response due to its wall-wetting dynamics, the fuel ratio will impact the combustion characteristics of an engine. Fuel ratio also can be used to regulate or control two fuel types. For example, an engine may have the ability to run on gasoline and ethanol. The gasoline could be injected by a port fuel injector, while the ethanol could be injected by a direct injector. Although, implementation of this may require to separate fuel lines and separate fuel tanks, the ratio of gasoline to ethanol, or two other types of fuels, may be of interest to future engine control designers</mark> <mark class="match-diff">[16-17].</mark> <mark class="match">Controller is a device which can sense information from linear or nonlinear system (e.g., IC engine) to improve the systems performance</mark> <mark class="match-diff">[18-21].</mark> <mark class="match">The main targets in designing control systems are stability, good disturbance rejection, and small tracking</mark> error[21]. <mark class="match">Several IC engine are controlled by linear methodologies (e.g., Proportional-Derivative (PD) controller, Proportional- Integral (PI) controller or Proportional- Integral-Derivative (PID) controller), but when IC engine works in various situation and have uncertainty in dynamic models this technique has limitations. Strong mathematical tools used in new control methodologies to design nonlinear robust controller with an acceptable performance (e.g., minimum error, good trajectory, disturbance rejection). Baseline computed fuel controller (BCFC) is an influential nonlinear controller to certain and partly uncertain systems which it is based on feedback linearization and computes the required outputs using the nonlinear feedback control law. When all dynamic and physical parameters are known, BCFC works superbly. There have been several engine controller designs over the past 40 years in which the goal is to improve the efficiency and exhaust emissions of the automotive engine. A key development in the evolution was the introduction of a closed loop fuel injection control algorithm by Rivard in the 1973 [7]. This strategy was followed by an innovative linear quadratic control method in 1980 by Cassidy [8] and an optimal control and Kalman filtering design by Powers [9]. Although the theoretical design of these controllers was valid, at that time it was not realistic to implement such complex designs. Therefore, the production of these designs did not exist and engine designers did adopt the methods</mark> <mark class="match-diff">[19-21].</mark> <mark class="match">Due to the increased production of the microprocessor in the 1990&#x27;s, it became practical to use these microprocessors in developing more complex control and estimation algorithms that could potentially be used in production automotive engines. Specific applications of fuel ratio control based on observer measurements in the intake manifold</mark> <mark class="match-diff">were</mark> <mark class="match">developed by Benninger in 1991 [10]. Another approach was to base the observer on measurements of exhaust gases measured by the oxygen sensor and on the throttle position, which was researched by Onder</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; is a powerful nonlinear optimized supervisory method, which it is widely used in control of fuel ratio of IC engine. <mark class="match">It is based on feedback linearization and computes the required</mark> engine fuels using the nonlinear feedback control law. This controller works very well when all dynamic and physical parameters are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; trajectory, disturbance rejection). Baseline computed fuel controller (BCFC) is an influential nonlinear controller to certain and partly uncertain systems which <mark class="match">it is based on feedback linearization and computes the required</mark> outputs using the nonlinear feedback control law. When all dynamic and physical parameters are known, BCFC works superbly. There have &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>227 words</b> matched, in passages of 256 words (earlier) and 227 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.79</b></span><span>5-gram Jaccard <b>0.72</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-16</span></p>
+      <p>&hellip; on measurements of exhaust gases measured by the oxygen sensor and on the throttle position, which was researched by Onder <mark class="match">[11]. These observer ideas used linear observer theory. Hedrick also used the measurements of the oxygen sensor to develop a nonlinear, sliding mode approach to control the A/F ratio [12]. All of the previous control strategies were applied to engines that used only port fuel injections, where fuel was injected in the intake manifold. The development of these control strategies for direct injection was not practical because the production of direct injection automobiles did not begin until the mid 1990&#x27;s. Mitsubishi began to investigate combustion control technologies for direct injection engines in 1996 [13]. Furthermore, engines that used both port fuel and direct systems appeared a couple years ago, leading to the interest of developing the corresponding control strategies. Current production A/F ratio controllers use closed loop feedback and feed forward control to achieve the desired stoichiometric mixture. These controllers use measurements from the oxygen sensor to control the desired amount of fuel that should be injected over the next engine cycle and have been able to control the A/F very well. This paper is organized as follows. In section 2, main subject of dynamic formulation of IC engine is presented. A methodology of proposed baseline computed fuel controller is presented in section 3. In</mark> 78 Supervised Optimization of Fuel Ratio in IC Engine Based on Design Baseline Computed Fuel Methodology Copyright © 2013 MECS I.J. Information Technology and Computer Science, 2013, 04, 76-84 <mark class="match">section 4, the baseline controller and proposed methodology are compared and discussed. In section 5, the conclusion is presented.</mark> <mark class="match-diff">II.</mark> <mark class="match">Theory Dynamic</mark> modeling of IC engine is used to describe the nonlinear behavior of IC engine, design of model based controller such &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6-8</span></p>
+      <p>International Journal of Hybrid Information Technology Vol.8, No.2 (2015) Copyright c 2015 SERSC 53 <mark class="match">[11]. These observer ideas used linear observer theory. Hedrick also used the measurements of the oxygen sensor to develop a nonlinear, sliding mode approach to control the A/F ratio [12]. All of the previous control strategies were applied to engines that used only port fuel injections, where fuel was injected in the intake manifold. The development of these control strategies for direct injection was not practical because the production of direct injection automobiles did not begin until the mid 1990&#x27;s. Mitsubishi began to investigate combustion control technologies for direct injection engines in 1996 [13]. Furthermore, engines that used both port fuel and direct systems appeared a couple years ago, leading to the interest of developing the corresponding control strategies. Current production A/F ratio controllers use closed loop feedback and feed forward control to achieve the desired stoichiometric mixture. These controllers use measurements from the oxygen sensor to control the desired amount of fuel that should be injected over the next engine cycle and have been able to control the A/F very well. This paper is organized as follows. In section 2, main subject of dynamic formulation of IC engine is presented. A methodology of proposed baseline computed fuel controller is presented in section 3. In</mark> <mark class="match">section 4, the baseline controller and proposed methodology are compared and discussed. In section 5, the conclusion is presented.</mark> <mark class="match-diff">2.</mark> <mark class="match">Theory Dynamic</mark> of IC Engine: Dynamic modeling of IC engine is used to describe the nonlinear behavior of IC engine, design of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 21</h3>
+    <div class="metrics"><span>exact run <b>102 words</b></span>
+      <span>LCS <b>0.80</b></span><span>5-gram Jaccard <b>0.74</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16-17</span></p>
+      <p>&hellip; 4, the baseline controller and proposed methodology are compared and discussed. In section 5, the conclusion is presented. II. Theory <mark class="match">Dynamic modeling of IC engine is used to describe the nonlinear behavior of IC engine, design of model based controller such as pure variable structure controller based on nonlinear dynamic equations, and for simulation. The dynamic modeling describes the relationship between fuel to air ratio to PFI and DI and also it can be used to describe the particular dynamic effects (e.g., motor pressure, angular speed, mass of air in cylinder, and the other parameters) to behavior of system[1]. The equation of an IC engine governed by the following equation [1, 4, 10, 12, 15-19]: [ ] [ ̇ ̇ ̇ ̇</mark> ][ ̈ ̈ ] [ ] [ ̇ ̇] [ ] [ ̇ ̇ ] [ ] (1) Where is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;8-9</span></p>
+      <p>2. Theory Dynamic of IC Engine: <mark class="match">Dynamic modeling of IC engine is used to describe the nonlinear behavior of IC engine, design of model based controller such as pure variable structure controller based on nonlinear dynamic equations, and for simulation. The dynamic modeling describes the relationship between fuel to air ratio to PFI and DI and also it can be used to describe the particular dynamic effects (e.g., motor pressure, angular speed, mass of air in cylinder, and the other parameters) to behavior of system[1]. The equation of an IC engine governed by the following equation [1, 4, 10, 12, 15-19]: [ ] [ ̇ ̇ ̇ ̇</mark> ] [ ̈ ̈ ] [ ] [ ̇ ̇] [ ] [ ̇ ̇ ] [ ] (1) Where &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>113 words</b> matched, in passages of 114 words (earlier) and 115 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.74</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-18</span></p>
+      <p>The equation of an IC engine governed by the following equation [1, 4, 10, 12, 15-19]: [ ] [ <mark class="match">̇ ̇ ̇</mark> <mark class="match-diff">̇ ][</mark> <mark class="match">̈ ̈ ] [ ] [ ̇ ̇] [ ] [ ̇ ̇ ] [ ] (1) Where is port fuel injector, is direct injector, ̇ is a symmetric and positive define mass of air matrix, is the pressure of motor, is engine angular speed and is matrix mass of air in cylinder. Fuel ratio and exhaust angle are calculated by [18-19]: [ ̈ ̈ ] [ ̇ ̇ ̇ ̇ ] {[ ] {[</mark> ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ]}} (2) The above target equivalence ratio calculation will be combined with fuel ratio calculation that will be used for controller design purpose.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-10</span></p>
+      <p>The equation of an IC engine governed by the following equation [1, 4, 10, 12, 15-19]: [ ] [ ̇ <mark class="match">̇ ̇ ̇</mark> <mark class="match-diff">] [</mark> <mark class="match">̈ ̈ ] [ ] [ ̇ ̇] [ ] [ ̇ ̇ ] [ ] (1) Where is port fuel injector, is direct injector, ̇ is a symmetric and positive define mass of air matrix, is the pressure of motor, is engine angular speed and is matrix mass of air in cylinder. Fuel ratio and exhaust angle are calculated by [18-19]: [ ̈ ̈ ] [ ̇ ̇ ̇ ̇ ] {[ ] {[</mark> ] [ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ]}} (2) The above target equivalence ratio calculation will be combined with fuel ratio calculation that will be used for controller design purpose.</mark> Baseline Methodology: The design of a baseline methodology to control the fuel ratio was very straight forward. Since there was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>̈ *( ̈ ̇) [ ̇ ̇ ̇ ̇ ]+ [ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ] (11) According to the linear system theory, convergence of the tracking error to zero is guaranteed. Where and are &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>[ ̈ ̈ ] [ ̇ ̇ ̇ ̇ ] {[ ] {[ ] [ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ]}} (2) The above target equivalence ratio calculation will be combined with fuel ratio calculation that will be used for &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 21</h3>
+    <div class="metrics"><span>3 runs, <b>158 words</b> matched, in passages of 175 words (earlier) and 172 (later)</span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-20</span></p>
+      <p>III. Methodology 3.1 Baseline Methodology <mark class="match">The design of a baseline methodology to control the fuel ratio was very straight forward. Since there was an output from the fuel ratio model, this means that</mark> <mark class="match">there would be two inputs into the baseline controller. Similarly, the output of the controller result from the two control inputs of the port fuel injector signal and direct injector signal. In a typical PID method, the controller corrects the error between the desired input value and the measured value. Since the equivalence ratio and fuel ratio are the two measured signals, two controllers were cascaded together to control the PFI and DI inputs. The first was a PID controller that corrected the error between the desired equivalence ratio and the measured equivalence ratio; while the second was only a proportional integral (PI) controller that corrected the fuel ratio error.</mark> Figure 1 is shown baseline methodology, applied to IC engine. Fig. 1: Block diagram of baseline method <mark class="match">( ) ( ) ( ) (3) ( ) ( ) ( ) (4) ̇ ∑ (5) ̇ ∑ (6)</mark> Supervised Optimization of Fuel Ratio in 79 IC Engine Based on Design Baseline Computed Fuel Methodology</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10-12</span></p>
+      <p>&hellip; equivalence ratio calculation will be combined with fuel ratio calculation that will be used for controller design purpose. Baseline Methodology: <mark class="match">The design of a baseline methodology to control the fuel ratio was very straight forward. Since there was an output from the fuel ratio model, this means that</mark> International Journal of Hybrid Information Technology Vol.8, No.2 (2015) 54 Copyright c 2015 SERSC <mark class="match">there would be two inputs into the baseline controller. Similarly, the output of the controller result from the two control inputs of the port fuel injector signal and direct injector signal. In a typical PID method, the controller corrects the error between the desired input value and the measured value. Since the equivalence ratio and fuel ratio are the two measured signals, two controllers were cascaded together to control the PFI and DI inputs. The first was a PID controller that corrected the error between the desired equivalence ratio and the measured equivalence ratio; while the second was only a proportional integral (PI) controller that corrected the fuel ratio error.</mark> <mark class="match">( ) ( ) ( ) (3) ( ) ( ) ( ) (4) ̇ ∑ (5) ̇ ∑ (6)</mark> ( ∑ ) (7) (8) 3. Methodology Computed fuel optimization (CFM) is a powerful nonlinear optimized supervisory method, which it &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 21</h3>
+    <div class="metrics"><span>exact run <b>174 words</b></span>
+      <span>LCS <b>0.85</b></span><span>5-gram Jaccard <b>0.78</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; © 2013 MECS I.J. Information Technology and Computer Science, 2013, 04, 76-84 ( ∑ ) (7) (8) 3.2 Computed Fuel <mark class="match">Methodology Computed fuel optimization (CFM) is a powerful nonlinear optimized supervisory method, which it is widely used in control of fuel ratio of IC engine. It is based on feedback linearization and computes the required engine fuels using the nonlinear feedback control law. This controller works very well when all dynamic and physical parameters are known or partly unknown. In practice, most of physical systems (e.g., IC engines) parameters are unknown or time variant, therefore, BCFC used to compensate dynamic equation of IC engine. Research on BCFC is significantly growing on IC engine application. Vivas and Mosquera have proposed a predictive functional controller and compare to computed fuel methodology (CFM) for tracking response in uncertain environment. However both controllers have been used in feedback linearization, but predictive strategy gives better result as a performance. When all dynamic and physical parameters are known, CFM works fantastically. The central idea of CFM is feedback linearization so, originally this algorithm is called computed fuel controller. It has assumed that the desired PFI for the IC engine (</mark> ) , as determined, by a path planner. Defines the error as:</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; (3) ( ) ( ) ( ) (4) ̇ ∑ (5) ̇ ∑ (6) ( ∑ ) (7) (8) 3. <mark class="match">Methodology Computed fuel optimization (CFM) is a powerful nonlinear optimized supervisory method, which it is widely used in control of fuel ratio of IC engine. It is based on feedback linearization and computes the required engine fuels using the nonlinear feedback control law. This controller works very well when all dynamic and physical parameters are known or partly unknown. In practice, most of physical systems (e.g., IC engines) parameters are unknown or time variant, therefore, BCFC used to compensate dynamic equation of IC engine. Research on BCFC is significantly growing on IC engine application. Vivas and Mosquera have proposed a predictive functional controller and compare to computed fuel methodology (CFM) for tracking response in uncertain environment. However both controllers have been used in feedback linearization, but predictive strategy gives better result as a performance. When all dynamic and physical parameters are known, CFM works fantastically. The central idea of CFM is feedback linearization so, originally this algorithm is called computed fuel controller. It has assumed that the desired PFI for the IC engine (</mark> ), as determined, by a path planner. Defines the error as:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; trajectory, disturbance rejection). Baseline computed fuel controller (BCFC) is an influential nonlinear controller to certain and partly uncertain systems which <mark class="match">it is based on feedback linearization and computes the required</mark> outputs using the nonlinear feedback control law. When all dynamic and physical parameters are known, BCFC works superbly. There have &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; is a powerful nonlinear optimized supervisory method, which it is widely used in control of fuel ratio of IC engine. <mark class="match">It is based on feedback linearization and computes the required</mark> engine fuels using the nonlinear feedback control law. This controller works very well when all dynamic and physical parameters are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; algorithm is called computed fuel controller. It has assumed that the desired PFI for the IC engine ( ) , <mark class="match">as determined, by a path planner. Defines the error as:</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; this algorithm is called computed fuel controller. It has assumed that the desired PFI for the IC engine ( ), <mark class="match">as determined, by a path planner. Defines the error as:</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 21</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>̈ *( ̈ ̇) [ ̇ ̇ ̇ ̇ ]+ [ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ]</mark> (11) According to the linear system theory, convergence of the tracking error to zero is guaranteed. Where and are the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; state-space equation in the form ̇ can be defined as ̇ [ ] [ ] (9) With [ ] [ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ]</mark> and this is known as the Brunousky canonical form. By (8) and (9) the Brunousky canonical form can be written &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>[ ̈ ̈ ] [ ̇ ̇ ̇ ̇ ] {[ ] {[ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ]}} (2) The above target equivalence ratio calculation will be combined with fuel ratio calculation that will be used for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; state-space equation in the form ̇ can be defined as ̇ [ ] [ ] (9) With [ ] [ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ] and this is known as the Brunousky canonical form. By (8) and (9) the Brunousky canonical form can be &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 21</h3>
+    <div class="metrics"><span>2 runs, <b>61 words</b> matched, in passages of 66 words (earlier) and 78 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22-23</span></p>
+      <p><mark class="match">canonical form. By (8) and (9) the Brunousky canonical form can be written in terms of the state</mark> , ̇ - as [1]: <mark class="match">[ ̇] [ ] [ ̇] [ ] (10) This is a nonlinear feedback control law that guarantees tracking of IC engine trajectory. Selecting proportional-plus-derivative (PD) feedback for U(t) results in the PD-FELC ; ̈</mark> <mark class="match-diff">*(</mark> <mark class="match">̈ ̇) [ ̇ ̇ ̇ ̇</mark> ]+ [ ][ ̇ ̇ ] [ ] [ ̇ ̇ ] [ ] (11) According to the linear system &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-15</span></p>
+      <p>&hellip; ] [ ̇ ̇ ] [ ] [ ̇ ̇ ] [ ] and this is known as the Brunousky <mark class="match">canonical form. By (8) and (9) the Brunousky canonical form can be written in terms of the state</mark> ̇ as [1]: International Journal of Hybrid Information Technology Vol.8, No.2 (2015) Copyright c 2015 SERSC 55 <mark class="match">[ ̇] [ ] [ ̇] [ ] (10) This is a nonlinear feedback control law that guarantees tracking of IC engine trajectory. Selecting proportional-plus-derivative (PD) feedback for U(t) results in the PD-FELC ; ̈</mark> <mark class="match-diff">(</mark> <mark class="match">̈ ̇) [ ̇ ̇ ̇ ̇</mark> ] [ ] [ ̇ ̇ ] [ ] [ ̇ ̇ ] [ ] (11) According to the linear &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 21</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.66</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>̈ *( ̈ ̇) [ ̇ ̇ ̇ ̇ ]+ [ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ]</mark> (11) According to the linear system theory, convergence of the tracking error to zero is guaranteed. Where and are the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>̈ ( ̈ ̇) [ ̇ ̇ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ]</mark> [ ̇ ̇ ] [ ] (11) According to the linear system theory, convergence of the tracking error to zero &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>[ ̈ ̈ ] [ ̇ ̇ ̇ ̇ ] {[ ] {[ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ]}} (2) The above target equivalence ratio calculation will be combined with fuel ratio calculation that will be used for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>̈ ( ̈ ̇) [ ̇ ̇ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ] [ ̇ ̇ ] [ ] (11) According to the linear system theory, convergence of the tracking error to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 21</h3>
+    <div class="metrics"><span>exact run <b>33 words</b></span>
+      <span>LCS <b>0.72</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23</span></p>
+      <p>̈ *( ̈ ̇) [ ̇ ̇ ̇ ̇ ]+ [ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ] (11) According to the linear system theory, convergence of the tracking error to zero is guaranteed. Where and are the controller gains.</mark> Based on Figure 2, this system has two feedback loops, namely, inner loop and outer loop, which an inner loop &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>̈ ( ̈ ̇) [ ̇ ̇ ̇ ̇ ] [ ] [ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [ ] (11) According to the linear system theory, convergence of the tracking error to zero is guaranteed. Where and are the controller gains.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 21</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p>[ ̈ ̈ ] [ ̇ ̇ ̇ ̇ ] {[ ] {[ ][ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ]}} (2) The above target equivalence ratio calculation will be combined with fuel ratio calculation that will be used for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>̈ ( ̈ ̇) [ ̇ ̇ ̇ ̇ ] [ ] [ <mark class="match">̇ ̇ ] [ ] [ ̇ ̇ ] [</mark> ] (11) According to the linear system theory, convergence of the tracking error to zero is guaranteed. Where and are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 21</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;35</span></p>
+      <p>&hellip; fuel injection (PFI) and direct injection (DI) systems to regulate the fuel ratio of PFI to DI to desired levels. <mark class="match">The control target is to maintain the fuel ratio at stoichiometry and the fuel ratio to a desired value between zero and one (the best number is 0.6).</mark> This controller has two inputs,</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; achieve and maintain any target output (desired equivalence ratio and fuel ratio) is the most important contribution of this research. <mark class="match">The control target is to maintain the fuel ratio at stoichiometry and the fuel ratio to a desired value between zero and one (the best number is 0.6).</mark> Compared to the baseline controller, the proposed controller had a significantly lower steady state error in response to the random &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 21</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; fuel injection (PFI) and direct injection (DI) systems to regulate the fuel ratio of PFI to DI to desired levels. <mark class="match">The control target is to maintain the fuel ratio at stoichiometry and the fuel ratio to a desired value between zero and</mark> one. The performance of the baseline computed fuel controller is compared with that of a baseline proportional, integral, and derivative &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19</span></p>
+      <p>&hellip; achieve and maintain any target output (desired equivalence ratio and fuel ratio) is the most important contribution of this research. <mark class="match">The control target is to maintain the fuel ratio at stoichiometry and the fuel ratio to a desired value between zero and</mark> one (the best number is 0.6). Compared to the baseline controller, the proposed controller had a significantly lower steady state &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

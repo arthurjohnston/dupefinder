@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A randomised control trial to evaluateth (33 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>A randomised control trial to evaluatethe efficacy of autologous blood injection versus localcorticosteroid injection for treatment of lateral epicondylitis &harr; COMPARITIVE STUDY OF LOCAL STEROID INJECTION VERSUS AUTOLOGOUS BLOOD INJECTION THERAPY FOR THE MANAGEMENT OF LATERAL EPICONDYLITI HOW TO CITE THIS ARTICLE</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>A randomised control trial to evaluatethe efficacy of autologous blood injection versus localcorticosteroid injection for treatment of lateral epicondylitis</h2><p class="meta">Dojode, C. M. &middot; 2012</p><a class="doi" href="https://doi.org/10.1302/2046-3758.18.2000095">doi.org/10.1302/2046-3758.18.2000095</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>COMPARITIVE STUDY OF LOCAL STEROID INJECTION VERSUS AUTOLOGOUS BLOOD INJECTION THERAPY FOR THE MANAGEMENT OF LATERAL EPICONDYLITI HOW TO CITE THIS ARTICLE</h2><p class="meta">Partap Singh, Vishant Gawri, Maninderjit Singh, Nishant Choudhary, Harish Khichy, Harish &amp;quot, Khichy &middot; 2015</p><a class="doi" href="https://doi.org/10.14260/jemds/2015/498">doi.org/10.14260/jemds/2015/498</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>54%</strong> of the later article (2015) &middot; <strong>40%</strong> of the earlier (2012)</span> <span>matched words <strong>1,269</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>33</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>33</b> runs found (top 20 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 20</h3>
+    <div class="metrics"><span>near-exact run <b>70 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-4</span></p>
+      <p>Objectives <mark class="match">Local corticosteroid infiltration is a common practice of treatment for lateral epicondylitis. In recent studies no statistically significant or clinically relevant results in favour of corticosteroid injections were found. The injection of autologous blood has been reported to be effective for both intermediate and long-term outcomes. It is</mark> <mark class="match-diff">hypothesised</mark> <mark class="match">that blood contains growth factors, which induce the healing cascade.</mark> <mark class="match-diff">Methods</mark> <mark class="match">A total of</mark> <mark class="match-diff">60</mark> <mark class="match">patients were included in this prospective</mark> randomised study: 30 patients received 2 ml autologous blood drawn from contralateral upper limb vein + 1 ml 0.5% bupivacaine, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>ABSTRACT: OBJECTIVES: <mark class="match">Local corticosteroid infiltration is a common practice of treatment for lateral epicondylitis. In recent studies no statistically significant or clinically relevant results in favour of corticosteroid injections were found. The injection of autologous blood has been reported to be effective for both intermediate and long-term outcomes. It is</mark> <mark class="match-diff">hypothesized</mark> <mark class="match">that blood contains growth factors, which induce the healing cascade.</mark> <mark class="match-diff">METHODS:</mark> <mark class="match">A total of</mark> <mark class="match-diff">50</mark> <mark class="match">patients were included in this prospective</mark> randomized study. Patients were divided in 2 groups of 25 patients each. Group I received 2 ml local corticosteroid +1 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 20</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>Recently an <mark class="match">injection of autologous blood has been reported to be effective for both intermediate and</mark> longterm outcomes for the treatment of lateral epicondylitis, with a significant decrease in pain.10,15,18 Chemical modifiers of cellular activity carried &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; lateral epicondylitis. In recent studies no statistically significant or clinically relevant results in favour of corticosteroid injections were found. The <mark class="match">injection of autologous blood has been reported to be effective for both intermediate and</mark> long-term outcomes. It is hypothesized that blood contains growth factors, which induce the healing cascade. METHODS: A total of 50 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 20</h3>
+    <div class="metrics"><span>2 runs, <b>31 words</b> matched, in passages of 55 words (earlier) and 38 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4-5</span></p>
+      <p>&hellip; limb vein + 1 ml 0.5% bupivacaine, and 30 patients received 2 ml local corticosteroid + 1 ml 0.5% bupivacaine <mark class="match">at the lateral epicondyle. Outcome was measured using a pain score</mark> and Nirschl staging of lateral epicondylitis. Follow-up was continued for total of six months, with assessment at one week, four weeks, 12 weeks and <mark class="match">six months.</mark> <mark class="match-diff">Results</mark> <mark class="match">The corticosteroid injection group showed a statistically significant decrease in pain compared with autologous blood injection group</mark> in both visual analogue scale (VAS) and Nirschl stage at one week (both p &lt; 0.001) and at four weeks &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; 2% lignocaine, Group II received 2 ml autologous blood drawn from ipsilateral upper limb vein +1 ml 2% lignocaine, and <mark class="match">at the lateral epicondyle. Outcome was measured using a pain score</mark> (VAS). Follow-up was continued for total of <mark class="match">six months.</mark> <mark class="match-diff">RESULTS:</mark> <mark class="match">The corticosteroid injection group showed a statistically significant decrease in pain compared with autologous blood injection group</mark> at six weeks follow up. At final six-month follow-up, autologous blood injection group showed statistically significant decrease in pain compared &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 20</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; (both p &lt; 0.001) and at four weeks (p = 0.002 and p = 0.018, respectively). At the 12-week and <mark class="match">six-month follow-up, autologous blood injection group showed statistically significant decrease in pain compared with corticosteroid injection</mark> group (12 weeks: VAS p = 0.013 and Nirschl stage p = 0.018; six months: VAS p = 0.006 and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; showed a statistically significant decrease in pain compared with autologous blood injection group at six weeks follow up. At final <mark class="match">six-month follow-up, autologous blood injection group showed statistically significant decrease in pain compared with corticosteroid injection</mark> group. CONCLUSIONS: Autologous blood injection is efficient compared with corticosteroid injection, with less side-effects and minimum recurrence rate in long &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 20</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>Conclusions <mark class="match">Autologous blood injection is efficient compared with corticosteroid injection, with less side-effects and minimum recurrence</mark> rate. Article focus  The injection of autologous blood is compared with the standard practice of local corticosteroid injection for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; At final six-month follow-up, autologous blood injection group showed statistically significant decrease in pain compared with corticosteroid injection group. CONCLUSIONS: <mark class="match">Autologous blood injection is efficient compared with corticosteroid injection, with less side-effects and minimum recurrence</mark> rate in long term. KEYWORDS: Lateral epicondylitis, Local corticosteroid, Autologous blood injection, Elbow.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>331 words</b> matched, in passages of 335 words (earlier) and 358 (later)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-12</span></p>
+      <p>193 C. M. DOJODE BONE &amp; JOINT RESEARCH <mark class="match">being the second most frequently diagnosed musculoskeletal disorder in the neck and upper extremity in a primary care setting.1 It has an incidence of between</mark> four and seven <mark class="match">per 1000 cases per year in general practice, with a peak between the ages of 35 and 54 years, and a mean age of approximately 42</mark> <mark class="match-diff">years.2-5</mark> <mark class="match">An epidemiological study reported that 87% of cases involved the dominant</mark> <mark class="match-diff">arm.6</mark> <mark class="match">The characteristic clinical findings are pain and tenderness over the lateral epicondyle. Lateral epicondylitis has been reported to be the result of overuse from many activities. Although it is often referred to as tennis elbow, it is seen to affect non-athletes rather than</mark> <mark class="match-diff">athletes.7,8</mark> <mark class="match">The pathophysiology of the condition is a matter of controversy, and there is not enough scientific evidence to favour any particular type of treatment for acute lateral</mark> <mark class="match-diff">epicondylitis.9,10</mark> <mark class="match">Most current research has proposed degeneration of the origin of the extensor carpi radialis brevis and repeated microtrauma and incomplete healing response (tendinosis) as the cause of lateral</mark> <mark class="match-diff">epicondylitis.10-15</mark> <mark class="match">The constellation of findings has been termed angiofibroblastic</mark> <mark class="match-diff">hyperplasia.16</mark> <mark class="match">Most conservative modalities such as local injection of corticosteroid have focused on suppressing an inflammatory process that does not actually exist. It is</mark> <mark class="match-diff">theorised</mark> <mark class="match">that the beneficial effects of the steroid injection result from the bleeding caused by forcing fluid through tissue planes at high</mark> pressures.17 <mark class="match">Recently an injection of autologous blood has been reported to be effective for both intermediate and longterm outcomes for the treatment of lateral epicondylitis, with a significant decrease in</mark> <mark class="match-diff">pain.10,15,18</mark> <mark class="match">Chemical modifiers of cellular activity carried in the blood and are known to be</mark> <mark class="match-diff">mitomorphogenic.16</mark> <mark class="match">Injection of autologous blood might provide the necessary cellular and humeral mediators to induce a healing</mark> <mark class="match-diff">cascade.10,19-21</mark> <mark class="match">There are very few studies that have evaluated the injection of autologous blood for lateral epicondylitis as a treatment modality. The objective of this study was to evaluate the efficacy and role of autologous blood injection for the treatment of lateral epicondylitis, compared with the commonly used local injection of</mark> corticosteroid.22-25</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-8</span></p>
+      <p>INTRODUCTION: Lateral epicondylitis, or tennis elbow, is commonly encountered in orthopaedic practice, <mark class="match">being the second most frequently diagnosed musculoskeletal disorder in the neck and upper extremity in a primary care setting.1 It has an incidence of between</mark> 4-7 <mark class="match">per 1000 cases per year in general practice, with a peak between the ages of 35 and 54 years, and a mean age of approximately 42</mark> <mark class="match-diff">years.</mark> <mark class="match">An epidemiological study reported that 87% of cases involved the dominant</mark> <mark class="match-diff">arm.2</mark> <mark class="match">The characteristic clinical findings are pain and tenderness over the lateral epicondyle. Lateral epicondylitis has been reported to be the result of overuse from many activities. Although it is often referred to as tennis elbow, it is seen to affect non-athletes rather than</mark> <mark class="match-diff">athletes.3,4</mark> <mark class="match">The pathophysiology of the condition is a matter of controversy, and there is not enough scientific evidence to favour any particular type of treatment for acute lateral</mark> <mark class="match-diff">epicondylitis.5,6</mark> <mark class="match">Most current research has proposed degeneration of the origin of the extensor carpi radialis brevis and repeated microtrauma and incomplete healing response (Tendinosis) as the cause of lateral</mark> <mark class="match-diff">epicondylitis.7-11</mark> <mark class="match">The constellation of findings has been termed angiofibroblastic</mark> <mark class="match-diff">hyperplasia.12</mark> <mark class="match">Most conservative modalities such as local injection of corticosteroid have focused on suppressing an inflammatory process that does not actually exist. It is</mark> <mark class="match-diff">theorized</mark> <mark class="match">that the beneficial effects of the steroid injection result from the bleeding caused by forcing fluid through tissue planes at high</mark> pressures.13 DOI: 10.14260/jemds/2015/498 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 20/ Mar 09, 2015 Page 3450 <mark class="match">Recently an injection of autologous blood has been reported to be effective for both intermediate and longterm outcomes for the treatment of lateral epicondylitis, with a significant decrease in</mark> <mark class="match-diff">pain.6,11,14</mark> <mark class="match">Chemical modifiers of cellular activity carried in the blood and are known to be</mark> <mark class="match-diff">mitomorphogenic.12</mark> <mark class="match">Injection of autologous blood might provide the necessary cellular and humeral mediators to induce a healing</mark> <mark class="match-diff">cascade.6</mark> <mark class="match">There are very few studies that have evaluated the injection of autologous blood for lateral epicondylitis as a treatment modality. The objective of this study was to evaluate the efficacy and role of autologous blood injection for the treatment of lateral epicondylitis, compared with the commonly used local injection of</mark> corticosteroid.15-18</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 20</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; lateral epicondylitis. In recent studies no statistically significant or clinically relevant results in favour of corticosteroid injections were found. The <mark class="match">injection of autologous blood has been reported to be effective for both intermediate and</mark> long-term outcomes. It is hypothesised that blood contains growth factors, which induce the healing cascade.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>Recently an <mark class="match">injection of autologous blood has been reported to be effective for both intermediate and</mark> longterm outcomes for the treatment of lateral epicondylitis, with a significant decrease in pain.6,11,14 Chemical modifiers of cellular activity carried &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 20</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p><mark class="match">Patients attending outpatient department were included after a diagnosis of lateral epicondylitis was established.</mark> This included interview and clinical examination comprising testing for tenderness over the lateral epicondyle or just distal to it, a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>MATERIAL AND METHODS: This study was conducted at the Department of Orthopaedics, Guru Nanak Dev Hospital, Government Medical College, Amritsar. <mark class="match">Patients attending outpatient department were included after a diagnosis of lateral epicondylitis was established.</mark> The exclusion criteria were: 1) patients receiving steroid injections in the three months prior to study treatment; 2) history of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 20</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; region where the study was conducted. Age &gt; 15 years and a diagnosis of lateral epicondylitis were the inclusion criteria. <mark class="match">The exclusion criteria were: 1) patients receiving steroid injections in the three months prior to study treatment; 2) history of substantial trauma; 3) previous surgery for lateral epicondylitis; 4)</mark> presence of other causes of elbow pain such as osteochondritis dessicans of capitellum, epiphyseal plate injuries, lateral compartment arthosis, varus &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; Dev Hospital, Government Medical College, Amritsar. Patients attending outpatient department were included after a diagnosis of lateral epicondylitis was established. <mark class="match">The exclusion criteria were: 1) patients receiving steroid injections in the three months prior to study treatment; 2) history of substantial trauma; 3) previous surgery for lateral epicondylitis; 4)</mark> coexisting pathology like rheumatoid arthritis of elbow, cervical disc syndrome. Patients were allotted sequentially into two parallel groups, I and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 20</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; limb vein mixed with 1 ml 0.5% bupivacaine, at the lateral epicondyle according to the technique described below.10 Group B <mark class="match">was designated to receive an injection of local cortiocosteroid. Patients were infiltrated with 2 ml of</mark> local corticosteroid (methyl prednisolone acetate 80 mg) mixed with 1 ml 0.5% bupivacaine, at the lateral epicondyle according to the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>PROCEDURE: Group I <mark class="match">was designated to receive an injection of local cortiocosteroid. Patients were infiltrated with 2 ml of</mark> methyl prednisolone acetate40 mg mixed with 1 ml 2% lignocaine, at the lateral epicondyle. Group II was designated to receive &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 20</h3>
+    <div class="metrics"><span>near-exact run <b>41 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; of 30 cases each. Equal randomisation (1:1 allocation ratio) was undertaken according to a computer-generated randomisation table. Procedure. Group A <mark class="match">was designated to receive an injection of autologous blood. Patients were infiltrated with injection of 2 ml autologous blood drawn from the</mark> <mark class="match-diff">contralateral</mark> <mark class="match">upper limb vein mixed with 1 ml</mark> <mark class="match-diff">0.5% bupivacaine,</mark> <mark class="match">at the lateral epicondyle according to the technique described</mark> below.10 Group B was designated to receive an injection of local cortiocosteroid. Patients were infiltrated with 2 ml of local &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; with 2 ml of methyl prednisolone acetate40 mg mixed with 1 ml 2% lignocaine, at the lateral epicondyle. Group II <mark class="match">was designated to receive an injection of autologous blood. Patients were infiltrated with injection of 2 ml autologous blood drawn from the</mark> <mark class="match-diff">ipsilateral</mark> <mark class="match">upper limb vein mixed with 1 ml</mark> <mark class="match-diff">2% lignocaine,</mark> <mark class="match">at the lateral epicondyle according to the technique described</mark> below. Three such injections were given at 2 weeks interval.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 20</h3>
+    <div class="metrics"><span>exact run <b>46 words</b></span>
+      <span>LCS <b>0.85</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>Briefly, the technique is as follows (Fig. 1).10 <mark class="match">With the patient in supine or sitting posture the elbow is flexed to 90° with the palm facing down. The anatomical bony landmarks were identified. Under aseptic precautions the needle is introduced proximal to the lateral epicondyle along the supracondylar ridge, and gently advanced in to</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>Technique6: <mark class="match">With the patient in supine or sitting posture the elbow is flexed to 90° with the palm facing down. The anatomical bony landmarks were identified. Under aseptic precautions the needle is introduced proximal to the lateral epicondyle along the supracondylar ridge, and gently advanced in to</mark> the undersurface of the extensor carpi radialis brevis while infiltrating. A small adhesive sterile dressing is applied. Patients are advised &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>92 words</b> matched, in passages of 99 words (earlier) and 95 (later)</span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-18</span></p>
+      <p>VOL. 1, No. 8, AUGUST 2012 <mark class="match">the undersurface of the extensor carpi radialis brevis while infiltrating. A small adhesive sterile dressing is applied. Patients are advised to rest the upper limb for three days, with no restriction of activity after that. Outcome</mark> evaluation. <mark class="match">Outcome in terms of pain relief was assessed using a visual analogue scale</mark> (VAS) and the Nirschl staging system.10,27 <mark class="match">The VAS comprised a 10 cm line marked at one end with ‘no pain’ and at other end with ‘worst pain ever’. The participant is asked to indicate where on the line he or she rates the pain on the day of presentation.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11-12</span></p>
+      <p>&hellip; aseptic precautions the needle is introduced proximal to the lateral epicondyle along the supracondylar ridge, and gently advanced in to <mark class="match">the undersurface of the extensor carpi radialis brevis while infiltrating. A small adhesive sterile dressing is applied. Patients are advised to rest the upper limb for three days, with no restriction of activity after that. Outcome</mark> and Evaluation: <mark class="match">Outcome in terms of pain relief was assessed using a visual analogue scale</mark> (VAS).6 <mark class="match">The VAS comprised a 10 cm line marked at one end with ‘no pain’ and at other end with ‘worst pain ever’. The participant is asked to indicate where on the line he or she rates the pain on the day of presentation.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 20</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>&hellip; one week, four weeks, 12 weeks and at the six-month final follow-up. Statistical analysis. The Mann-Whitney U test (non-parametric test) <mark class="match">was used to compare outcome regarding pain between the two</mark> groups. The chi-squared test was used to compare categorical variables between the groups. A p-value &lt; 0.05 was considered to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>Statistical Analysis: The Chi square test <mark class="match">was used to compare outcome regarding pain between the two</mark> groups and compare other categorical variables between the groups. A p-value &lt;0.05 was considered to indicate statistical significance.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 20</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33</span></p>
+      <p>&hellip; steroid infiltration done with proper care minimises this complication. No patients reported elbow stiffness, infection, reflex sympathetic dystrophy, postinjection flare, <mark class="match">facial flushing, neurovascular damage or tendon rupture or other untoward complications.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; had superficial skin infection, which subsided by a course of oral antibiotic. No patient reported elbow stiffness, reflex sympathetic dystrophy, <mark class="match">facial flushing, neurovascular damage or tendon rupture or other untoward complications.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 20</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;34</span></p>
+      <p>&hellip; the patients included in our study was 42.6 years (17 to 67), with a peak incidence in the fourth decade. <mark class="match">A study by</mark> <mark class="match-diff">Hamilton2</mark> <mark class="match">included a population with age ranging between 14 and 78 years with a mean age of 45 years.</mark> Other studies have reported mean ages of approximately 42 years.3-5</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; 46% female patients with the age group varying from 25 to 67 years and an average age of 41.7 years. <mark class="match">A study by</mark> <mark class="match-diff">Hamilton</mark> <mark class="match">included a population with age ranging between 14 and 78 years with a mean age of 45 years.</mark> In our series amongst 50 enrolled patients, 48(96%) showed involvement of right elbow and 2(4%) showed involvement of left side. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>231 words</b> matched, in passages of 261 words (earlier) and 258 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37-40</span></p>
+      <p><mark class="match">Assendelft et</mark> <mark class="match-diff">al,37</mark> <mark class="match">in their 1996 systematic review, compared the validity and outcome of randomised controlled trials of corticosteroid injections for lateral epicondylitis. Pooled analysis indicated short-term effectiveness only (two to six weeks). At follow-up</mark> &gt; six <mark class="match">weeks, no difference was found between corticosteroid injection and other treatments, including placebo. No conclusions could be made about the most suitable corticosteroid, dose, injection interval or</mark> <mark class="match-diff">volume.37</mark> <mark class="match">Bisset et</mark> <mark class="match-diff">al38</mark> <mark class="match">concluded that physiotherapy combining elbow manipulation and exercise has a superior benefit</mark> to ‘wait-and-see’ <mark class="match">in the first six weeks and to corticosteroid injections after six weeks. The significant short-term benefits of corticosteroid injection are paradoxically reversed after six weeks, with high recurrence rates, implying that this treatment should be used with caution in the management of tennis</mark> <mark class="match-diff">elbow.38</mark> <mark class="match">These are comparable to our results, which by 12 weeks were showing a slight reversal of the early pain relief in the corticosteroid group, with high rates of recurrence. Studies on animal models have shown that intratendinous corticosteroid adversely affect the biomechanical properties of</mark> <mark class="match-diff">tendons.39-42</mark> <mark class="match">Corticosteroid injection has also been associated with</mark> <mark class="match-diff">side-effects</mark> <mark class="match">such as sepsis, tendon rupture, post-injection pain, local skin atrophy, facial flushing,</mark> <mark class="match-diff">post-injection</mark> <mark class="match">flare, hyperglycaemia and hypersensitivity</mark> <mark class="match-diff">reactions.8,24,30,42-44</mark> <mark class="match">Resuscitation facilities should be available in case patients have a rare severe reaction.</mark> Edwards and Calandruccio,10 investigating autologous blood injections in 28 patients in whom conservative therapy had failed to resolve symptoms of lateral epicondylitis, found that 22 patients <mark class="match">(79%) had a reduction in pain over 9.5 months post-injection. All patients maintained their maximal benefit throughout the course of their follow-up evaluation, with no</mark> recurrence.10</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;26-29</span></p>
+      <p><mark class="match">Assendelft et</mark> <mark class="match-diff">al,</mark> <mark class="match">in their 1996 systematic review, compared the validity and outcome of randomised controlled trials of corticosteroid injections for lateral epicondylitis. Pooled analysis indicated short-term effectiveness only (two to six weeks). At follow-up</mark> &gt;six <mark class="match">weeks, no difference was found between corticosteroid injection and other treatments, including placebo. No conclusions could be made about the most suitable corticosteroid, dose, injection interval or</mark> <mark class="match-diff">volume.21</mark> <mark class="match">Bisset et</mark> <mark class="match-diff">al</mark> <mark class="match">concluded that physiotherapy combining elbow manipulation and exercise has a superior benefit</mark> to‘wait-and-see’ <mark class="match">in the first six weeks and to corticosteroid injections after six weeks. The significant short-term benefits of corticosteroid injection are paradoxically reversed after six weeks, with high recurrence rates, implying that this treatment should be used with caution in the management of tennis</mark> <mark class="match-diff">elbow.22</mark> <mark class="match">These are comparable to our results, which by 12 weeks were showing a slight reversal of the early pain relief in the corticosteroid group, with high rates of recurrence. Studies on animal models have shown that intratendinous corticosteroid adversely affect the biomechanical properties of</mark> <mark class="match-diff">tendons.23-26</mark> <mark class="match">Corticosteroid injection has also been associated with</mark> <mark class="match-diff">sideeffects</mark> <mark class="match">such as sepsis, tendon rupture, post-injection pain, local skin atrophy, facial flushing,</mark> <mark class="match-diff">postinjection</mark> <mark class="match">flare, hyperglycaemia and hypersensitivity</mark> <mark class="match-diff">reactions.4,17,26-28</mark> <mark class="match">Resuscitation facilities should be available in case patients have a rare severe reaction.</mark> DOI: 10.14260/jemds/2015/498 ORIGINAL ARTICLE J of Evolution of Med and Dent Sci/ eISSN- 2278-4802, pISSN- 2278-4748/ Vol. 4/ Issue 20/ Mar 09, 2015 Page 3453 <mark class="match">(79%) had a reduction in pain over 9.5 months post-injection. All patients maintained their maximal benefit throughout the course of their follow-up evaluation, with no</mark> recurrence.6There are very few studies in the literature comparing the efficacy of injection of autologous blood with injection of local &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 20</h3>
+    <div class="metrics"><span>near-exact run <b>78 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.66</b></span><span>5-gram Jaccard <b>0.70</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;45</span></p>
+      <p><mark class="match">There are studies with more than one injection of autologous blood and local corticosteroid in patients who had suboptimal relief of symptoms after the initial</mark> <mark class="match-diff">injection.10,18,22,37,38</mark> <mark class="match">The optimal interval between autologous blood injections is unknown, but postulated to be six weeks, with up to three injections. The time required to reach maximal benefit after the repeat injection was on average shorter (one to two weeks) than after the initial injection – possibly because the healing cascade was already</mark> underway.10,18 However, in this study the role of only one injection of autologous blood or corticosteroid was used, as the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p><mark class="match">There are studies with more than one injection of autologous blood and local corticosteroid in patients who had suboptimal relief of symptoms after the initial</mark> <mark class="match-diff">injection.6,14,15,21,22</mark> <mark class="match">The optimal interval between autologous blood injections is unknown, but postulated to be six weeks, with up to three injections. The time required to reach maximal benefit after the repeat injection was on average shorter (one to two weeks) than after the initial injection – possibly because the healing cascade was already</mark> underway.6,14</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 20</h3>
+    <div class="metrics"><span>3 runs, <b>85 words</b> matched, in passages of 109 words (earlier) and 90 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46-47</span></p>
+      <p>In our study group B showed a statistically significant decrease in VAS score and Nirschl stage at one and four <mark class="match">weeks compared with group</mark> <mark class="match-diff">A.</mark> <mark class="match">Hay et al30 found similar results when local corticosteroid injection was compared with oral naproxen. At six months, we found that significantly more of group</mark> <mark class="match-diff">A</mark> <mark class="match">had complete relief of pain compared with group</mark> B (90% versus 47%, p &lt; 0.001). <mark class="match">Edwards and</mark> <mark class="match-diff">Calandruccio10</mark> <mark class="match">found that 22 of 28 patients (79%) were relieved completely of pain with autologous blood</mark> injections, with the mean Nirschl stage decreasing from 6.5 to 2.0 at a mean of 9.5 months. <mark class="match">Despite good early results, with a rate of complete pain relief of</mark> <mark class="match-diff">63%</mark> <mark class="match">at</mark> <mark class="match-diff">four</mark> <mark class="match">weeks, we found the corticosteroid group more likely to experience recurrence of pain,</mark> with a rate of recurrence of 37% by final follow-up at six months. Bisset et al38 described 72% recurrence after &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>In our study group I showed a statistically significant decrease in VAS score at six <mark class="match">weeks compared with group</mark> <mark class="match-diff">II.</mark> <mark class="match">Hay et al30 found similar results when local corticosteroid injection was compared with oral naproxen. At six months, we found that significantly more of group</mark> <mark class="match-diff">II</mark> <mark class="match">had complete relief of pain compared with group</mark> I (88% versus 44%). <mark class="match">Edwards and</mark> <mark class="match-diff">Calandruccio6</mark> <mark class="match">found that 22 of 28 patients (79%) were relieved completely of pain with autologous blood</mark> injections. <mark class="match">Despite good early results, with a rate of complete pain relief of</mark> <mark class="match-diff">88%</mark> <mark class="match">at</mark> <mark class="match-diff">six</mark> <mark class="match">weeks, we found the corticosteroid group more likely to experience recurrence of pain,</mark> by final follow-up at six months. Bisset et al22 described 72% recurrence after three to six weeks on longer follow-up.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 20</h3>
+    <div class="metrics"><span>4 runs, <b>134 words</b> matched, in passages of 148 words (earlier) and 136 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47-49</span></p>
+      <p>&hellip; 63% at four weeks, we found the corticosteroid group more likely to experience recurrence of pain, with a rate of <mark class="match">recurrence of</mark> <mark class="match-diff">37%</mark> <mark class="match">by final follow-up at six months. Bisset et</mark> <mark class="match-diff">al38</mark> <mark class="match">described 72% recurrence after three to six weeks on longer follow-up.</mark> In conclusion, <mark class="match">autologous blood injection demonstrated statistically significant lower pain compared with corticosteroid injection group at long-term follow-up (six months), with</mark> <mark class="match-diff">90%</mark> <mark class="match">of patients in this group having complete relief of pain. Corticosteroid injection group showed early decrease in pain compared to autologous blood injection group but the short-term benefits of corticosteroid injection were followed by high rates of</mark> recurrence (Figs 2 and 3). <mark class="match">This study offers encouraging results of an alternative treatment that addresses the pathophysiology of lateral epicondylitis, which has failed to resolve with traditional nonsurgical modalities. We feel with larger control trials</mark> with one or more than one injection <mark class="match">and with a longer follow-up period, a fair conclusion can be drawn with regard to the efficacy and otherwise of this treatment modality.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31-33</span></p>
+      <p>&hellip; a rate of complete pain relief of 88% at six weeks, we found the corticosteroid group more likely to experience <mark class="match">recurrence of</mark> <mark class="match-diff">pain,</mark> <mark class="match">by final follow-up at six months. Bisset et</mark> <mark class="match-diff">al22</mark> <mark class="match">described 72% recurrence after three to six weeks on longer follow-up.</mark> CONCLUSION: <mark class="match">Autologous blood injection demonstrated statistically significant lower pain compared with corticosteroid injection group at long-term follow-up (six months), with</mark> <mark class="match-diff">88%</mark> <mark class="match">of patients in this group having complete relief of pain. Corticosteroid injection group showed early decrease in pain compared to autologous blood injection group but the short-term benefits of corticosteroid injection were followed by high rates of</mark> recurrence. <mark class="match">This study offers encouraging results of an alternative treatment that addresses the pathophysiology of lateral epicondylitis, which has failed to resolve with traditional nonsurgical modalities. We feel with larger control trials</mark> <mark class="match">and with a longer follow-up period, a fair conclusion can be drawn with regard to the efficacy and otherwise of this treatment modality.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

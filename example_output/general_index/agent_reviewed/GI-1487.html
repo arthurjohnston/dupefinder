@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application of ozone in the treatment of (29 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Application of ozone in the treatment of periodontal disease &harr; Ozone Therapy -A New Approach in Periodontal Management</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Application of ozone in the treatment of periodontal disease</h2><p class="meta">Srikanth, Adusumilli, Sathish, Manthena, Sri Harsha, AnumoluVenkatanaga &middot; 2013</p><a class="doi" href="https://doi.org/10.4103/0975-7406.113304">doi.org/10.4103/0975-7406.113304</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Ozone Therapy -A New Approach in Periodontal Management</h2><p class="meta">Benita &middot; 2014</p><a class="doi" href="https://doi.org/10.9790/0853-13312024">doi.org/10.9790/0853-13312024</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>38%</strong> of the later article (2014) &middot; <strong>38%</strong> of the earlier (2013)</span> <span>matched words <strong>1,282</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>29</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>29</b> runs found (top 11 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 28 words (earlier) and 29 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>Ozone <mark class="match">is naturally produced by the photo dissociation of molecular oxygen</mark> <mark class="match">into activated oxygen</mark> <mark class="match-diff">atoms</mark> <mark class="match">which then react with further oxygen molecules. This transient radical anion rapidly becomes protonated,</mark> which in turn decomposes to an even powerful oxidant, the hydroxyl radical OH.[5]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; stored and should be used at once because it has a half-life of 40 min at 20 °C.[10] Ozone (O3) <mark class="match">is naturally produced by the photo dissociation of molecular oxygen</mark> (O2) <mark class="match">into activated oxygen</mark> <mark class="match-diff">atoms,</mark> <mark class="match">which then react with further oxygen molecules. This transient radical anion rapidly becomes protonated,</mark> generating hydrogen trioxide (HO3), which, in turn, decomposes to an even more powerful oxidant, the hydroxyl radical (OH).Ozone gas has &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 11</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;18</span></p>
+      <p><mark class="match">• Cold plasma system: Used in air and water purification.</mark> Advantages • Disinfectant. • Anti-inflammatory. • Activation of intracellular metabolism of oral mucosa and dental wounds. • Improvement of regional &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>• Ultraviolet System: produces low concentrations of ozone, used in esthetics, saunas, and for air purification. <mark class="match">• Cold Plasma System: used in air and water purification.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 28 words (earlier) and 31 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>They are: • Ultraviolet system: Produces low concentrations of ozone. It is used in esthetics, saunas and fro air <mark class="match">purification. • Corona discharge system: Produces high concentrations of ozone.</mark> <mark class="match">Most common system used in</mark> <mark class="match-diff">medical and</mark> <mark class="match">dental field. It is easy to handle and it has a</mark> high controlled ozone production.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; concentrations of ozone, used in esthetics, saunas, and for air purification. • Cold Plasma System: used in air and water <mark class="match">purification. • Corona Discharge System: produces high concentrations of ozone.</mark> It is the <mark class="match">most common system used in</mark> <mark class="match-diff">the medical/</mark> <mark class="match">dental field. It is easy to handle and it has a</mark> controlled ozone production rate.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 11</h3>
+    <div class="metrics"><span>3 runs, <b>209 words</b> matched, in passages of 215 words (earlier) and 217 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.75</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;24-27</span></p>
+      <p><mark class="match">Ozone works destructively against bacteria, fungi and viruses. The antimicrobial effect of ozone is a result of its action on cells by damaging its cytoplasmic membrane due to ozonolysis of dual bonds and also ozone-induced modification of intracellular contents because of secondary oxidant effects. This action is selective to microbial cells but does not damage human body cells because of their major antioxidative</mark> <mark class="match-diff">ability.[14]</mark> <mark class="match">Immunostimulating</mark> <mark class="match-diff">effect</mark> <mark class="match">Ozone influences cellular and humoral immune system. It stimulates proliferation of immunocompetent cells and synthesis of immunoglobulins. It also activates function of macrophages and increases sensitivity of microorganisms to phagocytosis. Ozone causes the synthesis of biologically active substances such as interleukins, leukotrienes, and prostaglandins which is beneficial in reducing inflammation and wound healing. Ozone in high concentrations causes immunodepressive effect whereas in its low concentration immunostimulating</mark> effect.[15] Antihypoxic effect <mark class="match">Ozone improves the transportation of oxygen in blood, which results in change of cellular</mark> <mark class="match-diff">metabolism-activation</mark> <mark class="match">of aerobic processes (glycolysis, Krebs cycle, β-oxidation of fatty acids) and use of energetic resources. Ozone improves the metabolism of inflamed tissues by increasing their oxygenation and reducing total inflammatory</mark> processes.[16] Biosynthetic effect <mark class="match">It activates mechanisms of protein synthesis increases amount of ribosomes and mitochondria in the cells. These changes on the cellular level explain elevation of functional activity and regeneration potential of tissues and</mark> organs.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-12</span></p>
+      <p>Biological actions: Anti microbial effect: <mark class="match">Ozone works destructively against bacteria, fungi and viruses. The antimicrobial effect of ozone is a result of its action on cells by damaging its cytoplasmic membrane due to ozonolysis of dual bonds and also ozone-induced modification of intracellular contents because of secondary oxidant effects. This action is selective to microbial cells but does not damage human body cells because of their major antioxidative</mark> <mark class="match-diff">ability.[12]</mark> <mark class="match">Immunostimulating</mark> <mark class="match-diff">effect:</mark> <mark class="match">Ozone influences cellular and humoral immune system. It stimulates proliferation of immunocompetent cells and synthesis of immunoglobulins. It also activates function of macrophages and increases sensitivity of microorganisms to phagocytosis. Ozone causes the synthesis of biologically active substances such as interleukins, leukotrienes, and prostaglandins which is beneficial in reducing inflammation and wound healing. Ozone in high concentrations causes immunodepressive effect whereas in its low concentration immunostimulating</mark> effect. [13] Antihypoxic effect: <mark class="match">Ozone improves the transportation of oxygen in blood, which results in change of cellular</mark> <mark class="match-diff">metabolismactivation</mark> <mark class="match">of aerobic processes (glycolysis, Krebs cycle, β-oxidation of fatty acids) and use of energetic resources. Ozone improves the metabolism of inflamed tissues by increasing their oxygenation and reducing total inflammatory</mark> processes. [14] Biosynthetic effect: <mark class="match">It activates mechanisms of protein synthesis increases amount of ribosomes and mitochondria in the cells. These changes on the cellular level explain elevation of functional activity and regeneration potential of tissues and</mark> organs.[15]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 11</h3>
+    <div class="metrics"><span>near-exact run <b>116 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.74</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-15</span></p>
+      <p><mark class="match">Routes of Administration Gaseous ozone</mark> <mark class="match-diff">–</mark> <mark class="match">Ozone can be used in gaseous form via an open system or via a sealing suction system to avoid inhalation and its adverse effects. Ozonated water</mark> <mark class="match-diff">–</mark> <mark class="match">Ozonated water has been shown to be very effective against bacteria, fungi and viruses. Ozonized oil</mark> <mark class="match-diff">–</mark> <mark class="match">In addition to gaseous and aqueous form, oils that are ozonized also seems extremely convenient. Though gaseous ozone was shown to have more effective microbicidal properties than aqueous form, due to its toxic effects if inhaled, ozonated water is the most preferred form for use in dentistry. Therefore a safe system for applying gaseous ozone into the periodontal pocket that avoids inhalation still needs to be</mark> developed.[8]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>IV. <mark class="match">Routes of Administration Gaseous ozone</mark> <mark class="match-diff">-</mark> <mark class="match">Ozone can be used in gaseous form via an open system or via a sealing suction system to avoid inhalation and its adverse effects. Ozonated water</mark> <mark class="match-diff">-</mark> <mark class="match">Ozonated water has been shown to be very effective against bacteria, fungi and viruses. Ozonized oil</mark> <mark class="match-diff">-</mark> <mark class="match">In addition to gaseous and aqueous form, oils that are ozonized also seems extremely convenient. Though gaseous ozone was shown to have more effective microbicidal properties than aqueous form, due to its toxic effects if inhaled, ozonated water is the most preferred form for use in dentistry. Therefore a safe system for applying gaseous ozone into the periodontal pocket that avoids inhalation still needs to be</mark> developed. [18]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 11</h3>
+    <div class="metrics"><span>4 runs, <b>295 words</b> matched, in passages of 319 words (earlier) and 301 (later)</span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.75</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36-38</span></p>
+      <p><mark class="match">Ozonated water (4 mg/l) was found effective for killing gram-positive and gram-negative oral microorganisms and oral Candida albicans in pure culture as well as bacteria in plaque biofilm and therefore might be useful as a mouth rinse to control oral infectious microorganisms in dental plaque.</mark> In implant dentistry, the use of ozone is currently being investigated for the decontamination of the implant surface in Peri-implant therapy. <mark class="match">Thanomsub et al. 2002 tested the effects of ozone treatment on cell growth and ultra-structural changes in bacteria</mark> (Escherichia coli, <mark class="match">Salmonella sp., Staphylococcus aureus and Bacillus subtilis). It was discovered that ozone at 0.167 mg/min/l can be used to sterilize water, which is contaminated with up to 105 cfu/ml bacteria within 30 min. Destroying of bacterial cell membrane was observed, subsequently producing intercellular leakage and eventually causing cell lysis. Nevertheless, these ozone concentrations have no significant effect on the cell viability in bacterial cultures at higher concentrations of 106 and 107</mark> cfu/ml.[18] <mark class="match">Ebensberger et al. in 2002 evaluated the effect of irrigation with ozonated water on the proliferation of cells in the periodontal ligament adhering to the root surfaces of 23 freshly extracted completely erupted third molars. The teeth were randomly treated by intensive irrigation with ozonated water for 2 min or irrigation with a sterile isotonic saline solution, serving as a control group. The periodontal cells of these teeth were studied immunohistochemically to mark proliferating cell nuclear antigen. It was observed that the labeling index (the number of positive cells compared to the total number of cells suggesting enhancement of metabolism) was higher among the teeth irrigated with ozone (7.8% vs. 6.6%); however, the difference was not statistically significant (P = 0.24). They concluded that the 2 min irrigation of the avulsed teeth with non-isotonic ozonated water might lead not only to a mechanical cleansing, but also decontaminate the root surface, with no negative effect on periodontal cells remaining on the tooth</mark> surface.[19]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; multifactorial disease process. The role of micro organisms and host response in the etiology of periodontal disease is well established. <mark class="match">Ozonated water (4 mg/l) was found effective for killing gram-positive and gram-negative oral microorganisms and oral Candida albicans in pure culture as well as bacteria in plaque biofilm and therefore might be useful as a mouth rinse to control oral infectious microorganisms in dental plaque.</mark> <mark class="match">Thanomsub et al. 2002 tested the effects of ozone treatment on cell growth and ultra-structural changes in bacteria</mark> ( Escherichia coli , <mark class="match">Salmonella sp., Staphylococcus aureus and Bacillus subtilis). It was discovered that ozone at 0.167 mg/min/l can be used to sterilize water, which is contaminated with up to 105 cfu/ml bacteria within 30 min. Destroying of bacterial cell membrane was observed, subsequently producing intercellular leakage and eventually causing cell lysis. Nevertheless, these ozone concentrations have no significant effect on the cell viability in bacterial cultures at higher concentrations of 106 and 107</mark> cfu/ml. [19] <mark class="match">Ebensberger et al. in 2002 evaluated the effect of irrigation with ozonated water on the proliferation of cells in the periodontal ligament adhering to the root surfaces of 23 freshly extracted completely erupted third molars. The teeth were randomly treated by intensive irrigation with ozonated water for 2 min or irrigation with a sterile isotonic saline solution, serving as a control group. The periodontal cells of these teeth were studied immunohistochemically to mark proliferating cell nuclear antigen. It was observed that the labeling index (the number of positive cells compared to the total number of cells suggesting enhancement of metabolism) was higher among the teeth irrigated with ozone (7.8% vs. 6.6%); however, the difference was not statistically significant (P = 0.24). They concluded that the 2 min irrigation of the avulsed teeth with non-isotonic ozonated water might lead not only to a mechanical cleansing, but also decontaminate the root surface, with no negative effect on periodontal cells remaining on the tooth</mark> surface. [20] Nagayoshi et al. 2004 tested the efficacy of ozonated water on survival and permeability of oral microorganisms. Gram &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>68 words</b> matched, in passages of 69 words (earlier) and 68 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.59</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p><mark class="match">Nagayoshi et al. 2004 tested the efficacy of ozonated water on survival and permeability of oral</mark> <mark class="match-diff">micro-organisms.</mark> <mark class="match">Gram negative bacteria, such as Porphyromonas endodontalis</mark> <mark class="match-diff">and</mark> <mark class="match">Porphyromonas gingivalis</mark> were <mark class="match">substantially more sensitive to ozonated water than gram positive oral streptococci and c. albicans in pure culture. Furthermore ozonated water had strong bactericidal activity against bacteria in plaque biofilm. In addition, ozonated water inhibited the accumulation of experimental dental plaque in</mark> vitro.[20]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p>&hellip; cleansing, but also decontaminate the root surface, with no negative effect on periodontal cells remaining on the tooth surface. [20] <mark class="match">Nagayoshi et al. 2004 tested the efficacy of ozonated water on survival and permeability of oral</mark> <mark class="match-diff">microorganisms.</mark> <mark class="match">Gram negative bacteria, such as Porphyromonas endodontalis</mark> <mark class="match-diff">d</mark> <mark class="match">Porphyromonas gingivalis</mark> <mark class="match">substantially more sensitive to ozonated water than gram positive oral streptococci and c. albicans in pure culture. Furthermore ozonated water had strong bactericidal activity against bacteria in plaque biofilm. In addition, ozonated water inhibited the accumulation of experimental dental plaque in</mark> vitro.[21] Ramzy et al. in 2005 irrigated the periodontal pockets by ozonized water in 22 patients suffering from aggressive periodontitis. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 11</h3>
+    <div class="metrics"><span>6 runs, <b>236 words</b> matched, in passages of 247 words (earlier) and 264 (later)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.68</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;42-44</span></p>
+      <p><mark class="match">Ramzy et al. in 2005 irrigated the periodontal pockets by ozonized water in 22 patients suffering from aggressive periodontitis. Periodontal pockets were irrigated with 150 ml of ozonized water over 5-10 min once weekly for a clinical 4 weeks study using a blunt tipped sterile plastic syringe. High significant improvement regarding pocket depth plaque index gingival index and bacterial count was recorded related to quadrants treated by scaling and</mark> rootplaning <mark class="match">together with ozone application. They also reported significant reduction in bacterial count in sites treated with ozonized</mark> water.[22] <mark class="match">Huth et al. in 2006, in their study declared that the aqueous form of ozone, as a potential antiseptic agent, showed less cytotoxicity than gaseous ozone or established anti microbials (chlorhexidine digluconate [CHX]: 2%, 0.2%; sodium hypochlorite 5.25%, 2.25%; hydrogen</mark> peroxide-H2O2 3%) under most conditions. <mark class="match">Therefore, aqueous ozone fulfills optimal cell biological characteristics in terms of biocompatibility for oral</mark> application.[23] <mark class="match">Muller et al. in 2007 compared the influence of ozone gas with photodynamic therapy (PDT) and known antiseptic agents (2% chlorhexidine, 0.5 and 5% hypocholrate solutions) on a multispecies oral biofilm in vitro. Actinomyces naeslundii, Veillonella dispar, Fusobacterium nucleatum, Streptococcus sobrinus, Streptococcus oralis</mark> and c. albicans <mark class="match">were studied. Gasiform ozone was produced by vacuum ozone delivery system Kavo Healozone. They concluded that the matrix-embedded microbial populations in biofilm are well protected towards antimicrobial agents. Only 5% hypochlorate solution was able to eliminate all bacteria effectively. Usage of gasiform ozone or PDT was not able to reduce bacteria in the</mark> biofilm.[24]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18-21</span></p>
+      <p>&hellip; bactericidal activity against bacteria in plaque biofilm. In addition, ozonated water inhibited the accumulation of experimental dental plaque in vitro.[21] <mark class="match">Ramzy et al. in 2005 irrigated the periodontal pockets by ozonized water in 22 patients suffering from aggressive periodontitis. Periodontal pockets were irrigated with 150 ml of ozonized water over 5-10 min once weekly for a clinical 4 weeks study using a blunt tipped sterile plastic syringe. High significant improvement regarding pocket depth plaque index gingival index and bacterial count was recorded related to quadrants treated by scaling and</mark> root planing <mark class="match">together with ozone application. They also reported significant reduction in bacterial count in sites treated with ozonized</mark> water. [22] <mark class="match">Huth et al. in 2006, in their study declared that the aqueous form of ozone, as a potential antiseptic agent, showed less cytotoxicity than gaseous ozone or established anti microbials (chlorhexidine digluconate [CHX]: 2%, 0.2%; sodium hypochlorite 5.25%, 2.25%; hydrogen</mark> peroxide-H 2 O 2 3%) under most conditions. Ozone Therapy – A New Approach In Periodontal Management. www.iosrjournals.org 23 | Page <mark class="match">Therefore, aqueous ozone fulfills optimal cell biological characteristics in terms of biocompatibility for oral</mark> application. [23] <mark class="match">Muller et al. in 2007 compared the influence of ozone gas with photodynamic therapy (PDT) and known antiseptic agents (2% chlorhexidine, 0.5 and 5% hypocholrate solutions) on a multispecies oral biofilm in vitro. Actinomyces naeslundii, Veillonella dispar, Fusobacterium nucleatum, Streptococcus sobrinus, Streptococcus oralis</mark> lbicans <mark class="match">were studied. Gasiform ozone was produced by vacuum ozone delivery system Kavo Healozone. They concluded that the matrix-embedded microbial populations in biofilm are well protected towards antimicrobial agents. Only 5% hypochlorate solution was able to eliminate all bacteria effectively. Usage of gasiform ozone or PDT was not able to reduce bacteria in the</mark> biofilm. [24]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 11</h3>
+    <div class="metrics"><span>2 runs, <b>32 words</b> matched, in passages of 58 words (earlier) and 32 (later)</span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46-47</span></p>
+      <p><mark class="match">Karapetian et al. in a study of peri-implantitis, treatment with conventional, surgical and ozone therapy methods was</mark> Journal of Pharmacy and Bioallied Sciences June 2013 Vol 5 Supplement 1 S93  Srikanth, et al.: Application of ozone in the treatment of periodontal disease <mark class="match">investigate and it was found that the most effective bacteria reduction was in the ozone-treated</mark> group.[26]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Karapetian et al. in a study of peri-implantitis, treatment with conventional, surgical and ozone therapy methods was</mark> <mark class="match">investigate and it was found that the most effective bacteria reduction was in the ozone-treated</mark> group. [25]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 11</h3>
+    <div class="metrics"><span>5 runs, <b>195 words</b> matched, in passages of 199 words (earlier) and 203 (later)</span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.79</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48</span></p>
+      <p><mark class="match">Kshitish and Laxman in 2010 conducted a randomized, double-blind, crossover split-mouth study on 16 patients suffering from generalized chronic periodontitis. The study period of 18 days was divided into two time-intervals, i.e., baseline (0 days) to the</mark> 7th <mark class="match">day, with a wash out period of 4 days followed by a second time-interval of 7 days. Subgingival irrigation of each half of the mouth with either ozone or chlorhexidine was done at different time intervals. They observed a higher percentage of reduction in plaque index (12%), gingival index (29%), and bleeding index (26%) using ozone irrigation as compared to chlorhexidine. The percentile reduction of</mark> Aa <mark class="match">(25%) using ozone was appreciable as compared to no change in Aa occurrence using chlorhexidine. By using</mark> O3 <mark class="match">and chlorhexidine, there was no anti-bacterial effect on Porphyromonas gingivalis (Pg) and Tannerella forsythensis. The anti-fungal effect of ozone from baseline (37%) to</mark> 7th <mark class="match">day (12.5%) was pronounced during the study period, unlike CHX, which did not demonstrate any anti-fungal effect. No anti-viral property of ozone was observed. The anti-viral efficacy of chlorhexidine was better than that of ozone. They concluded that despite the substantivity of chlorhexidine, the single irrigation of ozone is quite effective to inactivate</mark> microorganisms.[27]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24</span></p>
+      <p><mark class="match">Kshitish and Laxman in 2010 conducted a randomized, double-blind, crossover split-mouth study on 16 patients suffering from generalized chronic periodontitis. The study period of 18 days was divided into two time-intervals, i.e., baseline (0 days) to the</mark> 7 th <mark class="match">day, with a wash out period of 4 days followed by a second time-interval of 7 days. Subgingival irrigation of each half of the mouth with either ozone or chlorhexidine was done at different time intervals. They observed a higher percentage of reduction in plaque index (12%), gingival index (29%), and bleeding index (26%) using ozone irrigation as compared to chlorhexidine. The percentile reduction of</mark> Aggregatibacter actinomycetemcomitans(Aa.) <mark class="match">(25%) using ozone was appreciable as compared to no change in Aa occurrence using chlorhexidine. By using</mark> O 3 <mark class="match">and chlorhexidine, there was no anti-bacterial effect on Porphyromonas gingivalis (Pg) and Tannerella forsythensis. The anti-fungal effect of ozone from baseline (37%) to</mark> 7 th <mark class="match">day (12.5%) was pronounced during the study period, unlike CHX, which did not demonstrate any anti-fungal effect. No anti-viral property of ozone was observed. The anti-viral efficacy of chlorhexidine was better than that of ozone. They concluded that despite the substantivity of chlorhexidine, the single irrigation of ozone is quite effective to inactivate</mark> microorganisms. [27]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 11</h3>
+    <div class="metrics"><span>exact run <b>66 words</b></span>
+      <span>LCS <b>0.99</b></span><span>5-gram Jaccard <b>0.95</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;50</span></p>
+      <p><mark class="match">Huth, et al. in 2011 compared the effectiveness of ozone with that of the established antiseptic CHX, against periodontal microorganisms. There were no significant differences in the effectiveness of aqueous ozone (20 μg ml [−1]) or gaseous ozone (≥4 g [−3]) compared with 2% CHX but they were more effective than 0.2% CHX. Therefore, high-concentrated gaseous and aqueous ozone merit further investigation as antiseptics in periodontitis</mark> therapy.[29]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p><mark class="match">Huth, et al. in 2011 compared the effectiveness of ozone with that of the established antiseptic CHX, against periodontal microorganisms. There were no significant differences in the effectiveness of aqueous ozone (20 μg ml [−1]) or gaseous ozone (≥4 g [−3]) compared with 2% CHX but they were more effective than 0.2% CHX. Therefore, high-concentrated gaseous and aqueous ozone merit further investigation as antiseptics in periodontitis</mark> therapy. [28]</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

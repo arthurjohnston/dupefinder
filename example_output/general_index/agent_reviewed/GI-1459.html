@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagittal lip positions in different skel (75 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Sagittal lip positions in different skeletal malocclusions: a cephalometric analysis &harr; Sagittal Lip Positions in Different Skeletal Malocclusions of Nalgonda Population: A Cephalometric Study</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Sagittal lip positions in different skeletal malocclusions: a cephalometric analysis</h2><p class="meta">Joshi, Merina, Wu, Li Peng, Maharjan, Surendra, Regmi, Mukunda Raj &middot; 2015</p><a class="doi" href="https://doi.org/10.1186/s40510-015-0077-x">doi.org/10.1186/s40510-015-0077-x</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Sagittal Lip Positions in Different Skeletal Malocclusions of Nalgonda Population: A Cephalometric Study</h2><p class="meta">S Vasu Murthy, Kumar Neela, Kumar Mamillapalli, M Shivaprasad, Sreekanth Keesara &middot; 2018</p><a class="doi" href="https://doi.org/10.5866/2018.10.10015">doi.org/10.5866/2018.10.10015</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>44%</strong> of the later article (2018) &middot; <strong>31%</strong> of the earlier (2015)</span> <span>matched words <strong>1,464</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>75</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 1 (Standard deviations in the Results text), 8 means and SDs the same in both, as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1459/a27d70733115f0c5.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>75</b> runs found (top 45 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>43 words</b> matched, in passages of 44 words (earlier) and 45 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; in different skeletal malocclusions and (3) compare the sagittal lip positions in Northeast Chinese adults with other reported populations. Methods: <mark class="match">Lateral cephalometric radiographs of subjects were taken in natural head position. Radiographs were manually traced and five reference lines</mark> - <mark class="match">Sushner, Steiner, Burstone,</mark> <mark class="match-diff">Holdway</mark> <mark class="match">and</mark> <mark class="match-diff">Ricketts,</mark> <mark class="match">were used. The linear distance between the tip of the lips and the five reference lines were measured.</mark> Statistical analysis was done using the Statistical Package for Social Sciences (SPSS) 21. Descriptive analysis was done for each variable &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; Kamineni Institute of Dental Sciences and Hospital. The age range of the sample chosen was between 18 to 26 years. <mark class="match">Lateral cephalometric radiographs of subjects were taken in natural head position. Radiographs were manually traced and five reference lines</mark> such as <mark class="match">Sushner, Steiner, Burstone,</mark> <mark class="match-diff">Holdaway,</mark> <mark class="match">and</mark> <mark class="match-diff">Ricketts</mark> <mark class="match">were used. The linear distance between the tip of the lips and the five reference lines were measured.</mark> Post hoc Tukey’s test was used for comparison of the mean cephalometric values of three skeletal malocclusions. Results: The findings &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 45</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; done for each variable for each subject. Coefficient of variation between lip positions as assessed by reference lines was determined. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of three skeletal malocclusions.</mark> The level of significance for the analysis was set at p &lt; 0.05.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; and Ricketts were used. The linear distance between the tip of the lips and the five reference lines were measured. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of three skeletal malocclusions.</mark> Results: The findings showed a significant difference in the sagittal lip positions in different skeletal malocclusions (P &lt; 0.05). Conclusion: &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 45</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; out for each variable for each subject. Coefficient of variation between lip positions as assessed by reference lines was determined. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of</mark> the three skeletal malocclusions. The level of significance for the analysis was set at p &lt; 0.05.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; and Ricketts were used. The linear distance between the tip of the lips and the five reference lines were measured. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of</mark> three skeletal malocclusions. Results: The findings showed a significant difference in the sagittal lip positions in different skeletal malocclusions (P &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 45</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>An analysis of variance (ANOVA) test was performed, and it showed all lines are different in all the skeletal malocclusions. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of</mark> the three skeletal malocclusions. The level of significance for the analysis was set at p &lt; 0.05. Table 4 shows &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; and Ricketts were used. The linear distance between the tip of the lips and the five reference lines were measured. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of</mark> three skeletal malocclusions. Results: The findings showed a significant difference in the sagittal lip positions in different skeletal malocclusions (P &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Results: The findings showed <mark class="match">significant difference in the sagittal lip positions in different skeletal</mark> malocclusions. There was variation in consistent reference line in each skeletal malocclusion. The S2 line was the most consistent reference &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; Tukey’s test was used for comparison of the mean cephalometric values of three skeletal malocclusions. Results: The findings showed a <mark class="match">significant difference in the sagittal lip positions in different skeletal</mark> malocclusions (P &lt; 0.05). Conclusion: (1) Upper lip (UL) and lower lip (LL) in skeletal Class I group are protrusive &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>62 words</b> matched, in passages of 63 words (earlier) and 62 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56</span></p>
+      <p>1. UL and LL <mark class="match">in skeletal class I group are protrusive than norms on all reference lines.</mark> <mark class="match-diff">2.</mark> <mark class="match">Skeletal class II group</mark> <mark class="match-diff">have</mark> <mark class="match">the most protrusive UL and</mark> retrusive <mark class="match">LL in comparison to skeletal class I and class III on all the reference lines.</mark> <mark class="match-diff">3.</mark> <mark class="match">Skeletal class III group has the most protrusive LL in comparison to skeletal class II and class I on all reference lines.</mark> 4. In the case of skeletal class I and class II, S2 line is the line of choice to judge &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;2</span></p>
+      <p>&hellip; the sagittal lip positions in different skeletal malocclusions (P &lt; 0.05). Conclusion: (1) Upper lip (UL) and lower lip (LL) <mark class="match">in skeletal Class I group are protrusive than norms on all reference lines.</mark> <mark class="match-diff">(2)</mark> <mark class="match">Skeletal Class II group</mark> <mark class="match-diff">has</mark> <mark class="match">the most protrusive UL and</mark> <mark class="match">LL in comparison to skeletal Class I and Class III on all the reference lines.</mark> <mark class="match-diff">(3)</mark> <mark class="match">Skeletal Class III group has the most protrusive LL in comparison to skeletal Class II and Class I on all reference lines.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 45</h3>
+    <div class="metrics"><span>7 runs, <b>154 words</b> matched, in passages of 182 words (earlier) and 176 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-5</span></p>
+      <p>Keywords: Northeast Chinese population; Skeletal class; Reference lines; Sagittal; Lip Background The soft tissue <mark class="match">analysis has always been an integral part of diagnosis and treatment planning. The nose,</mark> <mark class="match-diff">lip</mark> <mark class="match">and chin are the major components of</mark> soft tissue profile. Various soft tissue <mark class="match">analyses have been developed to help clinicians to quantitatively evaluate the facial morphology. Among this,</mark> <mark class="match">position of lips profoundly alters the choice of treatment. Moreover, orthodontic treatment plan can also alter the lip positions. Lip position has become one of the most important</mark> soft tissue analyses as it influences the occlusion, tooth stability and facial aesthetic [1]. <mark class="match">The anteroposterior lip position can be evaluated by various reference lines such as Sushner’s S2 line, Steiner’s S1 line, Burrstone’s B line, Ricketts E</mark> <mark class="match-diff">line</mark> <mark class="match">and</mark> <mark class="match-diff">Holdway’s</mark> <mark class="match">H line</mark> <mark class="match-diff">(Figure 1).</mark> <mark class="match">These normative cephalometric values for</mark> soft tissue <mark class="match">analyses are based on the studies carried out on Caucasians samples of</mark> European-American ancestry (Table 1). <mark class="match">Many investigators have proved that there are vast differences among different ethnic and racial groups. They have developed cephalometric standards for different groups and should be treated according to their own</mark> characteristics [7]. <mark class="match">The adaptation of facial tissues over underlying skeletal discrepancy varies</mark> among different races and population.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;4-5</span></p>
+      <p>INTRODUCTION The soft-tissue <mark class="match">analysis has always been an integral part of diagnosis and treatment planning. The nose,</mark> <mark class="match-diff">lip,</mark> <mark class="match">and chin are the major components of</mark> soft-tissue profile. Various soft-tissue <mark class="match">analyses have been developed to help clinicians to quantitatively evaluate the facial morphology. Among this,</mark> the <mark class="match">position of lips profoundly alters the choice of treatment. Moreover, orthodontic treatment plan can also alter the lip positions. Lip position has become one of the most important</mark> soft-tissue analyses as it influences the occlusion, tooth stability, and facial esthetic.[1] <mark class="match">The anteroposterior lip position can be evaluated by various reference lines such as Sushner’s S2 line, Steiner’s S1 line, Burrstone’s B line, Ricketts E</mark> <mark class="match-diff">line,</mark> <mark class="match">and</mark> <mark class="match-diff">Holdaway’s</mark> <mark class="match">H line</mark> <mark class="match-diff">[Figure 1].</mark> <mark class="match">These normative cephalometric values for</mark> soft-tissue <mark class="match">analyses are based on the studies carried out on Caucasians samples of</mark> European American ancestry. <mark class="match">Many investigators have proved that there are vast differences among different ethnic and racial groups. They have developed cephalometric standards for different groups and should be treated according to their own</mark> characteristics.[2] <mark class="match">The adaptation of facial tissues over underlying skeletal discrepancy varies</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 45</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>Joshi et al. Progress in Orthodontics (2015) 16:8 DOI 10.1186/s40510-015-0077-x <mark class="match">This greatly influences the treatment planning and also the success of treatment.</mark> The cephalometric norms reported by these authors may not be suitable to serve as reference values for treatment planning in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>among different races and population. <mark class="match">This greatly influences the treatment planning and also the success of treatment.</mark> Therefore, the objective of the present study is to (1) compare the sagittal lip positions in different skeletal malocclusions and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>17 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; Holdway to develop soft tissue cephalometric norms as baseline data for sagittal lip position in Northeast Chinese adult population, (2) <mark class="match">compare the sagittal lip positions in different skeletal malocclusions and</mark> <mark class="match-diff">(3)</mark> <mark class="match">compare the sagittal lip positions in</mark> Northeast Chinese adults with other reported populations. Methods: Lateral cephalometric radiographs of subjects were taken in natural head position. Radiographs &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; influences the treatment planning and also the success of treatment. Therefore, the objective of the present study is to (1) <mark class="match">compare the sagittal lip positions in different skeletal malocclusions and</mark> <mark class="match-diff">(2)</mark> <mark class="match">compare the sagittal lip positions in</mark> Nalgonda population with other reported populations.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 32 words (earlier) and 36 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p><mark class="match">The patients were categorized into three skeletal malocclusions classes and each skeletal malocclusion class having</mark> 50 patients. <mark class="match">The linear distances between the tips of the lips and the five reference lines were</mark> measured using digital vernier caliper. When lips were positioned in front of reference line, they were denoted by positive</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; mm, in skeletal Class III ANB angle of &lt;0°°and Wits value of &lt; −−−4 mm were taken as normal values. <mark class="match">The patients were categorized into three skeletal malocclusions classes and each skeletal malocclusion class having</mark> 30 each male and female patient. <mark class="match">The linear distances between the tips of the lips and the five reference lines were</mark> measured. When lips were positioned in front of the reference line, they were denoted by positive sign, when behind the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.06</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; natural head position. Radiographs were manually traced and five reference lines - Sushner, Steiner, Burstone, Holdway and Ricketts, were used. <mark class="match">The linear</mark> <mark class="match-diff">distance</mark> <mark class="match">between the</mark> <mark class="match-diff">tip</mark> <mark class="match">of the lips and the five reference lines were measured.</mark> Statistical analysis was done using the Statistical Package for Social Sciences (SPSS) 21. Descriptive analysis was done for each variable &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; patients were categorized into three skeletal malocclusions classes and each skeletal malocclusion class having 30 each male and female patient. <mark class="match">The linear</mark> <mark class="match-diff">distances</mark> <mark class="match">between the</mark> <mark class="match-diff">tips</mark> <mark class="match">of the lips and the five reference lines were measured.</mark> When lips were positioned in front of the reference line, they were denoted by positive sign, when behind the reference &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>sign; <mark class="match">when behind the reference line, they were denoted by negative</mark> <mark class="match-diff">sign;</mark> <mark class="match">and zero when lips were on the reference line.</mark> Statistical analysis Statistical analysis was done using the Statistical Package for Social Sciences (SPSS) version 21. Descriptive analysis was carried &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p>&hellip; reference lines were measured. When lips were positioned in front of the reference line, they were denoted by positive sign, <mark class="match">when behind the reference line, they were denoted by negative</mark> <mark class="match-diff">sign,</mark> <mark class="match">and zero when lips were on the reference line.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>27 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; when behind the reference line, they were denoted by negative sign; and zero when lips were on the reference line. <mark class="match">Statistical analysis Statistical analysis was done using the Statistical Package for</mark> <mark class="match-diff">Social Sciences (SPSS)</mark> <mark class="match">version</mark> <mark class="match-diff">21.</mark> <mark class="match">Descriptive analysis was carried out for each variable for each subject.</mark> Coefficient of variation between lip positions as assessed by reference lines was determined. Post hoc Tukey’s test was used for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;21-22</span></p>
+      <p>&hellip; is −−2 mm. For Holdaway line, normal value LL should touch the reference line or line −−1 to −−2 mm. <mark class="match">Statistical analysis Statistical analysis was done using the Statistical Package for</mark> <mark class="match-diff">the Social Sciences</mark> <mark class="match">version</mark> <mark class="match-diff">23.</mark> <mark class="match">Descriptive analysis was carried out for each variable for each subject.</mark> Post hoc Tukey’s test was used for comparison of the mean cephalometric values of the three skeletal malocclusions. The level &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 45</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; out for each variable for each subject. Coefficient of variation between lip positions as assessed by reference lines was determined. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of the three skeletal malocclusions. The level of significance for the analysis was set at p &lt; 0.05.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; the Statistical Package for the Social Sciences version 23. Descriptive analysis was carried out for each variable for each subject. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of the three skeletal malocclusions. The level of significance for the analysis was set at P &lt; 0.05.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 45</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19</span></p>
+      <p>An analysis of variance (ANOVA) test was performed, and it showed all lines are different in all the skeletal malocclusions. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of the three skeletal malocclusions. The level of significance for the analysis was set at p &lt; 0.05.</mark> Table 4 shows mean and standard deviation and result for post hoc test (Tukey’s HSD) showing the difference between skeletal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; the Statistical Package for the Social Sciences version 23. Descriptive analysis was carried out for each variable for each subject. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of the three skeletal malocclusions. The level of significance for the analysis was set at P &lt; 0.05.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>30 words</b> matched, in passages of 30 words (earlier) and 31 (later)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;0</span></p>
+      <p>&hellip; done for each variable for each subject. Coefficient of variation between lip positions as assessed by reference lines was determined. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of</mark> <mark class="match">three skeletal malocclusions. The level of significance for the analysis was set at p &lt; 0.05.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; the Statistical Package for the Social Sciences version 23. Descriptive analysis was carried out for each variable for each subject. <mark class="match">Post hoc Tukey’s test was used for comparison of the mean cephalometric values of</mark> the <mark class="match">three skeletal malocclusions. The level of significance for the analysis was set at P &lt; 0.05.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;57</span></p>
+      <p>&hellip; file Additional file 1: Table S1. Comparison of sagittal lip positions between skeletal malocclusions. Analysis by Post Hoc Tukey Test. <mark class="match">The level of significance for the analysis was set at</mark> p&lt;0.05., p value &gt;0.05 was considered as not significant. *Denotes not significant p value. Table S2. Mean and standard deviation &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; each subject. Post hoc Tukey’s test was used for comparison of the mean cephalometric values of the three skeletal malocclusions. <mark class="match">The level of significance for the analysis was set at</mark> P &lt; 0.05.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>42 words</b></span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; and LL (9.042 ± 2.52 mm) than norms given by Sushner (UL 8.8/10.3 mm and LL 6.7 to 7.8 mm). <mark class="match">In skeletal class II group, ULs</mark> <mark class="match-diff">(13.75</mark> <mark class="match">± 2.73</mark> <mark class="match-diff">mm)</mark> <mark class="match">were more protruded and LLs</mark> <mark class="match-diff">(8.70</mark> <mark class="match">± 2.99</mark> <mark class="match-diff">mm)</mark> <mark class="match">were</mark> <mark class="match-diff">retrusive</mark> <mark class="match">than skeletal class I and class III groups. In the case of skeletal class III group, the ULs</mark> <mark class="match-diff">(10.42</mark> <mark class="match">± 1.95</mark> mm) were retrusive and LLs (11.42 ± 2.30 mm) were protrusive in comparison to class I and class II. There &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; 3.02 mm and LL 9.45 ± 2.4 mm than norms given by Sushner UL 8.8–10.3 mm and LL 6.7–7.8 mm. <mark class="match">In skeletal Class II group, ULs</mark> <mark class="match-diff">17.5</mark> <mark class="match">± 2.73</mark> <mark class="match-diff">mm</mark> <mark class="match">were more protruded and LLs</mark> <mark class="match-diff">10.5</mark> <mark class="match">± 2.99</mark> <mark class="match-diff">mm</mark> <mark class="match">were</mark> <mark class="match-diff">protrusive</mark> <mark class="match">than skeletal Class I and Class III groups. In the case of skeletal Class III group, the ULs</mark> <mark class="match-diff">11.42</mark> <mark class="match">± 1.95</mark> mm and LLs 8.88 ± 2.30 mm were retrusive in comparison to Class I and Class II [Table 2].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 45</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; reference lines showed the upper lips to be the most protrusive and the lower lips to be retrusive compared to <mark class="match">skeletal class I and class III groups. In the case of skeletal class III group,</mark> upper lips were retrusive than in skeletal class I and class II and the lower lips more protrusive than in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; Class II group, ULs 17.5 ± 2.73 mm were more protruded and LLs 10.5 ± 2.99 mm were protrusive than <mark class="match">skeletal Class I and Class III groups. In the case of skeletal Class III group,</mark> the ULs 11.42 ± 1.95 mm and LLs 8.88 ± 2.30 mm were retrusive in comparison to Class I and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 45</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; than norms provided by Ricketts. In skeletal class II group, LL (2.14 ± 2.51 mm) was more protruded than in <mark class="match">skeletal class I and class III groups. In the case of skeletal class</mark> III, ULs (0.82 ± 1.40 mm) were retrusive and LLs (3.44 ± 1.41 mm) were protrusive in comparison to class &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; Class II group, ULs 17.5 ± 2.73 mm were more protruded and LLs 10.5 ± 2.99 mm were protrusive than <mark class="match">skeletal Class I and Class III groups. In the case of skeletal Class</mark> III group, the ULs 11.42 ± 1.95 mm and LLs 8.88 ± 2.30 mm were retrusive in comparison to Class &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>47 words</b> matched, in passages of 62 words (earlier) and 59 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p><mark class="match">Steiner’s S1 line In skeletal class I group, S1 line showed protrusive UL</mark> <mark class="match-diff">(4.32</mark> <mark class="match">±</mark> <mark class="match-diff">2.03 mm)</mark> <mark class="match">and LL</mark> <mark class="match-diff">(4.22</mark> <mark class="match">± 2.32</mark> <mark class="match-diff">mm)</mark> <mark class="match">than norms given by Steiner. In skeletal class II group, UL</mark> (7.03 ± 3.66 mm) were more protrusive and LL (5.77 ± 1.18 mm) were retrusive <mark class="match">than in skeletal class I and class III groups. In skeletal class III,</mark> the UL (4.55 ± 1.20 mm) were retrusive in comparison to skeletal class II and LL were slightly protrusive (5.83 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p><mark class="match">Steiner’s S1 line In skeletal Class I group, S1 line showed protrusive UL</mark> <mark class="match-diff">3.46</mark> <mark class="match">±</mark> <mark class="match-diff">1.53 mm</mark> <mark class="match">and LL</mark> <mark class="match-diff">5.13</mark> <mark class="match">± 2.32</mark> <mark class="match-diff">mm</mark> <mark class="match">than norms given by Steiner. In skeletal Class II group, UL</mark> 4.59 ±3.66 mm and LL 5.41 ± 2.58 mm were more protrusive <mark class="match">than in skeletal Class I and Class III groups. In skeletal Class III,</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; class I and class III groups. In case of skeletal class III group, upper lips were retrusive and lower lips <mark class="match">were more protrusive than in skeletal class I and class</mark> II groups.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; than norms given by Steiner. In skeletal Class II group, UL 4.59 ±3.66 mm and LL 5.41 ± 2.58 mm <mark class="match">were more protrusive than in skeletal Class I and Class</mark> III groups. In skeletal Class III,</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; in skeletal class III. In skeletal class II group, upper lips were the most protrusive and lower lips were retrusive <mark class="match">than in skeletal class I and class III groups. In</mark> case of skeletal class III group, upper lips were retrusive and lower lips were more protrusive than in skeletal class &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; by Steiner. In skeletal Class II group, UL 4.59 ±3.66 mm and LL 5.41 ± 2.58 mm were more protrusive <mark class="match">than in skeletal Class I and Class III groups. In</mark> skeletal Class III,</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; were protrusive than norms provided by Ricketts. In skeletal class II group, LL (2.14 ± 2.51 mm) was more protruded <mark class="match">than in skeletal class I and class III groups. In</mark> the case of skeletal class III, ULs (0.82 ± 1.40 mm) were retrusive and LLs (3.44 ± 1.41 mm) were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; by Steiner. In skeletal Class II group, UL 4.59 ±3.66 mm and LL 5.41 ± 2.58 mm were more protrusive <mark class="match">than in skeletal Class I and Class III groups. In</mark> skeletal Class III,</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; group, both UL (1.11 ± 2.19 mm) and LL (1.07 ± 2.09 mm) were protrusive than norms provided by Ricketts. <mark class="match">In skeletal class II group, LL</mark> <mark class="match-diff">(2.14</mark> <mark class="match">± 2.51</mark> <mark class="match-diff">mm)</mark> <mark class="match">was more protruded than in skeletal class I and class III groups. In the case of skeletal class III,</mark> ULs (0.82 ± 1.40 mm) were retrusive and LLs (3.44 ± 1.41 mm) were protrusive in comparison to class I &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; LL 2.99 ± 2.09 mm were within the range of norms provided by Ricketts E line of LL −−2 +2. <mark class="match">In skeletal Class II group, LL</mark> <mark class="match-diff">4.03</mark> <mark class="match">± 2.51</mark> <mark class="match-diff">mm</mark> <mark class="match">was more protruded than in skeletal Class I and Class III groups. In the case of skeletal Class III,</mark> LLs 0.58 ± 2.41 mm were retrusive in comparison to Class I and Class II [Table 2].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; in skeletal class III. In skeletal class II group, upper lips were the most protrusive and lower lips were retrusive <mark class="match">than in skeletal class I and class III groups. In</mark> case of skeletal class III group, upper lips were retrusive and lower lips were more protrusive than in skeletal class &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; Ricketts E line of LL −−2 +2. In skeletal Class II group, LL 4.03 ± 2.51 mm was more protruded <mark class="match">than in skeletal Class I and Class III groups. In</mark> the case of skeletal Class III, LLs 0.58 ± 2.41 mm were retrusive in comparison to Class I and Class &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; skeletal class II group, UL (7.03 ± 3.66 mm) were more protrusive and LL (5.77 ± 1.18 mm) were retrusive <mark class="match">than in skeletal class I and class III groups. In</mark> skeletal class III, the UL (4.55 ± 1.20 mm) were retrusive in comparison to skeletal class II and LL were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; Ricketts E line of LL −−2 +2. In skeletal Class II group, LL 4.03 ± 2.51 mm was more protruded <mark class="match">than in skeletal Class I and Class III groups. In</mark> the case of skeletal Class III, LLs 0.58 ± 2.41 mm were retrusive in comparison to Class I and Class &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 45</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; class II group, ULs (13.75 ± 2.73 mm) were more protruded and LLs (8.70 ± 2.99 mm) were retrusive than <mark class="match">skeletal class I and class III groups. In the case of skeletal class</mark> III group, the ULs (10.42 ± 1.95 mm) were retrusive and LLs (11.42 ± 2.30 mm) were protrusive in comparison &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; line of LL −−2 +2. In skeletal Class II group, LL 4.03 ± 2.51 mm was more protruded than in <mark class="match">skeletal Class I and Class III groups. In the case of skeletal Class</mark> III, LLs 0.58 ± 2.41 mm were retrusive in comparison to Class I and Class II [Table 2].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 45</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; reference lines showed the upper lips to be the most protrusive and the lower lips to be retrusive compared to <mark class="match">skeletal class I and class III groups. In the case of skeletal class</mark> III group, upper lips were retrusive than in skeletal class I and class II and the lower lips more protrusive &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; line of LL −−2 +2. In skeletal Class II group, LL 4.03 ± 2.51 mm was more protruded than in <mark class="match">skeletal Class I and Class III groups. In the case of skeletal Class</mark> III, LLs 0.58 ± 2.41 mm were retrusive in comparison to Class I and Class II [Table 2].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 45</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; retrusive compared to skeletal class I and class III groups. In the case of skeletal class III group, upper lips <mark class="match">were retrusive than in skeletal class I and class II</mark> and the lower lips more protrusive than in skeletal class I and class II groups.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;31</span></p>
+      <p>&hellip; 2.36 mm was protrusive than the Class I and Class III. LLs in skeletal Class III, 2.58 ± 2.16 mm <mark class="match">were retrusive than in skeletal Class I and Class II</mark> [Table 2].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 45</h3>
+    <div class="metrics"><span>7 runs, <b>184 words</b> matched, in passages of 251 words (earlier) and 209 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.14</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;32-34</span></p>
+      <p><mark class="match">Discussion This study is designed to determine the sagittal lip positions in relation to the five reference lines in three different skeletal malocclusions. The sample included adult subjects of age</mark> 18 to 25 <mark class="match">years as the majority of facial growth is usually completed by</mark> 16 to 17 years of age [12]. <mark class="match">The subjects were selected from those individuals who had a lateral cephalometric radiograph taken for diagnosis purposes.</mark> The selection criteria for many studies are mostly excellent class I molar in relation with good intercuspation, pleasing facial profiles [13,14]. <mark class="match">Assessment based on pleasing profiles and</mark> <mark class="match-diff">satisfactory</mark> <mark class="match">occlusion is subjective and introduces biases.</mark> <mark class="match-diff">Also,</mark> <mark class="match">they do not represent the randomized representation of the particular population. Hence, it is important to</mark> <mark class="match-diff">analyse</mark> <mark class="match">these reference lines in different skeletal malocclusions to determine which reference line is more reliable in each skeletal malocclusion. Erbay et al. found that</mark> soft tissue analysis differs according to population. Every race has its one nose and chin characteristics [15]. <mark class="match">Sushner developed his norms for black population. Ricketts norms are applied to Caucasians and not to all ethical and racial groups. Thus, using</mark> soft tissue <mark class="match">norms of one population would be unreliable in diagnosis and treatment planning for another population. It would be helpful to assess the reliability of these reference lines in</mark> Northeast Chinese adult population. This would serve as the baseline data for orthodontic diagnosis and treatment planning. <mark class="match">In this study, five reference lines were used because these reference lines are most frequently used during diagnosis and treatment.</mark> Consistency of reference lines in different skeletal classes There was variation in consistency of reference line in each skeletal malocclusion. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32-33</span></p>
+      <p><mark class="match">DISCUSSION This study is designed to determine the sagittal lip positions in relation to the five reference lines in three different skeletal malocclusions. The sample included adult subjects of age</mark> 18–26 <mark class="match">years as the majority of facial growth is usually completed by</mark> 16– 17 years of age.[7] <mark class="match">The subjects were selected from those individuals who had a lateral cephalometric radiograph taken for diagnosis purposes.</mark> <mark class="match">Assessment based on pleasing profiles and</mark> <mark class="match-diff">satisfactory,</mark> <mark class="match">occlusion is subjective and introduces biases.</mark> <mark class="match-diff">Furthermore,</mark> <mark class="match">they do not represent the randomized representation of the particular population. Hence, it is important to</mark> <mark class="match-diff">analyze</mark> <mark class="match">these reference lines in different skeletal malocclusions to determine which reference line is more reliable in each skeletal malocclusion. Erbay et al. found that</mark> soft-tissue analysis differs according to the population. Every race has its one nose and chin characteristics.[8] <mark class="match">Sushner developed his norms for black population. Ricketts norms are applied to Caucasians and not to all ethical and racial groups. Thus, using</mark> soft-tissue <mark class="match">norms of one population would be unreliable in diagnosis and treatment planning for another population. It would be helpful to assess the reliability of these reference lines in</mark> Nalgonda population. <mark class="match">In this study, five reference lines were used because these reference lines are most frequently used during diagnosis and treatment.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 45</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36</span></p>
+      <p>&hellip; UL and the LL in skeletal class I were more protrusive than normative values of Ricketts, Burstone, Sushner and Steiner. <mark class="match">This is due to the fact that the craniofacial morphology between individuals with</mark> typical Chinese and Caucasian ancestry shows significant difference. Chinese samples exhibited significantly protrusive UL and LL than Caucasians and also &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; lip positions in various skeletal malocclusions Murthy, et al. than normative values of Ricketts, Burstone, Sushne, Steiner, and Holdaway lines. <mark class="match">This is due to the fact that the craniofacial morphology between individuals with</mark> Telangana and Caucasian ancestry shows significant difference. Telangana samples exhibited significantly protrusive UL and LL than Caucasians. Sachan et al. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 45</h3>
+    <div class="metrics"><span>exact run <b>33 words</b></span>
+      <span>LCS <b>0.63</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>Additionally, the H line reported for the Northeast Chinese population was protrusive than the normal range. Lew <mark class="match">compared H angle between Chinese and Caucasians and found that the Chinese samples had more protrusive lips, a more anteriorly placed maxilla than Caucasian and lips that were not harmonious with the H</mark> line [13].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; LL to H line was 1.31 ± 0.8 in females and in males 1.54 ± 1.20 mm.[11] Lew et al. <mark class="match">compared H angle between Chinese and Caucasians and found that the Chinese samples had more protrusive lips, a more anteriorly placed maxilla than Caucasian and lips that were not harmonious with the H</mark> line.[12] Adult Nigerian population showed more protrusive UL and LL than the normative values reported for Caucasians.[13] The Korean population &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 45</h3>
+    <div class="metrics"><span>3 runs, <b>68 words</b> matched, in passages of 72 words (earlier) and 70 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40-41</span></p>
+      <p><mark class="match">Adult Nigerian population showed more protrusive UL and LL than the normative values reported for</mark> Caucasians [21]. <mark class="match">The Korean population is also reported to have greater degree of UL and LL protrusion when compared to a European American</mark> sample [22]. <mark class="match">Craniofacial cephalometric analysis of Bangladeshi females had significantly more protruded lip positions when compared with the Caucasian group. When compared with the Japanese females, Bangladeshi females had significantly less</mark> <mark class="match-diff">protrusion.</mark> <mark class="match">In the</mark> case of males, there was no significant difference in lip protrusion [23] (Table 5). Mean and standard deviation of sagittal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>&hellip; more protrusive lips, a more anteriorly placed maxilla than Caucasian and lips that were not harmonious with the H line.[12] <mark class="match">Adult Nigerian population showed more protrusive UL and LL than the normative values reported for</mark> Caucasians.[13] <mark class="match">The Korean population is also reported to have greater degree of UL and LL protrusion when compared to a European American</mark> sample.[14] <mark class="match">Craniofacial cephalometric analysis of Bangladeshi females had significantly more protruded lip positions when compared with the Caucasian group. When compared with the Japanese females, Bangladeshi females had significantly less</mark> <mark class="match-diff">protrusion.[15]</mark> <mark class="match">In the</mark> present study, there was an overall protrusion in all the reference lines compared to Korean, Chinese, Caucasian, and Bangladeshi population.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 45</h3>
+    <div class="metrics"><span>3 runs, <b>87 words</b> matched, in passages of 103 words (earlier) and 93 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;42-43</span></p>
+      <p>These variation <mark class="match">in lip position of different populations reinforce the fact that</mark> soft tissue <mark class="match">features are specific for each given race and ethnicity.</mark> <mark class="match-diff">And</mark> <mark class="match">also this comparison with Caucasian and other population group must be interpreted with caution because of variations in sample sizes and also differences in the population. Comparison among different skeletal classes Overall,</mark> <mark class="match-diff">we can observe</mark> <mark class="match">that in the case of skeletal class II group, all the reference lines showed the</mark> upper lips to be the most protrusive and the lower lips to be retrusive <mark class="match">compared to skeletal class I and class III groups. In the case of skeletal class III group,</mark> upper lips were retrusive than in skeletal class I and class II and the lower lips more protrusive than in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40-41</span></p>
+      <p>These variations <mark class="match">in lip position of different populations reinforce the fact that</mark> soft-tissue <mark class="match">features are specific for each given race and ethnicity.</mark> <mark class="match-diff">Moreover,</mark> <mark class="match">also this comparison with Caucasian and other population group must be interpreted with caution because of variations in sample sizes and also differences in the population. Comparison among different skeletal classes Overall,</mark> <mark class="match-diff">it was observed</mark> <mark class="match">that in the case of skeletal Class II group, all the reference lines showed the</mark> ULs and LLs are protrusive <mark class="match">compared to skeletal Class I and Class III groups. In the case of skeletal Class III group,</mark> ULs and LLs were retrusive than in skeletal Class I and Class II. While in Ricketts E line, LL of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 45</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;27</span></p>
+      <p>&hellip; class II group, ULs (13.75 ± 2.73 mm) were more protruded and LLs (8.70 ± 2.99 mm) were retrusive than <mark class="match">skeletal class I and class III groups. In the case of skeletal class III group,</mark> the ULs (10.42 ± 1.95 mm) were retrusive and LLs (11.42 ± 2.30 mm) were protrusive in comparison to class &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; the case of skeletal Class II group, all the reference lines showed the ULs and LLs are protrusive compared to <mark class="match">skeletal Class I and Class III groups. In the case of skeletal Class III group,</mark> ULs and LLs were retrusive than in skeletal Class I and Class II. While in Ricketts E line, LL of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 45</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; than norms provided by Ricketts. In skeletal class II group, LL (2.14 ± 2.51 mm) was more protruded than in <mark class="match">skeletal class I and class III groups. In the case of skeletal class</mark> III, ULs (0.82 ± 1.40 mm) were retrusive and LLs (3.44 ± 1.41 mm) were protrusive in comparison to class &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41</span></p>
+      <p>&hellip; the case of skeletal Class II group, all the reference lines showed the ULs and LLs are protrusive compared to <mark class="match">skeletal Class I and Class III groups. In the case of skeletal Class</mark> III group, ULs and LLs were retrusive than in skeletal Class I and Class II. While in Ricketts E line, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 45</h3>
+    <div class="metrics"><span>4 runs, <b>96 words</b> matched, in passages of 127 words (earlier) and 111 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;44-45</span></p>
+      <p>&hellip; skeletal classes. In the case of lower lip, H line showed significant statistical differences between all skeletal classes. Upper lip <mark class="match">sagittal position can be better assessed by S2 line in different</mark> Joshi et al. Progress in Orthodontics (2015) 16:8 Page 5 of 8 skeletal malocclusions. In the case of lower lip <mark class="match">sagittal position, H line is the line of choice. This finding may be due to the fact that S2 line is close to skeletal structure and not influenced by the nose. As the</mark> lower lip is closely influenced by the upper lip <mark class="match">position, H line can be considered as the best line in assessing</mark> lower lip <mark class="match">position. In the present study, statistically significant difference for all the reference lines in assessing sagittal lip position among all skeletal classes</mark> <mark class="match-diff">were</mark> <mark class="match">not observed. The reason behind could be variation in dentoalveolar</mark> <mark class="match-diff">structures</mark> <mark class="match">especially the upper and lower incisors.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p>and Holdaway, mean values were comparatively more in Class II malocclusion compared to males. UL <mark class="match">sagittal position can be better assessed by S2 line in different</mark> skeletal malocclusions. In the case of LL <mark class="match">sagittal position, H line is the line of choice. This finding may be due to the fact that S2 line is close to skeletal structure and not influenced by the nose. As the</mark> LL is closely influenced by the UL <mark class="match">position, H line can be considered as the best line in assessing</mark> LL <mark class="match">position. In the present study, statistically significant difference for all the reference lines in assessing sagittal lip position among all skeletal classes</mark> <mark class="match-diff">was</mark> <mark class="match">not observed. The reason behind could be variation in dentoalveolar</mark> <mark class="match-diff">structures,</mark> <mark class="match">especially the upper and lower incisors.</mark> There was no statistical significance in Burstone LL in any of the Class I, II, and III.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 45</h3>
+    <div class="metrics"><span>5 runs, <b>230 words</b> matched, in passages of 279 words (earlier) and 269 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;47-48</span></p>
+      <p><mark class="match">Factors affecting lip position Cephalometric measurements of face in terms of</mark> <mark class="match-diff">aesthetics</mark> <mark class="match">can be difficult and misleading due to various factors. Several studies had shown that</mark> soft and hard tissue changes are highly correlated. Altemus LA, <mark class="match">in his study, found that facial balance and harmony are often in compromised or compensated in relationship with skeletal,</mark> dental and soft tissue component of the face [24]. <mark class="match">Dental factors, such as the inclination of upper and lower anterior relative to the palatal and mandibular plane, respectively,</mark> <mark class="match-diff">affects</mark> <mark class="match">the lip positions. The movement of the cervical point of the upper incisor or the incisor retraction with translator movement greatly influenced changes in the UL position in the horizontal</mark> plane [25]. <mark class="match">As many of the reference lines used for facial analysis pass through the nose and chin, growth and morphology of the nose and chin would greatly affect the lip position. Ricketts E line should be read in relation to the nose and chin. Ricketts E line is influenced by the growth of the nose. Whereas Steiner’s S1 line eliminates half of the changes in integument profile due to the growth of the nose. Nasal growth is eliminated in H line, B</mark> <mark class="match-diff">line</mark> <mark class="match">and Sushner line. The relation of the lip with the B line depends on the thickness of the lip and correct position of lips. When lips are equally thick, B line is more reliable. Both chin and nasal position influence the horizontal lip</mark> position [16,26,27]. In Turkish adult, significant differences in soft tissue thickness among skeletal malocclusions were observed for the labrale superius, stomion and labrale inferius sites. Moreover, soft tissue <mark class="match">thickness at all sites was greater in men than in</mark> women [28].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43</span></p>
+      <p><mark class="match">Factors affecting lip position Cephalometric measurements of face in terms of</mark> <mark class="match-diff">esthetics</mark> <mark class="match">can be difficult and misleading due to various factors. Several studies had shown that</mark> soft- and hard-tissue changes are highly correlated. Altemus, <mark class="match">in his study, found that facial balance and harmony are often in compromised or compensated in relationship with skeletal,</mark> dental, and soft-tissue component of the face.[16] <mark class="match">Dental factors, such as the inclination of upper and lower anterior relative to the palatal and mandibular plane, respectively,</mark> <mark class="match-diff">affect</mark> <mark class="match">the lip positions. The movement of the cervical point of the upper incisor or the incisor retraction with translator movement greatly influenced changes in the UL position in the horizontal</mark> plane.[17] <mark class="match">As many of the reference lines used for facial analysis pass through the nose and chin, growth and morphology of the nose and chin would greatly affect the lip position. Ricketts E line should be read in relation to the nose and chin. Ricketts E line is influenced by the growth of the nose. Whereas Steiner’s S1 line eliminates half of the changes in integument profile due to the growth of the nose. Nasal growth is eliminated in H line, B</mark> <mark class="match-diff">line,</mark> <mark class="match">and Sushner line. The relation of the lip with the B line depends on the thickness of the lip and correct position of lips. When lips are equally thick, B line is more reliable. Both chin and nasal position influence the horizontal lip</mark> position.[18-20] In Turkish adult, significant differences in soft-tissue thickness among skeletal malocclusions were observed for the Ls, stomion, and Li sites. Moreover, soft-tissue <mark class="match">thickness at all sites was greater in men than in</mark> women.[21] The two main treatment approaches extraction and non-extraction</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>53 words</b> matched, in passages of 55 words (earlier) and 54 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;52</span></p>
+      <p><mark class="match">and it mainly depends</mark> <mark class="match-diff">upon</mark> <mark class="match">the patient profile. This controversy becomes even greater when dealing with borderline cases. When planning treatment for class I cases, the extraction decision mainly depends on lower anterior crowding,</mark> lower lip <mark class="match">to E line, upper</mark> <mark class="match-diff">crowding</mark> <mark class="match">and overjet. These four key orthodontic measurements will possibly vary if we take different</mark> populations [29].</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; Journal homepage: www. nacd. in Sagittal lip positions in various skeletal malocclusions Murthy, et al. have been highly controversial issues, <mark class="match">and it mainly depends</mark> <mark class="match-diff">on</mark> <mark class="match">the patient profile. This controversy becomes even greater when dealing with borderline cases. When planning treatment for Class I cases, the extraction decision mainly depends on lower anterior crowding,</mark> LL <mark class="match">to E line, upper</mark> <mark class="match-diff">crowding,</mark> <mark class="match">and overjet. These four key orthodontic measurements will possibly vary if we take different</mark> populations.[22]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;55</span></p>
+      <p>Conventional cephalometric approach encounters several limitations. Cone-beam computed tomography (CBCT) <mark class="match">offers the possibility of accurate localization and quantification of even minor asymmetries without</mark> <mark class="match-diff">distortion</mark> <mark class="match">and</mark> <mark class="match-diff">hence</mark> <mark class="match">much more precise cephalometric</mark> analyses [31,32]. In the future, we can extend our study to a broader geographical area and use the latest CBCT &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;45</span></p>
+      <p>&hellip; future studies as it is a better representative of the population. Conventional cephalometric approach encounters several limitations. Conebeam computed tomography <mark class="match">offers the possibility of accurate localization and quantification of even minor asymmetries without</mark> <mark class="match-diff">distortion,</mark> <mark class="match">and</mark> <mark class="match-diff">hence,</mark> <mark class="match">much more precise cephalometric</mark> analyses.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 45</h3>
+    <div class="metrics"><span>near-exact run <b>27 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56</span></p>
+      <p>1. <mark class="match">UL and LL in skeletal class I group are protrusive than norms on all reference lines.</mark> <mark class="match-diff">2.</mark> <mark class="match">Skeletal class II group</mark> <mark class="match-diff">have</mark> <mark class="match">the most protrusive UL and</mark> retrusive LL in comparison to skeletal class I and class III on all the reference lines. 3. Skeletal class III &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>CONCLUSION • <mark class="match">UL and LL in skeletal Class I group are protrusive than norms on all reference lines.</mark> <mark class="match-diff">•</mark> <mark class="match">Skeletal Class II group</mark> <mark class="match-diff">has</mark> <mark class="match">the most protrusive UL and</mark> LL in comparison to skeletal Class I and Class III on all the reference lines. • Skeletal Class III group &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 45</h3>
+    <div class="metrics"><span>2 runs, <b>88 words</b> matched, in passages of 91 words (earlier) and 92 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56</span></p>
+      <p>&hellip; are protrusive than norms on all reference lines. 2. Skeletal class II group have the most protrusive UL and retrusive <mark class="match">LL in comparison to skeletal class I and class III on all the reference lines.</mark> <mark class="match-diff">3.</mark> <mark class="match">Skeletal class III group has the most protrusive LL in comparison to skeletal class II and class I on all</mark> reference lines. 4. <mark class="match">In the case of skeletal class I and class II, S2 line is the line of choice to judge the sagittal position of lips in profile analysis.</mark> <mark class="match-diff">5.</mark> <mark class="match">In the case of skeletal class III, B line is the line of choice to judge the sagittal position of lips in profile analysis.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; group are protrusive than norms on all reference lines. • Skeletal Class II group has the most protrusive UL and <mark class="match">LL in comparison to skeletal Class I and Class III on all the reference lines.</mark> <mark class="match-diff">•</mark> <mark class="match">Skeletal Class III group has the most protrusive LL in comparison to skeletal Class II and Class I on all</mark> the reference lines • <mark class="match">In the case of skeletal Class I and Class II, S2 line is the line of choice to judge the sagittal position of lips in profile analysis.</mark> <mark class="match-diff">•</mark> <mark class="match">In the case of skeletal Class III, B line is the line of choice to judge the sagittal position of lips in profile analysis.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 44 of 45</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56</span></p>
+      <p>&hellip; choice to judge the sagittal position of lips in profile analysis. 5. In the case of skeletal class III, B <mark class="match">line is the line of choice to judge the sagittal position of lips in profile analysis.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; and Class I on all the reference lines • In the case of skeletal Class I and Class II, S2 <mark class="match">line is the line of choice to judge the sagittal position of lips in profile analysis.</mark> • In the case of skeletal Class III, B line is the line of choice to judge the sagittal position &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 45 of 45</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;56</span></p>
+      <p>&hellip; II and class I on all reference lines. 4. In the case of skeletal class I and class II, S2 <mark class="match">line is the line of choice to judge the sagittal position of lips in profile analysis.</mark> 5. In the case of skeletal class III, B line is the line of choice to judge the sagittal position &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; choice to judge the sagittal position of lips in profile analysis. • In the case of skeletal Class III, B <mark class="match">line is the line of choice to judge the sagittal position of lips in profile analysis.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

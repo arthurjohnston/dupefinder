@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barriers to successful tuberculosis trea (60 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Barriers to successful tuberculosis treatment in Tomsk, Russian Federation: non-adherence, default and the acquisition of multidrug resistance &harr; Clinical Investigation of Multiple Drug Resistant Tuberculosis in the Tamale Metropolitan Area</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Barriers to successful tuberculosis treatment in Tomsk, Russian Federation: non-adherence, default and the acquisition of multidrug resistance</h2><p class="meta">Gelmanova, IY &middot; 2007</p><a class="doi" href="https://doi.org/10.2471/blt.06.038331">doi.org/10.2471/blt.06.038331</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Clinical Investigation of Multiple Drug Resistant Tuberculosis in the Tamale Metropolitan Area</h2><p class="meta">Yahaya Abdallah, Idrissu &middot; 2018</p><a class="doi" href="https://doi.org/10.20431/2349-0381.0506011">doi.org/10.20431/2349-0381.0506011</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>44%</strong> of the later article (2018) &middot; <strong>42%</strong> of the earlier (2007)</span> <span>matched words <strong>2,224</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>60</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>60</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>56 words</b> matched, in passages of 86 words (earlier) and 85 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6-7</span></p>
+      <p>Introduction Background <mark class="match">After a long period of decline, tuberculosis (TB) incidence and mortality in the</mark> <mark class="match-diff">Russian Federation</mark> <mark class="match">rose dramatically in the 1990s and peaked in</mark> 2000.1 During the same period, the proportion of notified TB patients cured by therapy fell precipitously from 90% in 1985 to an estimated 72% in 2000. Despite the Russian Federation’s <mark class="match">introduction and gradual uptake over the past decade of the DOTS strategy, treatment success rates have remained consistently</mark> <mark class="match-diff">low</mark> <mark class="match">even though case notifications have</mark> <mark class="match-diff">declined.2</mark> <mark class="match">WHO attributes these high failure rates to drug</mark> resistance and high rates of default and death among Russian patients receiving DOTS.3 Before addressing these problems to improve DOTS &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>Abstract: <mark class="match">After a long period of decline, tuberculosis (TB) incidence and mortality in the</mark> <mark class="match-diff">Tamale Metropolis</mark> <mark class="match">rose dramatically in the 1990s and peaked in</mark> 2000s. 1 During the same period, the proportion of notified TB patient’s, cured by therapy; precipitously fell from 90% in 1990 to an estimated 72% in 2011. Despite the <mark class="match">introduction and gradual uptake over the past decade of the DOTS strategy, treatment success rates have remained consistently</mark> <mark class="match-diff">low;</mark> <mark class="match">even though case notifications have</mark> <mark class="match-diff">declined.</mark> <mark class="match">WHO attributes these high failure rates to drug</mark> resistance, high rates of default and death among patients receiving DOTS.We conducted a retrospective cohort study of newly detected smear &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>82 words</b> matched, in passages of 95 words (earlier) and 97 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>Study design We conducted a retrospective cohort study of newly detected smear- and/or culture-positive <mark class="match">TB patients aged over 17 who were notified under DOTS and began TB treatment during the period from 1 January</mark> <mark class="match">to 31 December</mark> <mark class="match-diff">2001.</mark> <mark class="match">We excluded patients who were admitted to psychiatric hospitals, were in prison, died within one month of beginning therapy or did not live within</mark> <mark class="match-diff">Tomsk</mark> <mark class="match">city limits.</mark> <mark class="match-diff">Individual</mark> <mark class="match">and programmatic risk factors as well as outcomes were assessed by reviewing patients’ charts and TB treatment</mark> records, and through a TB database set up by the TTBS. We then <mark class="match">assessed risk factors for non-adherence, default and the development of MDR during therapy.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; of default and death among patients receiving DOTS.We conducted a retrospective cohort study of newly detected smear – and/ culture-positive. <mark class="match">TB patients aged over 17 who were notified under DOTS and began TB treatment during the period from 1 January</mark> 2009 <mark class="match">to 31 December</mark> <mark class="match-diff">2010.</mark> <mark class="match">We excluded patients who were admitted to psychiatric hospitals, were in prison, died within one month of beginning therapy or did not live within</mark> <mark class="match-diff">Tamale</mark> <mark class="match">city limits.</mark> <mark class="match-diff">Individuals</mark> <mark class="match">and programmatic risk factors as well as outcomes were assessed by reviewing patients’ charts and TB treatment</mark> records: through a TB database set up by the NTP (National TB Programme). We <mark class="match">assessed risk factors for non-adherence, default and the development of MDR during therapy.</mark> In an earlier study; we reported the causes of death of patients undergoing DOTS treatment in Tamale Hospital, from January &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>76 words</b> matched, in passages of 119 words (earlier) and 88 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; is necessary to identify the proximal causes of death, default and the acquisition of drug resistance among TB therapy patients. <mark class="match">In an earlier</mark> <mark class="match-diff">study,</mark> <mark class="match">we reported the causes of death of patients undergoing DOTS treatment in</mark> <mark class="match-diff">Tomsk, Siberia,</mark> <mark class="match">from January</mark> <mark class="match-diff">2002</mark> <mark class="match">to</mark> <mark class="match-diff">December 2003.4</mark> <mark class="match">We observed a 9.6% death rate during TB</mark> treatment – due not only to TB but also to co-morbid conditions such as alcohol- ism <mark class="match">and cardiovascular disease. We also found that both alcoholism and late presentation contributed substantially to mortality.</mark> Here, we present data on programmatic and individual risk factors for nonadherence, default and the acquisition of multidrug resistance (MDR) in a DOTS treatment cohort in Tomsk. <mark class="match">Based on our findings, we</mark> <mark class="match-diff">propose</mark> <mark class="match">several specific interventions that may improve treatment outcomes and reduce the acquisition of drug resistance in patients undergoing TB therapy in this</mark> setting.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; by the NTP (National TB Programme). We assessed risk factors for non-adherence, default and the development of MDR during therapy. <mark class="match">In an earlier</mark> <mark class="match-diff">study;</mark> <mark class="match">we reported the causes of death of patients undergoing DOTS treatment in</mark> <mark class="match-diff">Tamale Hospital,</mark> <mark class="match">from January</mark> <mark class="match-diff">2001</mark> <mark class="match">to</mark> <mark class="match-diff">December, 2004.</mark> <mark class="match">We observed a 9.6% death rate during TB</mark> treatment-due, not only to TB but also comorbidity conditions such as alcoholism <mark class="match">and cardiovascular disease. We also found that both alcoholism and late presentation contributed substantially to mortality.</mark> <mark class="match">Based on our findings, we</mark> <mark class="match-diff">proposed</mark> <mark class="match">several specific interventions that may improve treatment outcomes and reduce the acquisition of drug resistance in patients undergoing TB therapy in this</mark> setting as follows:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 16</h3>
+    <div class="metrics"><span>7 runs, <b>231 words</b> matched, in passages of 321 words (earlier) and 297 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9-11</span></p>
+      <p>&hellip; World Health Organization | September 2007, 85 (9) Research Barriers to tuberculosis treatment in Tomsk IY Gelmanova et al. Methods <mark class="match">Setting and programme description We conducted this study in the</mark> Tomsk oblast of western Siberia, where the incidence and mortality rates for TB in 2001 were 109.3 and 18.3 per 100 000, respectively. Rates of MDR in Tomsk <mark class="match">were among the highest reported worldwide; MDR among newly diagnosed patients rose from 6.5% in</mark> <mark class="match-diff">1999</mark> <mark class="match">to 12.1% by</mark> 2002. In 1995 Tomsk was one of the first Russian Federation oblasts to implement the DOTS strategy. Tomsk City TB Services (TTBS) <mark class="match">oversees diagnosis, treatment and reporting of adult patients with TB. Suspects undergo sputum smear microscopy and culture at the time of diagnosis. Those who are</mark> culture-positive <mark class="match">also undergo drug sensitivity testing to isoniazid, rifampicin, ethambutol, streptomycin and</mark> <mark class="match-diff">kanamycin.</mark> <mark class="match">Susceptibility is determined using the absolute concentration method on Lowenstein-Jensen medium, based on the following drug concentrations: isoniazid 1</mark> mg/ml, rifampicin 40 mg/ml, ethambutol 5 mg/ml and streptomycin 10 mg/ml. Massachusetts State Laboratory Institute, a supranational reference laboratory, provides external quality control. <mark class="match">Patients diagnosed with active TB are treated according to WHO</mark> recommendations.5 Those with multidrugresistant TB (MDR-TB) <mark class="match">are switched to an individualized regimen based on the drug resistance profile. Treatment is offered three ways: under direct supervision in an inpatient setting, at one of three outpatient clinics or through home-based care. Patients receive drugs daily in each of the outpatient settings. Home-based care is provided for those who are unable to attend outpatient clinics, with nurses delivering</mark> <mark class="match-diff">drugs</mark> <mark class="match">directly to the patients. Some</mark> <mark class="match-diff">patients selfadministered</mark> <mark class="match">drugs during weekends and holidays, and a small proportion self-administered over half of their medications.</mark> Government social services provide free passes for public transport to <mark class="match">all patients treated in ambulatory settings. Travel expenses are not provided for patients who have no public transport services.</mark> <mark class="match-diff">Patients</mark> <mark class="match">undergoing TB</mark> <mark class="match-diff">treatment</mark> <mark class="match">are assessed with repeat sputum smear,</mark> <mark class="match-diff">culture</mark> <mark class="match">and drug-sensitivity testing (DST) in months 2, 3 and 5 as well as at the end of treatment and at six-month intervals thereafter.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;33-36</span></p>
+      <p>3. METHODS 3.1. <mark class="match">Setting and Programme Description We conducted this study in the</mark> Tamale Metropolis, where the incidence and mortality rates of TB in 2009 were 109.3 and 8.3 per 100.000, respectively. Rates of MDR in Tamale Teaching Hospital <mark class="match">were among the highest reported worldwide; MDR among newly diagnosed patients rose from 6.5% in</mark> <mark class="match-diff">2009</mark> <mark class="match">to 12.1% by</mark> 2011. Tamale Teaching Hospital was one of the first in the Northern Region of Ghana to implement the DOTS strategy. Tamale Teaching Hospital (TTH) <mark class="match">oversees diagnosis, treatment and reporting of adult patients with TB. Suspects undergo sputum smear microscopy and culture at the time of diagnosis. Those who are</mark> culture positive <mark class="match">also undergo drug sensitivity testing to isoniazid, rifampicin, ethambutol, streptomycin and</mark> <mark class="match-diff">kamamycin.</mark> <mark class="match">Susceptibility is determined using the absolute concentration method on Lowenstein-Jensen medium, based on the following drug concentrations: isoniazid 1</mark> μg/ml, ethambutol 5 μg/ml and streptomycin. <mark class="match">Patients diagnosed with active TB are treated according to WHO</mark> recommendations. 5 Those with multidrug-resistant TB (MDR- TB) <mark class="match">are switched to an individualized regimen based on the drug resistance profile. Treatment is offered three ways: under direct supervision in an inpatient setting, at one of three outpatient clinics or through home-based care. Patients receive drugs daily in each of the outpatient settings. Home-based care is provided for those who are unable to attend outpatient clinics, with nurses delivering</mark> <mark class="match-diff">drug</mark> <mark class="match">directly to the patients. Some</mark> <mark class="match-diff">patient self-administered</mark> <mark class="match">drugs during weekends and holidays, and a small proportion self-administered over half of their medications.</mark> <mark class="match">All patients treated in ambulatory settings. Travel expenses are not provided for patients who have no public transport services.</mark> <mark class="match-diff">Patient</mark> <mark class="match">undergoing TB</mark> <mark class="match-diff">treatments</mark> <mark class="match">are assessed with repeat sputum smear,</mark> <mark class="match-diff">culture,</mark> <mark class="match">and drug-sensitivity testing (DST) in months 2, 3 and 5 as well as at the end of treatment and at six-month intervals thereafter.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 16</h3>
+    <div class="metrics"><span>7 runs, <b>269 words</b> matched, in passages of 306 words (earlier) and 282 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13-16</span></p>
+      <p>Exposure assessment For each patient, we recorded <mark class="match">the following information collected routinely for all patients undergoing TB therapy</mark> <mark class="match">under the</mark> <mark class="match-diff">TTBS:</mark> <mark class="match">age, gender, address, history of previous TB treatment, clinical signs at presentation, date of diagnosis, all sputum-smear results, all culture results,</mark> <mark class="match">all drug-sensitivity profiles, number of missed doses, dates of missed doses, date of end of treatment, date of default, date of death,</mark> <mark class="match-diff">co-morbidities</mark> <mark class="match">including HIV, employment status at beginning of treatment, history of previous incarceration and diagnosis of chronic</mark> alcoholism and/or drug addiction by a narcologist. Alcoholism is often underdiagnosed in the Russian Federation, therefore we also recorded any note of alcohol abuse that occurred during the treatment period. <mark class="match">We classified</mark> <mark class="match-diff">patients’</mark> <mark class="match">proximity to their assigned clinic on the basis of their home address and the accessibility of public transport. Patients were classified as having</mark> <mark class="match-diff">comorbidities</mark> <mark class="match">potentially associated with side effects if they reported renal insufficiency, liver disease, diabetes mellitus, gastric</mark> ulcers, malignancies, cholecystitis or neurosyphilis. <mark class="match">Outcome assessment We classified patients as non-adherent if they missed more than 20% of the prescribed doses during the treatment period recommended by WHO. In a sensitivity analysis, we identified patients who missed more than 50% of their prescribed doses. Treatment outcomes, including default, were classified according to WHO</mark> guidelines.6 <mark class="match">Patients were classified as having acquired MDR during or subsequent to therapy if they were sensitive to either isoniazid or rifampicin on their first DST but were noted to be resistant to both agents on any later DST.</mark> Statistical <mark class="match">analysis For univariate analyses of non-adherence and default, we used logistic regression to estimate odds ratios (ORs) and 95% confidence intervals (CIs). The</mark> <mark class="match-diff">MantelHaenszel c2</mark> <mark class="match">method or Fisher’s exact test</mark> <mark class="match-diff">were</mark> <mark class="match">used to calculate p-values. Statistical tests were two-sided. We used separate logistic regression models to perform multivariate analyses of the outcomes, adherence and default. The multivariate model included relevant variables with p-values less than 0.2</mark> in univariate analysis, and those for which we had strong expectation of an association. As a sensitivity analysis we repeated &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;37-39</span></p>
+      <p>3.2. Exposure Assessment <mark class="match">The following information collected routinely for all patients undergoing TB therapy</mark> were recorded <mark class="match">under the</mark> <mark class="match-diff">DOTS:</mark> <mark class="match">age, gender, address, history of previous TB treatment, clinical signs at presentation, date of diagnosis, all sputum-smear results, all culture results,</mark> and <mark class="match">all drug-sensitivity profiles, number of missed doses, dates of missed doses, date of end of treatment, date of default, date of death,</mark> <mark class="match-diff">comorbidities</mark> <mark class="match">including HIV, employment status at beginning of treatment, history of previous incarceration and diagnosis of chronic</mark> alcoholism/smoking. <mark class="match">We classified</mark> <mark class="match-diff">patient’</mark> <mark class="match">proximity to their assigned clinic on the basis of their home address and the accessibility of public transport. Patients were classified as having</mark> <mark class="match-diff">co-morbidities</mark> <mark class="match">potentially associated with side effects if they reported renal insufficiency, liver disease, diabetes mellitus, gastric</mark> ulcers and management cholecystitis. 3.3. <mark class="match">Outcome Assessment We classified patients as non-adherent if they missed more than 20% of the prescribed doses during the treatment period recommended by WHO. In a sensitivity analysis, we identified patients who missed more than 50% of their prescribed doses. Treatment outcomes, including default, were classified according to WHO</mark> guidelines. 6 <mark class="match">Patients were classified as having acquired MDR during or subsequent to therapy if they were sensitive to either isoniazid or rifampicin on their first DST but were noted to be resistant to both agents on any later DST.</mark> 3.4. Data <mark class="match">Analysis For univariate analyses of non-adherence and default, we used logistic regression to estimate odds ratios (ORs) and 95% confidence intervals (CIs). The</mark> <mark class="match-diff">Mantel-Haenszel x2</mark> <mark class="match">method or Fisher’s exact test</mark> <mark class="match-diff">was</mark> <mark class="match">used to calculate p-values. Statistical tests were two-sided. We used separate logistic regression models to perform multivariate analyses of the outcomes, adherence and default. The multivariate model included relevant variables with p-values less than 0.2</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>124 words</b> matched, in passages of 133 words (earlier) and 137 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.65</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17</span></p>
+      <p>Kaplan–Meier <mark class="match">survival analysis was used to estimate the time from initiation of therapy to acquisition of</mark> MDR-TB. For patients who did not reach the endpoint, <mark class="match">the data were censored at the time of their last DST. The MDR acquisition time was taken as the mid-point between the last DST without MDR and the first DST with MDR. The log rank test was used to compare time to MDR between strata. The Cox proportional hazards model was used for multivariate analysis. In a</mark> <mark class="match-diff">sub-analysis,</mark> <mark class="match">we also assessed risk factors for early (within</mark> <mark class="match-diff">four</mark> <mark class="match">months of treatment initiation) and late (6 months after treatment initiation) acquisition of MDR. Patients who acquired early MDR were excluded from the analysis of risk factors for late MDR. Analyses were performed using</mark> <mark class="match-diff">Stata</mark> <mark class="match">(version 9.0) and SAS (version 9.1) software.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40</span></p>
+      <p>Kaplan-Meier <mark class="match">survival analysis was used to estimate the time from initiation of therapy to acquisition of</mark> MDR –TB. For patients who did not reach the end of study period, <mark class="match">the data were censored at the time of their last DST. The MDR acquisition time was taken as the mid-point between the last DST without MDR and the first DST with MDR. The log rank test was used to compare time to MDR between strata. The Cox proportional hazards model was used for multivariate analysis. In a</mark> <mark class="match-diff">subanalysis,</mark> <mark class="match">we also assessed risk factors for early (within</mark> <mark class="match-diff">4</mark> <mark class="match">months of treatment initiation) and late (6 months after treatment initiation) acquisition of MDR. Patients who acquired early MDR were excluded from the analysis of risk factors for late MDR. Analyses were performed using</mark> <mark class="match-diff">Strata</mark> <mark class="match">(version 9.0) and SAS (version 9.1) software.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 16</h3>
+    <div class="metrics"><span>6 runs, <b>315 words</b> matched, in passages of 361 words (earlier) and 318 (later)</span><span>substitutions <b>14</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-21</span></p>
+      <p>&hellip; | September 2007, 85 (9) Research Barriers to tuberculosis treatment in Tomsk IY Gelmanova et al. Results Of the 260 <mark class="match">civilian adult patients enrolled in the DOTS treatment programme during the study period,</mark> 3 were residents of psychiatric facilities, <mark class="match">8 died during the first month of therapy and 12 had missing treatment records (Fig. 1). The remaining</mark> <mark class="match-diff">237 patients</mark> <mark class="match">were included in the analysis of non-adherence and default; there were 148 men and 89 women and the mean age was 40. Primary MDR was found in 20 (8.4%) of the patients, and 82 (34.5%) were found to be resistant to at least one drug at the time of diagnosis. Excluded patients were more likely to be male, unemployed, homeless and substance abusers. Among the</mark> <mark class="match-diff">237</mark> <mark class="match">patients included in the study, 20 had MDR on initiation of therapy and 10 had missing initial DSTs; the remaining</mark> <mark class="match-diff">207</mark> <mark class="match">participants were included in the analysis of MDR acquisition.</mark> The 30 patients with initial MDR or missing DSTs were more likely to be male and illicit drug users. <mark class="match">All patients were HIV tested, but since only two were found to be HIV-positive we did not include HIV in our subsequent analyses. Treatment outcomes</mark> <mark class="match-diff">are</mark> <mark class="match">presented in Table</mark> 1 (available at http://www.who. int/bulletin/volumes/85/9/06-038331/ en/index.html). <mark class="match">More than half of those who died (8/14) did so within the</mark> <mark class="match-diff">first month</mark> <mark class="match">of treatment. The overall mortality of patients undergoing DOTS therapy for TB is underestimated, as the data presented in Table 1 exclude results on these patients. Twenty-one (8.8%) of the patients in our cohort defaulted on therapy and 37 (15.6%) took fewer than 80% of their observed prescribed doses. Fifteen patients (6.3%) acquired MDR during the study period, seven during the course of treatment and eight during post-treatment follow-up. Baseline characteristics of those who defaulted or were non-adherent are given in Table 2. In a multivariate model,</mark> <mark class="match-diff">substance abuse</mark> <mark class="match">was identified as the only factor that was strongly associated with</mark> <mark class="match-diff">non-adherence</mark> <mark class="match">with odds ratios for baseline alcohol</mark> dependence – 4.38 <mark class="match">(95% CI:</mark> <mark class="match-diff">1.58–12.60);</mark> <mark class="match">reported</mark> <mark class="match-diff">alcohol</mark> <mark class="match">use in a patient during therapy – 6.35 (95% CI:</mark> 2.27–17.75); and intravenous drug use – 16.64 (95% CI: 3.24–85.56) (Table 3). <mark class="match">The adjusted odds ratio of</mark> <mark class="match-diff">non-adherence</mark> <mark class="match">for those with any kind of substance abuse was 7.30 (95% CI:</mark> <mark class="match-diff">2.89–18.46).</mark> <mark class="match">Substance abuse</mark> was also strongly associated with default, with</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;41-45</span></p>
+      <p>4. RESULTS Of the260 <mark class="match">civilian adult patients enrolled in the DOTS treatment programme during the study period,</mark> <mark class="match">8 died during the first month of therapy and 12 had missing treatment records (Fig. 1). The remaining</mark> <mark class="match-diff">234 patient</mark> <mark class="match">were included in the analysis of non-adherence and default; there were 148 men and 89 women and the mean age was 40. Primary MDR was found in 20 (8.4%) of the patients, and 82 (34.5%) were found to be resistant to at least one drug at the time of diagnosis. Excluded patients were more likely to be male, unemployed, homeless and substance abusers. Among the</mark> <mark class="match-diff">137</mark> <mark class="match">patients included in the study, 20 had MDR on initiation of therapy and 10 had missing initial DSTs; the remaining</mark> <mark class="match-diff">107</mark> <mark class="match">participants were included in the analysis of MDR acquisition.</mark> <mark class="match">All patients were HIV tested, but since only two were found to be HIV-positive we did not include HIV in our subsequent analyses. Treatment outcomes</mark> <mark class="match-diff">were</mark> <mark class="match">presented in Table</mark> 1. <mark class="match">More than half of those who died (8/14) did so within the</mark> <mark class="match-diff">first4 months</mark> <mark class="match">of treatment. The overall mortality of patients undergoing DOTs therapy for TB is underestimated, as the data presented in Table 1 exclude results on these patients. Twenty-one (8.8%) of the patients in our cohort defaulted on therapy and 37 (15.6%) took fewer than 80% of their observed prescribed doses. Fifteen patients (6.3%) acquired MDR during the study period, seven during the course of treatment and eight during post-treatment follow-up. Baseline characteristics of those who defaulted or were non-adherent are given in Table 2. In a multivariate model,</mark> <mark class="match-diff">herbal use</mark> <mark class="match">was identified as the only factor that was strongly associated with</mark> <mark class="match-diff">nonadherence</mark> <mark class="match">with odds ratios for baseline alcohol</mark> dependence-4.38 <mark class="match">(95% CI:</mark> <mark class="match-diff">1.58-12.60);</mark> <mark class="match">reported</mark> <mark class="match-diff">smoking</mark> <mark class="match">use in a patient during therapy – 6.35 (95% CI:</mark> 2.27-17.750;. <mark class="match">the adjusted odds ratio of</mark> <mark class="match-diff">nonadherence</mark> <mark class="match">for those with any kind of substance abuse was 7.30 (95% CI:</mark> <mark class="match-diff">2.89-18.46).</mark> <mark class="match">Substance abuse</mark> (herbal abuse) was also strongly associated with default, with an odds ratio of 15.57 (95% CI: 3.46-70.07) among those with &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>138 words</b> matched, in passages of 156 words (earlier) and 149 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23-25</span></p>
+      <p>DSTs, drug-sensitivity testing; MDR-TB, multidrug resistant TB. an odds ratio of 15.57 (95% CI: 3.46– 70.07) <mark class="match">among those with baseline alcoholism and 5.14 (95% CI:</mark> <mark class="match-diff">0.87–30.25)</mark> <mark class="match">for those with reported alcohol use. Patients with any form of substance abuse had an adjusted odds ratio for default of 11.20 (95% CI:</mark> <mark class="match-diff">2.55–49.17).</mark> <mark class="match">When this analysis was repeated, excluding patients for whom more than 40% of</mark> <mark class="match-diff">doses</mark> <mark class="match">were self-administered, the odds ratios changed by less than 20%.</mark> Table 1 (available at http://www.who. int/bulletin/volumes/85/9/06-038331/ en/index.html) <mark class="match">shows that non-adherence was associated with poor treatment outcomes (OR: 2.43, 95% CI:</mark> <mark class="match-diff">1.05–5.53).</mark> <mark class="match">Sputum-smear positivity was the only factor associated significantly with baseline MDR in both</mark> a univariate analysis (OR=2.4, 95% CI: 1.04–5.57) and in a multivariate <mark class="match">logistic regression model that included age and substance abuse (OR = 3.28, 95% CI:</mark> <mark class="match-diff">1.24–8.68).</mark> <mark class="match">Factors associated significantly with MDR acquisition in a univariate analysis included substance abuse, hospitalization (both at initiation of treatment and later in the course of therapy) and failure to self-administer therapy (Figs. 2, 3, 4; and Table</mark> 4, available at http://www.who.int/bulletin/volumes/ 85/9/06-038331/en/index.html). In the multivariate Cox proportional hazards model, treatment received in the hospital setting (either at &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;45-46</span></p>
+      <p>Substance abuse (herbal abuse) was also strongly associated with default, with an odds ratio of 15.57 (95% CI: 3.46-70.07) <mark class="match">among those with baseline alcoholism and 5.14 (95% CI:</mark> <mark class="match-diff">0.87-30.25)</mark> <mark class="match">for those with reported alcohol use. Patients with any form of substance abuse had an adjusted odds ratio for default of 11.20 (95% CI:</mark> <mark class="match-diff">2.55-49.17).</mark> <mark class="match">When this analysis was repeated, excluding patients for whom more than 40% of</mark> <mark class="match-diff">dose</mark> <mark class="match">were self-administered, the odds ratios changed by less than 20%.</mark> This <mark class="match">shows that non-adherence was associated with poor treatment outcomes (OR: 2.43, 95% CI:</mark> <mark class="match-diff">1.05-5.53).</mark> <mark class="match">Sputum-smear positivity was the only factor associated significantly with baseline MDR in both</mark> univariate analysis (OR = 2.4, 95% CI: 1.04-5.57) and multivariable <mark class="match">logistic regression model that included age and substance abuse (OR = 3.28, 95% CI:</mark> <mark class="match-diff">1.24-8.68).</mark> <mark class="match">Factors associated significantly with MDR acquisition in a univariate analysis included substance abuse, hospitalization (both at initiation of treatment and later in the course of therapy) and failure to self-administer therapy (Figs. 2, 3, 4; and Table</mark> 4. Patients who received treatment in the hospital setting had a substantially higher risk of developing MDR-TB than those whose &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>58 words</b> matched, in passages of 61 words (earlier) and 59 (later)</span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; the hospital setting (either at initiation of therapy or later) was the only remaining independent risk factor for MDR acquisition. <mark class="match">Patients who received treatment in the hospital setting had a substantially higher risk of developing MDR-TB than those whose treatment was confined to the outpatient sector. This was true for those who began DOTS treatment in the hospital setting (adjusted hazard ratio, HR: 6.34;</mark> p = 0.02) <mark class="match">and those who were hospitalized only later in their treatment course (adjusted HR: 6.26;</mark> p = 0.04). Table 5 (available at http://www. who.int/bulletin/volumes/85/9/06- 038331/en/index.html) demonstrates the differing risk factors for early and late acquisition &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; treatment and later in the course of therapy) and failure to self-administer therapy (Figs. 2, 3, 4; and Table 4. <mark class="match">Patients who received treatment in the hospital setting had a substantially higher risk of developing MDR-TB than those whose treatment was confined to the outpatient sector. This was true for those who began DOTs treatment in the hospital setting (adjusted hazard ratio, HR: 6.34;</mark> p=0.02) <mark class="match">and those who were hospitalized only later in their treatment course (adjusted HR: 6.26;</mark> p=0.04).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>40 words</b> matched, in passages of 65 words (earlier) and 41 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36-37</span></p>
+      <p><mark class="match">Notably, non-adherence was not a risk factor for either early or late</mark> acqui- 707 Bulletin of the World Health Organization | September 2007, 85 (9) Research Barriers to tuberculosis treatment in Tomsk IY Gelmanova et al. sition <mark class="match">of MDR. This finding remained true when we conducted a sensitivity analysis in which patients were classified</mark> <mark class="match-diff">non-adherent</mark> <mark class="match">if they missed 40% or more of their prescribed doses.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p><mark class="match">Notably, non-adherence was not a risk factor for either early or late</mark> acquisition <mark class="match">of MDR. This finding remained true when we conducted a sensitivity analysis in which patients were classified</mark> <mark class="match-diff">nonadherent</mark> <mark class="match">if they missed 40% or more of their prescribed doses.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 16</h3>
+    <div class="metrics"><span>5 runs, <b>154 words</b> matched, in passages of 178 words (earlier) and 165 (later)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38-39</span></p>
+      <p><mark class="match">Discussion In this study of non-adherence, default and acquisition of MDR among TB patients in</mark> <mark class="match-diff">Tomsk, substance abuse</mark> <mark class="match">and in-hospital care were identified as two potential obstacles to effective treatment. These results suggest that DOTS</mark> <mark class="match-diff">programmes</mark> <mark class="match">might be more likely to achieve TB control targets if they include interventions aimed at improving adherence by diagnosing and treating substance abuse concurrently with standard TB therapy. They also</mark> <mark class="match-diff">raise</mark> <mark class="match">the possibility that some patients with apparent</mark> drug-sensitive disease also may <mark class="match">be infected with drug-resistant strains that are unmasked upon initiation of therapy. Some patients</mark> also might be <mark class="match">reinfected with drug-resistant strains in the hospital setting, a possibility which emphasizes the need for effective infection-control measures within facilities that care for patients with active</mark> <mark class="match-diff">disease.</mark> <mark class="match">Despite the implementation of</mark> a DOTS programme <mark class="match">and the provision of extensive social services to</mark> <mark class="match-diff">patients</mark> <mark class="match">undergoing TB therapy, non-adherence and default continued in a substantial</mark> proportion of those who initiated treatment in Tomsk. Like TB patients throughout the world, <mark class="match">these patients were burdened with a wide array of social and medical problems: many were unemployed,</mark> had been in prison</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;51-52</span></p>
+      <p>5. <mark class="match">DISCUSSION In this study of non-adherence, default and acquisition of MDR among TB patients in</mark> <mark class="match-diff">Tamale; herbal use</mark> <mark class="match">and in-hospital care were identified as two potential obstacles to effective treatment. These results suggest that DOTS</mark> <mark class="match-diff">program</mark> <mark class="match">might be more likely to achieve TB control targets if they include interventions aimed at improving adherence by diagnosing and treating substance abuse concurrently with standard TB therapy. They also</mark> <mark class="match-diff">raised</mark> <mark class="match">the possibility that some patients with apparent</mark> drugsensitive diseases may also <mark class="match">be infected with drug-resistant strains that are unmasked upon initiation of therapy. Some patients</mark> might also have been <mark class="match">reinfected with drug-resistant strains in the hospital setting, a possibility which emphasizes the need for effective infection-control measures within facilities that care for patients with active</mark> <mark class="match-diff">diseases.</mark> <mark class="match">Despite the implementation of</mark> DOTS programs <mark class="match">and the provision of extensive social services to</mark> <mark class="match-diff">patient</mark> <mark class="match">undergoing TB therapy, non-adherence and default continued in a substantial</mark> proportion. <mark class="match">These patients were burdened with a wide array of social and medical problems: many were unemployed,</mark> while some had been in serious poverty and other social burdens; depression and significant co-morbid conditions. Despite the use of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>38 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>c Not included. or had significant co-morbid conditions. Despite this, alcohol and injection drug use <mark class="match">were the only independent risk factors for non-adherence and default that</mark> <mark class="match-diff">we</mark> <mark class="match">identified. These findings echo those of numerous previous studies that found substance abuse to be the single major factor associated most strongly with non-compliance with TB</mark> regimens.7–15 Our results also agree with these previous studies’ findings that non-adherence has important adverse effects on the outcomes of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;52-53</span></p>
+      <p>&hellip; in serious poverty and other social burdens; depression and significant co-morbid conditions. Despite the use of herbs, alcoholism and smoking <mark class="match">were the only independent risk factors for non-adherence and default that</mark> <mark class="match-diff">were</mark> <mark class="match">identified. These findings echo those of numerous previous studies that found substance abuse to be the single major factor associated most strongly with non-compliance with TB</mark> regimens .Our results also agrees with those previous studies from the World Health Organization (WHO) bulleting in 2000, 2005,2009; findings &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 16</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; with these previous studies’ findings that non-adherence has important adverse effects on the outcomes of TB treatment16,17 – 66% of <mark class="match">all poor outcomes experienced in our cohort occurred among the 16% of</mark> pa-</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;53</span></p>
+      <p>&hellip; Health Organization (WHO) bulleting in 2000, 2005,2009; findings that nonadherence has important adverse effects on the outcomes of TB treatment. <mark class="match">All poor outcomes experienced in our cohort occurred among the 16% of</mark> patients who did not adhere to therapy.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>56 words</b> matched, in passages of 76 words (earlier) and 70 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;46</span></p>
+      <p>Began in hospital 131 76 114 63 94 56 87 62 83 47 tients <mark class="match">who did not adhere to therapy. Despite the clear need for new approaches to this problem,</mark> to date <mark class="match">there has been relatively little research on treatment options for patients with chronic infectious diseases and concomitant</mark> substance misuse or psychiatric problems. The few TB programmes that have explicitly offered patients treatment for substance abuse <mark class="match">generally have demonstrated better outcomes than “unexpanded” DOTS</mark> <mark class="match-diff">programmes.18</mark> <mark class="match">Some even achieve very high cure rates among patient populations in which alcoholism or</mark> injection drug use are common.19 Disappointingly, these successes</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;53-54</span></p>
+      <p>&hellip; effects on the outcomes of TB treatment. All poor outcomes experienced in our cohort occurred among the 16% of patients <mark class="match">who did not adhere to therapy. Despite the clear need for new approaches to this problem,</mark> up to date, <mark class="match">there has been relatively little research on treatment options for patients with chronic infectious diseases and concomitant</mark> herbal misuse. Program that have explicitly offered patient treatment for abuse, <mark class="match">generally have demonstrated better outcomes than “unexpanded” DOTS</mark> <mark class="match-diff">program.</mark> <mark class="match">some even achieve very high cure rates among patient populations in which alcoholism or</mark> herbal use was predominant.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 16</h3>
+    <div class="metrics"><span>10 runs, <b>424 words</b> matched, in passages of 462 words (earlier) and 460 (later)</span><span>substitutions <b>9</b></span>
+      <span>LCS <b>0.11</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;48-51</span></p>
+      <p><mark class="match">This failure has at least three possible explanations. The first is the</mark> general <mark class="match">reluctance to tinker with the specialized “vertical” DOTS</mark> <mark class="match-diff">approach,</mark> <mark class="match">given its success in improving case completion and cure rates in developing and less-developed countries over the past two</mark> decades.20 <mark class="match">Closely related to this are the numerous obstacles faced by multidisciplinary approaches to research and patient care, including the lack of a shared language and space among care providers from different specialties and mutual lack of knowledge of other treatment</mark> approaches.21 <mark class="match">Often the care of TB patients and those with substance-use disorders is relegated to highly specialized practitioners; this offers little opportunity for meaningful interaction or exchange between disciplines. Finally, until recently many physicians without specific expertise in managing alcohol disorders and</mark> injection drug <mark class="match">misuse have assumed that these conditions’</mark> <mark class="match-diff">treatments</mark> <mark class="match">are too complex and intensive to be carried out simultaneously with the treatment of another complex disease. However, recent evidence suggests that brief interventions, social skills training,</mark> <mark class="match-diff">behaviour</mark> <mark class="match">contracting and pharmacotherapy are among the most effective approaches for treatment of substance-use</mark> <mark class="match-diff">disorders.22–24</mark> <mark class="match">These data raise the possibility that integrated management of these most vulnerable TB patients may be within the reach of a unified TB care facility. Our study also suggests that</mark> <mark class="match-diff">nonadherence</mark> <mark class="match">did not contribute to either the early or late occurrence of MDR among patients receiving DOTS in this setting. We considered several other possible explanations for the observation that a group of adherent patients developed</mark> MDR-TB <mark class="match">within 24 months of initiating therapy. First, we speculated</mark> <mark class="match-diff">that</mark> <mark class="match">MDR acquisition might be associated with disease severity, which might in turn be linked to hospitalization. Since the number of new mutations that code for drug resistance will be a function of the bacterial load, it follows that those with a greater disease burden would be at higher risk of developing these</mark> mutations.25 Having adjusted for disease severity by controlling for the presence or absence of cavitary disease <mark class="match">and sputum-smear status, we found that these markers of disease severity were strongly correlated with early acquisition of MDR but not associated with late acquisition. These data suggest that these patients may</mark> harbour multiple <mark class="match">different strains of Mycobacterium TB, some of which may be</mark> drug-resistant. In <mark class="match">these mixed infections, standard</mark> <mark class="match-diff">shortcourse</mark> <mark class="match">therapy may have unmasked the drug-resistant strain population by suppressing the previously dominant drug-sensitive strain. Indeed, van Rie et</mark> al. have described this mechanism in a high-burden population in South Africa.26 <mark class="match">In that study, adherence to a first-line drug therapy was shown to select for a resistant population, while non-adherence led to re-emergence of the drug-susceptible</mark> <mark class="match-diff">strains.</mark> <mark class="match">We also assessed the possibility that patients who developed MDR did so through “amplification” of</mark> <mark class="match-diff">existing</mark> <mark class="match">drug resistance. While this mechanism may have accounted for MDR acquisition in some cases, eight of the thirteen</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;55-57</span></p>
+      <p><mark class="match">This failure has at least three possible explanations. The first is the</mark> <mark class="match">reluctance to tinker with the specialized “vertical” DOTS</mark> <mark class="match-diff">approach;</mark> <mark class="match">given its success in improving case completion and cure rates in developing and less-developed countries over the past two</mark> decades. Secondly, <mark class="match">closely related to this are the numerous obstacles faced by multidisciplinary approaches to research and patient care, including the lack of a shared language and space among care providers from different specialties and mutual lack of knowledge of other treatment</mark> approaches. Thirdly, <mark class="match">often the care of TB patients and those with substance-use disorders is relegated to highly specialized practitioners; this offers little opportunity for meaningful interaction or exchange between disciplines. Finally, until recently many physicians without specific expertise in managing alcohol disorders and</mark> smoking <mark class="match">misuse have assumed that these conditions’</mark> <mark class="match-diff">treatment</mark> <mark class="match">are too complex and intensive to be carried out simultaneously with the treatment of another complex disease. However, recent evidence suggests that brief interventions, social skills training,</mark> <mark class="match-diff">behavior</mark> <mark class="match">contracting and pharmacotherapy are among the most effective approaches for treatment of substance-use</mark> <mark class="match-diff">disorders.</mark> <mark class="match">These data raise the possibility that integrated management of these most vulnerable TB patients may be within the reach of a unified TB care facility. Our study also suggests that</mark> <mark class="match-diff">non-adherence</mark> <mark class="match">did not contribute to either the early or late occurrence of MDR among patients receiving DOTS in this setting. We considered several other possible explanations for the observation that a group of adherent patients developed</mark> several others <mark class="match">within 24 months of initiating therapy. First, we speculated</mark> <mark class="match-diff">the</mark> <mark class="match">MDR acquisition might be associated with disease severity, which might in turn be linked to hospitalization. Since the number of new mutations that code for drug resistance will be a function of the bacterial load, it follows that those with a greater disease burden would be at higher risk of developing these</mark> mutations. Secondly having adjusted for disease severity, by controlling the presence or absence of cavitation <mark class="match">and sputum-smear status, we found that these markers of disease severity were strongly correlated with early acquisition of MDR but not associated with late acquisition. These data suggest that these patients may</mark> harbor <mark class="match">different strains of Mycobacterium TB, some of which may be</mark> drug-resistant.in <mark class="match">these mixed infections, standard</mark> <mark class="match-diff">short-course</mark> <mark class="match">therapy may have unmasked the drug-resistant strain population by suppressing the previously dominant drug-sensitive strain. Indeed, van Rie et</mark> al;2004,have described this mechanism in a high-burden population in South Africa. Thirdly <mark class="match">in that study, adherence to a first-line drug therapy was shown to select for a resistant population, while non-adherence led to re-emergence of the drug-susceptible</mark> <mark class="match-diff">strain.</mark> <mark class="match">We also assessed the possibility that patients who developed MDR did so through “amplification” of</mark> <mark class="match-diff">exiting</mark> <mark class="match">drug resistance. While this mechanism may have accounted for MDR acquisition in some cases, eight of the thirteen</mark> hospitalized patients with this outcome had fully susceptible disease on initiation of therapy.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>151 words</b> matched, in passages of 160 words (earlier) and 179 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;57-58</span></p>
+      <p><mark class="match">hospitalized patients with this outcome had fully susceptible disease on initiation of therapy. Finally, we considered the possibility that some of these patients developed MDR-TB as a result of reinfection with a drug-resistant strain of TB. Reinfection of patients on therapy for</mark> <mark class="match-diff">drugsensitive disease has</mark> <mark class="match">been described in several different high-incidence settings and has been associated with nosocomial</mark> transmission.27–31 Usually, MDR-TB patients in the Russian Federation <mark class="match">are not placed on respiratory precautions in the hospitals or clinics where they receive</mark> care, <mark class="match">so there is opportunity for further spread of drug-resistant strains among patients receiving therapy for</mark> <mark class="match-diff">drug-sensitive</mark> <mark class="match">disease. The finding that substance abuse was a risk factor for late occurrence of MDR also raises the possibility that these patients are at higher risk of exposure to drug-resistant disease or are more susceptible to reinfection than other patients. Future studies on the association between adherence and development of MDR would benefit from molecular typing of sequential isolates in</mark> <mark class="match-diff">patients</mark> <mark class="match">undergoing therapy.</mark> This study was limited by its retrospective study design, as sociodemographic and behavioural variables were abstracted from routine medical assessments &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;57-59</span></p>
+      <p>&hellip; of exiting drug resistance. While this mechanism may have accounted for MDR acquisition in some cases, eight of the thirteen <mark class="match">hospitalized patients with this outcome had fully susceptible disease on initiation of therapy. Finally, we considered the possibility that some of these patients developed MDR-TB as a result of reinfection with a drug-resistant strain of TB. Reinfection of patients on therapy for</mark> <mark class="match-diff">drug-sensitive diseases had</mark> <mark class="match">been described in several different high-incidence settings and has been associated with nosocomial</mark> transmission(A. Kruuner) 2001. Usually, MDR –TB patients in the Tamale Metropolitan Area <mark class="match">are not placed on respiratory precautions in the hospitals or clinics where they receive</mark> care. This is because our doctors and nurses do not understand the importance of respiratory precautions <mark class="match">so there is opportunity for further spread of drug-resistant strains among patients receiving therapy for</mark> <mark class="match-diff">drugsensitive</mark> <mark class="match">disease. The finding that substance abuse was a risk factor for late occurrence of MDR also raises the possibility that these patients are at higher risk of exposure to drug-resistant disease or are more susceptible to Reinfection than other patients. Future studies on the association between adherence and development of MDR would benefit from molecular typing of sequential isolates in</mark> <mark class="match-diff">patient</mark> <mark class="match">undergoing therapy.</mark> As shown in the graph, detection rate increased to the peak in 2008, plateauedin 2009 and then increase to the &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical applications of retrograde auto (44 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Clinical applications of retrograde autologous priming in cardiopulmonary bypass in pediatric cardiac surgery &harr; Strategies to minimize the usage of homologous blood during cardiopulmonary bypass in children weighting less than 20 kg operated for congenital heart disease</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Clinical applications of retrograde autologous priming in cardiopulmonary bypass in pediatric cardiac surgery</h2><p class="meta">Fu, G.W., Nie, Y.F., Jiao, Z.Y., Zhao, W.Z. &middot; 2016</p><a class="doi" href="https://doi.org/10.1590/1414-431x20165138">doi.org/10.1590/1414-431x20165138</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Strategies to minimize the usage of homologous blood during cardiopulmonary bypass in children weighting less than 20 kg operated for congenital heart disease</h2><p class="meta">Eugeniu Vârlan, Liviu Maniuc, Svetlana Cebotari, Iurie Guzgan &middot; 2017</p><a class="doi" href="https://doi.org/10.15761/icm.1000109">doi.org/10.15761/icm.1000109</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>47%</strong> of the later article (2017) &middot; <strong>58%</strong> of the earlier (2016)</span> <span>matched words <strong>1,569</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>44</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 1 (Table 1 (later Table 3)), as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1455/3c65616a251b42fe.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 2 (Tables 2 and 3 (later Table 4)), as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1455/e8575df92f86c4cd.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>44</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>41 words</b> matched, in passages of 45 words (earlier) and 46 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>Department of Cardiovascular Surgery, The First Affiliated Hospital of Zhengzhou University, Zhengzhou, Henan, China Abstract <mark class="match">Retrograde autologous priming (RAP) has been routinely applied in cardiac</mark> pediatric cardiopulmonary bypass (CPB). <mark class="match">However, this technique is performed in pediatric patients weighing more than 20 kg, and research about its application in pediatric patients weighing less than 20 kg is still</mark> <mark class="match-diff">scarce.</mark> <mark class="match">This study</mark> explored the clinical application of RAP in CPB in pediatric patients undergoing cardiac surgery. Sixty pediatric patients scheduled for cardiac &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p><mark class="match">Retrograde autologous priming (RAP) has been routinely applied in cardiac</mark> adult and paediatric CPB [2]. <mark class="match">However, this technique is performed in pediatric patients weighing more than 20 kg, and research about its application in pediatric patients weighing less than 20 kg is still</mark> <mark class="match-diff">disputable.</mark> <mark class="match">This study</mark> touched upon the clinical application of RAP in CPB in infant patients undergoing cardiac surgery. With the increasing number of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3</span></p>
+      <p>procedure is carried out <mark class="match">in pediatric patients</mark> <mark class="match-diff">with</mark> <mark class="match">more than 20 kg, and research about its application in pediatric patients</mark> <mark class="match-diff">with</mark> <mark class="match">less than 20 kg is still</mark> scarce. In infants and young children blood volume is small, and therefore the effect of RAP on hemodynamic is greater &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>Retrograde autologous priming (RAP) has been routinely applied in cardiac adult and paediatric CPB [2]. However, this technique is performed <mark class="match">in pediatric patients</mark> <mark class="match-diff">weighing</mark> <mark class="match">more than 20 kg, and research about its application in pediatric patients</mark> <mark class="match-diff">weighing</mark> <mark class="match">less than 20 kg is still</mark> disputable. This study touched upon the clinical application of RAP in CPB in infant patients undergoing cardiac surgery. With the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>154 words</b> matched, in passages of 154 words (earlier) and 155 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;2</span></p>
+      <p>Key words: Cardiopulmonary bypass; Retrograde autologous priming; Cardiac surgery Introduction <mark class="match">With the increasing number of performed cardiac surgeries, priming technique in cardiopulmonary bypass (CPB) has become an important area of research. Complex cardiovascular surgery will often</mark> <mark class="match-diff">require</mark> <mark class="match">a large amount of banked blood or blood products, which are commonly limited, and may cause immune response problems, virus dissemination, and others. This encourages physicians to explore blood conservation measures that can reduce the need for allogeneic blood transfusion. At the same time, priming of conventional crystal solution in CPB will inevitably cause serious</mark> <mark class="match-diff">hemodilution</mark> <mark class="match">and reduction of plasma colloid osmotic pressure, which will produce adverse effects</mark> <mark class="match-diff">(1–4).</mark> <mark class="match">It has been demonstrated that the applications of retrograde autologous priming (RAP) in adult rheumatic heart disease and cardiac surgeries for coronary heart diseases can improve the hematocrit (Hct) level, reduce</mark> <mark class="match">postoperative chest drainage volume and allogeneic blood transfusion, indicating that RAP is a safe and cost-effective blood conservation technique</mark> <mark class="match-diff">(5–8).</mark> <mark class="match">The application of RAP in pediatric CPB</mark> can reduce priming volume, and keep a high Hct level during trans-instrument process (9). However, this</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>&hellip; is still disputable. This study touched upon the clinical application of RAP in CPB in infant patients undergoing cardiac surgery. <mark class="match">With the increasing number of performed cardiac surgeries, priming technique in cardiopulmonary bypass (CPB) has become an important area of research. Complex cardiovascular surgery will often</mark> <mark class="match-diff">requires</mark> <mark class="match">a large amount of banked blood or blood products, which are commonly limited, and may cause immune response problems, virus dissemination, and others. This encourages physicians to explore blood conservation measures that can reduce the need for allogeneic blood transfusion. At the same time, priming of conventional crystal solution in CPB will inevitably cause serious</mark> <mark class="match-diff">haemodilution</mark> <mark class="match">and reduction of plasma colloid osmotic pressure, which will produce adverse effects</mark> <mark class="match-diff">[25-26].</mark> <mark class="match">It has been demonstrated that the applications of retrograde autologous priming (RAP) in adult rheumatic heart disease and cardiac surgeries for coronary heart diseases can improve the hematocrit (Hct) level, reduce</mark> the <mark class="match">postoperative chest drainage volume and allogeneic blood transfusion, indicating that RAP is a safe and cost-effective blood conservation technique</mark> <mark class="match-diff">[27].</mark> <mark class="match">The application of RAP in pediatric CPB</mark> reduces priming volume, and keeps a high Hct level during bypass [28]. In infants and young children the blood volume &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>90 words</b> matched, in passages of 103 words (earlier) and 101 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; research about its application in pediatric patients with less than 20 kg is still scarce. In infants and young children <mark class="match">blood volume is small, and therefore the effect of RAP on hemodynamic is greater than in adults. Therefore, the application of RAP to infants and young children is limited.</mark> Our research center has been successfully applying RAP to adults and children 420 <mark class="match">kg. We believe that, as blood volume of infants is less than</mark> <mark class="match">of adults, moderately reducing the volume of priming solution could result in an improved outcome in mitigating the</mark> <mark class="match-diff">hemodilution.</mark> <mark class="match">In this study, we applied RAP in CPB in pediatric patients with</mark> <mark class="match">body weight within</mark> <mark class="match-diff">15</mark> <mark class="match">and 20 kg, and investigated whether it can reduce the perioperative blood transfusion volume.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13-15</span></p>
+      <p>&hellip; pediatric CPB reduces priming volume, and keeps a high Hct level during bypass [28]. In infants and young children the <mark class="match">blood volume is small, and therefore the effect of RAP on hemodynamic is greater than in adults. Therefore, the application of RAP to infants and young children is limited.</mark> We have been successfully applying RAP to children &lt;20 <mark class="match">kg. We believe that, as blood volume of infants is less than</mark> that <mark class="match">of adults, moderately reducing the volume of priming solution could result in an improved outcome in mitigating the</mark> <mark class="match-diff">haemodilution.</mark> <mark class="match">In this study, we applied RAP in CPB in pediatric patients with</mark> the <mark class="match">body weight within</mark> <mark class="match-diff">13</mark> <mark class="match">and 20 kg, and investigated whether it can reduce the perioperative blood transfusion volume.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>32 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; Hospital of Zhengzhou University, who required CPB from September 2013 to June 2014, were invited to participate. Inclusion criteria were: <mark class="match">body weight of</mark> <mark class="match-diff">15–20</mark> <mark class="match">kg; preoperative hemoglobin (HB) level higher than, or equal to 100 g/L; and were elective for CPB intracardiac correction. Exclusion criteria were: CPB longer than</mark> <mark class="match-diff">120</mark> <mark class="match">min and</mark> exhibited difficulties in removing treatment instruments. According to the above criteria, a total of 60 patients were included. For this &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; ± 1.7 years average age, were divided into 2 groups experimental (125 children) and control (125children). Inclusion criteria were: the <mark class="match">body weight of</mark> <mark class="match-diff">13-20</mark> <mark class="match">kg; preoperative hemoglobin (HB) level higher than, or equal to 100 g/L; and were elective for CPB intracardiac correction. Exclusion criteria were: CPB longer than</mark> <mark class="match-diff">80</mark> <mark class="match">min and</mark> any difficulties impermissible during surgery. For this single-blind experiment, the patients were divided into the control group (n=125) and the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>67 words</b> matched, in passages of 72 words (earlier) and 86 (later)</span><span>substitutions <b>10</b></span>
+      <span>LCS <b>0.10</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;8</span></p>
+      <p>group (n=27) using the random number table technique. Among the control group, 12 patients <mark class="match">were submitted to auricular septal defect repairing (ASDR),</mark> <mark class="match-diff">19</mark> <mark class="match">patients were submitted to ventricular septal defect repairing (VSDR), and</mark> <mark class="match-diff">2</mark> <mark class="match">patients had tetralogy of Fallot (TOF) repair.</mark> <mark class="match-diff">Among</mark> <mark class="match">the experimental group,</mark> <mark class="match-diff">11</mark> <mark class="match">patients had</mark> <mark class="match-diff">ASDR, 14</mark> <mark class="match">patients had</mark> <mark class="match-diff">VSDR,</mark> <mark class="match">and</mark> <mark class="match-diff">2</mark> <mark class="match">patients had</mark> endocardial cushion defect procedure. All <mark class="match">patients in the control group completed the surgery, while 1 patient</mark> <mark class="match-diff">in</mark> <mark class="match">the experimental group was excluded because the</mark> <mark class="match-diff">operation</mark> <mark class="match">time was longer than</mark> 120 min. The CONSORT diagram is shown in Figure 1. The general information of the two groups is shown in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;17</span></p>
+      <p>&hellip; (n=125) and the experimental group (n=125) using the random number table technique. Among the patients of the control group, 48 <mark class="match">were submitted to auricular septal defect repairing (ASDR),</mark> <mark class="match-diff">68</mark> <mark class="match">patients were submitted to ventricular septal defect repairing (VSDR), and</mark> <mark class="match-diff">9</mark> <mark class="match">patients had tetralogy of Fallot (TOF) repair.</mark> <mark class="match-diff">In</mark> <mark class="match">the experimental group,</mark> <mark class="match-diff">64</mark> <mark class="match">patients had</mark> <mark class="match-diff">VSDR, 44</mark> <mark class="match">patients had</mark> <mark class="match-diff">ASDR,</mark> <mark class="match">and</mark> <mark class="match-diff">17</mark> <mark class="match">patients had</mark> ASDR with the correction of anomalous drainage of one, two, or three pulmonary veins (ADPV) (Table 2). All the <mark class="match">patients in the control group completed the surgery, while 1 patient</mark> <mark class="match-diff">from</mark> <mark class="match">the experimental group was excluded because the</mark> <mark class="match-diff">CPB</mark> <mark class="match">time was longer than</mark> 80 min. All the patients were operated on by one operating team (surgeon, anesthesiologist and perfusionist).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 16</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>Braz J Med Biol Res | doi: 10.1590/1414-431X20165138 Retrograde autologous priming in pediatric cardiac surgery 2/6 <mark class="match">Surgical methods A longitudinal incision was performed at the sternum</mark> median or the fourth right subaxillary rib, and the heart was exposed. The ascending aorta and right atrium were isolated, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p><mark class="match">Surgical methods A longitudinal incision was performed at the sternum</mark> median, and the heart was exposed. The ascending aorta and the right atrium were isolated, and the aortic cannulae 12-14 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>&hellip; Co., Ltd., China), for establishing the CPB. The infantile membrane oxygenator (Xijing Medical Supplies Co., Ltd.) was used intraoperatively. After <mark class="match">body temperature was cooled to 34°C, the ascending aorta was</mark> <mark class="match-diff">blocked,</mark> <mark class="match">and the antegrade perfusion with</mark> 4oC crystal cardioplegic solution (20 mL/kg) was performed, followed by another intraoperative perfusion after 30 min interval (1/2 of the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20</span></p>
+      <p>Volume 1(2): 3-5 Int Clin Med, 2017 doi: 10.15761/ICM.1000109 After the <mark class="match">body temperature was cooled to 34°C, the ascending aorta was</mark> <mark class="match-diff">clamped,</mark> <mark class="match">and the antegrade perfusion with</mark> pump potassium 40 ml/ hour , blood cardioplegia (20 mL/kg) was performed, followed by the second intraoperative perfusion after 20-30 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 16</h3>
+    <div class="metrics"><span>10 runs, <b>301 words</b> matched, in passages of 337 words (earlier) and 347 (later)</span><span>substitutions <b>13</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12-16</span></p>
+      <p>&hellip; were placed on heart surface to protect myocardium. The CPB continued to operate after ascending aorta was opened, for a <mark class="match">duration of not less than 1/4 of the aortic blocking time. After surgery,</mark> <mark class="match">patients were monitored and treated in the intensive care unit (ICU). RAP method All</mark> <mark class="match">children were actively supplemented with crystalloid or colloid solution before</mark> <mark class="match-diff">surgery,</mark> <mark class="match">to avoid lack of circulating blood volume due to fasting. For the experimental group a sodium chloride compound priming solution was used to pre-fill the circulation</mark> <mark class="match-diff">pipes</mark> <mark class="match">and</mark> <mark class="match-diff">exhaust</mark> <mark class="match">air. After the patients were heparinized, the aortic cannulation was connected, and the inner loop and connecting</mark> <mark class="match-diff">pipe</mark> <mark class="match">were opened, so that the blood inside the arterial</mark> <mark class="match-diff">pipe</mark> <mark class="match">could slowly return and replace the same amount of priming solution (stored in a spare bag). When the</mark> <mark class="match-diff">pipe</mark> <mark class="match">from the</mark> pulmonary artery membrane <mark class="match">to the aortic cannulation site was completely filled with blood, the arterial</mark> <mark class="match-diff">pipe</mark> <mark class="match">was clamped. The vena cava cannulation was connected, and the occlusion clamp of venous drainage tube was slowly opened. The venous blood was used to completely replace the liquid inside the venous</mark> tube. <mark class="match">Meanwhile, the same amount of liquid was pumped and stored in a spare bag. During surgery,</mark> <mark class="match">blood pressure, electrocardiogram and blood oxygen saturation of patients were closely monitored. If necessary, vasoactive agents were used to reduce the adverse effect of RAP on hemodynamics. If</mark> <mark class="match">blood pressure dropped to</mark> <mark class="match-diff">o60</mark> <mark class="match">mmHg,</mark> <mark class="match-diff">4–10 mg desoxyepinephrine</mark> <mark class="match">was immediately injected</mark> <mark class="match-diff">iv</mark> <mark class="match">to elevate blood pressure. If no reaction on blood pressure was achieved after</mark> <mark class="match-diff">desoxyepinephrine</mark> <mark class="match">injection, the RAP was immediately interrupted, and the priming with suspended red blood</mark> cells, plasma <mark class="match">and albumin was performed. In the control group, the volume of banked blood was calculated as follows:</mark> Volumebanked blood = 600  Hcttarget – blood volume  (Hctpreoperative – Hcttarget)/Hctbanked blood. The banked blood, 100 mL of plasma and 10 g of 25% <mark class="match">albumin were added to CPB circuit to replace the exact volume of the priming solution. CPB management The surgeries were performed using CPB machine</mark> from Stocker S5, (Italy). <mark class="match">During CPB operation, the exogenous liquid input was reduced, and the conditions maintained as follows:</mark> colloid osmotic pressure 412 mmHg, temperature 21–23°C, average blood pressure 440 mmHg, CPB flow 120–150 mL/kg. When the average blood &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;20-23</span></p>
+      <p>&hellip; cardioplegia). The aortic clamp time was 20-70 min. The CPB continued to operate after the ascending aorta was declamped, for <mark class="match">duration of not less than 1/4 of the aortic blocking time. After surgery,</mark> the <mark class="match">patients were monitored and treated in the intensive care unit (ICU). RAP method All</mark> the <mark class="match">children were actively supplemented with crystalloid or colloid solution before</mark> <mark class="match-diff">surgery</mark> <mark class="match">to avoid lack of circulating blood volume due to fasting. For the experimental group a sodium chloride compound priming solution was used to pre-fill the circulation</mark> <mark class="match-diff">tubes</mark> <mark class="match">and</mark> <mark class="match-diff">debubbling</mark> <mark class="match">air. After the patients were heparinized, the aortic cannulation was connected, and the inner loop and connecting</mark> <mark class="match-diff">tubes</mark> <mark class="match">were opened, so that the blood inside the arterial</mark> <mark class="match-diff">tube</mark> <mark class="match">could slowly return and replace the same amount of priming solution (stored in a spare bag). When the</mark> <mark class="match-diff">tube</mark> <mark class="match">from the</mark> oxygenator <mark class="match">to the aortic cannulation site was completely filled with blood, the arterial</mark> <mark class="match-diff">tube</mark> <mark class="match">was clamped. The vena cava cannulation was connected, and the occlusion clamp of venous drainage tube was slowly opened. The venous blood was used to completely replace the liquid inside the venous</mark> tube (antegrade autologous blood priming). <mark class="match">Meanwhile, the same amount of liquid was pumped and stored in a spare bag. During surgery,</mark> the <mark class="match">blood pressure, electrocardiogram and blood oxygen saturation of patients were closely monitored. If necessary, vasoactive agents were used to reduce the adverse effect of RAP on hemodynamics. If</mark> the systolic <mark class="match">blood pressure dropped to</mark> <mark class="match-diff">&lt;60</mark> <mark class="match">mmHg,</mark> <mark class="match-diff">4-10 μg norepinephrine</mark> <mark class="match">was immediately injected</mark> <mark class="match-diff">intravenously</mark> <mark class="match">to elevate blood pressure. If no reaction on blood pressure was achieved after</mark> <mark class="match-diff">norepinephrine</mark> <mark class="match">injection, the RAP was immediately interrupted, and the priming with suspended red blood</mark> cells <mark class="match">and albumin was performed. In the control group, the volume of banked blood was calculated as follows:</mark> Volume of donors’ blood = 320 × Hct target - blood volume × (Hct preoperative – Hct target)/Hct banked blood. The fresh (&lt;5 days age) blood, and 25ml of 20% <mark class="match">albumin were added to CPB circuit to replace the exact volume of the priming solution. CPB management The surgeries were performed using CPB machine</mark> “Perfusion system 1” (“Terumo”). <mark class="match">During CPB operation, the exogenous liquid input was reduced, and the conditions maintained as follows:</mark> the colloid osmotic pressure &gt;275 mosm/l, the body temperature 32- 34°C, the average blood pressure &gt;40 mmHg, CPB flow 120-150 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 16</h3>
+    <div class="metrics"><span>6 runs, <b>180 words</b> matched, in passages of 201 words (earlier) and 201 (later)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16-19</span></p>
+      <p>&hellip; the operation was immediately interrupted, and priming with suspended red blood cells, plasma and albumin was performed. After CPB, the <mark class="match">ultrafiltration and transfusion of blood products were used according to the patient Hct level (target Hct</mark> 40.27) and colloid osmotic pressure. Observation of related indicators <mark class="match">Hct and lactate (Lac) levels were recorded before surgery. During surgery, the CPB time, aortic</mark> <mark class="match-diff">blocking</mark> <mark class="match">time and the intraoperative blood transfusion were recorded. In addition, Hct and Lac values</mark> at <mark class="match">15 min after the beginning (T2) and at the end (T3) of CPB were recorded. After surgery, the mechanical ventilation time, ICU time, hospitalization duration and postoperative blood transfusion were recorded. In addition, the Hct value at 2 h after surgery (T4) was recorded. Statistical analysis</mark> Statistical analysis was carried out using the SPSS17.0 <mark class="match">software (SPSS Inc., USA). Data are reported as means ±SD. Comparisons between the two groups were performed using the two-sample t-test.</mark> <mark class="match-diff">Po0.05</mark> <mark class="match">was considered to be statistically significant. Results</mark> Overall treatment outcome <mark class="match">One case in the experimental group was excluded because the</mark> <mark class="match-diff">operation</mark> <mark class="match">time was longer than</mark> <mark class="match-diff">120</mark> <mark class="match">min. All</mark> <mark class="match">patients of the experimental group completed RAP, and only</mark> <mark class="match-diff">2</mark> <mark class="match">patients were administrated</mark> <mark class="match-diff">desoxyepinephrine</mark> <mark class="match">for unstable blood pressure. The experimental group significantly reduced priming amount, and</mark> <mark class="match-diff">17</mark> <mark class="match">patients had no allogeneic blood transfusion perioperatively, while</mark> <mark class="match-diff">26</mark> <mark class="match">patients of the control group</mark> received allogeneic blood transfusion. All patients were discharged successfully, and exhibited no blood transfusion-induced complications during hospitalization.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24-28</span></p>
+      <p>blood cells, and albumin was performed. After CPB, the modified <mark class="match">ultrafiltration and transfusion of blood products were used according to the patient Hct level (target Hct</mark> &gt;0.40) and normal colloid osmotic pressure. CPB time, AORTIC CLAMP time, blood transfusion <mark class="match">Hct and lactate (Lac) levels were recorded before surgery. During surgery, the CPB time, aortic</mark> <mark class="match-diff">clamp</mark> <mark class="match">time and the intraoperative blood transfusion were recorded. In addition, Hct and Lac values</mark> <mark class="match">15 min after the beginning (T2) and at the end (T3) of CPB were recorded. After surgery, the mechanical ventilation time, ICU time, hospitalization duration and postoperative blood transfusion were recorded. In addition, the Hct value at 2 h after surgery (T4) was recorded. Statistical analysis</mark> was carried out using the SPSS 14.0 <mark class="match">software (SPSS Inc., USA). Data are reported as means ±SD. Comparisons between the two groups were performed using the two-sample t-test.</mark> <mark class="match-diff">P&lt;0.05</mark> <mark class="match">was considered to be statistically significant. Results</mark> <mark class="match">One case in the experimental group was excluded because the</mark> <mark class="match-diff">CPB</mark> <mark class="match">time was longer than</mark> <mark class="match-diff">80</mark> <mark class="match">min. All</mark> the <mark class="match">patients of the experimental group completed RAP, and only</mark> <mark class="match-diff">12</mark> <mark class="match">patients were administrated</mark> <mark class="match-diff">norepinephrine</mark> <mark class="match">for unstable blood pressure. The experimental group significantly reduced priming amount, and</mark> <mark class="match-diff">101</mark> <mark class="match">patients had no allogeneic blood transfusion perioperatively, while</mark> <mark class="match-diff">76</mark> <mark class="match">patients of the control group</mark> have not received allogeneic blood transfusion. Perioperative and postoperative transfusion of homologous blood (red blood cells) needed 73 (24 children &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 31 words (earlier) and 29 (later)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;19-20</span></p>
+      <p>&hellip; 17 patients had no allogeneic blood transfusion perioperatively, while 26 patients of the control group received allogeneic blood transfusion. All <mark class="match">patients were discharged successfully, and exhibited no blood transfusion-induced complications during hospitalization.</mark> Comparison of <mark class="match">general information There were no significant differences in gender, age, body weight or other general information between</mark> two groups (P40.05). Furthermore, the preoperative Lac, creatinine,</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;28-29</span></p>
+      <p>&hellip; from experimental group and 49 from control group), that make up only 29.2% of the whole study group. All the <mark class="match">patients were discharged successfully, and exhibited no blood transfusion-induced complications during hospitalization.</mark> <mark class="match">General information There were no significant differences in gender, age, body weight or other general information between</mark> the two groups (P&gt;0.05). Furthermore, the preoperative Lac, creatinine, urea and Hct levels between the two groups showed no significant &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 16</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p>&hellip; Biol Res | doi: 10.1590/1414-431X20165138 Retrograde autologous priming in pediatric cardiac surgery 3/6 urea nitrogen, left ventricular ejection fraction (LVEF) <mark class="match">and Hct levels between the two groups showed no significant difference</mark> (P40.05; Table 1).</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;29</span></p>
+      <p>&hellip; in gender, age, body weight or other general information between the two groups (P&gt;0.05). Furthermore, the preoperative Lac, creatinine, urea <mark class="match">and Hct levels between the two groups showed no significant difference</mark> (P&gt;0.05 Table 3).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>97 words</b> matched, in passages of 99 words (earlier) and 106 (later)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;22</span></p>
+      <p>&hellip; CPB time, aortic blocking time, T2-Lac or T3-Lac between the two groups (P40.05). However, the T2-Hct and T3-Hct values, and <mark class="match">intraoperative blood transfusion exhibited significant differences between the two groups</mark> <mark class="match-diff">(Po0.05;</mark> <mark class="match">Table 2). Hct levels in the experimental group were lower than those in the control group, but still maintained at</mark> <mark class="match-diff">40.25</mark> <mark class="match">(except</mark> <mark class="match-diff">in two</mark> <mark class="match">cases), which met the</mark> <mark class="match-diff">requirement</mark> <mark class="match">for intraoperative blood management</mark> (Hct 40.25). <mark class="match">In addition, the blood gas results were normal, and there was no difference in oxygen metabolism between the two groups, indicating that hemodynamics was stable during CPB in both groups. In order to further improve the Hct level (the target being</mark> <mark class="match-diff">40.27),</mark> <mark class="match">the modified ultrafiltration was performed in both groups. According to the</mark> residual blood volume in CPB circuit, the ultrafiltration volume was set as 300–450 mL.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;30</span></p>
+      <p>&hellip; clamp time, T2-Lac or T3-Lac between the two groups (P&gt;0.05) (Tabl .4). However, the T2-Hct and T3-Hct values, and the <mark class="match">intraoperative blood transfusion exhibited significant differences between the two groups</mark> <mark class="match-diff">(P&lt;0.05;</mark> <mark class="match">Table 2). Hct levels in the experimental group were lower than those in the control group, but still maintained at</mark> <mark class="match-diff">&gt;0.25</mark> <mark class="match">(except</mark> <mark class="match-diff">for twelwe</mark> <mark class="match">cases), which met the</mark> <mark class="match-diff">requirements</mark> <mark class="match">for intraoperative blood management</mark> (added blood to 12 children to target Hct &gt;0.25). <mark class="match">In addition, the blood gas results were normal, and there was no difference in oxygen metabolism between the two groups, indicating that hemodynamics was stable during CPB in both groups. In order to further improve the Hct level (the target being</mark> <mark class="match-diff">&gt;0.40),</mark> <mark class="match">the modified ultrafiltration was performed in both groups. According to the</mark> target</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>188 words</b> matched, in passages of 206 words (earlier) and 196 (later)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23-24</span></p>
+      <p>Postoperative indicators <mark class="match">There was no significant difference in T4-Hct value, mechanical ventilation time, ICU time, hospitalization</mark> duration or postoperative blood transfusion between the two groups (P40.05; Table 3). <mark class="match">At 2h postoperative, Hct levels in experimental group were higher than the control group, but the difference was not significant. Discussion There exist various degrees of hemodilution in CPB, which may exhibit advantages such as reduced peripheral vascular resistance, improved microcirculation perfusion, and reduced blood destruction. Excessive hemodilution may lead to kidney damages and affect other</mark> <mark class="match-diff">organs’</mark> <mark class="match">perfusion. Therefore, moderate hemodilution is an important part of CPB management</mark> <mark class="match-diff">(10).</mark> <mark class="match">Blood conservation has already been vastly studied in CPB research, which includes preoperative autologous preservation, intraoperative hemodilution, and autologous transfusion</mark> <mark class="match-diff">(11,12).</mark> <mark class="match">Many years of clinical trials, as well as the improvement of</mark> artificial membrane oxygenators and CPB pipelines, <mark class="match">resulted in the progress of adult CPB, advancing from blood priming to almost bloodless priming, currently. In pediatric CPB,</mark> <mark class="match">priming amount should be relatively larger. Therefore, the need for allogeneic blood priming still cannot be avoided in small children. However, apart from having a high risk for immune response problems and disease transmission, banked blood may have shortcomings such as decreased erythrocyte deformability, hemolysis, acidosis, abnormal inflammatory responses of white blood cells, and</mark> others (13–15). Therefore, in recent years, studies are aiming at reducing allogeneic blood priming in pediatric patients, and</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;34-35</span></p>
+      <p><mark class="match">There was no significant difference in T4-Hct value, mechanical ventilation time, ICU time, hospitalization</mark> duration. <mark class="match">At 2h postoperative, Hct levels in experimental group were higher than the control group, but the difference was not significant. Discussion There exist various degrees of hemodilution in CPB, which may exhibit advantages such as reduced peripheral vascular resistance, improved microcirculation perfusion, and reduced blood destruction. Excessive hemodilution may lead to kidney damages and affect other</mark> <mark class="match-diff">organs</mark> <mark class="match">perfusion. Therefore, moderate hemodilution is an important part of CPB management</mark> <mark class="match-diff">[29].</mark> <mark class="match">Blood conservation has already been vastly studied in CPB research, which includes preoperative autologous preservation, intraoperative hemodilution, and autologous transfusion</mark> <mark class="match-diff">[9].</mark> <mark class="match">Many years of clinical trials, as well as the improvement of</mark> membrane oxygenators and CPB tube lines, <mark class="match">resulted in the progress of adult CPB, advancing from blood priming to almost bloodless priming, currently. In pediatric CPB,</mark> the <mark class="match">priming amount should be relatively larger. Therefore, the need for allogeneic blood priming still cannot be avoided in small children. However, apart from having a high risk for immune response problems and disease transmission, banked blood may have shortcomings such as decreased erythrocyte deformability, hemolysis, acidosis, abnormal inflammatory responses of white blood cells, and</mark> others. Therefore, in recent years, studies are aimed at reducing allogeneic blood priming in pediatric patients, and important progress has &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>305 words</b> matched, in passages of 325 words (earlier) and 311 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.64</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29-32</span></p>
+      <p>Retrograde autologous priming in pediatric cardiac surgery 4/6 <mark class="match">important progress has been achieved in children and infants with enough body weight</mark> <mark class="match-diff">(420</mark> <mark class="match">kg). This study targeted pediatric patients with body weight within</mark> <mark class="match-diff">15–20</mark> <mark class="match">kg. Our results indicated that the experimental group, which did not use banked blood, obtained outcomes similar to the control group. Patients with body weight</mark> <mark class="match-diff">o20</mark> <mark class="match">kg have less blood volume then necessary for RAP, which would likely affect hemodynamic stability. Therefore, to perform RAP, blood volume should be positively supplemented before surgery, thus avoiding inadequate circulating blood volume, caused by fasting. During this operation, the patient’s blood pressure, echocardiogram and oxygen saturation should be closely monitored, and anesthesiologists, surgeons and CPB physicians should cooperate closely. Vasoactive drugs should be administered when necessary to reduce the adverse effects of RAP towards hemodynamics. As for patients who show poor heart functions, or signs of intolerance for the RAP technique, the operation should be interrupted promptly. Furthermore, this technique must</mark> consider <mark class="match">the overall condition of the patients, and a combination with other blood conservation methods, such as modified ultrafiltration, might be considered to achieve the best blood-protective effects and improve</mark> prognosis (16,17). Successful implementation of the combined application of RAP and other bloodsaving methods has been reported (18,19). <mark class="match">In cardiac surgery, the probability of using allogeneic blood in infants and young children is relatively higher than in adults. At present, blood source is relatively</mark> <mark class="match-diff">limited,</mark> <mark class="match">therefore using less or not using any banked blood can be an advantage. The successful application of RAP in children with body weight</mark> <mark class="match-diff">o20</mark> <mark class="match">kg can result in satisfactory Hct levels in CPB, and maintain stable hemodynamics. This can effectively ease the situation</mark> of <mark class="match">lack of banked blood, and avoid the risk of various complications and infectious diseases related to blood transfusion. In conclusion, RAP can effectively reduce the hemodilution in CPB when using less or not using any banked blood, while meeting the intraoperative perfusion conditions, and decreasing the perioperative blood transfusion volume in pediatric patients.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;35-38</span></p>
+      <p>&hellip; blood cells, and others. Therefore, in recent years, studies are aimed at reducing allogeneic blood priming in pediatric patients, and <mark class="match">important progress has been achieved in children and infants with enough body weight</mark> <mark class="match-diff">(&gt;20</mark> <mark class="match">kg). This study targeted pediatric patients with body weight within</mark> <mark class="match-diff">13-20</mark> <mark class="match">kg. Our results indicated that the experimental group, which did not use banked blood, obtained outcomes similar to the control group. Patients with body weight</mark> <mark class="match-diff">&lt;20</mark> <mark class="match">kg have less blood volume then necessary for RAP, which would likely affect hemodynamic stability. Therefore, to perform RAP, blood volume should be positively supplemented before surgery, thus avoiding inadequate circulating blood volume, caused by fasting. During this operation, the patient’s blood pressure, echocardiogram and oxygen saturation should be closely monitored, and anesthesiologists, surgeons and CPB physicians should cooperate closely. Vasoactive drugs should be administered when necessary to reduce the adverse effects of RAP towards hemodynamics. As for patients who show poor heart functions, or signs of intolerance for the RAP technique, the operation should be interrupted promptly. Furthermore, this technique must</mark> take into consideration <mark class="match">the overall condition of the patients, and a combination with other blood conservation methods, such as modified ultrafiltration, might be considered to achieve the best blood-protective effects and improve</mark> prognosis. <mark class="match">In cardiac surgery, the probability of using allogeneic blood in infants and young children is relatively higher than in adults. At present, blood source is relatively</mark> <mark class="match-diff">limited;</mark> <mark class="match">therefore using less or not using any banked blood can be an advantage. The successful application of RAP in children with body weight</mark> <mark class="match-diff">&lt;20</mark> <mark class="match">kg can result in satisfactory Hct levels in CPB, and maintain stable hemodynamics. This can effectively ease the situation</mark> with the <mark class="match">lack of banked blood, and avoid the risk of various complications and infectious diseases related to blood transfusion. In conclusion, RAP can effectively reduce the hemodilution in CPB when using less or not using any banked blood, while meeting the intraoperative perfusion conditions, and decreasing the perioperative blood transfusion volume in pediatric patients.</mark> In conclusion RAP could effectively reduce haemodilution in CPB for patients weighting 13-20 kg, while using a minimum of allogenic &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 16</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; ventilation time, intensive care unit time, or postoperative blood transfusion between two groups (P40.05). RAP can effectively reduce the hemodilution <mark class="match">when using less or not using any banked blood, while meeting the intraoperative perfusion conditions, and decreasing the perioperative blood transfusion volume in pediatric patients.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; of various complications and infectious diseases related to blood transfusion. In conclusion, RAP can effectively reduce the hemodilution in CPB <mark class="match">when using less or not using any banked blood, while meeting the intraoperative perfusion conditions, and decreasing the perioperative blood transfusion volume in pediatric patients.</mark> In conclusion RAP could effectively reduce haemodilution in CPB for patients weighting 13-20 kg, while using a minimum of allogenic &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

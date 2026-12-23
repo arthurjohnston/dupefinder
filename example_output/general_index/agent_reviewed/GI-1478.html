@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measurement of Fractional Flow Reserve t (46 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Measurement of Fractional Flow Reserve to Assess the Functional Severity of Coronary-Artery Stenoses &harr; Myocardial FFR (Fractional Flow Reserve) in patients with angiographically intermediate coronary artery stenosis -an initial institutional experience</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Measurement of Fractional Flow Reserve to Assess the Functional Severity of Coronary-Artery Stenoses</h2><p class="meta">Pijls, Nico H.J., de Bruyne, Bernard, Peels, Kathinka, van der Voort, Pepijn H., Bonnier, Hans J.R.M., Bartunek, Jozef, Koolen, Jacques J. &middot; 1996</p><a class="doi" href="https://doi.org/10.1056/nejm199606273342604">doi.org/10.1056/nejm199606273342604</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Myocardial FFR (Fractional Flow Reserve) in patients with angiographically intermediate coronary artery stenosis -an initial institutional experience</h2><p class="meta">Jagadish H Ramaiah, Raghu T Ramegowda, Srinivas B Chikkaswamy, Manjunath C Nanjappa &middot; 2013</p><a class="doi" href="https://doi.org/10.5455/2320-6012.ijrms20130202">doi.org/10.5455/2320-6012.ijrms20130202</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>44%</strong> of the later article (2013) &middot; <strong>27%</strong> of the earlier (1996)</span> <span>matched words <strong>1,339</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>46</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>46</b> runs found (top 15 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 15</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;4</span></p>
+      <p>Results. In all 21 patients with an FFR of less than 0.75, <mark class="match">reversible myocardial ischemia was demonstrated unequivocally on at least one noninvasive test.</mark> After coronary angioplasty or bypass surgery was performed, all the positive test results reverted to normal. In contrast, 21 of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; 57.25±11.2 and male patients were 16 (80%), female patients 4 (20%), in all 13 patients with an FFR of &lt;0.75, <mark class="match">reversible myocardial ischemia was demonstrated unequivocally on at least one noninvasive test.</mark> In contrast, 5 of 7 patients with an FFR of &gt;0.75 tested negative for reversible myocardial ischemia on TMT and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 15</h3>
+    <div class="metrics"><span>near-exact run <b>28 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;5</span></p>
+      <p>Conclusions. <mark class="match">In patients with coronary stenosis of</mark> <mark class="match-diff">moderate</mark> <mark class="match">severity, FFR appears to be a useful index of the functional severity of the</mark> <mark class="match-diff">stenoses</mark> <mark class="match">and the need for coronary revascularization.</mark> (N Engl J Med 1996;334:1703-8.)</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;3</span></p>
+      <p>&hellip; 7 (35%) patients, and no adverse cardiovascular events were noted in all these patients during 6 months of follow-up. Conclusions: <mark class="match">In patients with coronary stenosis of</mark> <mark class="match-diff">intermediate</mark> <mark class="match">severity, FFR appears to be a useful index of the functional severity of the</mark> <mark class="match-diff">stenosis</mark> <mark class="match">and the need for coronary revascularization.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>79 words</b> matched, in passages of 94 words (earlier) and 92 (later)</span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7-9</span></p>
+      <p>Supported in part by a grant (94-004) from the Stichting Vrienden van het Hart, Eindhoven, the Netherlands. I N <mark class="match">patients with chest pain and stenosis of moderate severity as assessed by coronary angiography, evaluation and treatment are challenging. Often, many diagnostic tests are performed and no clear diagnosis of the cause of the chest pain results. In a considerable number of patients, coronary revascularization is performed without definite evidence that the coronary stenosis is causing the</mark> symptoms. 1,2 On the basis of pressure–flow analysis of coronary stenoses during maximal flow, 3,4 <mark class="match">the concept of myocardial fractional flow reserve (FFR) has been developed as an invasively determined index of the functional severity of coronary</mark> stenoses.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;6</span></p>
+      <p>In <mark class="match">patients with chest pain and stenosis of moderate severity as assessed by coronary angiography, evaluation and treatment are challenging. Often, many diagnostic tests are performed and no clear diagnosis of the cause of the chest pain results. In a considerable number of patients, coronary revascularization is performed without definite evidence that the coronary stenosis is causing the</mark> symptoms.3-4 On the basis of pressure–flow analysis of coronary stenosis during maximal flow,5-6 <mark class="match">the concept of myocardial fractional flow reserve (FFR) has been developed as an invasively determined index of the functional severity of coronary</mark> stenosis.7-11</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 15</h3>
+    <div class="metrics"><span>6 runs, <b>123 words</b> matched, in passages of 161 words (earlier) and 164 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.13</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10-14</span></p>
+      <p>&hellip; presence of a stenosis in the supplying coronary artery, divided by the theoretical normal maximal flow in the same distribution. <mark class="match">This index represents the fraction of the normal maximal myocardial flow that can be achieved despite the coronary stenosis. FFR can be derived</mark> easily from the ratio of the mean distal coronary-artery pressure to the aortic pressure during maximal vasodilatation. 5,6 <mark class="match">This index is independent of changes in systemic blood pressure and heart rate and is unaffected by conditions known to increase the base-line myocardial</mark> flow. 7 <mark class="match">In addition, FFR takes into account the contribution of the collateral blood supply to maximal myocardial</mark> perfusion. 5,8 <mark class="match">The normal value of the index is 1.0, regardless of the patient or the specific vessel</mark> studied. 9 <mark class="match">Furthermore, in selected patients undergoing percutaneous transluminal coronary angioplasty an FFR of less than approximately 0.75 identified functionally</mark> important stenoses — that is, stenoses associated with inducible myocardial ischemia. 9,10 We investigated <mark class="match">the usefulness of FFR in making clinical decisions concerning patients with ambiguous clinical symptoms, contradictory or inconclusive results of noninvasive testing, and</mark> <mark class="match-diff">moderate</mark> <mark class="match">stenosis in one</mark> large coronary artery as determined angiographically.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; of maximal myocardial blood flow in the presence of epicardial stenosis to maximal flow in the same vessel without stenosis. <mark class="match">This index represents the fraction of the normal maximal myocardial flow that can be achieved despite the coronary stenosis. FFR can be derived</mark> from the ratio of the mean distal coronary-artery pressure (post stenotic-Pd) to the aortic pressure (Pa) during maximal hyperemia (FFR=Pd/Pa).7-8 <mark class="match">This index is independent of changes in systemic blood pressure and heart rate and is unaffected by conditions known to increase the base-line myocardial</mark> flow.9 <mark class="match">In addition, FFR takes into account the contribution of the collateral blood supply to maximal myocardial</mark> perfusion.7,10 <mark class="match">The normal value of the index is 1.0, regardless of the patient or the specific vessel</mark> studied.11 <mark class="match">Furthermore, in selected patients undergoing percutaneous transluminal coronary angioplasty an FFR of less than approximately 0.75 identified functionally</mark> significant stenosis -that is, stenosis associated with inducible myocardial ischemia.11-12 The aim of the study is to evaluate <mark class="match">the usefulness of FFR in making clinical decisions concerning patients with ambiguous clinical symptoms, contradictory or inconclusive results of noninvasive testing, and</mark> <mark class="match-diff">intermediate</mark> <mark class="match">stenosis in one</mark> or more coronary artery as determined angiographically.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>37 words</b> matched, in passages of 48 words (earlier) and 48 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;15</span></p>
+      <p>&hellip; SD) age of 54  8 years (range, 36 to 74). To be eligible for the study, each patient was <mark class="match">required to have chest pain; an angiographically detectable stenosis of</mark> <mark class="match-diff">moderate</mark> <mark class="match">severity (defined as</mark> approximately 50 percent by visual examination) in the proximal part of <mark class="match">one major coronary artery;</mark> <mark class="match-diff">normal</mark> <mark class="match">left ventricular function; and uncertainty about whether the chest pain was related to reversible ischemia caused by the</mark> moderate stenosis. The study protocol was approved by the institutional review board, and informed consent for all tests was obtained &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; with a mean (±SD) age of 57±11 years (range, 36 to 74). The eligibility for this study was, each patient <mark class="match">required to have chest pain; an angiographically detectable stenosis of</mark> <mark class="match-diff">intermediate</mark> <mark class="match">severity (defined as</mark> a luminal narrowing with a diameter stenosis ≥40% but ≤70%) in <mark class="match">one major coronary artery;</mark> <mark class="match-diff">adequate</mark> <mark class="match">left ventricular function; and uncertainty about whether the chest pain was related to reversible ischemia caused by the</mark> intermediate stenosis. Patients with total occlusion of target artery, STEMI (&lt;15days) were excluded. Study protocol Exercise electrocardiography (TMT), Myocardial Perfusion &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>32 words</b> matched, in passages of 47 words (earlier) and 43 (later)</span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;16</span></p>
+      <p>&hellip; hours after the end of the seven-day period, bicycle exercise testing, thallium scintigraphy, stress echocardiography with dobutamine, and coronary arteriography <mark class="match">with intracoronary-pressure measurements and the calculation of FFR were performed in all patients. The clinical decision to perform myocardial revascularization</mark> (percutaneous transluminal coronary angioplasty or bypass surgery) was made when the FFR was less than <mark class="match">0.75, a value selected on the basis of the results of earlier</mark> studies.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; excluded. Study protocol Exercise electrocardiography (TMT), Myocardial Perfusion Imaging study (MPI), were performed in some patients. Quantitative coronary angiography (QCA) <mark class="match">with intracoronary-pressure measurements and the calculation of FFR were performed in all patients. The clinical decision to perform myocardial revascularization</mark> (PTCA or bypass surgery) was made when the FFR was &lt; <mark class="match">0.75, a value selected on the basis of the results of earlier</mark> studies.11-12</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;20</span></p>
+      <p>1704 THE NEW ENGLAND JOURNAL OF MEDICINE June 27, 1996 cardiogram <mark class="match">was recorded continuously. The test was considered positive when horizontal or</mark> downsloping ST depression of at least 0.1 mV was recorded 80 msec after the J point by two adjacent leads. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; and MPI Study Exercise Electrocardiography (TMT) testing was performed by bruce protocol allows for 3 minutes stages. A 12-lead electrocardiogram <mark class="match">was recorded continuously. The test was considered positive when horizontal or</mark> down sloping ST depression of at least 0.1 mV was recorded 80msec after the J point by two adjacent leads. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 15</h3>
+    <div class="metrics"><span>4 runs, <b>169 words</b> matched, in passages of 210 words (earlier) and 207 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.47</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-28</span></p>
+      <p><mark class="match">Pressure Measurements and Calculation of FFR At the time of catheterization,</mark> <mark class="match-diff">a 6-to-8-French</mark> <mark class="match">coronary catheter was introduced into one femoral artery and advanced into the ostium of the coronary artery. A</mark> 0.46-mm (0.018-in.) fiberoptic pressuremonitoring guide wire (Pressureguide, Radi Medical, Uppsala, Sweden) <mark class="match">was set at zero, calibrated, advanced through the catheter, introduced into the coronary artery, and positioned distal to the stenosis as previously</mark> described. 9,10,18-20 Adenosine was then infused intravenously (140 m g per kilogram per minute) to induce maximal coronary blood flow, corresponding with minimal distal coronary pressure. 21-24 When <mark class="match">steady-state hyperemia was achieved, FFR was calculated as the ratio of the mean distal intracoronary pressure measured by the wire to the mean</mark> <mark class="match-diff">arterial</mark> <mark class="match">pressure measured by the</mark> <mark class="match-diff">coronary</mark> <mark class="match">catheter, as described</mark> previously. 5,6,9 <mark class="match">If the FFR was 0.75 or higher, no revascularization procedure was performed. If the FFR was below 0.75, myocardial revascularization was recommended. If the lesion was suitable for coronary angioplasty, that procedure was performed during the same session, and FFR was measured again</mark> <mark class="match-diff">15</mark> <mark class="match">minutes after successful angioplasty. If the lesion was not considered suitable for coronary angioplasty (i.e., because of stenosis of the left main coronary artery or a long ostial stenosis of the left anterior descending coronary artery), coronary bypass surgery was</mark> performed within four weeks.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;12-13</span></p>
+      <p><mark class="match">Pressure Measurements and Calculation of FFR At the time of catheterization,</mark> <mark class="match-diff">6-7 French</mark> <mark class="match">coronary catheter was introduced into one femoral artery and advanced into the ostium of the coronary artery. A</mark> 0.014 inch sensor-tipped PCI guide wire (Pressure wire, Radi Medical, Uppsala, Sweden). The wire <mark class="match">was set at zero, calibrated, advanced through the catheter, introduced into the coronary artery, and positioned distal to the stenosis as previously</mark> described.11-15 Adenosine was administered to induced maximum hyperemia, either intravenously (140μg/kg/min) or intracoronary (30μg in the RCA or 40- 80μg for LCA) .When <mark class="match">steady-state hyperemia was achieved, FFR was calculated as the ratio of the mean distal intracoronary pressure measured by the wire to the mean</mark> <mark class="match-diff">aortic</mark> <mark class="match">pressure measured by the</mark> <mark class="match-diff">guiding</mark> <mark class="match">catheter, as described</mark> previously.7,8,11 <mark class="match">If the FFR was 0.75 or higher, no revascularization procedure was performed. If the FFR was below 0.75, myocardial revascularization was recommended. If the lesion was suitable for coronary angioplasty, that procedure was performed during the same session, and FFR was measured again</mark> <mark class="match-diff">10</mark> <mark class="match">minutes after successful angioplasty. If the lesion was not considered suitable for coronary angioplasty (i.e., because of stenosis of the left main coronary artery or a long ostial stenosis of the left anterior descending coronary artery), coronary bypass surgery was</mark> adviced.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 15</h3>
+    <div class="metrics"><span>6 runs, <b>213 words</b> matched, in passages of 228 words (earlier) and 224 (later)</span><span>substitutions <b>11</b></span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;29-33</span></p>
+      <p>&hellip; orthogonal views. 25 The percent stenosis, area of stenosis, reference diameter of the adjacent normal segment, and minimal luminal diameter <mark class="match">were calculated as the mean of the values obtained</mark> <mark class="match-diff">in</mark> <mark class="match">the</mark> <mark class="match-diff">two views.</mark> <mark class="match">Definition of Inducible Ischemia Based on the Results of the Noninvasive Tests Despite the excellent sensitivity and specificity of</mark> thallium exercise testing and stress echocardiography <mark class="match">in patients with angiographically</mark> <mark class="match-diff">important</mark> <mark class="match">coronary stenosis, these tests are known to be less accurate in patients with atypical chest pain or only</mark> moderate coronary stenoses on angiography. 12,17,26-29 <mark class="match">It is thus difficult to establish the value of any new method to assess the functional severity of coronary artery disease, because there is no single unequivocal or gold standard. This is especially true of</mark> <mark class="match-diff">our</mark> <mark class="match">study population with</mark> <mark class="match-diff">moderate stenoses.</mark> <mark class="match">To overcome this problem,</mark> <mark class="match-diff">we</mark> <mark class="match">compared the value of the</mark> new <mark class="match">invasive index, FFR, with that of the information derived from a combination of noninvasive indexes.</mark> We <mark class="match">postulated that functionally</mark> <mark class="match-diff">important stenoses</mark> <mark class="match">(indicative of potentially inducible myocardial ischemia) were present if and only if at least one of the noninvasive tests had a clearly positive result and reverted to normal after successful coronary angioplasty or bypass surgery.</mark> We <mark class="match">further postulated that there was no functionally</mark> <mark class="match-diff">important</mark> <mark class="match">stenosis (and therefore no inducible ischemia) if and only if all the noninvasive tests were negative. Patients with one or more positive results of noninvasive testing but in whom the FFR exceeded 0.75 were considered to have false negative results with respect to FFR.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15-17</span></p>
+      <p>&hellip; two orthogonal views. Using the guiding catheter as a scaling device, reference diameter, minimal luminal diameter and percent diameter stenosis <mark class="match">were calculated as the mean of the values obtained</mark> <mark class="match-diff">from</mark> <mark class="match">the</mark> <mark class="match-diff">2 projections.</mark> <mark class="match">Definition of Inducible Ischemia Based on the Results of the Noninvasive Tests Despite the excellent sensitivity and specificity of</mark> MPI testing <mark class="match">in patients with angiographically</mark> <mark class="match-diff">significant</mark> <mark class="match">coronary stenosis, these tests are known to be less accurate in patients with atypical chest pain or only</mark> intermediate coronary stenosis on angiography.16,21 <mark class="match">It is thus difficult to establish the value of any new method to assess the functional severity of coronary artery disease, because there is no single unequivocal or gold standard. This is especially true of</mark> <mark class="match-diff">this</mark> <mark class="match">study population with</mark> <mark class="match-diff">intermediate stenosis.</mark> <mark class="match">To overcome this problem,</mark> <mark class="match-diff">Study</mark> <mark class="match">compared the value of the</mark> <mark class="match">invasive index, FFR, with that of the information derived from a combination of noninvasive indexes.</mark> It is <mark class="match">postulated that functionally</mark> <mark class="match-diff">significant stenosis</mark> <mark class="match">(indicative of potentially inducible myocardial ischemia) were present if and only if at least one of the noninvasive tests had a clearly positive result and reverted to normal after successful coronary angioplasty or bypass surgery.</mark> It is <mark class="match">further postulated that there was no functionally</mark> <mark class="match-diff">significant</mark> <mark class="match">stenosis (and therefore no inducible ischemia) if and only if all the noninvasive tests were negative. Patients with one or more positive results of noninvasive testing but in whom the FFR exceeded 0.75 were considered to have false negative results with respect to FFR.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 15</h3>
+    <div class="metrics"><span>4 runs, <b>66 words</b> matched, in passages of 91 words (earlier) and 113 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;36-37</span></p>
+      <p> SD. R ESULTS Clinical <mark class="match">Results The characteristics of the patients, the results of noninvasive testing, and the angiographic data are shown in</mark> Table 1. All the patients had normal electrocardiograms while resting. There was no difference in the percentage of stenosis or <mark class="match">the minimal luminal diameter between the patients with an FFR below 0.75 and those with higher values.</mark> <mark class="match">Figure 1 shows representative coronary angiograms and</mark> <mark class="match-diff">coronary-pressure</mark> <mark class="match">tracings typical of those used to calculate FFR. The FFR was</mark> 0.75 or higher in 24 <mark class="match">patients, and in these patients revascularization was not performed. The FFR was</mark> less than 0.75 in 21 patients. In 20 of</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;18</span></p>
+      <p><mark class="match">RESULTS The characteristics of the patients, the results of noninvasive testing, and the angiographic data are shown in</mark> flow chart &amp; table 1. All the patients had normal electrocardiograms in resting and FFR done in all 20 patients. There was no difference in the reference diameter and <mark class="match">the minimal luminal diameter between the patients with an FFR below 0.75 and those with higher values.</mark> The diameter of stenosis between FFR &lt;0.75 and FFR &gt;0.75 were 65% and 54% respectively. <mark class="match">Figure 1 shows representative coronary angiograms and</mark> <mark class="match-diff">coronarypressure</mark> <mark class="match">tracings typical of those used to calculate FFR. The FFR was</mark> ≥0.75 in 7 <mark class="match">patients, and in these patients revascularization was not performed. The FFR was</mark> &lt; 0.75 in 13 patients, who underwent coronary angioplasty; FFR was measured again 10 minutes after the procedure. Post procedure &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>26 words</b> matched, in passages of 37 words (earlier) and 39 (later)</span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;49</span></p>
+      <p><mark class="match">The relation between FFR and the results of the noninvasive tests is shown in</mark> Figure 2. In all 21 patients with an FFR below 0.75, <mark class="match">signs of myocardial ischemia could be induced by at least one noninvasive</mark> test. All</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;19-20</span></p>
+      <p><mark class="match">The relation between FFR and the results of the noninvasive tests is shown in</mark> table 2 and flow chart. In all 13 patients with an FFR &lt;0.75, <mark class="match">signs of myocardial ischemia could be induced by at least one noninvasive</mark> test and coronary angioplasty was performed in all patients table 3. Among 13 patients with FFR &lt; 0.75, TMT was &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 15</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;55</span></p>
+      <p>three patients the FFR method <mark class="match">yielded false negative results, because evidence of inducible ischemia was present despite an FFR of</mark> 0.75 or higher. The overall sensitivity, specificity, positive and negative predictive values, and accuracy of FFR were 88, 100, 100, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;23</span></p>
+      <p>&hellip; reversible ischemia and in 4 patients MPI was not done. Among positive non invasive test (3 TMT, 1 MPI) FFR <mark class="match">yielded false negative results, because evidence of inducible ischemia was present despite an FFR of</mark> &gt;0.75.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 15</h3>
+    <div class="metrics"><span>6 runs, <b>202 words</b> matched, in passages of 212 words (earlier) and 238 (later)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;58-62</span></p>
+      <p><mark class="match">Our study supports the concept that FFR reliably indicates functionally significant coronary</mark> <mark class="match-diff">stenoses.</mark> <mark class="match">This index performed well as compared with standard noninvasive tests for myocardial ischemia. Decisions made on the basis of the FFR resulted in excellent clinical outcomes in the patients in whom unnecessary revascularization was</mark> <mark class="match-diff">averted.</mark> <mark class="match">Such decisions are often difficult in patients with coronary</mark> <mark class="match-diff">stenoses</mark> <mark class="match">of</mark> <mark class="match-diff">moderate</mark> <mark class="match">severity. In most patients with coronary artery disease, the decision to perform revascularization procedures should be based not</mark> <mark class="match">only on the coronary anatomy but also on the functional severity of a</mark> lesion. 36-38 <mark class="match">This is especially true in patients with narrowings of intermediate severity demonstrated on coronary angiograms. If, when such a lesion is present, myocardial ischemia can be clearly demonstrated by exercise or pharmacologic stress testing, revascularization is appropriate when medical therapy fails to control</mark> symptoms. 37,38 <mark class="match">In some patients, however, noninvasive tests are inconclusive. Moreover, both</mark> exercise thallium scintigraphy <mark class="match">and stress echocardiography have limited sensitivity in such patients. When chest pain persists despite repeatedly negative tests, confusion often arises about the clinical importance of the</mark> lesions. 1,2 Therefore, <mark class="match">it would be useful to have a measurement that is easily obtainable at the time of diagnostic coronary angiography that would indicate clearly whether the coronary stenosis is responsible for reversible ischemia.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;32-36</span></p>
+      <p>&hellip; the FFR, not only in the 50% to 70% category but also in the 70% to 90% angiographic severity category.22 <mark class="match">Our study supports the concept that FFR reliably indicates functionally significant coronary</mark> <mark class="match-diff">stenosis.</mark> <mark class="match">This index performed well as compared with standard noninvasive tests for myocardial ischemia. Decisions made on the basis of the FFR resulted in excellent clinical outcomes in the patients in whom unnecessary revascularization was</mark> <mark class="match-diff">prevented.</mark> <mark class="match">Such decisions are often difficult in patients with coronary</mark> <mark class="match-diff">stenosis</mark> <mark class="match">of</mark> <mark class="match-diff">intermediate</mark> <mark class="match">severity. In most patients with coronary artery disease, the decision to perform revascularization procedures should be based not</mark> C C Jagadish.H.R et al. Int J Res Med Sci. 2013 Feb;1(1):4-11 International Journal of Research in Medical Sciences | January-March 2013 | Vol 1 | Issue 1 Page 9 <mark class="match">only on the coronary anatomy but also on the functional severity of a</mark> lesion.23-25 <mark class="match">This is especially true in patients with narrowings of intermediate severity demonstrated on coronary angiograms. If, when such a lesion is present, myocardial ischemia can be clearly demonstrated by exercise or pharmacologic stress testing, revascularization is appropriate when medical therapy fails to control</mark> symptoms.24-25 <mark class="match">In some patients, however, noninvasive tests are inconclusive. Moreover, both</mark> TMT, MPI <mark class="match">and stress echocardiography have limited sensitivity in such patients. When chest pain persists despite repeatedly negative tests, confusion often arises about the clinical importance of the</mark> lesions.3-4 Therefore; <mark class="match">it would be useful to have a measurement that is easily obtainable at the time of diagnostic coronary angiography that would indicate clearly whether the coronary stenosis is responsible for reversible ischemia.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 15</h3>
+    <div class="metrics"><span>3 runs, <b>80 words</b> matched, in passages of 90 words (earlier) and 89 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;63-65</span></p>
+      <p><mark class="match">Myocardial FFR is such an index of the effect of an epicardial</mark> coronary-artery stenosis on maximal myocardial perfusion. 5-10 <mark class="match">In previous studies of selected patients undergoing percutaneous transluminal coronary angioplasty, a cutoff FFR value of approximately 0.75 distinguished lesions associated with inducible ischemia from other lesions, and there was minimal overlap between the two</mark> groups. 9,10 Our <mark class="match">study extends previous observations by assessing the clinical application of FFR. The results indicate that FFR performed well in assessing the functional severity of coronary</mark> <mark class="match-diff">stenoses.</mark> <mark class="match">As previously demonstrated, the risk associated with</mark> Figure 2. Relation between Myocardial FFR in the Study Pa- Fractional Flow Reserve 1.0 Stress echocardiogram Thallium</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;40-42</span></p>
+      <p>Post procedure - - 0.95 <mark class="match">Myocardial FFR is such an index of the effect of an epicardial</mark> coronary artery stenosis on maximal myocardial perfusion.7-12 <mark class="match">In previous studies of selected patients undergoing percutaneous transluminal coronary angioplasty, a cutoff FFR value of approximately 0.75 distinguished lesions associated with inducible ischemia from other lesions, and there was minimal overlap between the two</mark> groups.11,12 This <mark class="match">study extends previous observations by assessing the clinical application of FFR. The results indicate that FFR performed well in assessing the functional severity of coronary</mark> <mark class="match-diff">stenosis.</mark> <mark class="match">As previously demonstrated, the risk associated with</mark> advancing a sensor-tipped guide wire across a coronary Jagadish.H.R et al. Int J Res Med Sci. 2013 Feb;1(1):4-11</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 15</h3>
+    <div class="metrics"><span>5 runs, <b>246 words</b> matched, in passages of 263 words (earlier) and 258 (later)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.60</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;69-72</span></p>
+      <p>advancing a sensor-tipped guide wire across a coronary stenosis is extremely low 2,6,9,10,19,39,40 <mark class="match">and is offset by the important clinical information gained, especially in the case of a moderate stenosis in the proximal portion of a large coronary artery. With such a stenosis, omitting an intervention that is indicated and performing one that is not indicated can both be harmful. The calculation of FFR from measurements of pressure is limited by the presence of small-vessel disease, diffuse coronary artery disease, and left ventricular</mark> hypertrophy. 5,6,9,10,41 <mark class="match">These conditions restrict the increase in blood flow after pharmacologic vasodilatation and the corresponding decrease in distal coronary pressure. Under these conditions, therefore, the severity of the stenosis may be underestimated because of the limited increase in flow and the associated limitation in the pressure gradient. Also, in some patients</mark> <mark class="match-diff">exercise-induced</mark> <mark class="match">vasospasm may occur during physical</mark> exercise. 42 <mark class="match">In those patients, the hyperemia induced by adenosine in the catheterization laboratory is not necessarily equivalent to exercise-induced maximal hyperemia in daily life. This mechanism could have played a part in the patients with positive exercise tests but FFR values of 0.75 or higher.</mark> Our study indicates that <mark class="match">measuring FFR during coronary</mark> <mark class="match-diff">arteriography</mark> <mark class="match">is useful in determining whether an angiographically</mark> <mark class="match-diff">moderate</mark> <mark class="match">stenosis is functionally important and may therefore be responsible for reversible myocardial ischemia. In this study, the accuracy of FFR for this purpose was equivalent to that of the information provided by a combination of</mark> all the noninvasive tests currently used. We therefore believe <mark class="match">that myocardial FFR may be useful in making clinical decisions about revascularization procedures in patients with</mark> <mark class="match-diff">moderate</mark> <mark class="match">coronary</mark> <mark class="match-diff">stenoses</mark> <mark class="match">when other objective evidence of reversible ischemia is lacking.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43-45</span></p>
+      <p>&hellip; of Research in Medical Sciences | January-March 2013 | Vol 1 | Issue 1 Page 10 stenosis is extremely low <mark class="match">and is offset by the important clinical information gained, especially in the case of a moderate stenosis in the proximal portion of a large coronary artery. With such a stenosis, omitting an intervention that is indicated and performing one that is not indicated can both be harmful. The calculation of FFR from measurements of pressure is limited by the presence of small-vessel disease, diffuse coronary artery disease, and left ventricular</mark> hypertrophy.12,26 <mark class="match">These conditions restrict the increase in blood flow after pharmacologic vasodilatation and the corresponding decrease in distal coronary pressure. Under these conditions, therefore, the severity of the stenosis may be underestimated because of the limited increase in flow and the associated limitation in the pressure gradient. Also, in some patients</mark> <mark class="match-diff">exerciseinduced</mark> <mark class="match">vasospasm may occur during physical</mark> exercise.27 <mark class="match">In those patients, the hyperemia induced by adenosine in the catheterization laboratory is not necessarily equivalent to exercise-induced maximal hyperemia in daily life. This mechanism could have played a part in the patients with positive exercise tests but FFR values of 0.75 or higher.</mark> CONCLUSION <mark class="match">Measuring FFR during coronary</mark> <mark class="match-diff">angiography</mark> <mark class="match">is useful in determining whether an angiographically</mark> <mark class="match-diff">intermediate</mark> <mark class="match">stenosis is functionally important and may therefore be responsible for reversible myocardial ischemia. In this study, the accuracy of FFR for this purpose was equivalent to that of the information provided by a combination of</mark> the noninvasive tests currently used. Therefore it is believed <mark class="match">that myocardial FFR may be useful in making clinical decisions about revascularization procedures in patients with</mark> <mark class="match-diff">intermediate</mark> <mark class="match">coronary</mark> <mark class="match-diff">stenosis</mark> <mark class="match">when other objective evidence of reversible ischemia is lacking.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

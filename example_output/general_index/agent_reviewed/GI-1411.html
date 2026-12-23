@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinesio Taping in Treatment and Preventi (73 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Kinesio Taping in Treatment and Prevention of Sports Injuries &harr; Efficiency of kinesio taping… Sportlogia</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Kinesio Taping in Treatment and Prevention of Sports Injuries</h2><p class="meta">Williams, Sean, Whatman, Chris, Hume, Patria A., Sheerin, Kelly &middot; 2011</p><a class="doi" href="https://doi.org/10.2165/11594960-000000000-00000">doi.org/10.2165/11594960-000000000-00000</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Efficiency of kinesio taping… Sportlogia</h2><p class="meta">Bojan Ilić, Aleksandra Nikolić, Dejan Ilić &middot; 2017</p><a class="doi" href="https://doi.org/10.5550/sgia.171301.en.ini">doi.org/10.5550/sgia.171301.en.ini</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>42%</strong> of the later article (2017) &middot; <strong>27%</strong> of the earlier (2011)</span> <span>matched words <strong>2,021</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>73</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 1 (Table I), as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1411/6c1387bdefc87977.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 2 (Table III (later Table II)), as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1411/e130fbbc84594097.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+<section class="exhibit">
+  <div class="exhibit-head"><h3>Shared table 3 (Table IV (later Table III)), as printed (earlier article left, later right)</h3></div>
+  <img class="pp-shot" style="max-width:100%;height:auto" loading="lazy" src="img/GI-1411/33ca76af1c4c4a00.jpg" alt="A shared table in both PDFs, the shared words highlighted">
+</section>
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>73</b> runs found (top 46 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 46</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; treating sports injuries and a variety of other disorders. Chiropractor, Dr Kenso Kase, developed KT taping techniques in the 1970s. <mark class="match">It is claimed that KT supports injured muscles and joints and helps relieve pain by lifting the skin and allowing improved blood and lymph flow. The</mark> profile of KT rose after the tape was donated to 58 countries for use during the 2008 Olympic Games, and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; or overused muscles. The tape’s construction is unique, featuring a highly elastic property that engages both the muscles and fascia. <mark class="match">It is claimed that KT supports injured muscles and joints and helps relieve pain by lifting the skin and allowing improved blood and lymph flow. The</mark> aim of this review was to evaluate, using meta-analysis, the effectiveness of KT in the treatment and prevention of sports &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 46</h3>
+    <div class="metrics"><span>exact run <b>25 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; Games, and was seen on high-profile athletes. Practitioners are asking whether they should use KT over other elastic adhesive tapes. <mark class="match">The aim of this review was to evaluate, using meta-analysis, the effectiveness of KT in the treatment and prevention of sports injuries. Electronic databases including</mark> SPORTDiscus, Scopus, MEDLINE, ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. From 97 articles, ten met the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; supports injured muscles and joints and helps relieve pain by lifting the skin and allowing improved blood and lymph flow. <mark class="match">The aim of this review was to evaluate, using meta-analysis, the effectiveness of KT in the treatment and prevention of sports injuries. Electronic databases including</mark> SPORTDiscus, Scopus,MEDLINE, ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. The efficacy of KT in pain relief &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 46</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; worth of reported positive (beneficial) outcomes via a meta-analysis. Using a meta-analysis, the aim of the review is to evaluate <mark class="match">the effectiveness of KT in the treatment and prevention of sports injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; lifting the skin and allowing improved blood and lymph flow. The aim of this review was to evaluate, using meta-analysis, <mark class="match">the effectiveness of KT in the treatment and prevention of sports injuries.</mark> Electronic databases including SPORTDiscus, Scopus,MEDLINE, ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. The efficacy of KT &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 46</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; collection of study characteristics, analysis and interpretation of results, recommendations for clinical practice and further research) was used to evaluate <mark class="match">the effectiveness of KT in the treatment and prevention of sports injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; lifting the skin and allowing improved blood and lymph flow. The aim of this review was to evaluate, using meta-analysis, <mark class="match">the effectiveness of KT in the treatment and prevention of sports injuries.</mark> Electronic databases including SPORTDiscus, Scopus,MEDLINE, ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. The efficacy of KT &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 46</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; using meta-analysis, the effectiveness of KT in the treatment and prevention of sports injuries. Electronic databases including SPORTDiscus, Scopus, MEDLINE, <mark class="match">ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’.</mark> From 97 articles, ten met the inclusion criteria (article reported data for effect of KT on a musculoskeletal outcome and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; evaluate, using meta-analysis, the effectiveness of KT in the treatment and prevention of sports injuries. Electronic databases including SPORTDiscus, Scopus,MEDLINE, <mark class="match">ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’.</mark> The efficacy of KT in pain relief was trivial given there were no clinically important results. There were inconsistent ranges &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 46</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>2.1 Literature Search Electronic data bases including SPORTDiscus, Scopus, MEDLINE, ScienceDirect, <mark class="match">and sports medicine websites were searched using keywords ‘kinesio taping/tape’.</mark> Of the 96 articles sourced,</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; using meta-analysis, the effectiveness of KT in the treatment and prevention of sports injuries. Electronic databases including SPORTDiscus, Scopus,MEDLINE, ScienceDirect <mark class="match">and sports medicine websites were searched using keywords ‘kinesio taping/tape’.</mark> The efficacy of KT in pain relief was trivial given there were no clinically important results. There were inconsistent ranges &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 46</h3>
+    <div class="metrics"><span>3 runs, <b>142 words</b> matched, in passages of 166 words (earlier) and 145 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;7</span></p>
+      <p>&hellip; in healthy participants were included on the basis that these outcomes may have implications for the prevention of sporting injuries. <mark class="match">The efficacy of KT in pain relief was trivial given there were no clinically important results. There were inconsistent</mark> range-of-motion <mark class="match">outcome results, with at least small beneficial results seen in two studies, but trivial results in two other studies across numerous joint measurements. There was a likely beneficial effect for proprioception regarding grip force sense error, but no positive outcome for ankle proprioception.</mark> Seven outcomes relating to strength were beneficial, although there were numerous trivial findings for quadriceps and hamstrings peak torque, and grip strength measures. <mark class="match">KT had some substantial effects on muscle activity, but it was unclear whether these changes were beneficial or harmful. In conclusion, there was little quality evidence to support the use of KT over other types of elastic taping in the management or prevention of sports injuries. KT may have a small beneficial role in improving strength, range of motion in certain injured</mark> <mark class="match-diff">cohorts</mark> <mark class="match">and force sense error compared with other tapes, but further studies are needed to confirm these findings.</mark> The amount of case study and anecdotal support for KT warrants well designed experimental research, particularly pertaining to sporting injuries, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;1</span></p>
+      <p>&hellip; prevention of sports injuries. Electronic databases including SPORTDiscus, Scopus,MEDLINE, ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. <mark class="match">The efficacy of KT in pain relief was trivial given there were no clinically important results. There were inconsistent</mark> ranges of motion <mark class="match">outcome results, with at least small beneficial results seen in two studies, but trivial results in two other studies across numerous joint measurements. There was a likely beneficial effect for proprioception regarding grip force sense error, but no positive outcome for ankle proprioception.</mark> <mark class="match">KT had some substantial effects on muscle activity, but it was unclear whether these changes were beneficial or harmful. In conclusion, there was little quality evidence to support the use of KT over other types of elastic taping in the management or prevention of sports injuries. KT may have a small beneficial role in improving strength, range of motion in certain injured</mark> <mark class="match-diff">subjects</mark> <mark class="match">and force sense error compared with other tapes, but further studies are needed to confirm these findings.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 46</h3>
+    <div class="metrics"><span>exact run <b>24 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; treating sports injuries and a variety of other disorders. Chiropractor, Dr Kenso Kase, developed KT taping techniques in the 1970s. <mark class="match">It is claimed that KT supports injured muscles and joints and helps relieve pain by lifting the skin and allowing improved blood and lymph</mark> flow. The profile of KT rose after the tape was donated to 58 countries for use during the 2008 Olympic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;5</span></p>
+      <p>&hellip; invented by Kenzo Kase in 1996, is a new application of adhesive taping (Liu, Chen, Lin, Huang &amp; Sun, 2007). <mark class="match">It is claimed that KT supports injured muscles and joints and helps relieve pain by lifting the skin and allowing improved blood and lymph</mark> flow (Kahanov, 2007). Tape is used to treat anything from headaches to foot problems and everything in-between. Examples include rehabilitation &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 46</h3>
+    <div class="metrics"><span>near-exact run <b>44 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.91</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;10</span></p>
+      <p>2. <mark class="match">Methods Cochrane</mark> <mark class="match-diff">Collaboration[6]</mark> <mark class="match">review methodology (literature search, assessment of study quality, data collection of study characteristics, analysis and interpretation of results, recommendations for clinical practice and further research) was used to evaluate the effectiveness of KT in the treatment and prevention of sports injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">METHODS Cochrane</mark> <mark class="match-diff">Collaboration</mark> <mark class="match">review methodology (literature search, assessment of study quality, data collection of study characteristics, analysis and interpretation of results, recommendations for clinical practice and further research) was used to evaluate the effectiveness of KT in the treatment and prevention of sports injuries.</mark> Electronic data bases including SPORTDiscus,Scopus, MEDLINE, ScienceDirect, and sports medicine websites were searched using keywords ‘kinesio taping/tape’. Of the 96 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 46</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;9</span></p>
+      <p>&hellip; the clinical worth of reported positive (beneficial) outcomes via a meta-analysis. Using a meta-analysis, the aim of the review is <mark class="match">to evaluate the effectiveness of KT in the treatment and prevention of sports injuries.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; quality, data collection of study characteristics, analysis and interpretation of results, recommendations for clinical practice and further research) was used <mark class="match">to evaluate the effectiveness of KT in the treatment and prevention of sports injuries.</mark> Electronic data bases including SPORTDiscus,Scopus, MEDLINE, ScienceDirect, and sports medicine websites were searched using keywords ‘kinesio taping/tape’. Of the 96 &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 46</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; whether they should use KT over other elastic adhesive tapes. The aim of this review was to evaluate, using meta-analysis, <mark class="match">the effectiveness of KT in the treatment and prevention of sports injuries. Electronic</mark> databases including SPORTDiscus, Scopus, MEDLINE, ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. From 97 articles, ten &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; collection of study characteristics, analysis and interpretation of results, recommendations for clinical practice and further research) was used to evaluate <mark class="match">the effectiveness of KT in the treatment and prevention of sports injuries. Electronic</mark> data bases including SPORTDiscus,Scopus, MEDLINE, ScienceDirect, and sports medicine websites were searched using keywords ‘kinesio taping/tape’. Of the 96 articles &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 46</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;11</span></p>
+      <p>2.1 Literature Search Electronic data bases including SPORTDiscus, Scopus, <mark class="match">MEDLINE, ScienceDirect, and sports medicine websites were searched using keywords ‘kinesio taping/tape’. Of the 96 articles</mark> sourced,</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; used to evaluate the effectiveness of KT in the treatment and prevention of sports injuries. Electronic data bases including SPORTDiscus,Scopus, <mark class="match">MEDLINE, ScienceDirect, and sports medicine websites were searched using keywords ‘kinesio taping/tape’. Of the 96 articles</mark> sourced ten studies</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 46</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; meta-analysis, the effectiveness of KT in the treatment and prevention of sports injuries. Electronic databases including SPORTDiscus, Scopus, MEDLINE, ScienceDirect <mark class="match">and sports medicine websites were searched using keywords ‘kinesio taping/tape’.</mark> From 97 articles, ten met the inclusion criteria (article reported data for effect of KT on a musculoskeletal outcome and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;10</span></p>
+      <p>&hellip; evaluate the effectiveness of KT in the treatment and prevention of sports injuries. Electronic data bases including SPORTDiscus,Scopus, MEDLINE, ScienceDirect, <mark class="match">and sports medicine websites were searched using keywords ‘kinesio taping/tape’.</mark> Of the 96 articles sourced ten studies</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 46</h3>
+    <div class="metrics"><span>exact run <b>55 words</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;12</span></p>
+      <p>154 Williams et al. a 2012 Adis Data Information BV. All rights reserved. Sports Med 2012; 42 (2) ten studies <mark class="match">were used for meta-analysis using the following inclusion/exclusion criteria: (i) the article reported data for effect of KT on a musculoskeletal outcome (e.g. pain, range-of-motion, proprioception); (ii) the article had a KT group and a comparison group (e.g. KT applied without tension, placebo taping, no taping); and (iii) the full version was available in English.</mark> Only two studies investigated participants with sportsrelated injuries (shoulder impingement), and just one of those involved athletes. Six studies attending &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>Ilić, B. et al.: Efficiency of kinesio taping... Sportlogia 2017, 13 (1), 53-65. Page 55. <mark class="match">were used for meta-analysis using the following inclusion/exclusion criteria: (i) the article reported data for effect of KT on a musculoskeletal outcome (e.g. pain, range-of-motion, proprioception); (ii) the article had a KT group and a comparison group (e.g. KT applied without tension, placebo taping, no taping); and (iii) the full version was available in English.</mark> The quality of the ten papers that met our inclusion/exclusion criteria was assessed based on the following key components of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 46</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;6</span></p>
+      <p>&hellip; ScienceDirect and sports medicine websites were searched using keywords ‘kinesio taping/tape’. From 97 articles, ten met the inclusion criteria (article <mark class="match">reported data for effect of KT on a musculoskeletal outcome</mark> and had a control group) and were retained for meta-analyses. Magnitude-based inferences were used to assess clinical worth of positive &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; taping... Sportlogia 2017, 13 (1), 53-65. Page 55. were used for meta-analysis using the following inclusion/exclusion criteria: (i) the article <mark class="match">reported data for effect of KT on a musculoskeletal outcome</mark> (e.g. pain, range-of-motion, proprioception); (ii) the article had a KT group and a comparison group (e.g. KT applied without tension, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 46</h3>
+    <div class="metrics"><span>exact run <b>51 words</b></span>
+      <span>LCS <b>0.85</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;13</span></p>
+      <p>2.2 Assessment of Study Quality for the Meta-Analysis <mark class="match">The quality of the ten papers that met our inclusion/exclusion criteria was assessed based on the following key components of the methodological quality: (i) randomization of subject allocation; (ii) blinding of subjects; and (iii) blinding of all assessors. These criteria have been identified as being fundamental in reducing bias in clinical</mark> trials.[7]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11</span></p>
+      <p>&hellip; comparison group (e.g. KT applied without tension, placebo taping, no taping); and (iii) the full version was available in English. <mark class="match">The quality of the ten papers that met our inclusion/exclusion criteria was assessed based on the following key components of the methodological quality: (i) randomization of subject allocation; (ii) blinding of subjects; and (iii) blinding of all assessors. These criteria have been identified as being fundamental in reducing bias in clinical</mark> trials. For the ten studies included, data were extracted including participants’ characteristics, study design, methodological quality, interventions, outcome measures and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 46</h3>
+    <div class="metrics"><span>2 runs, <b>108 words</b> matched, in passages of 110 words (earlier) and 108 (later)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.55</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;17-18</span></p>
+      <p>2.3 Data Extraction <mark class="match">For the ten studies included, data were extracted including participants’ characteristics, study design, methodological quality, interventions, outcome measures and results (see table I).</mark> 2.4 Meta-Analyses <mark class="match">A number of outcome measures were used to evaluate the effectiveness of KT, including strength, pain, range of movement, proprioception and muscle activity. We</mark> <mark class="match-diff">analysed</mark> <mark class="match">all statistically significant results reported within the ten studies, and made clinical inferences regarding the true value of their effects in a manner outlined by Batterham and</mark> <mark class="match-diff">Hopkins.[8]</mark> <mark class="match">Results that were not reported as being statistically significant were also assessed (where sufficient data were provided), and any results found to be of benefit in our analysis are discussed within the</mark> thematic sections. The p-value relating to the outcome measure was used to determine the likelihood that the true magnitude of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;11-12</span></p>
+      <p>&hellip; and (iii) blinding of all assessors. These criteria have been identified as being fundamental in reducing bias in clinical trials. <mark class="match">For the ten studies included, data were extracted including participants’ characteristics, study design, methodological quality, interventions, outcome measures and results (see table I).</mark> <mark class="match">A number of outcome measures were used to evaluate the effectiveness of KT, including strength, pain, range of movement, proprioception and muscle activity. We</mark> <mark class="match-diff">analyzed</mark> <mark class="match">all statistically significant results reported within the ten studies, and made clinical inferences regarding the true value of their effects in a manner outlined by Batterham and</mark> <mark class="match-diff">Hopkins.</mark> <mark class="match">Results that were not reported as being statistically significant were also assessed (where sufficient data were provided), and any results found to be of benefit in our analysis are discussed within the</mark> following sections.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 46</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37</span></p>
+      <p>3. Findings <mark class="match">An overview of details of the ten studies metaanalysed are summarized in table I.</mark> Table II shows the number of statistically significant and nonsignificant results for each outcome variable reported within the ten studies &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>RESULTS <mark class="match">An overview of details of the ten studies metaanalysed are summarized in table I.</mark> Tables II and III summarize the reported positive statistical results of KT, and our interpretation of the magnitudes of the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 46</h3>
+    <div class="metrics"><span>exact run <b>35 words</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;37</span></p>
+      <p>&hellip; outcome variable reported within the ten studies (note, some studies took several measurements for one variable). Tables III and IV <mark class="match">summarize the reported positive statistical results of KT, and our interpretation of the magnitudes of the effects and their clinical importance. Eight studies reported a statistically significant positive outcome for at least one outcome measure.</mark> The results of these studies are discussed in the following thematic sections. Our introductory comments for each section also include &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;13</span></p>
+      <p>RESULTS An overview of details of the ten studies metaanalysed are summarized in table I. Tables II and III <mark class="match">summarize the reported positive statistical results of KT, and our interpretation of the magnitudes of the effects and their clinical importance. Eight studies reported a statistically significant positive outcome for at least one outcome measure.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 46</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.71</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;21</span></p>
+      <p><mark class="match">Table I. Characteristics of studies</mark> <mark class="match-diff">that evaluated</mark> <mark class="match">the effectiveness of kinesio taping (KT) on strength, pain, range of motion (ROM), proprioception or muscle activity</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;14</span></p>
+      <p><mark class="match">Table I. Characteristics of studies</mark> <mark class="match-diff">which studied</mark> <mark class="match">the effectiveness of kinesio taping (KT) on strength, pain, range of motion (ROM), proprioception or muscle activity</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 46</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;23-24</span></p>
+      <p>Control group: 20 – 2 y, 17 M, 4 F. Experimental group: 21 – 2 y; <mark class="match">19 M, 2 F. All patients clinically diagnosed with rotator cuff</mark> <mark class="match-diff">tendonitis/impingement</mark> <mark class="match">Gonzalez-Iglesias et</mark> al.[4] 4 Effect of KT vs sham treatment on neck pain and cervical ROM in individuals with acute whiplash-associated disorders &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;15</span></p>
+      <p>Control group: 20-2y, 17 M, 4 F. Experimental group: 21 –2y; <mark class="match">19 M, 2 F. All patients clinically diagnosed with rotator cuff</mark> <mark class="match-diff">tendonitis/impingemnt</mark> <mark class="match">GonzaLez-Iglesias et</mark> al., 2009 4</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 46</h3>
+    <div class="metrics"><span>7 runs, <b>171 words</b> matched, in passages of 215 words (earlier) and 225 (later)</span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;25-31</span></p>
+      <p>Control group: 32 – 7 y; 10 M, 10 F. Experimental group: 33 – 6 y; <mark class="match">10 M, 11 F. All patients reported neck pain as a result of a motor accident Hsu et</mark> al.[5] <mark class="match">3 Effect of KT vs placebo taping on kinematics, muscle activity and strength of the scapular region in baseball players with shoulder impingement Randomized crossover, pre- and post-test repeated measures design. Examiners were blinded 17 amateur baseball players with shoulder impingement:</mark> 23 – 3 y Chang et al.[9] <mark class="match">3 Effect of KT vs placebo and notaping on maximal grip strength and force sense of healthy collegiate athletes Randomized, blinded repeated measures design with single group 21 healthy collegiate athletes:</mark> 21 – 3 y Vithoulka et al.[10] <mark class="match">2 Effect of KT vs placebo and notaping on quadriceps strength</mark> at maximum concentric and eccentric isokinetic exercise <mark class="match">Randomized crossover, pre- and post-test repeated measures design 30 healthy subjects:</mark> 27 – 6 y; 15 M, 15 F Fu et al.[12] <mark class="match">2 Effect of KT vs no-taping on muscle strength in quadriceps and hamstring Muscle strength assessed in three conditions (without KT, immediately after application of KT and 12 h after taping with tape still in situ). Randomized order of three conditions 14 healthy college athletes:</mark> 20 – 1 y; 7 M, 7 F Halseth et al.[13] <mark class="match">2 Effect of KT vs no-taping on ankle proprioception (reproduction of joint position sense)</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;16-23</span></p>
+      <p>Control group: 32-7y; 10 M, 10 F. Experimental group: 33 –6y; <mark class="match">10 M, 11 F. All patients reported neck pain as a result of a motor accident Hsu et</mark> al., 2009 <mark class="match">3 Effect of KT vs placebo taping on kinematics, muscle activity and strength of the scapular region in baseball players with shoulder impingement Randomized crossover, pre- and post-test repeated measures design. Examiners were blinded 17 amateur baseball players with shoulder impingement:</mark> 23-3y Chang et al., 2010 <mark class="match">3 Effect of KT vs placebo and notaping on maximal grip strength and force sense of healthy collegiate athletes Randomized, blinded repeated measures design with single group 21 healthy collegiate athletes:</mark> 21-3y Vithoulka et al., 2010 <mark class="match">2 Effect of KT vs placebo and notaping on quadriceps strength</mark> Randomized repeated measures design 20 healthy nonathlete F: 27-4y Ilić, B. et al.: Efficiency of kinesio taping... Sportlogia 2017, 13 (1), 53-65. Page 56. <mark class="match">Randomized crossover, pre- and post-test repeated measures design 30 healthy subjects:</mark> 27-6y; 15 M, 15 F Fu et al., 2008 <mark class="match">2 Effect of KT vs no-taping on muscle strength in quadriceps and hamstring Muscle strength assessed in three conditions (without KT, immediately after application of KT and 12 h after taping with tape still in situ). Randomized order of three conditions 14 healthy college athletes:</mark> 20-1y; 7 M, 7 F Halseth et al., 2004 <mark class="match">2 Effect of KT vs no-taping on ankle proprioception (reproduction of joint position sense)</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 46</h3>
+    <div class="metrics"><span>3 runs, <b>124 words</b> matched, in passages of 142 words (earlier) and 125 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;33-35</span></p>
+      <p>40 healthy subjects: 23 – 2 y; 20 M, 20 F Słupik et al.[15] <mark class="match">1 Effect of KT vs no-taping on bioelectrical activity of vastus medialis muscle Non-randomized control trial 27 healthy subjects: 23</mark> – 4 y; <mark class="match">15 M, 12 F a Study quality was ranked 1–4 where the larger number indicates better quality: 4 = controlled experimental study, with randomization of subject allocation, plus blinding of subjects and assessors; 3 = controlled experimental study, with randomization of subject allocation, and blinding of subjects but not assessors; 2 = controlled experimental study, with randomization of subject allocation, but no blinding of subjects or assessors; and 1 = controlled experimental study that lacked randomization of subject allocation and blinding of subjects and assessors.</mark> Note, in crossover designs, subjects were randomly allocated the order in which treatments were received. <mark class="match">b Age data in years are presented as mean – standard deviation or ranges where</mark> <mark class="match-diff">stated.</mark> <mark class="match">F = female;</mark> M = male. 156 Williams et al. a 2012 Adis Data Information BV. All rights reserved. Sports Med 2012; 42 &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;24-25</span></p>
+      <p>40 healthy subjects: 23-2y; 20 M, 20 F Slupik et al., 2007 <mark class="match">1 Effect of KT vs no-taping on bioelectrical activity of vastus medialis muscle Non-randomized control trial 27 healthy subjects: 23</mark> -4y; <mark class="match">15 M, 12 F a Study quality was ranked 1–4 where the larger number indicates better quality: 4 = controlled experimental study, with randomization of subject allocation, plus blinding of subjects and assessors; 3 = controlled experimental study, with randomization of subject allocation, and blinding of subjects but not assessors; 2 = controlled experimental study, with randomization of subject allocation, but no blinding of subjects or assessors; and 1 = controlled experimental study that lacked randomization of subject allocation and blinding of subjects and assessors.</mark> <mark class="match">b Age data in years are presented as mean – standard deviation or ranges where</mark> <mark class="match-diff">stated</mark> <mark class="match">F = female;</mark> M= male</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 46</h3>
+    <div class="metrics"><span>exact run <b>20 words</b></span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;66</span></p>
+      <p>&hellip; activity at 72 h) 10% change Very likely substantial 96.2 3.8 0.0 a Study quality was ranked 1 to 4 <mark class="match">where the larger number indicates better quality: 4 = controlled experimental study, with randomization of subject allocation, plus blinding of</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>27 healthy subjects: 23 -4y; 15 M, 12 F a Study quality was ranked 1–4 <mark class="match">where the larger number indicates better quality: 4 = controlled experimental study, with randomization of subject allocation, plus blinding of</mark> subjects and assessors; 3 = controlled experimental study, with randomization of subject allocation, and blinding of subjects but not assessors; &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 46</h3>
+    <div class="metrics"><span>3 runs, <b>45 words</b> matched, in passages of 65 words (earlier) and 66 (later)</span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;14</span></p>
+      <p>Study quality was ranked 1 to 4, where the larger number indicates better quality: 4= <mark class="match">controlled experimental study, with randomization of subject allocation, plus blinding of subjects and assessors;</mark> 3= controlled experimental study, with randomization of subject allocation and blinding of subjects or assessors, but not both; 2= <mark class="match">controlled experimental study, with randomization of subject allocation, but no blinding of subjects or assessors; and</mark> 1= <mark class="match">controlled experimental study that lacked randomization of subject allocation and blinding of subjects and assessors.</mark> Note, in randomized crossover designs, subjects were randomly allocated the order in which treatments were received.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;25</span></p>
+      <p>&hellip; -4y; 15 M, 12 F a Study quality was ranked 1–4 where the larger number indicates better quality: 4 = <mark class="match">controlled experimental study, with randomization of subject allocation, plus blinding of subjects and assessors;</mark> 3 = controlled experimental study, with randomization of subject allocation, and blinding of subjects but not assessors; 2 = <mark class="match">controlled experimental study, with randomization of subject allocation, but no blinding of subjects or assessors; and</mark> 1 = <mark class="match">controlled experimental study that lacked randomization of subject allocation and blinding of subjects and assessors.</mark> b Age data in years are presented as mean – standard deviation or ranges where stated F = female; M= &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 46</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;62-63</span></p>
+      <p>&hellip; isokinetic exercise) 8.33 Nmc Possibly beneficial 64.4 35.6 0.0 Fu et al.[12] (2) Strength KT vs no-taping 3.2 – 1.7 <mark class="match">kg/m (peak torque during concentric contraction of the quadriceps at</mark> 180/sec) 2.12 kg/mc Likely beneficial 79.2 20.7 0.1 Hsu et al.[5] (2) Muscle activity KT vs placebo treatment 14.2 – &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;39</span></p>
+      <p>8.33 Nm Fu et al., 2008 Strength KT vs no-taping 3.2±1.7 <mark class="match">kg/m (peak torque during concentric contraction of the quadriceps at</mark> 180°/s) 2.12 kg/m Hsu et al., 2009 Muscle activity KT vs placebo treatment</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 46</h3>
+    <div class="metrics"><span>4 runs, <b>94 words</b> matched, in passages of 97 words (earlier) and 109 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;38</span></p>
+      <p>&hellip; and then subsequently recoil back to its original length following application, thus exerting a proposed pulling force to the skin.[13] <mark class="match">Compared with conventional tape, it is suggested that KT allows a greater range of motion and can be worn for longer periods of time without the need for</mark> reapplication.[18] <mark class="match">The proposed benefits of KT include facilitating joint and muscle realignment by strengthening weakened</mark> muscles,[19] <mark class="match">improving circulation of blood and lymph by increasing the interstitial space between the skin and underlying connective tissues (allowing for increased circulation of both venous and lymphatic</mark> fluid),[19] <mark class="match">decreasing pain through the reduction in pressure on</mark> <mark class="match-diff">nociceptors,[19]</mark> <mark class="match">repositioning subluxed joints by relieving abnormal muscle tension, helping to return the function of fascia and</mark> muscle[19] and increasing proprioception through the stimulation of cutaneous mechanorectors.[20]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;42</span></p>
+      <p>&hellip; pressurize the skin to affect the somato-sensory system under the areas where the tapes are applied (Kase &amp; Wallis, 2002). <mark class="match">Compared with conventional tape, it is suggested that KT allows a greater range of motion and can be worn for longer periods of time without the need for</mark> reapplication (Kase &amp; Wallis, 2002). <mark class="match">The proposed benefits of KT include facilitating joint and muscle realignment by strengthening weakened</mark> muscles (Kase &amp; Wallis, 2002), <mark class="match">improving circulation of blood and lymph by increasing the interstitial space between the skin and underlying connective tissues (allowing for increased circulation of both venous and lymphatic</mark> fluid), (Kase &amp; Wallis, 2002) <mark class="match">decreasing pain through the reduction in pressure on</mark> <mark class="match-diff">nociceptors,</mark> <mark class="match">repositioning subluxed joints by relieving abnormal muscle tension, helping to return the function of fascia and</mark> muscle (Kase &amp; Wallis, 2002), and increasing proprioception through the stimulation of cutaneous mechanorectors. KT can be applied literally on &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 46</h3>
+    <div class="metrics"><span>exact run <b>20 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;40</span></p>
+      <p>&hellip; pain (see table IV). This study had a methodological quality of 4 (best available evidence). There was a greater decrease <mark class="match">on a numerical pain rating scale (NPRS) in the KT group versus the sham treatment group for patients with acute</mark> whiplashassociated disorders. A 2-point reduction on the NPRS has been identified as the minimal clinically important difference,[23] and therefore, while &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;43</span></p>
+      <p>&hellip; Cleland, Huijbregts &amp; Gutiérrez-Vega, 2009) reported statistically significant results for a measurement of pain. They noticed significant reduction of pain <mark class="match">on a numerical pain rating scale (NPRS) in the KT group versus the sham treatment group for patients with acute</mark> whiplash-associated disorders.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 46</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;70</span></p>
+      <p>&hellip; of motion within the muscle.[11] An additional theory is that fear of movement is associated with pain intensity in patients, <mark class="match">and so the application of KT provides sensory feedback that reduces fear of movement and thus increases range of</mark> motion.[4]</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; change which facilitate initiation of muscle movement. Additional theory is that fear is associated with intensity of pain in patients <mark class="match">and so the application of KT provides sensory feedback that reduces fear of movement and thus increases range of</mark> motion (GonzáLez-Iglesias, Fernándezde-las-Peñas, Cleland, Huijbregts &amp; Gutiérrez-Vega, 2009). Thelen, Dauber &amp; Stoneman (2008) assessed the range of pain-free shoulder abduction &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 46</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;72</span></p>
+      <p>Thelen et al.[1] <mark class="match">assessed the range of pain-free shoulder abduction in patients diagnosed with rotator cuff impingement, defining a clinically meaningful change as a</mark> 15 increase. Only one statistically significant positive result was reported from a total of nine range-of-motion measurements; the mean– standard &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; of movement and thus increases range of motion (GonzáLez-Iglesias, Fernándezde-las-Peñas, Cleland, Huijbregts &amp; Gutiérrez-Vega, 2009). Thelen, Dauber &amp; Stoneman (2008) <mark class="match">assessed the range of pain-free shoulder abduction in patients diagnosed with rotator cuff impingement, defining a clinically meaningful change as a</mark> 15 ̊ increase. Our clinical conclusion from these statements is that KT may have at least a small, useful short-term &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 46</h3>
+    <div class="metrics"><span>exact run <b>20 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;77</span></p>
+      <p>&hellip; and the conflicting results. The beneficial effects of KT in the higher quality study conducted by Thelen et al.[1] suggested <mark class="match">KT may have at least a small, useful short-term effect on the range of motion for certain joints in injured</mark> cohorts. Beneficial effects were reported for cervical extension and right lateral flexion in patients with acute whiplash-associated disorders,[4] and for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;44</span></p>
+      <p>&hellip; cuff impingement, defining a clinically meaningful change as a 15 ̊ increase. Our clinical conclusion from these statements is that <mark class="match">KT may have at least a small, useful short-term effect on the range of motion for certain joints in injured</mark> patients. Study of (GonzáLez-Iglesias, Fernández-de-las-Peñas, Cleland, Huijbregts &amp; Gutiérrez-Vega, 2009) assessed cervical motion in six directions both immediately post treatment &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 46</h3>
+    <div class="metrics"><span>2 runs, <b>56 words</b> matched, in passages of 59 words (earlier) and 63 (later)</span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;74</span></p>
+      <p>&hellip; extension immediately post-treatment, and 24-hours post-treatment, while possibly beneficial effects were calculated for right lateral flexion at both timepoints. Overall, <mark class="match">KT had a trivial effect on cervical range of motion for the vast majority of cervical motions, both acutely and 24-hours post-treatment.</mark> Hsu et al.[5] <mark class="match">investigated the effect of KT on shoulder kinematics in baseball players with shoulder impingement syndrome. The KT group had statistically significant improvements in scapular orientations compared with the placebo group for posterior tilt at</mark> 30 and 60 of humeral elevation, but no other measures of scapular orientations or displacements were statistically significant. No extant &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;45-46</span></p>
+      <p>Ilić, B. et al.: Efficiency of kinesio taping... Sportlogia 2017, 13 (1), 53-65. Page 59. concluded that <mark class="match">KT had a trivial effect on cervical range of motion for the vast majority of cervical motions, both acutely and 24-hours post-treatment.</mark> Hsu, Chen, Lin, Wang &amp; Shih (2009) <mark class="match">investigated the effect of KT on shoulder kinematics in baseball players with shoulder impingement syndrome. The KT group had statistically significant improvements in scapular orientations compared with the placebo group for posterior tilt at</mark> 30 ̊ and 60 ̊ of humeral elevation, but no other measures of scapular orientationsor displacements were statistically significant. Measurements &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 46</h3>
+    <div class="metrics"><span>4 runs, <b>165 words</b> matched, in passages of 186 words (earlier) and 170 (later)</span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;74-76</span></p>
+      <p>&hellip; effect. Using this threshold, both reported positive results were possibly beneficial (see table III). Measurements at 30, 60 and 90 <mark class="match">of posterior tilt of the scapular were also possibly beneficial in our analysis, despite being reported as statistically</mark> nonsignificant <mark class="match">by the authors. Our analysis found trivial or unclear differences for</mark> 160 Williams et al. a 2012 Adis Data Information BV. All rights reserved. Sports Med 2012; 42 (2) <mark class="match">the 19 other measurements of scapular orientations. No beneficial effects were inferred for any of the 24 scapular displacement measurements, with possibly harmful effects found for eight measurements. KT may have beneficial effects on improving scapular kinematics in subjects with shoulder impingement syndrome, but only for specific degrees of humeral elevation. Overall, the effect of KT is likely to be trivial, or even possibly harmful for certain measurements, and therefore would not be recommended for use in treatment of shoulder impingement syndrome. Yoshida</mark> et al.[11] <mark class="match">assessed the effects of KT on trunk flexion, extension and lateral flexion in 30 healthy patients, using a randomized crossover design. There were positive changes for trunk flexion with a mean increase of 17.8 cm in the KT condition. However, the taping effect was not addressed given the comparison was a no-taping condition.</mark> No smallest meaningful change value for trunk flexion was found in previous literature, and no baseline between-subject standard deviations were &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; but no other measures of scapular orientationsor displacements were statistically significant. Measurements at 30 ̊, 60 ̊ and 90 ̊ <mark class="match">of posterior tilt of the scapular were also possibly beneficial in our analysis, despite being reported as statistically</mark> no significant <mark class="match">by the authors. Our analysis found trivial or unclear differences for</mark> <mark class="match">the 19 other measurements of scapular orientations. No beneficial effects were inferred for any of the 24 scapular displacement measurements, with possibly harmful effects found for eight measurements. KT may have beneficial effects on improving scapular kinematics in subjects with shoulder impingement syndrome, but only for specific degrees of humeral elevation. Overall, the effect of KT is likely to be trivial, or even possibly harmful for certain measurements, and therefore would not be recommended for use in treatment of shoulder impingement syndrome. Yoshida</mark> &amp; Kahanov (2007) <mark class="match">assessed the effects of KT on trunk flexion, extension and lateral flexion in 30 healthy patients, using a randomized crossover design. There were positive changes for trunk flexion with a mean increase of 17.8 cm in the KT condition. However, the taping effect was not addressed given the comparison was a no-taping condition.</mark> The changes in lower trunk extension and lateral flexion were both nonsignificant, but the authors did not report specific p-values &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 46</h3>
+    <div class="metrics"><span>2 runs, <b>110 words</b> matched, in passages of 113 words (earlier) and 115 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.49</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;76-77</span></p>
+      <p>&hellip; we calculated a 90% likelihood that there was at least a small beneficial increase in trunk flexion in the KT <mark class="match">condition. The changes in lower trunk extension and lateral flexion were both nonsignificant, but the authors did not report specific p-values or confidence limits for us to make inferences about the magnitude of these results. The effect of KT on range of motion remains unclear because of the limited number of studies on a variety of joints, and the conflicting results. The beneficial effects of KT in the higher quality study conducted by</mark> Thelen et al.[1] <mark class="match">suggested KT may have at least a small, useful</mark> <mark class="match-diff">short-term</mark> <mark class="match">effect on the range of motion for certain joints in injured cohorts. Beneficial effects were reported for cervical extension and right lateral flexion in patients with acute</mark> whiplash-associated disorders,[4] and for certain aspects of scapular kinematics.[5] However, the trivial and harmful effects inferred from the results of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; of 17.8 cm in the KT condition. However, the taping effect was not addressed given the comparison was a no-taping <mark class="match">condition. The changes in lower trunk extension and lateral flexion were both nonsignificant, but the authors did not report specific p-values or confidence limits for us to make inferences about the magnitude of these results. The effect of KT on range of motion remains unclear because of the limited number of studies on a variety of joints, and the conflicting results. The beneficial effects of KT in the higher quality study conducted by</mark> (Thelen, Dauber &amp; Stoneman, 2008), <mark class="match">suggested KT may have at least a small, useful</mark> <mark class="match-diff">shortterm</mark> <mark class="match">effect on the range of motion for certain joints in injured cohorts. Beneficial effects were reported for cervical extension and right lateral flexion in patients with acute</mark> whiplashassociated disorders (GonzáLez-Iglesias, Fernández-de-las-Peñas, Cleland, Huijbregts &amp; Gutiérrez-Vega, 2009) and for certain aspects of scapular kinematics (Hsu, Chen, Lin, Wang &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 46</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;78</span></p>
+      <p>not recommend the use of KT for improving <mark class="match">range of motion in injured</mark> <mark class="match-diff">cohorts.</mark> <mark class="match">In healthy</mark> <mark class="match-diff">participants,</mark> <mark class="match">there was at least a small beneficial effect for trunk flexion,</mark> calculated from the results of Yoshida and Kahanov’s[11] study. However, as no placebo taping was used, it is unclear whether &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;46</span></p>
+      <p>&hellip; Wang i Shih, 2009). Regarding all these statements, we would not recommend the use of KT for the enhancement of <mark class="match">range of motion in injured</mark> <mark class="match-diff">patients.</mark> <mark class="match">In healthy</mark> <mark class="match-diff">patients</mark> <mark class="match">there was at least a small beneficial effect for trunk flexion,</mark> as recorded in the study of (Yoshida &amp; Kahanov, 2007). However, given that placebo tapes were not used, we are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 46</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;71</span></p>
+      <p><mark class="match">Four of the ten studies reported positive outcomes in measures assessing</mark> range of motion (see table III). Two studies[1,4] rated methodological quality level 4 (highest), while the Hsu et al.[5] study &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; and improve muscle alignment which can contribute to marginal increases in muscle strength (Hsu, Chen, Lin, Wang &amp; Shih, 2009). <mark class="match">Four of the ten studies reported positive outcomes in measures assessing</mark> strength. Study of (Lee J-H., Yoo &amp; Lee K-S., 2010) evaluate effect of KT on handgrip strength in 40 healthy &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 46</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;80</span></p>
+      <p><mark class="match">Four of the ten studies reported positive outcomes in measures assessing</mark> strength (see table IV). Hsu et al.’s study[5] had a methodological quality of 3, while the remaining studies had a &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47</span></p>
+      <p>&hellip; and improve muscle alignment which can contribute to marginal increases in muscle strength (Hsu, Chen, Lin, Wang &amp; Shih, 2009). <mark class="match">Four of the ten studies reported positive outcomes in measures assessing</mark> strength. Study of (Lee J-H., Yoo &amp; Lee K-S., 2010) evaluate effect of KT on handgrip strength in 40 healthy &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 46</h3>
+    <div class="metrics"><span>4 runs, <b>99 words</b> matched, in passages of 131 words (earlier) and 108 (later)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;81-83</span></p>
+      <p>Lee et al.[14] also assessed the <mark class="match">effect of KT on handgrip strength in 40 healthy subjects. Handgrip strength was significantly higher for both males and females when KT was applied to the flexor muscles of the dominant hand compared with the no-taping condition. Both results were calculated to be likely beneficial in our</mark> analysis (using Cohen thresholds to determine the smallest beneficial difference). <mark class="match">However, as there was no placebo taping condition, these results should be treated with caution.</mark> Vithoulka et al.[10] <mark class="match">investigated the effects of KT on quadriceps peak torque and reported a</mark> Kinesio Taping Meta-Analysis Review 161 a 2012 Adis Data Information BV. All rights reserved. Sports Med 2012; 42 (2) <mark class="match">statistically significant increase for the KT condition during eccentric assessment. However, the significant differences were with regard to a</mark> <mark class="match-diff">oneway</mark> <mark class="match">ANOVA result comparing KT, placebo</mark> tape and no-taping conditions. As there appeared to be a large placebo effect, we used the raw data provided to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;47-48</span></p>
+      <p>&hellip; the ten studies reported positive outcomes in measures assessing strength. Study of (Lee J-H., Yoo &amp; Lee K-S., 2010) evaluate <mark class="match">effect of KT on handgrip strength in 40 healthy subjects. Handgrip strength was significantly higher for both males and females when KT was applied to the flexor muscles of the dominant hand compared with the no-taping condition. Both results were calculated to be likely beneficial in our</mark> analysis, <mark class="match">however, as there was no placebo taping condition, these results should be treated with caution.</mark> Vithoulka, Beneka, Malliou, Aggelousis, Karatsolis &amp; Diamantopoulos (2010) <mark class="match">investigated the effects of KT on quadriceps peak torque and reported a</mark> <mark class="match">statistically significant increase for the KT condition during eccentric assessment. However, the significant differences were with regard to a</mark> <mark class="match-diff">one-way</mark> <mark class="match">ANOVA result comparing KT, placebo</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 46</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.53</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;84</span></p>
+      <p>Fu et al.[12] <mark class="match">examined the effect of KT on muscle strength in healthy collegiate athletes. One statistically significant result was reported for the concentric contraction of the quadriceps at</mark> 180/sec at 12 hours after taping, with tape still in situ. The smallest beneficial difference was 2.12kg/m (Cohen threshold, expressed &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49</span></p>
+      <p>&hellip; same area of skin did not significantly change these variables. Study of Fu, Wong, Pei, Wu, Chou &amp; Lin (2008) <mark class="match">examined the effect of KT on muscle strength in healthy collegiate athletes. One statistically significant result was reported for the concentric contraction of the quadriceps at</mark> 180 ̊/sec at 12 hours after taping, with tape still in situ.In contrast, Chang, Chou, Lin, J., Lin, C. &amp; &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 46</h3>
+    <div class="metrics"><span>exact run <b>26 words</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;84</span></p>
+      <p>&hellip; to be possibly beneficial (31.5% likelihood). In contrast to these reported positive outcomes, Chang et al.[9] (methodological quality = 3) <mark class="match">reported no statistically significant difference in maximal grip strength measured under three conditions (without taping, with placebo taping and with KT) in 21 healthy collegiate athletes.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49</span></p>
+      <p>&hellip; at 12 hours after taping, with tape still in situ.In contrast, Chang, Chou, Lin, J., Lin, C. &amp; Wang (2010) <mark class="match">reported no statistically significant difference in maximal grip strength measured under three conditions (without taping, with placebo taping and with KT) in 21 healthy collegiate athletes.</mark> There was also one unclear and eight trivial results for measurements of strength, which preclude a clear conclusion being made. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 46</h3>
+    <div class="metrics"><span>exact run <b>36 words</b></span>
+      <span>LCS <b>0.64</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;85</span></p>
+      <p>&hellip; as being statistically significant, there is some evidence for KT having at least a small beneficial effect on strength. However, <mark class="match">there was also one unclear and eight trivial results for measurements of strength, which preclude a clear conclusion being made. Further studies on similar muscles, and in particular KTs long-term effect on strength gain, warrant investigation.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;49</span></p>
+      <p>&hellip; maximal grip strength measured under three conditions (without taping, with placebo taping and with KT) in 21 healthy collegiate athletes. <mark class="match">There was also one unclear and eight trivial results for measurements of strength, which preclude a clear conclusion being made. Further studies on similar muscles, and in particular KTs long-term effect on strength gain, warrant investigation.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 46</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;87</span></p>
+      <p>Chang et al.’s study[9] (methodological quality = 3) of <mark class="match">force sense error in grip strength measurements amongst 21 healthy collegiate</mark> athletes reported two positive results with respect to proprioception (see table IV). Using a Cohen threshold expressed in raw units &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;50</span></p>
+      <p>&hellip; ankle motion where ligament mechanoreceptors were inactive. Study of Chang, Chou, Lin, J., Lin, C. &amp; Wang (2010) examined the <mark class="match">force sense error in grip strength measurements amongst 21 healthy collegiate</mark> athletes. They reported two positive results with respect to proprioception. Halseth, McChesney, DeBeliso, Vaughn, &amp; Lien (2004) also examined the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 46</h3>
+    <div class="metrics"><span>near-exact run <b>55 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;87</span></p>
+      <p>&hellip; to have a 93% likelihood of being at least a small clinically beneficial effect. Halseth et al.[13] (methodological quality= 2) <mark class="match">also examined the effects of KT on ankle proprioception. The KT group showed no statistically significant change in absolute error for ankle reproduction of joint position sense measurements for both plantar flexion and inversion, when compared to the</mark> <mark class="match-diff">untaped</mark> <mark class="match">condition. There were not enough data available for us to make clinical inferences regarding these results.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;50</span></p>
+      <p>&hellip; 21 healthy collegiate athletes. They reported two positive results with respect to proprioception. Halseth, McChesney, DeBeliso, Vaughn, &amp; Lien (2004) <mark class="match">also examined the effects of KT on ankle proprioception. The KT group showed no statistically significant change in absolute error for ankle reproduction of joint position sense measurements for both plantar flexion and inversion, when compared to the</mark> <mark class="match-diff">untapped</mark> <mark class="match">condition. There were not enough data available for us to make clinical inferences regarding these results.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 44 of 46</h3>
+    <div class="metrics"><span>2 runs, <b>61 words</b> matched, in passages of 62 words (earlier) and 69 (later)</span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;89</span></p>
+      <p>&hellip; a 2012 Adis Data Information BV. All rights reserved. Sports Med 2012; 42 (2) 3.6 Muscle Activity It is unclear <mark class="match">what direction of change in muscle activity represents a beneficial effect; a decrease may imply KT is having a supporting effect and the muscle is working more efficiently, while an increase could represent a facilitatory effect and enhanced muscle</mark> function.[5] <mark class="match">This is likely to be dependent on the specific muscle being assessed, the selected subjects (healthy or injured subjects) and the taping</mark> technique.</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;52</span></p>
+      <p>Ilić, B. et al.: Efficiency of kinesio taping... Sportlogia 2017, 13 (1), 53-65. Page 61. <mark class="match">what direction of change in muscle activity represents a beneficial effect; a decrease may imply KT is having a supporting effect and the muscle is working more efficiently, while an increase could represent a facilitatory effect and enhanced muscle</mark> function (Hsu, Chen, Lin, Wang &amp; Shih, 2009). <mark class="match">This is likely to be dependent on the specific muscle being assessed, the selected subjects (healthy or injured subjects) and the taping</mark> technique.Study of Lin, Hung &amp; Yang (2011) showed significant changes in EMG activity in the scapular muscles with the application &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 45 of 46</h3>
+    <div class="metrics"><span>2 runs, <b>186 words</b> matched, in passages of 193 words (earlier) and 196 (later)</span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.77</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;91-93</span></p>
+      <p>Słupik et al.[15] reported a 54% increase <mark class="match">in muscle activity of the vastus medialis muscle 24 hours after application of KT. This effect was inferred to be most likely substantial. After 72 hours there was a 22% mean increase, compared with baseline values resulting in an effect we calculated to be very likely substantial. Changes in muscle activity 10 minutes and 96 hours after KT application were both trivial. However, the order in which subjects were measured under the two conditions (with and without KT) was not performed in a crossover manner, and therefore the order effects were not controlled for. There was no placebo group, and so we were unable to ascertain whether changes were specifically due to KT, or simply the effect of taping alone. As a consequence, the results of this study must be questioned. In the</mark> one study of high methodological quality to <mark class="match">investigate the impact of KT on muscle activity, KT was associated with a substantial change in muscle activity over specific ranges of humeral elevation. However, the majority of differences were trivial or unclear. Further research is required to determine whether the changes induced by KT were beneficial in the treatment of the injury.</mark></p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;52-53</span></p>
+      <p>&hellip; activity in the upper and middle trapezius region muscle with taping. Slupik, Dwornik, Bialoszewski &amp; Zych (2007) reported a 54%increase <mark class="match">in muscle activity of the vastus medialis muscle 24 hours after application of KT. This effect was inferred to be most likely substantial. After 72 hours there was a 22% mean increase, compared with baseline values resulting in an effect we calculated to be very likely substantial. Changes in muscle activity 10 minutes and 96 hours after KT application were both trivial. However, the order in which subjects were measured under the two conditions (with and without KT) was not performed in a crossover manner, and therefore the order effects were not controlled for. There was no placebo group, and so we were unable to ascertain whether changes were specifically due to KT, or simply the effect of taping alone. As a consequence, the results of this study must be questioned. In the</mark> study of GonzáLez-Iglesias, Fernández-de-las-Peñas, Cleland, Huijbregts &amp; Gutiérrez-Vega (2009) which <mark class="match">investigate the impact of KT on muscle activity, KT was associated with a substantial change in muscle activity over specific ranges of humeral elevation. However, the majority of differences were trivial or unclear. Further research is required to determine whether the changes induced by KT were beneficial in the treatment of the injury.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 46 of 46</h3>
+    <div class="metrics"><span>2 runs, <b>35 words</b> matched, in passages of 44 words (earlier) and 63 (later)</span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>EARLIER</span><span class="idx">&para;94-95</span></p>
+      <p>4. Conclusion  <mark class="match">KT may have a small beneficial effect on strength, force sense error and active range of motion of an injured area, but further clarification is</mark> needed.  There was no substantial evidence to support <mark class="match">the use of KT for improvements in other musculoskeletal outcomes</mark> (pain, ankle proprioception or muscle activity).  Future research should focus on the efficacy of</p></div>
+    <div class="passage later"><p class="label"><span>LATER</span><span class="idx">&para;56-57</span></p>
+      <p>&hellip; &amp; Lee, 2011; Kaya, Zinnuroglu &amp; Tugcu, 2010; Lee, 2015; Mostafavifar, Wertz &amp; Borchers, 2012; Thelen, Dauber &amp; Stoneman, 2008). <mark class="match">KT may have a small beneficial effect on strength, force sense error and active range of motion of an injured area, but further clarification is</mark> needed (Williams, Whatman, Hume &amp; Sheerin, 2012).There was no substantial evidence to support Ilić, B. et al.: Efficiency of kinesio taping... Sportlogia 2017, 13 (1), 53-65. Page 62. <mark class="match">the use of KT for improvements in other musculoskeletal outcomes</mark> - pain, ankle proprioception or muscle activity (Williams, Whatman, Hume &amp; Sheerin, 2012).</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>
