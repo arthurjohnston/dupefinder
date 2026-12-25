@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage of Compressive Sensing and MEMAC P (31 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Usage of Compressive Sensing and MEMAC Protocol for Energy Efficiency in Wireless Sensor Networks &harr; Energy Efficient Clustering Techniques for Wireless Sensor Networks -A Review</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Usage of Compressive Sensing and MEMAC Protocol for Energy Efficiency in Wireless Sensor Networks</h2><p class="meta">R Sesha, Sai Prasanna, R Murugadoss &middot; n.d.</p></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Energy Efficient Clustering Techniques for Wireless Sensor Networks -A Review</h2><p class="meta">S S Archanap, P, Mrs Jayashree, B Sp &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>48%</strong> of doi:gi:fd545f7419a29c5bce66a5023a7749322c909f67 &middot; <strong>37%</strong> of doi:gi:969a381b99928550ecf0f4ad77668c3523457f5c</span> <span>matched words <strong>1,678</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>31</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>31</b> runs found (top 22 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 22</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p><mark class="match">Compressive sensing (CS) can reduce the number of data transmissions and balance the traffic load throughout</mark> networks [4]. However, the total number of transmissions for data collection by using pure CS is still large. The hybrid &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2</span></p>
+      <p>&hellip; network lifetime. Clustering is a key technique used to extend the lifetime of a sensor network by reducing energy consumption. <mark class="match">Compressive sensing (CS) can reduce the number of data transmissions and balance the traffic load throughout</mark> networks. This paper surveys different energy efficient clustering techniques for wireless sensor network.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 22</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>&hellip; and acquires schedule according to mobility conditions and it also needs proper designing of mobility model for real life setting. <mark class="match">Compressive sensing (CS) can reduce the number of data transmissions and balance the traffic load</mark> of the networks. Hence, the total number of data transmissions for collection of data by using pure CS is still &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2</span></p>
+      <p>&hellip; network lifetime. Clustering is a key technique used to extend the lifetime of a sensor network by reducing energy consumption. <mark class="match">Compressive sensing (CS) can reduce the number of data transmissions and balance the traffic load</mark> throughout networks. This paper surveys different energy efficient clustering techniques for wireless sensor network.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 22</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p>&hellip; Sensor Networks (WSNs) can be defined as a self-configured and infrastructure- less wireless networks to monitor physical or environmental things <mark class="match">and to cooperatively pass their data through the network to</mark> a main location or sink where the data can be observed and analyzed. A sink or base station acts like &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>&hellip; The sensors are spatially distributed to monitor physical or environmental conditions, such as temperature, sound, vibration, pressure, motion or pollutants <mark class="match">and to cooperatively pass their data through the network to</mark> the Base Station (BS). WSN has the ability to dynamically adapt to changing environments.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>45 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>&hellip; Head Selection 5.2 Distributed Clustering Algorithm This section presents a distributed implementation of the clustering method. We assume that (a) <mark class="match">Every sensor node knows its geographic location. This location information can be obtained via attached GPS or some other sensor localization</mark> <mark class="match-diff">techniques b)</mark> <mark class="match">The sink knows the area of the whole sensor field, but does not need to know the location information of all sensor</mark> nodes [1]. This is a reasonable assumption, since in most applications of the sensor networks; the sink usually knows the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;15-16</span></p>
+      <p>2. Minimum Transmission Clustering Algorithm This algorithm assumes that 1) <mark class="match">Every sensor node knows its geographic location. This location information can be obtained via attached GPS or some other sensor localization</mark> <mark class="match-diff">techniques. 2)</mark> <mark class="match">The sink knows the area of the whole sensor field, but does not need to know the location information of all sensor</mark> nodes. In this distributed algorithm, the sink divides the field into C cluster-areas, calculates the geographic central point of each &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 22</h3>
+    <div class="metrics"><span>4 runs, <b>136 words</b> matched, in passages of 150 words (A) and 142 (B)</span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31-32</span></p>
+      <p>&hellip; the sensor networks; the sink usually knows the area that has sensors deployed for surveillance or environmental monitoring. In our <mark class="match">distributed algorithm, the sink divides the field into C cluster-areas, calculates the geographic central point of each cluster-area, and broadcasts the information to all sensor nodes to elect CHs. The sensor node that is the closest to the center of a cluster-area is selected to be the CH. The CHs then broadcast advertisement messages to sensor nodes to invite sensor nodes to join their respective clusters.</mark> © 2015, IRJET.NET- All Rights Reserved Page 2263 5.3 <mark class="match">Calculating Central Points of Cluster-Areas Given a sensor field and the number of cluster C to be divided to, the sink needs to find out the central points of C</mark> cluster-areas [1]. First divide <mark class="match">the whole sensor field into small grids, as shown in</mark> Fig.4 <mark class="match">Then, place a virtual node at the center of each grid to represent the grid. C nodes in the grids will be chosen as the approximate central points of the</mark> cluster-areas[1]. We use an auxiliary graph GA =VA; EA to help finding the central points, where VA is the set &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16-18</span></p>
+      <p>&hellip; of the whole sensor field, but does not need to know the location information of all sensor nodes. In this <mark class="match">distributed algorithm, the sink divides the field into C cluster-areas, calculates the geographic central point of each cluster-area, and broadcasts the information to all sensor nodes to elect CHs. The sensor node that is the closest to the center of a cluster-area is selected to be the CH. The CHs then broadcast advertisement messages to sensor nodes to invite sensor nodes to join their respective clusters.</mark> 2.1 <mark class="match">Calculating Central Points of Cluster-Areas Given a sensor field and the number of cluster C to be divided to, the sink needs to find out the central points of C</mark> cluster-areas. First divides <mark class="match">the whole sensor field into small grids, as shown in</mark> Fig. 1. <mark class="match">Then, place a virtual node at the center of each grid to represent the grid. C nodes in the grids will be chosen as the approximate central Points of the</mark> cluster-areas.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>42 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>&hellip; finding the central points, where VA is the set of nodes in the grids, and each node vi in VA <mark class="match">has an edge to each of the nodes in its neighboring grids. Each grid, except those on the border of the sensor field, has eight neighboring grids (as shown in Fig.</mark> <mark class="match-diff">3.4).</mark> <mark class="match">The distance of all edges in EA is set to</mark> 1.Then compute a subset of nodes VC, VC is subset of VA and |VC|= C, such that the total distance &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;20</span></p>
+      <p>R in VRA R <mark class="match">has an edge to each of the nodes in its neighboring grids. Each grid, except those on the border of the sensor field, has eight neighboring grids (as shown in Fig.</mark> <mark class="match-diff">1).</mark> <mark class="match">The distance of all edges in EA is set to</mark> 1. Then , compute a subset of nodes, such that the total distance from all nodes in VRA</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 22</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;33</span></p>
+      <p>5.4 <mark class="match">Cluster Head Election Given the geographic location of the central point of a cluster-area, the sensor node that is the closest to the central point will become the</mark> CH[2][5]. Since the sensor nodes do not know who is the closest to the central point of a cluster area, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;23-24</span></p>
+      <p>&hellip; International Journal of Innovative Science, Engineering &amp; Technology, Vol. 2 Issue 3, March 2015. www.ijiset.com ISSN 2348 – 7968 2.2 <mark class="match">Cluster Head Election Given the geographic location of the central point of a cluster-area, the sensor node that is the closest to the central point will become the</mark> CH. let all nodes within the range of Hr from the center be the CH candidates of the cluster, where &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>162 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.83</b></span><span>5-gram Jaccard <b>0.68</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;33-34</span></p>
+      <p>&hellip; and we do not know if there is a sensor node falling into the close range of the central point, <mark class="match">let all nodes within the range of Hr from the center be the CH candidates of the cluster, where r is the transmission range of sensors. The value of H is determined such that there is at least one node within H hops from the central point of a cluster. To elect the CH, each candidate broadcasts a CH election message that contains its identifier, its location and the identifier of its cluster. The CH election message is propagated not more than 2H hops. After a timeout, the candidate that has the smallest distance to the center of the cluster among the other candidates becomes the CH of the cluster. In the extreme case that no sensor node falls within H hops from the central point so that there is no CH for this cluster-area, the nodes in this cluster-area accept the invitation from neighboring CHs and become members of other</mark> <mark class="match-diff">clusters[1],[6].</mark> <mark class="match">Thus, no node will be left out of the network.</mark> 5.5 Backbone Tree Construction and Network Maintenance A backbone tree is constructed in a distributed fashion to connect all CHs &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;24-25</span></p>
+      <p>&hellip; central point of a cluster-area, the sensor node that is the closest to the central point will become the CH. <mark class="match">let all nodes within the range of Hr from the center be the CH candidates of the cluster, where r is the transmission range of sensors. The value of H is determined such that there is at least one node within H hops from the central point of a cluster. To elect the CH, each candidate broadcasts a CH election message that contains its identifier, its location and the identifier of its cluster. The CH election message is propagated not more than 2H hops. After a timeout, the candidate that has the smallest distance to the center of the cluster among the other candidates becomes the CH of the cluster. In the extreme case that no sensor node falls within H hops from the central point so that there is no CH for this cluster-area, the nodes in this cluster-area accept the invitation from neighboring CHs and become members of other</mark> <mark class="match-diff">clusters.</mark> <mark class="match">Thus, no node will be left out of the network.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>94 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34</span></p>
+      <p>&hellip; from neighboring CHs and become members of other clusters[1],[6]. Thus, no node will be left out of the network. 5.5 <mark class="match">Backbone Tree Construction and Network Maintenance A backbone tree is constructed in a distributed fashion to connect all CHs and the sink. Through the broadcasting of the advertisement messages from CHs, each CH receives the advertisement messages from the other CHs that are close to</mark> <mark class="match-diff">it[4].</mark> <mark class="match">Thus, it has the knowledge about the locations of its nearby CHs and the number of hops to them. Since the sink needs to broadcast the central</mark> <mark class="match-diff">point’s</mark> <mark class="match">information to all sensor nodes, all sensor nodes know the location of the sink and the hop distance to it.</mark> For each CH, we define its upstream CHs as the set of CHs (including the sink) that are closer to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;28-29</span></p>
+      <p>2.4 <mark class="match">Backbone Tree Construction and Network Maintenance A backbone tree is constructed in a distributed fashion to connect all CHs and the sink. Through the Broadcasting of the advertisement messages from CHs, each CH receives the advertisement messages from the other CHs that are close to</mark> <mark class="match-diff">it.</mark> <mark class="match">Thus, it has the knowledge about the locations of its nearby CHs and the number of hops to them. Since the sink needs to broadcast the central</mark> <mark class="match-diff">points</mark> <mark class="match">information to all sensor nodes, all sensor nodes know the location of the sink and the hop distance to it.</mark> Fig. 2 The sensor field is partitioned into small grids with size axa.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 22</h3>
+    <div class="metrics"><span>3 runs, <b>146 words</b> matched, in passages of 164 words (A) and 151 (B)</span>
+      <span>LCS <b>0.50</b></span><span>5-gram Jaccard <b>0.58</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34-35</span></p>
+      <p>&hellip; information to all sensor nodes, all sensor nodes know the location of the sink and the hop distance to it. <mark class="match">For each CH, we define its upstream CHs as the set of CHs (including the sink) that are closer to the sink than itself in terms of Euclidean distance.</mark> We take a distributed method of an approximate MST algorithm <mark class="match">to construct the backbone tree. For each CH, it chooses the CH that has the minimum number of hops to it from the set of its upstream CHs as its parent CH in the backbone tree. After constructing the backbone tree, each CH has the knowledge about its children CHs in the backbone tree. When M projections are generated at the CH, they are transmitted to the parent CH along the backbone tree in M rounds. When a CH fails or runs out of energy, the</mark> © 2015, IRJET.NET- All Rights Reserved Page 2264 <mark class="match">neighboring nodes of the CH will detect the failure of the CH. These nodes will broadcast a message to all the nodes in this cluster to start the new CH election.</mark> The new CH election algorithm and the new backbone construction follow the same methods as presented in Sections3.5.2 and 3.5.4. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;30-31</span></p>
+      <p>&hellip; cluster-square of the size Da X Da form a cluster, where the cluster head (CH) is located at the center. <mark class="match">For each CH, we define its upstream CHs as the set of CHs (including the sink) that are closer to the sink than itself in terms of Euclidean distance.</mark> An approximate MST algorithm used <mark class="match">to construct the backbone tree. For each CH, it chooses the CH that has the minimum number of hops to it from the set of its upstream CHs as its parent CH in the backbone tree. After constructing the backbone tree, each CH has the knowledge about its children CHs in the backbone tree. When M projections are generated at the CH, they are transmitted to the parent CH along the backbone tree in M rounds. When a CH fails or runs out of energy, the</mark> <mark class="match">neighboring nodes of the CH will detect the failure of the CH. These nodes will broadcast a message to all the nodes in this cluster to start the new CH election.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>462 words</b> matched, in passages of 470 words (A) and 462 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.90</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19-22</span></p>
+      <p>4. MEMAC <mark class="match">PROTOCOL In the Wireless sensor network, there may be possibility of failure of nodes because of the power drained or addition of new nodes or may be change in location of nodes due to physical movement. So to accommodate these types of dynamic changes in sensor nodes MEMAC protocol presents hybrid scheme of contention based and scheduled based scheme of previous MAC protocol having the purpose of overcome the drawbacks. For the mobility handling of sensor nodes MEMAC differs from previous SEHM protocol by acquiring frame length according to mobility conditions. The issues related to designing of MAC protocols are frame errors in mobility network, probability of collision increases in contention based MAC protocol and requires retransmission, schedule inconsistency, lack of mobility information and unable to choose mobility model. So it is necessity to cope with frame errors and adjusting frame time. To avoid collision and energy consumption it must uses mobility information and acquires schedule according to mobility conditions and it also needs proper designing of mobility model for real life setting. Now let us see what the actual difference between both systems. In sensor networks, nodes may fail (e.g., power drained) or new nodes may be added (e.g., additional sensors deployed), or sensor nodes may physically move from their locations, either because of the motion of the medium (e.g. water, air) or by means of a special motion hardware in the mobile sensor nodes. To accommodate these topology dynamics, our MEMAC protocol uses a hybrid approach of contention-based and scheduled-based schemes as in our previous MAC protocol (SEHM protocol) presented in</mark> <mark class="match-diff">[11].</mark> <mark class="match">MEMAC differs from SEHM protocol in terms of mobility handling of sensor nodes. MEMAC adapts the frame length according to mobility</mark> © 2015, IRJET.NET- All Rights Reserved Page 2261 <mark class="match">conditions by incorporating a mobility prediction</mark> <mark class="match-diff">model.</mark> <mark class="match">As MEMAC is a hybrid protocol, it overcomes some of the disadvantages of MMAC through providing contention slots for short control messages and scheduled slots for data messages. Furthermore, MEMAC allows only nodes that have data to send to be included in the schedule which increases the energy efficiency of the protocol. MEMAC is combination of contention based and scheduled based protocols to achieve significant amount of energy saving. MEMAC adjusts dynamically frame size according to mobility information of sensor nodes and number of nodes that have data to send; this avoids wasting slots by excluding the nodes which are expected to leave or join the cluster and those nodes which have no data to transmit from the TDMA schedule and to switch nodes to sleep mode when they are not included in the communication process. Through simulation experiments, we studied the performance of MEMAC protocol against MMAC protocol. Simulation results shoes that MEMAC protocol is better than MMAC in terms of energy consumption, packet delivery ratio and average packet</mark> delay.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;35-38</span></p>
+      <p>4. Mobile Energy Aware Medium Acces Control( MEMAC) <mark class="match">Protocol In the Wireless sensor network, there may be possibility of failure of nodes because of the power drained or addition of new nodes or may be change in location of nodes due to physical movement. So to accommodate these types of dynamic changes in sensor nodes MEMAC protocol presents hybrid scheme of contention based and scheduled based scheme of previous MAC protocol having the purpose of overcome the drawbacks. For the mobility handling of sensor nodes MEMAC differs from previous SEHM protocol by acquiring frame length according to mobility conditions. The issues related to designing of MAC protocols are frame errors in mobility network, probability of collision increases in contention based MAC protocol and requires retransmission, schedule inconsistency, lack of mobility information and unable to choose mobility model. So it is necessity to cope with frame errors and adjusting frame time. To avoid collision and energy consumption it must uses mobility information and acquires schedule according to mobility conditions and it also needs proper designing of mobility model for real life setting. Now let us see what the actual difference between both systems. In sensor networks, nodes may fail (e.g., power drained) or new nodes may be added (e.g., additional sensors deployed), or sensor nodes may physically move from their locations, either because of the motion of the medium (e.g. water, air) or by means of a special motion hardware in the mobile sensor nodes. To accommodate these topology dynamics, our MEMAC protocol uses a hybrid approach of contention-based and scheduled-based schemes as in our previous MAC protocol (SEHM protocol) presented in</mark> <mark class="match-diff">[3].</mark> <mark class="match">MEMAC differs from SEHM protocol in terms of mobility handling of sensor nodes. MEMAC adapts the frame length according to mobility</mark> <mark class="match">conditions by incorporating a mobility prediction</mark> <mark class="match-diff">model</mark> <mark class="match">As MEMAC is a hybrid protocol, it overcomes some of the disadvantages of MMAC through providing contention slots for short control messages and scheduled slots for data messages. Furthermore, MEMAC allows only nodes that have data to send to be included in the schedule which increases the energy efficiency of the protocol. MEMAC is combination of contention based and scheduled based protocols to achieve significant amount of energy saving. MEMAC adjusts dynamically frame size according to mobility information of sensor nodes and number of nodes that have data to send; this avoids wasting slots by excluding the nodes which are expected to leave or join the cluster and those nodes which have no data to transmit from the TDMA schedule and to switch nodes to sleep mode when they are not included in the communication process. Through simulation experiments, we studied the performance of MEMAC protocol against MMAC protocol. Simulation results shoes that MEMAC protocol is better than MMAC in terms of energy consumption, packet delivery ratio and average packet</mark> delay</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 22</h3>
+    <div class="metrics"><span>2 runs, <b>68 words</b> matched, in passages of 75 words (A) and 69 (B)</span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>ABSTRACT <mark class="match">In the Wireless sensor network, there may be possibility of failure of nodes because of the power drained or addition of new nodes or may be change in location of nodes due to physical movement. So to accommodate these types of dynamic changes in sensor nodes</mark> .MEMAC (Mobile Energy Aware Medium Access Control) <mark class="match">protocol presents hybrid scheme of contention based and scheduled based scheme of previous MAC protocol having the purpose of overcome the drawbacks.</mark> .To avoid collision and energy consumption it must uses mobility information and acquires schedule according to mobility conditions and it &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;35</span></p>
+      <p>4. Mobile Energy Aware Medium Acces Control( MEMAC) Protocol <mark class="match">In the Wireless sensor network, there may be possibility of failure of nodes because of the power drained or addition of new nodes or may be change in location of nodes due to physical movement. So to accommodate these types of dynamic changes in sensor nodes</mark> MEMAC <mark class="match">protocol presents hybrid scheme of contention based and scheduled based scheme of previous MAC protocol having the purpose of overcome the drawbacks.</mark> For the mobility handling of sensor nodes MEMAC differs from previous SEHM protocol by acquiring frame length according to mobility &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 22</h3>
+    <div class="metrics"><span>exact run <b>30 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>&hellip; scheme of contention based and scheduled based scheme of previous MAC protocol having the purpose of overcome the drawbacks. .To <mark class="match">avoid collision and energy consumption it must uses mobility information and acquires schedule according to mobility conditions and it also needs proper designing of mobility model for real life setting.</mark> Compressive sensing (CS) can reduce the number of data transmissions and balance the traffic load of the networks. Hence, the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;36</span></p>
+      <p>&hellip; and unable to choose mobility model. So it is necessity to cope with frame errors and adjusting frame time. To <mark class="match">avoid collision and energy consumption it must uses mobility information and acquires schedule according to mobility conditions and it also needs proper designing of mobility model for real life setting.</mark> Now let us see what the actual difference between both systems. In sensor networks, nodes may fail (e.g., power drained) &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 22</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;25</span></p>
+      <p>&hellip; contain for the channel in order to acquire the access to send its request to CH as well as those <mark class="match">nodes which are expected to leave or join the cluster</mark> should the CH by sending message of leave or join</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;38</span></p>
+      <p>&hellip; information of sensor nodes and number of nodes that have data to send; this avoids wasting slots by excluding the <mark class="match">nodes which are expected to leave or join the cluster</mark> and those nodes which have no data to transmit from the TDMA schedule and to switch nodes to sleep mode &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 22</h3>
+    <div class="metrics"><span>3 runs, <b>339 words</b> matched, in passages of 345 words (A) and 369 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.73</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;23-24</span></p>
+      <p>Above Fig2 shows the basic architecture of MEMAC protocol. 1. Network Creation-Creating <mark class="match">network for connectivity. Basically in general Wi-Fi network if there are n numbers of nodes in network which are actively participated in message transfer or communication. Then if any node say node no 1 want to communicate with node no 16 then for this communication or message transfer; firstly node must connect with its neighbor nodes and so on; up to the destination node 16. Out of that it will choose shortest path to reach up to destination and then it will send message packets. This process is happen in various wireless networks. But due to some disadvantages this system is fail to acquire reliability and\proper flow control in energy efficient way. So all this disadvantages are overcome in MEMAC system</mark> 2. Cluster CreationClusters <mark class="match">which are dynamically formed contain all nodes in sensor network. In MEMAC system, for eg. when node no. 1 want to communicate with node no. 16, then node 1 firstly communicate with its own cluster head (here ch1). After that ch1 communicate with ch2 which is cluster head of node no. 16 and then finally ch2 transfer message which is come from node no 1 to destination node (i.e. node no 16). In this way in MEMAC system three way communications is happen. So it is faster and energy efficient system.</mark> 3. Head Calculator-Clusters <mark class="match">Head created with respect to cluster quantity. Phase-In this phase CH broadcast the calculated schedule to the other node within cluster. The schedule contains those nodes which have data to send only. The current schedule does not consider nodes that want to leave or join the cluster. If the number of request message is greater than number of join or leave messages, then frame length is increased otherwise decreased.</mark> <mark class="match-diff">4.</mark> <mark class="match">Leave/Join</mark> <mark class="match-diff">Operation-</mark> <mark class="match">In case of request or leave phase the contention period should be long enough to enable all Sensor</mark> <mark class="match-diff">nodes.</mark> <mark class="match">In MEMAC protocol handles the channel access through the following four phases: request\leave\join phase, schedule calculation and distribution phase and data transfer phase. In case of request or leave phase the contention period should be long</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39-43</span></p>
+      <p>Fig 3.Architecture of MEMAC Protocol Above Fig 3 shows the basic architecture of MEMAC protocol. 4.1 Network Creation Creating <mark class="match">network for connectivity. Basically in general Wi-Fi network if there are n numbers of nodes in network which are actively participated in message transfer or communication. Then if any node say node no 1 want to communicate with node no 16 then for this communication or message transfer; firstly node must connect with its neighbor nodes and so on; up to the destination node 16. Out of that it will choose shortest path to reach up to destination and then it will send message packets. This process is happen in various wireless networks. But due to some disadvantages this system is fail to acquire reliability and\proper flow control in energy efficient way. So all this disadvantages are overcome in MEMAC system</mark> 208 IJISET - International Journal of Innovative Science, Engineering &amp; Technology, Vol. 2 Issue 3, March 2015. www.ijiset.com ISSN 2348 – 7968 4.2 Cluster Creation Clusters <mark class="match">which are dynamically formed contain all nodes in sensor network. In MEMAC system, for eg. when node no. 1 want to communicate with node no. 16, then node 1 firstly communicate with its own cluster head (here ch1). After that ch1 communicate with ch2 which is cluster head of node no. 16 and then finally ch2 transfer message which is come from node no 1 to destination node (i.e. node no 16). In this way in MEMAC system three way communications is happen. So it is faster and energy efficient system.</mark> 4.3 Head Calculator Clusters <mark class="match">Head created with respect to cluster quantity. phase-In this phase CH broadcast the calculated schedule to the other node within cluster. The schedule contains those nodes which have data to send only. The current schedule does not consider nodes that want to leave or join the cluster. If the number of request message is greater than number of join or leave messages, then frame length is increased otherwise decreased.</mark> <mark class="match-diff">4.4</mark> <mark class="match">Leave/Join</mark> <mark class="match-diff">Operation</mark> <mark class="match">In case of request or leave phase the contention period should be long enough to enable all Sensor</mark> <mark class="match-diff">node.</mark> <mark class="match">In MEMAC protocol handles the channel access through the following four phases: request\leave\join phase, schedule calculation and distribution phase and data transfer phase. In case of request or leave phase the contention period should be long</mark> enough to enable all sensor nodes that have data to transmit contain for the channel in order to acquire the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 22</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;24</span></p>
+      <p>&hellip; handles the channel access through the following four phases: request\leave\join phase, schedule calculation and distribution phase and data transfer phase. <mark class="match">In case of request or leave phase the contention period should be long</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43</span></p>
+      <p>4.4 Leave/Join Operation <mark class="match">In case of request or leave phase the contention period should be long</mark> enough to enable all Sensor node. In MEMAC protocol handles the channel access through the following four phases: request\leave\join phase, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 22</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;24</span></p>
+      <p>&hellip; message is greater than number of join or leave messages, then frame length is increased otherwise decreased. 4. Leave/Join Operation- <mark class="match">In case of request or leave phase the contention period should be long enough to enable all Sensor</mark> nodes. In MEMAC protocol handles the channel access through the following four phases: request\leave\join phase, schedule calculation and distribution phase &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43</span></p>
+      <p>&hellip; handles the channel access through the following four phases: request\leave\join phase, schedule calculation and distribution phase and data transfer phase. <mark class="match">In case of request or leave phase the contention period should be long enough to enable all sensor</mark> nodes that have data to transmit contain for the channel in order to acquire the access to send its request &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 22</h3>
+    <div class="metrics"><span>exact run <b>52 words</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;25-26</span></p>
+      <p>© 2015, IRJET.NET- All Rights Reserved Page 2262 <mark class="match">enough to enable all sensor nodes that have data to transmit contain for the channel in order to acquire the access to send its request to CH as well as those nodes which are expected to leave or join the cluster should the CH by sending message of leave or join 5.</mark> MINIMUM TRANSMISSION CLUSTERING ALGORITHM In this we have two types of clustering algorithm to reduce transmission between cluster head and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43-44</span></p>
+      <p>&hellip; and distribution phase and data transfer phase. In case of request or leave phase the contention period should be long <mark class="match">enough to enable all sensor nodes that have data to transmit contain for the channel in order to acquire the access to send its request to CH as well as those nodes which are expected to leave or join the cluster should the CH by sending message of leave or join 5.</mark> LEACH Protocol In low-energy adaptive clustering hierarchy (LEACH), the nodes organize themselves into local clusters, with one node acting as &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 22</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>&hellip; information of sensor nodes and number of nodes that have data to send; this avoids wasting slots by excluding the <mark class="match">nodes which are expected to leave or join the cluster</mark> and those nodes which have no data to transmit from the TDMA schedule and to switch nodes to sleep mode &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;43</span></p>
+      <p>&hellip; contain for the channel in order to acquire the access to send its request to CH as well as those <mark class="match">nodes which are expected to leave or join the cluster</mark> should the CH by sending message of leave or join</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 22</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>Compressive sensing (CS) can reduce <mark class="match">the number of data transmissions and balance the traffic load throughout</mark> networks [4]. However, the total number of transmissions for data collection by using pure CS is still large. The hybrid &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>6. Performance Analysis Table 1: Comparison of clustering techniques Algorithm/ protocol Objective Minimum transmission clustering algorithm Reduces <mark class="match">the number of data transmissions and balance the traffic load throughout</mark> network MEMAC Used for removing network congestion and improve the energy efficiency of sensor nodes HEED Prolonging network lifetime by &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 22</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>&hellip; mobility conditions and it also needs proper designing of mobility model for real life setting. Compressive sensing (CS) can reduce <mark class="match">the number of data transmissions and balance the traffic load</mark> of the networks. Hence, the total number of data transmissions for collection of data by using pure CS is still &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;48</span></p>
+      <p>6. Performance Analysis Table 1: Comparison of clustering techniques Algorithm/ protocol Objective Minimum transmission clustering algorithm Reduces <mark class="match">the number of data transmissions and balance the traffic load</mark> throughout network MEMAC Used for removing network congestion and improve the energy efficiency of sensor nodes HEED Prolonging network lifetime &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 22</h3>
+    <div class="metrics"><span>near-exact run <b>33 words</b></span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;39</span></p>
+      <p>&hellip; and send to cluster head. But with limited battery life, to reduce energy consumption various compressive sensing techniques were used. <mark class="match">Sensor nodes are organized into</mark> <mark class="match-diff">clusters. Within</mark> <mark class="match">a</mark> <mark class="match-diff">cluster, data</mark> <mark class="match">are</mark> <mark class="match-diff">collected</mark> <mark class="match">to the cluster heads by shortest path routing; at the cluster head, data are compressed to the projections using the CS</mark> technique. MEMAC protocol is used for removing network</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;50</span></p>
+      <p>&hellip; sink. Sensor nodes have limited sensing, processing and communication capabilities. Clustering is used to increase the lifetime of a network. <mark class="match">Sensor nodes are organized into</mark> <mark class="match-diff">clusters .Within</mark> <mark class="match">a</mark> <mark class="match-diff">cluster ,data</mark> <mark class="match">are</mark> <mark class="match-diff">forwarded</mark> <mark class="match">to the cluster heads by shortest path routing; at the cluster head, data are compressed to the projections using the CS</mark> techniques. In this paper, various approaches or protocols has been proposed for increasing the lifetime of the Wireless sensor network.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

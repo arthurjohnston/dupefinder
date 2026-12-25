@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADVANCING OF INDUSTRIAL FIELD USING EMBE (27 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>ADVANCING OF INDUSTRIAL FIELD USING EMBEDDED WEB SERVER FOR REMOTE MONITORING AND CONTROLLING &harr; Social Network for Smart Devices Using Embedded Ethernet</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>ADVANCING OF INDUSTRIAL FIELD USING EMBEDDED WEB SERVER FOR REMOTE MONITORING AND CONTROLLING</h2><p class="meta">K Pothuluraiah, A Suman Kumar, [ M Tech &middot; n.d.</p></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Social Network for Smart Devices Using Embedded Ethernet</h2><p class="meta">Sheth, Ketul, Shah, Shreya, Shah, Darshan, Odhekar, Anuja &middot; 2013</p><a class="doi" href="https://doi.org/10.5121/cseij.2013.3204">doi.org/10.5121/cseij.2013.3204</a></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>51%</strong> of doi:gi:840ecd333edfd3ed88c0ee02c1797a1d3269710b &middot; <strong>28%</strong> of doi:10.5121/cseij.2013.3204</span> <span>matched words <strong>973</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>27</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>27</b> runs found (top 8 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 8</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>Abstract-Embedded <mark class="match">Ethernet is nothing but a microcontroller which is able to communicate with the</mark> network currently device with microcontroller has been widely used in industrial field. However, a large number of devices don’t have &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5</span></p>
+      <p>anuja.odhekar@djsce.ac.in ABSTRACT Embedded <mark class="match">Ethernet is nothing but a microcontroller which is able to communicate with the</mark> network. A design of AVR controller-based embedded Ethernet interface is presented. In the design, an existing SPI serial device can &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 8</h3>
+    <div class="metrics"><span>2 runs, <b>76 words</b> matched, in passages of 76 words (A) and 77 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; However, a large number of devices don’t have the network interface and the data from them cannot be transmitted in <mark class="match">network. A design of</mark> <mark class="match-diff">ARM Processor-based</mark> <mark class="match">embedded Ethernet interface is presented. In the design, an existing SPI serial device can be converted</mark> <mark class="match">a network interface peripheral to obtain compatibility with the network. By typing the IP-Address of LAN on the web browser, the user gets a web page on screen; this page contains all the information about the status of the devices. The user can also control the devices interfaced to the web server by pressing</mark> a button provided in the web page.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5</span></p>
+      <p>anuja.odhekar@djsce.ac.in ABSTRACT Embedded Ethernet is nothing but a microcontroller which is able to communicate with the <mark class="match">network. A design of</mark> <mark class="match-diff">AVR controller-based</mark> <mark class="match">embedded Ethernet interface is presented. In the design, an existing SPI serial device can be converted</mark> into <mark class="match">a network interface peripheral to obtain compatibility with the network. By typing the IP-address of LAN on the web browser, the user gets a web page on screen; this page contains all the information about the status of the devices. The user can also control the devices interfaced to the web server by pressing</mark> buttons provided in the web page. This creates a network for easy communication amongst the devices.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 8</h3>
+    <div class="metrics"><span>2 runs, <b>77 words</b> matched, in passages of 78 words (A) and 79 (B)</span>
+      <span>LCS <b>0.61</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>Index terms - Embedded Ethernet; ARM Processor; SPI; Web server I. INTRODUCTION <mark class="match">Computer communication systems and especially the internet are playing an important role in the daily life. Using this knowledge many applications are imaginable. Home automation, utility meters, appliances, security systems, card readers, and building controls, which can be easily, controlled using either special front-end software or a standard internet browser client from anywhere around the</mark> world. <mark class="match">Web access functionality is embedded in a device to enable low cost widely accessible and enhanced user interface functions for the device.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7</span></p>
+      <p><mark class="match">Computer communication systems and especially the Internet are playing an important role in the daily life. Using this knowledge many applications are imaginable. Home automation, utility meters, appliances, security systems, card readers, and building controls, which can be easily, controlled using either special front-end software or a standard internet browser client from anywhere around the</mark> world [1]. <mark class="match">Web access functionality is embedded in a device to enable low cost widely accessible and enhanced user interface functions for the device.</mark> A web server in the device provides access to the user interface functions for the device through a device web &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 8</h3>
+    <div class="metrics"><span>8 runs, <b>317 words</b> matched, in passages of 340 words (A) and 359 (B)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.53</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5-11</span></p>
+      <p>&hellip; node infrastructure is powerful and useful to construct ubiquitous wireless sensing network in lowcost and high-security for crop production .A <mark class="match">web server in the</mark> <mark class="match-diff">devices</mark> <mark class="match">provides access to the user interface functions for the device through a device web</mark> page. <mark class="match">A web server can be embedded into any appliance and</mark> ____________________________________________________________________________________________________ https://doi.org/10.46564/ijraet.2020.v08i07.003 21 connected to the Internet so the <mark class="match">appliance can be monitored and</mark> <mark class="match-diff">controller</mark> <mark class="match">from remote places through the browser in a desktop. Temperature, pressure, displacement, motion and sound are the most often measured environmental</mark> quantities. <mark class="match">Among these environmental quantities, temperature is the most often measured parameter in industries. For example, some processes work only within a narrow range of temperatures; certain chemical reactions, biological processes, and even electronic circuits perform best within limited temperature ranges. So, it is necessary to measure the temperature and control if it exceeds some certain limit to avoid any misbehavior of the systems. To accurately control process temperature without extensive operator</mark> <mark class="match-diff">involvement,</mark> <mark class="match">a temperature control system relies upon a controller, which accepts a temperature</mark> sensor. An ARM processor <mark class="match">based embedded Ethernet interface system is designed. In the system, the introduced microcontroller</mark> <mark class="match-diff">LPC2138</mark> <mark class="match">can communicate with serial data acquisition equipments at the terminal through SPI interface and can transmit data to remote host computer through Ethernet</mark> interface. Compared with the system <mark class="match">a host is connected to many serial devices, the task of host is only to complete a single Ethernet communication and its load is</mark> lower. II. <mark class="match">SYSTEM DESIGN Many embedded systems have substantially different designs according to their functions and utilities. In the design, structured modular design methods adopted and the system is mainly composed of SPI communication module,</mark> <mark class="match-diff">processor</mark> <mark class="match">module and Ethernet interface module, as shown in Fig.</mark> 1. <mark class="match">The figure shows that the typical architecture of an embedded Ethernet monitor and control using web browser architecture. Here all the devices are connected to the processor and the ADC converters are used to convert analog data into digital data. Serial communication is done in between</mark> <mark class="match-diff">processor</mark> <mark class="match">and Ethernet controller</mark> <mark class="match-diff">CS 8900A.It</mark> <mark class="match">is connected to LAN cable through RJ 45 registered jack and the whole device is connected to remote PC through internet.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-11</span></p>
+      <p>&hellip; is embedded in a device to enable low cost widely accessible and enhanced user interface functions for the device. A <mark class="match">web server in the</mark> <mark class="match-diff">device</mark> <mark class="match">provides access to the user interface functions for the device through a device web</mark> page [24]. <mark class="match">A web server can be embedded into any appliance and</mark> connected to the Internet so the Computer Science &amp; Engineering: An International Journal (CSEIJ), Vol. 3, No. 2, April 2013 42 <mark class="match">appliance can be monitored and</mark> <mark class="match-diff">controlled</mark> <mark class="match">from remote places through the browser in a desktop. Temperature, Pressure, displacement, motion and sound are the most often measured environmental</mark> quantities [3-5]. <mark class="match">Among these environmental quantities, temperature is the most often measured parameter in industries. For example, some processes work only within a narrow range of temperatures; certain chemical reactions, biological processes, and even electronic circuits perform best within limited temperature ranges. So, it is necessary to measure the temperature and control if it exceeds some certain limit to avoid any misbehavior of the systems. To accurately control process temperature without Extensive operator</mark> <mark class="match-diff">involvement</mark> <mark class="match">a temperature control system relies upon a controller, which accepts a temperature</mark> sensor [1]. An AVR controller <mark class="match">based embedded Ethernet interface system is designed. In the system, the introduced microcontroller</mark> <mark class="match-diff">ATMEGA32</mark> <mark class="match">can communicate with serial data acquisition equipments at the terminal through SPI interface and can transmit data to remote host computer through Ethernet</mark> interface [2]. Compared with the system that <mark class="match">a host is connected to many serial devices, the task of host is only to complete a single Ethernet communication and its load is</mark> lower [15]. 2. <mark class="match">SYSTEM DESIGN Many embedded systems have substantially different designs according to their functions and utilities. In the design, structured modular design methods adopted and the system is mainly composed of SPI communication module,</mark> <mark class="match-diff">controller</mark> <mark class="match">module and Ethernet interface module, as shown in Fig.</mark> 1 [2]. <mark class="match">The figure shows that the typical architecture of an embedded Ethernet monitor and control using web browser architecture. Here all the devices are connected to the processor and the ADC converters are used to convert analog data into digital data. Serial communication is done in between</mark> <mark class="match-diff">microcontroller</mark> <mark class="match">and Ethernet controller</mark> <mark class="match-diff">ENC28J60. It</mark> <mark class="match">is connected to LAN cable through RJ 45 registered jack and the whole device is connected to remote PC through internet.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 8</h3>
+    <div class="metrics"><span>6 runs, <b>231 words</b> matched, in passages of 278 words (A) and 261 (B)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;17-21</span></p>
+      <p> <mark class="match">System Software Design In order to transmit the data from SPI serial to Ethernet, two system tasks are</mark> established in OS μC / OS-П. <mark class="match">One is to receive front-end data through SPI interface and the other is to transmit data to</mark> Ethernet.  <mark class="match">SPI Receiving task: For the case that the data are transmit to Ethernet, the data which have been arrived at SPI port are stored into SPI sending buffer and packaged according to TCP/IP protocol and then are added IP and UDP message head on the condition that the PC with SPI interface is set to SPI slave mode and the SPI interface is enabled. At last, the converted data are sent to the host through the corresponding UDP port.</mark> This process is shown in Fig. 3(a).  <mark class="match">Ethernet Receiving task: In the Ethernet task, in order to receive the data from Ethernet in the system, the local IP address and subnet mask must be set firstly, and the appropriate UDP port is opened to monitor whether there are data in UDP port. As UDP packet, the data which have been reached the UDP port, are analyzed according to TCP/IP protocol and then stored into SPI receiving buffer. At last, the analyzed data are sent to the SPI serial device through SPI interface</mark> driver. In the process above, an infinite loop is used and the process is shown in Fig. 3(b). Fig 3: Tasks for transmitting Data III. <mark class="match">SYSTEM TESTING Embedded Ethernet circuit board is shown in the fig</mark> (4).The circuit board consist of ARM <mark class="match">processor, Ethernet interface module and rj45 registered jack. The devices which are to be controlled are connected to the circuit board.</mark> The snap shots for controlling the AC motor and monitoring the temperature sensor is given below.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16-19</span></p>
+      <p>Figure 3. ENC28J60 Network Layers 2.3. <mark class="match">System Software Design In order to transmit the data from SPI serial to Ethernet, two system tasks are</mark> established. <mark class="match">One is to receive front-end data through SPI interface and the other is to transmit data to</mark> the Ethernet [21-22]. <mark class="match">SPI receiving task: For the case that the data are transmit to Ethernet, the data which have been arrived at SPI port are stored into SPI sending buffer and packaged according to TCP/IP protocol and then are added IP and UDP message head on the condition that the PC with SPI interface is set to SPI slave mode and the SPI interface is enabled. At last, the converted data are sent to the host through the corresponding UDP port.</mark> <mark class="match">Ethernet receiving task: In the Ethernet task, in order to receive the data from Ethernet in the system, the local IP address and subnet mask must be set firstly, and the appropriate UDP port is opened to monitor whether there are data in UDP port. As UDP packet, the data which have been reached the UDP port, are analyzed according to TCP/IP protocol and then stored into SPI receiving buffer. At last, the analyzed data are sent to the SPI serial device through SPI interface</mark> driver [7][11]. Computer Science &amp; Engineering: An International Journal (CSEIJ), Vol. 3, No. 2, April 2013 45 3. <mark class="match">SYSTEM TESTING Embedded Ethernet circuit board is shown in the Fig</mark> 4. The circuit board consist of Atmel AVR <mark class="match">processor, Ethernet interface module and rj45 registered jack. The devices which are to be controlled are connected to the circuit board.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 8</h3>
+    <div class="metrics"><span>2 runs, <b>99 words</b> matched, in passages of 101 words (A) and 106 (B)</span><span>substitutions <b>5</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22-23</span></p>
+      <p>Fig 4: Embedded Ether net Circuit Broad Fig. (5) &amp; (6) <mark class="match">shows the simple web page designed using HTML language. It is requested by the client to server. Then the internet processes these request and server response for client request with web page. Now the Client can know the status of</mark> industry machineries <mark class="match">and can control the</mark> <mark class="match-diff">machines</mark> <mark class="match">via its own browser from remote location. The status of the</mark> <mark class="match-diff">AC motor</mark> <mark class="match">is shown on the web page by typing the IP address of the server board. We can view the status of</mark> <mark class="match-diff">AC motor</mark> <mark class="match">as shown and change the status by clicking on it and update the system. The status of the</mark> AC motor is changed similarly the temperature of the room will be observed for every hour by refreshing the results. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Fig. 5 <mark class="match">shows the simple web page designed using HTML language. It is requested by the client to server. Then the internet processes these request and server response for client request with web page. Now the Client can know the status of</mark> sensors and devices connected to the server <mark class="match">and can control the</mark> <mark class="match-diff">devices</mark> <mark class="match">via its own browser from remote location. The status of the</mark> <mark class="match-diff">connected device</mark> <mark class="match">is shown on the web page by typing the IP address of the server board. We can view the status of</mark> <mark class="match-diff">the device</mark> <mark class="match">as shown and change the status by clicking on it and update the system. The status of the</mark> temperature of the room will be observed for every hour from the interfaced temperature sensor by refreshing the results. Hence, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>46 words</b> matched, in passages of 59 words (A) and 66 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;23</span></p>
+      <p>&hellip; change the status by clicking on it and update the system. The status of the AC motor is changed similarly <mark class="match">the temperature of the room will be observed for every hour</mark> <mark class="match">by refreshing the results. Hence, results show that the client can access the</mark> whole industry from any remote place via its own local browser. In industry <mark class="match">the single</mark> <mark class="match-diff">ARM</mark> <mark class="match">board acts as data acquisition and control system and as web server, so the system is compact with less</mark> complexity.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>&hellip; of the device as shown and change the status by clicking on it and update the system. The status of <mark class="match">the temperature of the room will be observed for every hour</mark> from the interfaced temperature sensor <mark class="match">by refreshing the results. Hence, results show that the client can access the</mark> entire set of the connected devices from any remote place via its own local browser. <mark class="match">The single</mark> <mark class="match-diff">AVR</mark> <mark class="match">board acts as data acquisition and control system and as web server, so the system is compact with less</mark> complexity [7].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>115 words</b> matched, in passages of 146 words (A) and 123 (B)</span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;24-26</span></p>
+      <p>IV.CONCLUSION In <mark class="match">order to transmit the data from an existing device with SPI interface to network, an embedded Ethernet monitor and controlling system based on web browser is designed. This design can be used widely in remote data acquisition and control system in</mark> industry. ____________________________________________________________________________________________________ https://doi.org/10.46564/ijraet.2020.v08i07.003 23 Fig 5: Web page showing the status and Control of AC motor Fig 6: web page showing the status of temperature sensor and Humidity <mark class="match">These Embedded Ethernet modules are having the capacity to perform as a true Ethernet device. It is possible to interface different kind of sensors with these modules and make various applications. So it can monitor embedded system operation state through Internet, achieving network monitoring</mark> purposes. The ARM <mark class="match">system adopts the high performance Ethernet controller, the system communication and debugging are fast, reliable and real-time; In addition, it can be also applied in on-line monitoring, remote fault diagnosis</mark> system.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;45</span></p>
+      <p>&hellip; can also monitor the devices remotely by embedding each device to be controlled or monitored with the AVR web server.In <mark class="match">order to transmit the data from an existing device with SPI interface to network, an embedded Ethernet monitor and controlling system based on web browser is designed. This design can be used widely in remote data acquisition and control system in</mark> industry [3][12]. <mark class="match">These Embedded Ethernet modules are having the capacity to perform as a true Ethernet device. It is possible to interface different kind of sensors with these modules and make various applications. So it can monitor embedded system operation state through Internet, achieving network monitoring</mark> purposes [14]. The AVR Web Server <mark class="match">system adopts the high performance Ethernet controller, the system communication and debugging are fast, reliable and real-time; In addition, it can be also applied in on-line monitoring, remote fault diagnosis</mark> system [9]. The Project can be further developed to provide interfacing with SD/MMC cards or an IDE hard disk, so &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

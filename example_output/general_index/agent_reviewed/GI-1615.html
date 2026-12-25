@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Survey of Access Control Models in Wir (37 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>A Survey of Access Control Models in Wireless Sensor Networks &harr; Modelling and Simulating Access Control in Wireless Ad-Hoc Networks</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>A Survey of Access Control Models in Wireless Sensor Networks</h2><p class="meta">Maw, Htoo, Xiao, Hannan, Christianson, Bruce, Malcolm, James &middot; 2014</p><a class="doi" href="https://doi.org/10.3390/jsan3020150">doi.org/10.3390/jsan3020150</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Modelling and Simulating Access Control in Wireless Ad-Hoc Networks</h2><p class="meta">N A Azeez, A E Otudor &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>47%</strong> of doi:gi:75f2ffca25cecdd0ed51682830bfe3ee834d496d &middot; <strong>18%</strong> of doi:10.3390/jsan3020150</span> <span>matched words <strong>2,053</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>37</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>37</b> runs found (top 12 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 12</h3>
+    <div class="metrics"><span>4 runs, <b>243 words</b> matched, in passages of 259 words (A) and 272 (B)</span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.70</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;21-22</span></p>
+      <p>2.2. <mark class="match">Traditional Access Control Models There are two original access control models in information systems, which are mandatory access control (MAC)</mark> [18] and discretionary access control (DAC) [19]. <mark class="match">MAC manages access control levels by means of an administrator in the organization. It uses a hierarchical approach to control access to the objects, which represent system resources here. The administrator defines an access control policy that cannot be modified by the subjects. MAC is mostly used in the systems where priority is placed on confidentiality, such as in military applications. In a DAC model, the owner of an object controls access to that object. This means that he has power to create the permissions for data access. By default, subjects without this permission cannot access the objects. Subjects mean users here. The concept of an access control matrix, which defines the relationships between subjects, objects and the actions that the subjects want to perform on the</mark> objects, was introduced by Butler Lampson [20]. <mark class="match">The subjects’ identities are placed in rows and the objects’ identities in columns. Each action that a subject wants to perform on an object is placed in the intersection of the corresponding row and column. The size of the access control matrix is directly proportional to the number of subjects and to the number of objects. Samarati and</mark> Vimercati [21] <mark class="match">suggested that there are three possible approaches to implement the access control matrix in electronic systems, named authorization table, access control list (ACL) and capabilities. Among these, ACL and capabilities are commonly used in access control schemes. The</mark> three ways of representing the access control matrix are explained as follows:</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12-15</span></p>
+      <p><mark class="match">Traditional Access Control Models There are two original access control models in information systems, which are Mandatory Access Control (MAC)</mark> and Discretionary Access Control (DAC) (Ferraiolo and Kuhn, 1992); Sandhu and Munawer, 1998). <mark class="match">MAC manages access control levels by means of an administrator in the organization. It uses a hierarchical approach to control access to the objects, which represent system resources here. The administrator defines an access control policy that cannot be modified by the subjects. MAC is mostly used in the systems where priority is placed on confidentiality, such as in military applications. In a DAC model, the owner of an object controls access to that object. This means that he has power to create the permissions for data access. By default, subjects without this permission cannot access the objects. Subjects mean users here. The concept of an access control matrix, which defines the relationships between subjects, objects and the actions that the subjects want to perform on the</mark> objects (Lampson, 1971). <mark class="match">The subjects’ identities are placed in rows and the objects’ identities in columns. Each action that a subject wants to perform on an object is placed in the intersection of the corresponding row and column. The size of the access control matrix is directly proportional to the number of subjects and to the number of objects. Samarati and</mark> Fountain Journal of Natural and Applied Sciences: 2016; 5(2): 18-30 20 Vimercati (2001) <mark class="match">suggested that there are three possible approaches to implement the access control matrix in electronic systems, named authorization table, access control list (ACL) and capabilities. Among these, ACL and capabilities are commonly used in access control schemes. The</mark> difference between ACLs and capabilities can be seen in Figure1.One of the drawbacks of using an access control matrix is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 12</h3>
+    <div class="metrics"><span>2 runs, <b>38 words</b> matched, in passages of 41 words (A) and 39 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;25-26</span></p>
+      <p>&hellip; object, when he presents the correct capability to the system. A subject’s capabilities are represented by a row in the <mark class="match">access control</mark> <mark class="match-diff">matrix.</mark> <mark class="match">The difference between ACLs and capabilities can be seen in</mark> Figure 1. One <mark class="match">of the drawbacks of using an access control matrix is that when there are a large number of subjects and objects in the system, the</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; electronic systems, named authorization table, access control list (ACL) and capabilities. Among these, ACL and capabilities are commonly used in <mark class="match">access control</mark> <mark class="match-diff">schemes.</mark> <mark class="match">The difference between ACLs and capabilities can be seen in</mark> Figure1.One <mark class="match">of the drawbacks of using an access control matrix is that when there are a large number of subjects and objects in the system, the</mark> administration of those subjects and objects become very difficult to handle.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 12</h3>
+    <div class="metrics"><span>6 runs, <b>343 words</b> matched, in passages of 365 words (A) and 378 (B)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28-31</span></p>
+      <p>Figure 1. Difference between access control list (ACL) and capabilities. 3. Access Control Models in WSNs <mark class="match">A considerable number of access control models has been proposed for use in</mark> <mark class="match-diff">WSNs,</mark> <mark class="match">though some of them are not yet implemented. In this section, we present the</mark> <mark class="match-diff">proposed</mark> <mark class="match">access control models before we compare and contrast them in the next section. We group the proposed models into three main categories based on the nature of their architecture, namely: role-based access control (RBAC), cryptography-based access control (CBAC) and users’ privacy preserving access control (UPPAC).</mark> A <mark class="match">taxonomy of access control models for</mark> <mark class="match-diff">WSNs,</mark> <mark class="match">including the publication year of each proposal, is shown in Figure 2.</mark> Figure 2. A taxonomy of access control schemes in WSNs J. Sens. Actuator Netw. 2014, 3 156 3.1. <mark class="match">Role-Based Access Control (RBAC) Most of the access control models in</mark> <mark class="match-diff">WSNs</mark> <mark class="match">and WMSNs are based on traditional RBAC</mark> [22], <mark class="match">which has been widely accepted as a policy-based access control</mark> model. <mark class="match">Applications based on RBAC have been implemented and deployed in commercial companies and education industries. The principle of RBAC</mark> model <mark class="match">is the role, defined as an intermediary concept relating a group of subjects to a set of access permissions. Any member from the subject group role has all of the permissions that are associated with that role. When a new subject is assigned to a group, he receives all of the associated access permissions, but these permissions are revoked when the subject leaves the group or is removed from the system. It is the same procedure to add and remove permissions from the roles. When a permission is added to a role, all of the members of the associated subject group will receive that permission. The permission will be revoked when it is deleted from the role. This feature helps to simplify system administration when there are many thousands of subjects and objects in an organization. In RBAC, the access decision is a choice between two outcomes: permitted access or denied access. The following access control models are proposed based on the RBAC model with different extensions to provide further security properties in</mark> <mark class="match-diff">WSNs.</mark> <mark class="match">Figure 3 shows how RBAC-based access control models have evolved in the</mark> <mark class="match-diff">WSN</mark> <mark class="match">research community. Figure 3. An evolution of role-based access control (RBAC)-based access control models in</mark> WSNs. • Zhu’s Model [2009] Zhu et al. [23] proposed a light-weight policy-based access control model, which used authorization and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16-23</span></p>
+      <p>Access Control Models in Wireless Ad-Hoc <mark class="match">A considerable number of access control models has been proposed for use in</mark> <mark class="match-diff">AD-HOCs,</mark> <mark class="match">though some of them are not yet implemented. In this section, we present the</mark> <mark class="match-diff">former</mark> <mark class="match">access control models before we compare and contrast them in the next section. We group the proposed models into three main categories based on the nature of their architecture, namely: role-based access control (RBAC), cryptography-based access control (CBAC) and users’ privacy preserving access control (UPPAC).</mark> <mark class="match">Taxonomy of access control models for</mark> <mark class="match-diff">AD-HOCs,</mark> <mark class="match">including the publication year of each proposal, is shown in Figure 2.</mark> <mark class="match">Role-Based Access Control (RBAC) Most of the access control models in</mark> <mark class="match-diff">ADHOCs</mark> <mark class="match">and WMSNs are based on traditional RBAC</mark> <mark class="match">which has been widely accepted as a policy-based access control</mark> model (Zhao and Chadwick, 2008). <mark class="match">Applications based on RBAC have been implemented and deployed in commercial companies and education industries. The principle of RBAC</mark> model. Figure1. Difference between access control list (ACL) and capabilities. Figure 2.A taxonomy of access control schemes in AD-HOCs Fountain Journal of Natural and Applied Sciences: 2016; 5(2): 18-30 21 <mark class="match">is the role, defined as an intermediary concept relating a group of subjects to a set of access permissions. Any member from the subject group role has all of the permissions that are associated with that role. When a new subject is assigned to a group, he receives all of the associated access permissions, but these permissions are revoked when the subject leaves the group or is removed from the system. It is the same procedure to add and remove permissions from the roles. When a permission is added to a role, all of the members of the associated subject group will receive that permission. The permission will be revoked when it is deleted from the role. This feature helps to simplify system administration when there are many thousands of subjects and objects in an organization. In RBAC, the access decision is a choice between two outcomes: permitted access or denied access. The following access control models are proposed based on the RBAC model with different extensions to provide further security properties in</mark> <mark class="match-diff">AD-HOCs.</mark> <mark class="match">Figure 3 shows how RBAC-based access control models have evolved in the</mark> <mark class="match-diff">AD-HOC</mark> <mark class="match">research community. Figure 3. An evolution of role-based access control (RBAC)-based access control models in</mark> AD-HOCs. Context-Aware Role-Based Access Control (CARBAC) Garcia-Morchon and Wehrle (2010) proposed the context-aware role-based access control (CA-RBAC) model based on &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 12</h3>
+    <div class="metrics"><span>2 runs, <b>102 words</b> matched, in passages of 106 words (A) and 106 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;33</span></p>
+      <p>• Context-Aware Role-Based Access Control (CA-RBAC) [2010] Garci-Morchon <mark class="match">and Wehrle</mark> <mark class="match-diff">[1]</mark> <mark class="match">proposed the context-aware role-based access control (CA-RBAC) model based on a modular context structure for WMSNs. The aim of the model is to provide context awareness and adapt its security properties to ensure the users’ safety in WMSNs.</mark> Wehrle et al. [25] <mark class="match">pointed out that the RBAC model is not good enough to use in</mark> <mark class="match-diff">a WSN,</mark> <mark class="match">because in traditional RBAC models, the roles and policies have to be predefined in advance. In the proposed model, the decision-making process is divided into three modular context situations: critical, emergency and normal condition. Based on these situations, the access privileges to sensed data will be</mark> different. The access control decision will be made based on context information, such as time, location, etc., and the access &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;23-24</span></p>
+      <p>Figure 3. An evolution of role-based access control (RBAC)-based access control models in AD-HOCs. Context-Aware Role-Based Access Control (CARBAC) Garcia-Morchon <mark class="match">and Wehrle</mark> <mark class="match-diff">(2010)</mark> <mark class="match">proposed the context-aware role-based access control (CA-RBAC) model based on a modular context structure for WMSNs. The aim of the model is to provide context awareness and adapt its security properties to ensure the users’ safety in WMSNs.</mark> Garcia-Morchon and Wehrle (2010) <mark class="match">pointed out that the RBAC model is not good enough to use in</mark> <mark class="match-diff">an AD-HOC,</mark> <mark class="match">because in traditional RBAC models, the roles and policies have to be predefined in advance. In the proposed model, the decision-making process is divided into three modular context situations: critical, emergency and normal condition. Based on these situations, the access privileges to sensed data will be</mark> different (Azeez and Babatope, 2016).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 12</h3>
+    <div class="metrics"><span>3 runs, <b>133 words</b> matched, in passages of 140 words (A) and 144 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34-35</span></p>
+      <p>• Break-the-Glass Role-Based Access Control (BTG-RBAC) [2011] Ferreria et al. [26] <mark class="match">proposed the</mark> <mark class="match-diff">break-the-glass</mark> <mark class="match">role-based access control (BTG-RBAC) model based on the RBAC model. The main idea of this model is to gather necessary information from the end users with their collaboration for a usable</mark> <mark class="match">access control policy that can perform the BTG action in emergency situations. The</mark> <mark class="match-diff">break-the-glass</mark> <mark class="match">(BTG) rule allows the users’ to have emergency and urgent access to the system when a normal authentication does not perform or work properly. They introduced BTG rules in order to override access policy whilst providing</mark> <mark class="match-diff">non-repudiation</mark> <mark class="match">mechanisms for its usage. In a real environment, unanticipated situations may</mark> J. Sens. Actuator Netw. 2014, 3 158 <mark class="match">occur because it is impossible to predict all of the access permissions in advance for all situations. The BTG extension is used for emergency and important cases whenever a user wants to access data urgently and immediately.</mark> When the user tries to perform BTG actions, the system will ask him if he really wants to perform that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;25-26</span></p>
+      <p>Break-the-Glass Role-Based Access Control (BTG-RBAC) Ferreria et al (2011) <mark class="match">proposed the</mark> <mark class="match-diff">breakthe-glass</mark> <mark class="match">role-based access control (BTG-RBAC) model based on the RBAC model. The main idea of this model is to gather necessary information from the end users with their collaboration for a usable</mark> Fountain Journal of Natural and Applied Sciences: 2016; 5(2): 18-30 22 <mark class="match">access control policy that can perform the BTG action in emergency situations. The</mark> <mark class="match-diff">break-theglass</mark> <mark class="match">(BTG) rule allows the users’ to have emergency and urgent access to the system when a normal authentication does not perform or work properly. They introduced BTG rules in order to override access policy whilst providing</mark> <mark class="match-diff">nonrepudiation</mark> <mark class="match">mechanisms for its usage. In a real environment, unanticipated situations may</mark> <mark class="match">occur because it is impossible to predict all of the access permissions in advance for all situations. The BTG extension is used for emergency and important cases whenever a user wants to access data urgently and immediately.</mark> The BTG-RBAC model made the system much more flexible than normal RBAC, but one of the disadvantages is that human &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 12</h3>
+    <div class="metrics"><span>3 runs, <b>146 words</b> matched, in passages of 149 words (A) and 153 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;35-36</span></p>
+      <p>&hellip; user answers affirmatively, the system will activate the BTG operation and trigger the associated obligations, like alarms, log file, etc. <mark class="match">The BTG-RBAC model made the system much more flexible than normal RBAC, but one of the disadvantages is that human processes are needed in order to enforce the BTG</mark> rules. 3.2. <mark class="match">Cryptography-Based Access Control (CBAC) Cryptography-based access control (CBAC) is another form of access control model for the information systems. Ghani et</mark> <mark class="match-diff">al. [27]</mark> <mark class="match">mentioned that the CBAC mechanism is designed for untrusted environments, where a lack of global knowledge and control are defining characteristics. It absolutely relies on cryptography to control data access and to ensure data confidentiality and integrity. The main idea is to use a unique key for each data resource. Users who are allowed to access that data resource are assigned the key for data access</mark> [28]. <mark class="match">Cryptography methods in</mark> <mark class="match-diff">WSNs</mark> <mark class="match">should meet the constraints of sensor nodes, such as limited power, resources and memory shortage. Therefore, choosing a suitable cryptography method is important in</mark> WSNs. There are two types of cryptographic method; asymmetric encryption, known as public key cryptography (PKC), and symmetric encryption, known &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;26-28</span></p>
+      <p>&hellip; The BTG extension is used for emergency and important cases whenever a user wants to access data urgently and immediately. <mark class="match">The BTG-RBAC model made the system much more flexible than normal RBAC, but one of the disadvantages is that human processes are needed in order to enforce the BTG</mark> rules (Azeez and Ademolu, 2016). <mark class="match">Cryptography-Based Access Control (CBAC) Cryptography-based access control (CBAC) is another form of access control model for the information systems. Ghani et</mark> <mark class="match-diff">al (2012)</mark> <mark class="match">mentioned that the CBAC mechanism is designed for untrusted environments, where a lack of global knowledge and control are defining characteristics. It absolutely relies on cryptography to control data access and to ensure data confidentiality and integrity. The main idea is to use a unique key for each data resource. Users who are allowed to access that data resource are assigned the key for data access</mark> (Al-Hamdani, 2010). <mark class="match">Cryptography methods in</mark> <mark class="match-diff">AD-HOCs</mark> <mark class="match">should meet the constraints of sensor nodes, such as limited power, resources and memory shortage. Therefore, choosing a suitable cryptography method is important in</mark> ADHOCs (Azeez and Venter, 2013). Attribute-Based Encryption (ABE)-Based FineGrained Access Control</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 12</h3>
+    <div class="metrics"><span>4 runs, <b>181 words</b> matched, in passages of 188 words (A) and 189 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.64</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;42</span></p>
+      <p>3.2.1. Attribute-Based Encryption (ABE)-Based Fine-Grained Access Control <mark class="match">Sahai and Waters</mark> <mark class="match-diff">[37]</mark> <mark class="match">proposed the ABE scheme to model and design a scalable and flexible access control system. ABE is a public key cryptography primitive generalising identity-based encryption</mark> (IBE) [38], <mark class="match">which is associated with user’s identity in a single user</mark> message. <mark class="match">In ABE, a group of users is described by the combination of several descriptive attributes and access structures, which is also called an attribute policy. In ABE, the public key encryption is based on one-to-many encryption. There are two different types of ABE, which are proposed by</mark> Sahai and Waters [37], <mark class="match">namely key-policy ABE (KP-ABE) and ciphertext-policy ABE (CP-ABE). In KP-ABE, data that is sensed and stored in the sensor node is encrypted with a set of attributes; the user’s private key is associated with an access structure that specifies which types of ciphertexts the key can decrypt. Only the users that have the right access structure and the key can access and decrypt the sensed data. In</mark> <mark class="match-diff">CP-ABE,</mark> <mark class="match">the ciphertext is associated with the access structure. The user’s private key is associated with the attributes that specify which type of the ciphertext the key can</mark> decrypt. Some ABE-based fine-grained access control models use ECC for key management and distribution.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;29</span></p>
+      <p>Goyal, Pandey, <mark class="match">Sahai and Waters</mark> <mark class="match-diff">(2006)</mark> <mark class="match">proposed the ABE scheme to model and design a scalable and flexible access control system. ABE is a public key cryptography primitive generalising identity-based encryption</mark> (IBE), <mark class="match">which is associated with user’s identity in a single user</mark> message (Gentry, 2006). <mark class="match">In ABE, a group of users is described by the combination of several descriptive attributes and access structures, which is also called an attribute policy. In ABE, the public key encryption is based on one-to-many encryption. There are two different types of ABE, which are proposed by</mark> Goyal et al (2006), <mark class="match">namely key-policy ABE (KP-ABE) and ciphertext-policy ABE (CP-ABE). In KP-ABE, data that is sensed and stored in the sensor node is encrypted with a set of attributes; the user’s private key is associated with an access structure that specifies which types of ciphertexts the key can decrypt. Only the users that have the right access structure and the key can access and decrypt the sensed data. In</mark> <mark class="match-diff">CPABE,</mark> <mark class="match">the ciphertext is associated with the access structure. The user’s private key is associated with the attributes that specify which type of the ciphertext the key can</mark> decrypt (Azeez and Iliyas, 2016).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 12</h3>
+    <div class="metrics"><span>2 runs, <b>138 words</b> matched, in passages of 151 words (A) and 165 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.65</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;44-45</span></p>
+      <p>J. Sens. Actuator Netw. 2014, 3 160 Figure 4. <mark class="match">An evolution of attribute-based encryption (ABE)-based access control models in</mark> WSNs. • Fine-Grained Distributed Data Access Control (FDAC) (2011) Yu et al. [29] <mark class="match">proposed the fine-grained distributed data access control (FDAC) model based on ABE. The main idea of their approach is to provide a distributed data access control, which is able to support fine-grained access control over sensor data and is resilient against attacks, such as user collusion (unauthorized users may collude to compromise the encrypted data) and node compromise (the sensor node could be compromised by a malicious user, due to lack of</mark> <mark class="match-diff">compromise-resistant</mark> <mark class="match">hardware.). A network controller, which stores access structures, acts like a central distribution centre and distributes keys to users in FDAC. Only users with the right access structure and the right key can access data at the sensor nodes. The access structures will be different for each user depending on the access privileges of users.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;30-31</span></p>
+      <p>Figure 4: <mark class="match">An evolution of attribute-based encryption (ABE)-based access control models in</mark> AD-HOCs (Fine-Grained Distributed Data Access Control (FDAC)). Source: Yu et al (2011) Fountain Journal of Natural and Applied Sciences: 2016; 5(2): 18-30 23 Yu et al (2011) <mark class="match">proposed the fine-grained distributed data access control (FDAC) model based on ABE. The main idea of their approach is to provide a distributed data access control, which is able to support fine-grained access control over sensor data and is resilient against attacks, such as user collusion (unauthorized users may collude to compromise the encrypted data) and node compromise (the sensor node could be compromised by a malicious user, due to lack of</mark> <mark class="match-diff">compromiseresistant</mark> <mark class="match">hardware.). A network controller, which stores access structures, acts like a central distribution centre and distributes keys to users in FDAC. Only users with the right access structure and the right key can access data at the sensor nodes. The access structures will be different for each user depending on the access privileges of users.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 12</h3>
+    <div class="metrics"><span>4 runs, <b>396 words</b> matched, in passages of 412 words (A) and 406 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.81</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;48-49</span></p>
+      <p>• Distributed Fine-Grained Access Control (DFAC) (2011) Ruj et al. [41] <mark class="match">proposed a fully distributed fine-grained access control (DFAC) scheme using multi-authority ABE</mark> [42] <mark class="match">to prevent a single point of failure. Instead of using one authority, like FDAC, several distribution centres (DCs) are used to store and distribute different access structures, sets of attributes and cryptographic keys to users and sensor nodes. All DCs are disjoint from each other. Each DC has its own access subtree (a subtree contains attributes at the leaf nodes of that subtree.) for each sensor node. Users, who want to access data at the sensor node, need to activate their ID with each DC to obtain access structures, access subtrees and keys. All of the subtrees from each DC are ANDed together to build a complete access structure for a single user, but the user has to store all of the access structures in order to access different types of data from the sensor network. This model facilitates modification and secret key distribution when the access rights of a user are changed, but the communication overhead of the user’s revocation process is higher than with FDAC.</mark> • Distributed Fine-Grained Data Access Control for Distributed Sensor Networks (DFG-AC) (2011) Hur [43] <mark class="match">proposed an access control model called distributed fine-grained data access control (DFG-AC). It uses both a network controller and a data aggregator for central key management and central storage. The collected data from sensor nodes are transferred to the data aggregator by using a distributed sensor data collection protocol, such as the Two-Tier Data Dissemination protocol (TTDD)</mark> [44]. <mark class="match">The main idea of using the data aggregator as central storage is to perform more data encryption. Additionally, the users can get all of the information by accessing the data aggregator. The data aggregator is more powerful than the sensor nodes, and it can use complex encryption methods. The advantage of the proposed model is that it considers the stateless receiver problem. (Practically, users may miss a key update message. Therefore, they cannot keep their key states</mark> <mark class="match-diff">up-to-date.</mark> <mark class="match">This problem is known as the stateless receiver problem.) To solve this problem, key revocation is done with a stateless group key distribution mechanism using a binary tree. One of the disadvantages is that the transmitting data from sensor nodes to the data aggregator consumes lots of battery power and energy. In addition, there might be a single point of failure because of the centralised data storage. This model provides user revocation by using the</mark> <mark class="match-diff">KP-ABE</mark> <mark class="match">scheme with the attributes for distributed</mark> WSNs.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;32-34</span></p>
+      <p>Ruj et al (2011) <mark class="match">proposed a fully distributed fine-grained access control (DFAC) scheme using multi-authority ABE</mark> Chase and Chow (2009) <mark class="match">to prevent a single point of failure. Instead of using one authority, like FDAC, several distribution centres (DCs) are used to store and distribute different access structures, sets of attributes and cryptographic keys to users and sensor nodes. All DCs are disjoint from each other. Each DC has its own access subtree (a subtree contains attributes at the leaf nodes of that subtree.) for each sensor node. Users, who want to access data at the sensor node, need to activate their ID with each DC to obtain access structures, access subtrees and keys. All of the subtrees from each DC are ANDed together to build a complete access structure for a single user, but the user has to store all of the access structures in order to access different types of data from the sensor network. This model facilitates modification and secret key distribution when the access rights of a user are changed, but the communication overhead of the user’s revocation process is higher than with FDAC.</mark> Hur (2011) <mark class="match">proposed an access control model called distributed fine-grained data access control (DFG-AC). It uses both a network controller and a data aggregator for central key management and central storage. The collected data from sensor nodes are transferred to the data aggregator by using a distributed sensor data collection protocol, such as the Two-Tier Data Dissemination protocol (TTDD)</mark> (Ye et al., 2002). <mark class="match">The main idea of using the data aggregator as central storage is to perform more data encryption. Additionally, the users can get all of the information by accessing the data aggregator. The data aggregator is more powerful than the sensor nodes, and it can use complex encryption methods. The advantage of the proposed model is that it considers the stateless receiver problem. (Practically, users may miss a key update message. Therefore, they cannot keep their key states</mark> <mark class="match-diff">upto-date.</mark> <mark class="match">This problem is known as the stateless receiver problem.) To solve this problem, key revocation is done with a stateless group key distribution mechanism using a binary tree. One of the disadvantages is that the transmitting data from sensor nodes to the data aggregator consumes lots of battery power and energy. In addition, there might be a single point of failure because of the centralised data storage. This model provides user revocation by using the</mark> <mark class="match-diff">KPABE</mark> <mark class="match">scheme with the attributes for distributed</mark> AD-HOCs (Azeez and Lasisi, 2016).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 12</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;68</span></p>
+      <p>&hellip; of subtrees, there are AND, OR and t-out-of-n threshold operations. Each DC gives only one access subtree to the user. <mark class="match">All of the subtrees from each DC are ANDed together to build a complete access structure for a single</mark> user. The user who matches a set of attributes with a sensor is able to access data from that sensor. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;32</span></p>
+      <p>&hellip; at the sensor node, need to activate their ID with each DC to obtain access structures, access subtrees and keys. <mark class="match">All of the subtrees from each DC are ANDed together to build a complete access structure for a single</mark> user, but the user has to store all of the access structures in order to access different types of data &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 12</h3>
+    <div class="metrics"><span>2 runs, <b>157 words</b> matched, in passages of 158 words (A) and 162 (B)</span>
+      <span>LCS <b>0.57</b></span><span>5-gram Jaccard <b>0.75</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;53</span></p>
+      <p>• Wang, Sheng and Li Model (2006) Wang et al. [47] <mark class="match">proposed an access control model based on ECC. The main objective of the proposed model is to use an ECC scheme for granting user access rights to the collected data. Different users may have different levels of data access due to restriction of access implicated by the data confidentiality and privacy. ECC is used in key distribution and sharing information between the users and a key distribution centre (KDC). In this approach, KDC is responsible for generating all security primitives, such as random numbers, access lists and hash functions, and maintains a user list with associated user</mark> identifications. <mark class="match">The users have to request access permission from KDC. Access lists, which comprise user identity, group identity and user privilege mask, define the user’s access privileges. User access privilege mask is a number of binary bits, and each bit represents a specific information or service. Therefore, users who possess the same mask and access privileges are put in the same</mark> group.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;35</span></p>
+      <p>Wang et al (2006) <mark class="match">proposed an access control model based on ECC. The main objective of the proposed model is to use an ECC scheme for granting user access rights to the collected data. Different users may have different levels of data access due to restriction of access implicated by the data confidentiality and privacy. ECC is used in key distribution and sharing information between the users and a key distribution centre (KDC). In this approach, KDC is responsible for generating all security primitives, such as random numbers, access lists and hash functions, and maintains a user list with associated user</mark> identifications (Azeez and Venter, 2013). <mark class="match">The users have to request access permission from KDC. Access lists, which comprise user identity, group identity and user privilege mask, define the user’s access privileges. User access privilege mask is a number of binary bits, and each bit represents a specific information or service. Therefore, users who possess the same mask and access privileges are put in the same</mark> group (Azeez, Iyamu and Venter, 2011). Al-Mahmud and Morogan (2012) proposed an identity-based authentication and access control model in AD-HOCs. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 12</h3>
+    <div class="metrics"><span>4 runs, <b>157 words</b> matched, in passages of 171 words (A) and 189 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;56</span></p>
+      <p>• Al-Mahmud and Morogan Model (2012) <mark class="match">Al-Mahmud and Morogan</mark> <mark class="match-diff">[48]</mark> <mark class="match">proposed an identity-based authentication and access control model in</mark> <mark class="match-diff">WSNs.</mark> <mark class="match">The main idea of the proposed model is to use an identity-based signature (IBS)</mark> [49] for providing both user authentication and data access control in WSNs. <mark class="match">This protocol is based on the IBS scheme, where an ECC-based digital signature algorithm (DSA)</mark> [50] <mark class="match">is used to sign and verify a message. A base station (BS) is responsible for generating the private keys of both users and sensor nodes in the network. For the key distribution, a one pass key establishment protocol</mark> [51] <mark class="match">is used to share session keys between sensor nodes and users. Users are required to register with BS. Based on the access request from the users, BS generates private key and access structure for each user. The sensor nodes are preloaded with hash value of user identities and the private key, which will be used for the authentication process. After the authentication process, the sensor node will check whether the user is authorized to access the</mark> data.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;35-36</span></p>
+      <p>&hellip; users who possess the same mask and access privileges are put in the same group (Azeez, Iyamu and Venter, 2011). <mark class="match">Al-Mahmud and Morogan</mark> <mark class="match-diff">(2012)</mark> <mark class="match">proposed an identity-based authentication and access control model in</mark> <mark class="match-diff">AD-HOCs.</mark> <mark class="match">The main idea of the proposed model is to use an identity-based signature (IBS)</mark> for providing both user Fountain Journal of Natural and Applied Sciences: 2016; 5(2): 18-30 24 authentication and data access control in AD-HOCs (Shamir, 1985). <mark class="match">This protocol is based on the IBS scheme, where an ECC-based digital signature algorithm (DSA)</mark> (Johnson, et al., 2001) <mark class="match">is used to sign and verify a message. A base station (BS) is responsible for generating the private keys of both users and sensor nodes in the network. For the key distribution, a one pass key establishment protocol</mark> Wang et al (2011) <mark class="match">is used to share session keys between sensor nodes and users. Users are required to register with BS. Based on the access request from the users, BS generates private key and access structure for each user. The sensor nodes are preloaded with hash value of user identities and the private key, which will be used for the authentication process. After the authentication process, the sensor node will check whether the user is authorized to access the</mark> data (Al-mahmud and Morogan, 2012).</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

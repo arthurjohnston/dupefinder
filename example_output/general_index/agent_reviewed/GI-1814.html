@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diurnal and seasonal variations of patho (35 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Diurnal and seasonal variations of pathogenic bacteria in Dandora Sewage Treatment Plant wastewater, Nairobi, Kenya &harr; The pathogenic bacteria that isolation from wastewater from different regions in Nasseria city</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Diurnal and seasonal variations of pathogenic bacteria in Dandora Sewage Treatment Plant wastewater, Nairobi, Kenya</h2><p class="meta">Abednego M Musyoki, Mbaruk A Suleiman, John N Mbithi, John M Maingi &middot; n.d.</p></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>The pathogenic bacteria that isolation from wastewater from different regions in Nasseria city</h2><p class="meta">Qasim Hassan &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>31%</strong> of doi:gi:78dfd3587e5d89574aeb93fe2a8146a57fdf1c38 &middot; <strong>28%</strong> of doi:gi:62f1ccf0671dd63ab40f80bb4a9ba142a761bdfe</span> <span>matched words <strong>977</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>35</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>35</b> runs found (top 12 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 12</h3>
+    <div class="metrics"><span>3 runs, <b>95 words</b> matched, in passages of 104 words (A) and 106 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;4-5</span></p>
+      <p>Keywords: Wastewater, bacterial pathogens, seasonal variation, diurnal variation, water scarce region INTRODUCTION <mark class="match">Wastewater represents a major source of microbial pollution in water bodies receiving raw or even partially treated sewage (Okoh et al., 2007). The microbes in wastewater include bacteria, viruses, protozoa,</mark> helminths and fungi (Kim et al., 2007). <mark class="match">These microbes are mainly excreted in the faeces of humans, birds, and animals (Bitton, 2005). Waterborne pathogens pose health risk when wastewater is reused either as raw drinking water or for agricultural purposes (WHO, 1989). In regions with water scarcity such as</mark> sub-Saharan Africa, <mark class="match">water bodies that receive wastewater pollution also serve as</mark> <mark class="match-diff">major</mark> <mark class="match">sources of domestic water to vast number of population (Sabae and Rabeh, 2007).</mark> Studies</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;4</span></p>
+      <p>Journal of Biology, Agriculture and Healthcare www.iiste.org ISSN 2224-3208 (Paper) ISSN 2225-093X (Online) Vol.6, No.18, 2016 70 <mark class="match">Wastewater represents a major source of microbial pollution in water bodies receiving raw or even partially treated sewage (Okoh et al., 2007). The microbes in wastewater include bacteria, viruses, protozoa,</mark> Helminthes and fungi, <mark class="match">these microbes are mainly excreted in the faeces of humans, birds, and animals (Bitton, 2005). Waterborne pathogens pose health risk when wastewater is reused either as raw drinking water or for agricultural purposes (WHO, 1989). In regions with water scarcity such as</mark> Altathihia, Alfida ,Alsikak , aredo , AlthwaRA ,Alsedenawia <mark class="match">water bodies that receive wastewater pollution also serve as</mark> <mark class="match-diff">majoirr</mark> <mark class="match">sources of domestic water to vast number of population (Sabae and Rabeh, 2007).</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 12</h3>
+    <div class="metrics"><span>3 runs, <b>99 words</b> matched, in passages of 117 words (A) and 105 (B)</span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6-8</span></p>
+      <p>*Corresponding Author Email: abedest.ku@gmail.com have associated wastewater microbes with increased incidences of waterborne diseases (Shuval, 2003; Hamner <mark class="match">et al., 2006). The diseases are acquired through direct contact with wastewater (Habari et al., 2000), inhaling aerosols generated in sprinkler irrigation (Shuval et al 1989), drinking contaminated water (CDC, 2004), and eating sea foods harvested from wastewater polluted sources (Shuval,</mark> 2003). The <mark class="match">diversity and density of pathogens in wastewater vary depending on the diversity and prevalence of infections in the population producing the wastewater (Petterson and Ashbolt,</mark> 2003), seasonal changes (Wemedo et al., 2012), and the time of estimation (Kim et al., 2009). <mark class="match">This suggests that wastewater must not be discharged into natural environment without proper treatment, and that wastewater treatment must be reliable and subject to frequent monitoring in order to ensure public health safety</mark> within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000. In order to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5</span></p>
+      <p>Wastewater microbes with increased incidences of waterborne diseases (Hamner <mark class="match">et al., 2006). The diseases are acquired through direct contact with wastewater (Habari et al., 2000), inhaling aerosols generated in sprinkler irrigation (Shuval et al 1989), drinking contaminated water (CDC, 2004), and eating sea foods harvested from wastewater polluted sources (Shuval,</mark> 2003).The <mark class="match">diversity and density of pathogens in wastewater vary depending on the diversity and prevalence of infections in the population producing the wastewater (Petterson and Ashbolt,</mark> 2003),and the time of estimation, <mark class="match">this suggests that wastewater must not be discharged into natural environment without proper treatment, and that wastewater treatment must be reliable and subject to frequent monitoring in order to ensure public health safety</mark> ,in order to safeguard public health and protect environment from wastewater discharge, both international and local guidelines have been put &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 12</h3>
+    <div class="metrics"><span>near-exact run <b>30 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;41</span></p>
+      <p>&hellip; increased considerably among populations relying on natural water bodies as a primary source of domestic water (Hamner et al., 2006). <mark class="match">Wastewater must not be discharged into natural environment without proper treatment, and that</mark> <mark class="match-diff">the</mark> <mark class="match">treatment must be reliable and subject to frequent monitoring in order to ensure public health safety</mark> within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5</span></p>
+      <p>&hellip; prevalence of infections in the population producing the wastewater (Petterson and Ashbolt, 2003),and the time of estimation, this suggests that <mark class="match">wastewater must not be discharged into natural environment without proper treatment, and that</mark> <mark class="match-diff">wastewater</mark> <mark class="match">treatment must be reliable and subject to frequent monitoring in order to ensure public health safety</mark> ,in order to safeguard public health and protect environment from wastewater discharge, both international and local guidelines have been put &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 12</h3>
+    <div class="metrics"><span>3 runs, <b>101 words</b> matched, in passages of 104 words (A) and 106 (B)</span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.51</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;8</span></p>
+      <p>&hellip; health safety within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000. In <mark class="match">order to safeguard public health and protect environment from wastewater discharge, both international and local guidelines have been put in</mark> place. <mark class="match">The international guideline developed by World Health Organization (WHO) is based on intended use of</mark> effluent. Microbiological <mark class="match">quality of effluent used in irrigation of crops that are eaten uncooked, sports fields, and public parks in unrestricted regions should not exceed 103 faecal coliforms (FC) per 100 mL (WHO, 1989). In the US, the Environmental Protection Agency (EPA) has set 0 FC / 100 mL standard for effluent use in irrigation of any food crops not commercially processed including crops eaten raw (EPA, 1992).</mark> In Kenya, the National Environmental Management Authority (NEMA) standard dictates that effluents being discharged into natural water bodies should not &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5</span></p>
+      <p>&hellip; and that wastewater treatment must be reliable and subject to frequent monitoring in order to ensure public health safety ,in <mark class="match">order to safeguard public health and protect environment from wastewater discharge, both international and local guidelines have been put in</mark> place(Kim et al., 2009). <mark class="match">The international guideline developed by World Health Organization (WHO) is based on intended use of</mark> effluent.Microbiological <mark class="match">quality of effluent used in irrigation of crops that are eaten uncooked, sports fields, and public parks in unrestricted regions should not exceed 103 faecal coliforms (FC) per 100 mL (WHO, 1989). In the US, the Environmental Protection Agency (EPA) has set 0 FC / 100 mL standard for effluent use in irrigation of any food crops not commercially processed including crops eaten raw (EPA, 1992).</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 12</h3>
+    <div class="metrics"><span>exact run <b>19 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p>In regions with water scarcity such as sub-Saharan Africa, <mark class="match">water bodies that receive wastewater pollution also serve as major sources of domestic water to vast number of population</mark> (Sabae and Rabeh, 2007). Studies</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6</span></p>
+      <p>&hellip; area In Nassiria city with sewage water in diffrent regions such as Altathihia, Alfida ,Alsikak , aredo , Althwira ,Alsedenawia <mark class="match">water bodies that receive wastewater pollution also serve as major sources of domestic water to vast number of population</mark> . Study design In order to include both dry and wet seasons in the sampling frame, 12 water samples were &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 12</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p><mark class="match">In order to include both dry and wet seasons in the sampling frame, 12 water samples were taken</mark> <mark class="match-diff">weekly</mark> <mark class="match">during the</mark> dry spell (January to March, 2010) and a similar number taken during the wet season (late March to June, 2010). &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6</span></p>
+      <p>&hellip; that receive wastewater pollution also serve as major sources of domestic water to vast number of population . Study design <mark class="match">In order to include both dry and wet seasons in the sampling frame, 12 water samples were taken</mark> <mark class="match-diff">monthly</mark> <mark class="match">during the</mark> summer seasen and a similar number taken during the winter season .To evaluate the microbial variation, from wastewater samples were &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 12</h3>
+    <div class="metrics"><span>4 runs, <b>81 words</b> matched, in passages of 103 words (A) and 85 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15-16</span></p>
+      <p>Wastewater sampling procedures Four duplicate samples were taken weekly from each sampling point from January to June, 2010. <mark class="match">A total of</mark> <mark class="match-diff">96</mark> <mark class="match">bacteriological samples were collected in clean sterile screw capped 250 millilitres (ml) polypropylene</mark> bottles. The <mark class="match">sampled wastewater volumes and depth of sampling were done in accordance with standard methods for water and wastewater examination</mark> (APHA, 1998). The samples were transported to the DSTP laboratory in ice packed cooler boxes and analyzed within 2 hours. <mark class="match">Isolation and characterization of bacterial isolates Bacterial diversity and loads were determined by serial dilution and plating of water samples on differential culture media. The isolates were then identified</mark> <mark class="match">and biochemically characterized following the methods described in Bergey’s Manual of Systematic Bacteriology (Kreig and Holt,</mark> 1984).</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6</span></p>
+      <p>&hellip; collected in that peroid from 15\4\2013 to 20\3\2014 Wastewater sampling procedures One samples were taken monthly from 15\4\2013 to 20\3\2014 <mark class="match">A total of</mark> <mark class="match-diff">72</mark> <mark class="match">bacteriological samples were collected in clean sterile screw capped 250 millilitres (ml) polypropylene</mark> bottles.The <mark class="match">sampled wastewater volumes and depth of sampling were done in accordance with standard methods for water and wastewater examination</mark> . <mark class="match">Isolation and characterization of bacterial isolates Bacterial diversity and loads were determined by serial dilution and plating of water samples on differential culture media. The isolates were then identified</mark> byAPI 20 <mark class="match">and Biochemically characterized following the methods described in Bergey’s Manual of Systematic Bacteriology (Kreig and Holt,</mark> 1984)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 12</h3>
+    <div class="metrics"><span>4 runs, <b>75 words</b> matched, in passages of 102 words (A) and 83 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31-33</span></p>
+      <p><mark class="match">DISCUSSIONS The aim of this study was to assess the diurnal and seasonal patterns in the occurrence of pathogenic bacteria in</mark> Dandora Sewage Treatment Plant (DSTP) wastewater. <mark class="match">This was achieved by sampling influent wastewater before physical screens, and effluent before discharge into the</mark> <mark class="match-diff">Nairobi River.</mark> <mark class="match">The types and concentrations of bacteria isolated from</mark> DSTP influent were similar in the morning (0900 h) and the afternoon samples. <mark class="match">The diversity and density of wastewater microbes depends on the health status (Petterson and Ashbolt, 2003),</mark> the time of estimation (Kim et al., 2009), <mark class="match">as well as the defecation patterns of the sewered population (Horan, 2005).</mark> The finding in DSTP suggests similarity in diversity of microbes, prevalence of infections, and defecation patterns among Nairobi city dwellers.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p><mark class="match">DISCUSSIONS The aim of this study was to assess the diurnal and seasonal patterns in the occurrence of pathogenic bacteria in</mark> Sewage,. <mark class="match">this was achieved by sampling influent wastewater before physical screens, and effluent before discharge into the</mark> <mark class="match-diff">Nasseria river</mark> <mark class="match">the types and concentrations of bacteria isolated from</mark> sewage before leave the life houses and <mark class="match">the diversity and density of wastewater microbes depends on the health status (Petterson and Ashbolt, 2003),</mark> <mark class="match">as well as the defecation patterns of the sewered population (Horan, 2005).</mark> Table( 1) explain the species that isolation from sewage (17 species from 72 samples )from different regions in Nasseria city &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 12</h3>
+    <div class="metrics"><span>6 runs, <b>178 words</b> matched, in passages of 219 words (A) and 222 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34-37</span></p>
+      <p>E. <mark class="match">coli was the most dominant bacteria and the least dominant was</mark> V. parahaemolyticus regardless of the time of day. The level of a particular pathogen, secreted in faeces <mark class="match">or urine of infected person into wastewater depends on the prevalence of infections in the community producing the wastewater (Mara, 2004).</mark> <mark class="match">This suggests that infections associated with E. coli are higher than any other among Nairobi city</mark> <mark class="match-diff">residence.</mark> <mark class="match">E. coli causes a wide range of infections, including urinary tract infections (UTI) and diarrhoea diseases in all age groups</mark> (Chesbrough, 2006). It is the dominant pathogen in UTI causing approximately 80% of the infections in human population (Al-Haddad, 2005). <mark class="match">Similar to the finding at the DSTP intake wastewater, there was no bacterial variation between the morning and the afternoon sessions at the effluent. Variation in bacterial concentrations was observed with higher</mark> pollution <mark class="match">in the morning than in the afternoon. This finding differs from that of Machibya and Mwanuzi (2006) at Kilombero Sugar Wastewater Stabilization Ponds in Tanzania. Machibya and Mwanuzi (2006) observed one log increase of Escherichia coli levels during the afternoon hours; bacterial die-off is expected to be higher during the day due to the influence of light-mediated factors</mark> (Mara, 2004; Kim <mark class="match">et al., 2009). Machibya and Mwanuzi (2006) attributed their finding to poor design of waste stabilization ponds. Seasonal changes</mark> brought about variation in levels of bacterial pathogens in both influent and effluent wastewater at DSTP, with lower microbial load &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19-21</span></p>
+      <p>&hellip; species of bacteria that isolatin from wastewater. The diversity of microbes,prevalence of infections, and defecation patterns among Nasseria city .E. <mark class="match">coli was the most dominant bacteria and the least dominant was</mark> Staphylococcus aureus and Klebsella pneumonia regardless of the time of month, the level of a particular pathogen, secreted infaeces <mark class="match">or urine of infected person into wastewater depends on the prevalence of infections in the community producing the wastewater (Mara, 2004).</mark> Journal of Biology, Agriculture and Healthcare www.iiste.org ISSN 2224-3208 (Paper) ISSN 2225-093X (Online) Vol.6, No.18, 2016 74 <mark class="match">This suggests that infections associated with E. coli are higher than any other among Nairobi city</mark> <mark class="match-diff">residence,</mark> <mark class="match">E. coli causes a wide range of infections, including urinary tract infections (UTI) and diarrhoea diseases in all age groups</mark> (Chesbrough,2006). <mark class="match">Similar to the finding at the DSTP intake wastewater, there was no bacterial variation between the morning and the afternoon sessions at the effluent. Variation in bacterial concentrations was observed with higher</mark> 40 J. Res. Environ. Sci. Toxicol.pollution <mark class="match">in the morning than in the afternoon. This finding differs from that of Machibya and Mwanuzi (2006) at Kilombero Sugar Wastewater Stabilization Ponds in Tanzania. Machibya and Mwanuzi (2006) observed one log increase of Escherichia coli levels during the afternoon hours; bacterial die-off is expected to be higher during the day due to the influence of light-mediated factors</mark> (Kim <mark class="match">et al., 2009). Machibya and Mwanuzi (2006) attributed their finding to poor design of waste stabilization ponds. Seasonal changes</mark> in the prevalence of bacterial diseases are common and the concentration of bacteria in wastewater may be related to the &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 12</h3>
+    <div class="metrics"><span>6 runs, <b>242 words</b> matched, in passages of 272 words (A) and 248 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.63</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37-39</span></p>
+      <p>&hellip; study finding corroborates that of Wemendo et al. (2012) who reported higher bacterial densities in dry season than wet season. <mark class="match">Seasonal changes in the prevalence of bacterial diseases are common and the concentration of bacteria in wastewater may be related to the number of people with a disease in any given day</mark> (Feachem et al., 1983; Horan, <mark class="match">2005). Additionally, in combined sewer system, like the case of DSTP, wastewater quality is subject to dilution by rain water</mark> (Ulrich et al., 2004; Rhee et al., 2009). Effluent <mark class="match">bacterial densities showed seasonal variation with higher counts being observed during dry season than rainy</mark> <mark class="match-diff">season.</mark> <mark class="match">The low bacterial levels in wastewater during the rainy season can be attributed to dilution of wastewater microbial quality in stabilization ponds</mark> (Ulrich et al., 2004; <mark class="match">Rhee et al., 2009). The current study finding corroborated with those of Hodgson (2007) who observed low bacterial counts in the effluent of Akosombo Waste Stabilization Ponds, Ghana due to rain water</mark> dilution. DSTP <mark class="match">failed to meet local and international requirements for discharge of effluents irrespective of day or seasonal changes. The international guidelines have been set by World Health Organization (WHO) dictate that, effluent used for irrigation of crops likely to be eaten raw should not exceed 103 faecal coliform per 100 mL of wastewater (WHO, 1989). When the WHO guideline is met, no pathogen should be detectable in the wastewater effluents, but this was not the case for DSTP effluent, containing pathogens such as E. coli,</mark> E. faecalis, S. typhi, P. aeruginosa, and K. aerogenes. The <mark class="match">local standard for discharge of effluents into natural environment has been published by National Environmental Management Authority (NEMA). NEMA standard states that no E. coli should be detectable per 100 mL of wastewater discharged into environment</mark> (Kenya Gazette, 2006).</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;21-22</span></p>
+      <p><mark class="match">Seasonal changes in the prevalence of bacterial diseases are common and the concentration of bacteria in wastewater may be related to the number of people with a disease in any given day</mark> (Horan, <mark class="match">2005). Additionally, in combined sewer system, like the case of DSTP, wastewater quality is subject to dilution by rain water</mark> ,effluent <mark class="match">bacterial densities showed seasonal variation with higher counts being observed during dry season than rainy</mark> <mark class="match-diff">season,</mark> <mark class="match">the low bacterial levels in wastewater during the rainy season can be attributed to dilution of wastewater microbial quality in stabilization ponds</mark> (; <mark class="match">Rhee et al., 2009). The current study finding corroborated with those of Hodgson (2007) who observed low bacterial counts in the effluent of Akosombo Waste Stabilization Ponds, Ghana due to rain water</mark> dilution.DSTP <mark class="match">failed to meet local and international requirements for discharge of effluents irrespective of day or seasonal changes. The international guidelines have been set by World Health Organization (WHO) dictate that, effluent used for irrigation of crops likely to be eaten raw should not exceed 103 faecal coliform per 100 mL of wastewater (WHO, 1989). When the WHO guideline is met, no pathogen should be detectable in the wastewater effluents, but this was not the case for DSTP effluent, containing pathogens such as E. coli,</mark> P. aeruginosa,,the <mark class="match">local standard for discharge of effluents into natural environment has been published by National Environmental Management Authority (NEMA). NEMA standard states that no E. coli should be detectable per 100 mL of wastewater discharged into environment</mark> ,Consequently, waterborne diseases have increased considerably among populations relying on natural water bodies as a primary source of domestic water &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 12</h3>
+    <div class="metrics"><span>2 runs, <b>68 words</b> matched, in passages of 70 words (A) and 69 (B)</span>
+      <span>LCS <b>0.54</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;41</span></p>
+      <p>&hellip; partially treated wastewater is attributed to the on-going global pollution challenges of natural water bodies (Doughari et al., 2007). Consequently, <mark class="match">waterborne diseases have increased considerably among populations relying on natural water bodies as a primary source of domestic water (Hamner</mark> et al., <mark class="match">2006). Wastewater must not be discharged into natural environment without proper treatment, and that the treatment must be reliable and subject to frequent monitoring in order to ensure public health safety within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>&hellip; (NEMA). NEMA standard states that no E. coli should be detectable per 100 mL of wastewater discharged into environment ,Consequently, <mark class="match">waterborne diseases have increased considerably among populations relying on natural water bodies as a primary source of domestic water (Hamner</mark> etal., <mark class="match">2006). Wastewater must not be discharged into natural environment without proper treatment, and that the treatment must be reliable and subject to frequent monitoring in order to ensure public health safety within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 12</h3>
+    <div class="metrics"><span>near-exact run <b>47 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; Ashbolt, 2003), seasonal changes (Wemedo et al., 2012), and the time of estimation (Kim et al., 2009). This suggests that <mark class="match">wastewater must not be discharged into natural environment without proper treatment, and that</mark> <mark class="match-diff">wastewater</mark> <mark class="match">treatment must be reliable and subject to frequent monitoring in order to ensure public health safety within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000.</mark> In order to safeguard public health and protect environment from wastewater discharge, both international and local guidelines have been put &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>&hellip; have increased considerably among populations relying on natural water bodies as a primary source of domestic water (Hamner etal., 2006). <mark class="match">Wastewater must not be discharged into natural environment without proper treatment, and that</mark> <mark class="match-diff">the</mark> <mark class="match">treatment must be reliable and subject to frequent monitoring in order to ensure public health safety within the Millennium Development Goals (MDGs) adopted by the United Nations General Assembly in the year 2000.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

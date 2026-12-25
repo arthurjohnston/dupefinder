@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Innovative Kind Of Security Protocol  (49 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>An Innovative Kind Of Security Protocol Using Fusion Encryption In Virtual Private Networking &harr; A New Type of Network Security Protocol Using Hybrid Encryption in Virtual Private Networking</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>An Innovative Kind Of Security Protocol Using Fusion Encryption In Virtual Private Networking</h2><p class="meta">Sreedevi, Mohammad &middot; 2012</p><a class="doi" href="https://doi.org/10.5121/ijdps.2012.3116">doi.org/10.5121/ijdps.2012.3116</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>A New Type of Network Security Protocol Using Hybrid Encryption in Virtual Private Networking</h2><p class="meta">S Karthikeyan, E Ramaraj &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>47%</strong> of doi:10.5121/ijdps.2012.3116 &middot; <strong>81%</strong> of doi:gi:3ec2bddc317d6edeeb4c449006d93eb2d8214384</span> <span>matched words <strong>1,922</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>49</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>49</b> runs found (top 16 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 16</h3>
+    <div class="metrics"><span>7 runs, <b>381 words</b> matched, in passages of 417 words (A) and 398 (B)</span><span>substitutions <b>21</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.44</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2-4</span></p>
+      <p>&hellip; VPN is a private network that uses a public network usually the Internet to connect remote sites or users together. <mark class="match">It enables</mark> <mark class="match-diff">us</mark> <mark class="match">to</mark> <mark class="match-diff">transmit</mark> <mark class="match">the data between two computers across a shared or public network in a manner that</mark> <mark class="match-diff">follows</mark> <mark class="match">the properties of a private link. The basic requirements for VPN are User Authentication, Address Management, Data Compression, Data Encryption and Key Management. The private links are</mark> <mark class="match-diff">launched</mark> <mark class="match">in VPN using Point-to-Point Tunneling Protocol (PPTP) and</mark> <mark class="match-diff">Layer-TwoTunneling</mark> <mark class="match">Protocol (L2TP). These protocols</mark> satisfy <mark class="match">VPN requirements in five layers. In user authentication layer,</mark> <mark class="match-diff">several</mark> <mark class="match">trusted authorities using Extensible Authentication Protocol (EAP) do the authentication process. In fourth layer the data encryption part using RC4 called Microsoft-Point-toPoint Encryption (MPPE)</mark> <mark class="match-diff">scheme.</mark> <mark class="match">The aim of this paper, instead of multiple trusted authorities we focus single trusted authority using public key cryptography RSA in EAP and also we include</mark> <mark class="match-diff">AES</mark> <mark class="match">stream cipher algorithm instead of RC4 for MPPE. We propose new type of</mark> <mark class="match-diff">fusion</mark> <mark class="match">encryption technique using</mark> <mark class="match-diff">AES</mark> <mark class="match">for encryption and decryption and RSA used for key management.</mark> KEYWORDS Wireless communication, security, authentication, Tunnel,, Protocol 1. <mark class="match">INTRODUCTION Over recent years, the market for wireless communications has</mark> the benefit of tremendous growth. Wireless technology at present accomplishes <mark class="match">or is capable of reaching virtually every location on the</mark> <mark class="match-diff">facade</mark> <mark class="match">of the earth. Hundreds of millions of people exchange information every day</mark> by means of <mark class="match">pagers, cellular telephones and other wireless communication</mark> <mark class="match-diff">goods.</mark> <mark class="match">With</mark> <mark class="match-diff">incredible achievement</mark> <mark class="match">of wireless telephony and messaging services, it is hardly</mark> <mark class="match-diff">amazing</mark> <mark class="match">that wireless communication is beginning to be</mark> <mark class="match-diff">useful</mark> <mark class="match">to the realm of personal and business computing. No longer</mark> <mark class="match-diff">hurdle</mark> <mark class="match">by the harnesses of wired networks, people will be</mark> <mark class="match-diff">competent</mark> <mark class="match">to access and</mark> <mark class="match-diff">distribute</mark> <mark class="match">information on a global scale nearly</mark> <mark class="match-diff">everywhere</mark> <mark class="match">they</mark> <mark class="match-diff">project.</mark> <mark class="match">The security of the communication is mainly based on the cryptographic algorithms. The VPN</mark> [7] <mark class="match">is the major role for secure communication in an insecure network. The portion of the connection in which the data is encapsulated is known as the tunnel and some portion of the connection is encrypted this data known as VPN connection. In an Internet solution, few Internet connections through Internet service providers and VPN server computers can serve the remote networking needs of hundreds or thousands of remote clients. By using VPN server, the network administrator can ensure that only those users on the organization network who have appropriate permissions can establish the VPN connection with the VPN server and gain access</mark> International Journal of Distributed and Parallel Systems (IJDPS) Vol.3, No.1, January 2012 196 <mark class="match">to the protected resources of the computer. All the VPN connections can make sure the data confidentiality.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2-4</span></p>
+      <p>&hellip; access points will result is more than 50% of enterprises exposing sensitive information through the wireless virtual private networks (VPN). <mark class="match">It enables</mark> <mark class="match-diff">you</mark> <mark class="match">to</mark> <mark class="match-diff">send</mark> <mark class="match">the data between two computers across a shared or public network in a manner that</mark> <mark class="match-diff">emulates</mark> <mark class="match">the properties of a private link. The basic requirements for VPN are User Authentication, Address Management, Data Compression, Data Encryption and Key Management. The private links are</mark> <mark class="match-diff">established</mark> <mark class="match">in VPN using Point-to-Point Tunneling Protocol (PPTP) and</mark> <mark class="match-diff">Layer-Two-Tunneling</mark> <mark class="match">Protocol (L2TP). These protocols</mark> are satisfies <mark class="match">VPN requirements in five layers. In user authentication layer,</mark> <mark class="match-diff">multiple</mark> <mark class="match">trusted authorities using Extensible Authentication Protocol (EAP) do the authentication process. In fourth layer the data encryption part using RC4 called Microsoft-Point-toPoint Encryption (MPPE)</mark> <mark class="match-diff">method.</mark> <mark class="match">The aim of this paper, instead of multiple trusted authorities we focus single trusted authority using public key cryptography RSA in EAP and also we include</mark> <mark class="match-diff">AESRijndael</mark> <mark class="match">stream cipher algorithm instead of RC4 for MPPE. We propose new type of</mark> <mark class="match-diff">hybrid</mark> <mark class="match">encryption technique using</mark> <mark class="match-diff">AES-Rijndael</mark> <mark class="match">for encryption and decryption and RSA used for key management.</mark> Key words: Wireless communication, security, and authentication <mark class="match">INTRODUCTION Over recent years, the market for wireless communications has</mark> enjoyed tremendous growth. Wireless technology now reaches <mark class="match">or is capable of reaching virtually every location on the</mark> <mark class="match-diff">face</mark> <mark class="match">of the earth. Hundreds of millions of people exchange information every day</mark> using <mark class="match">pagers, cellular telephones and other wireless communication</mark> <mark class="match-diff">products.</mark> <mark class="match">With</mark> <mark class="match-diff">tremendous success</mark> <mark class="match">of wireless telephony and messaging services, it is hardly</mark> <mark class="match-diff">surprising</mark> <mark class="match">that wireless communication is beginning to be</mark> <mark class="match-diff">applied</mark> <mark class="match">to the realm of personal and business computing. No longer</mark> <mark class="match-diff">bound</mark> <mark class="match">by the harnesses of wired networks, people will be</mark> <mark class="match-diff">able</mark> <mark class="match">to access and</mark> <mark class="match-diff">share</mark> <mark class="match">information on a global scale nearly</mark> <mark class="match-diff">anywhere</mark> <mark class="match">they</mark> <mark class="match-diff">venture.</mark> <mark class="match">The security of the communication is mainly based on the cryptographic algorithms. The VPN</mark> <mark class="match">is the major role for secure communication in an insecure network. The portion of the connection in which the data is encapsulated is known as the tunnel and some portion of the connection is encrypted this data known as VPN connection. In an Internet solution, few Internet connections through Internet service providers and VPN server computers can serve the remote networking needs of hundreds or thousands of remote clients. By using VPN server, the network administrator can ensure that only those users on the organization network who have appropriate permissions can establish the VPN connection with the VPN server and gain access</mark> <mark class="match">to the protected resources of the computer. All the VPN connections can make sure the data confidentiality.</mark> In VPN, generally two types of protocols are mainly used for secure transmission. The PPTP allows multi protocol traffic to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>53 words</b> matched, in passages of 55 words (A) and 56 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;7</span></p>
+      <p>&hellip; advantage of Extranet VPNs is that it helps in several e-commerce areas including efficient inventory management and electronic data interchange. <mark class="match">In VPN, generally two types of protocols are mainly used for secure transmission. The PPTP</mark> <mark class="match-diff">permits</mark> <mark class="match">multi protocol traffic to be encrypted and then encapsulated in an IP header to be sent across an IP inter network.</mark> L2TP permits <mark class="match">multi protocol traffic to be encrypted and then sent over any medium that supports datagram delivery.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;4</span></p>
+      <p>&hellip; and gain access to the protected resources of the computer. All the VPN connections can make sure the data confidentiality. <mark class="match">In VPN, generally two types of protocols are mainly used for secure transmission. The PPTP</mark> <mark class="match-diff">allows</mark> <mark class="match">multi protocol traffic to be encrypted and then encapsulated in an IP header to be sent across an IP inter network.</mark> In L2TP allows <mark class="match">multi protocol traffic to be encrypted and then sent over any medium that supports datagram delivery.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 16</h3>
+    <div class="metrics"><span>exact run <b>81 words</b></span>
+      <span>LCS <b>0.87</b></span><span>5-gram Jaccard <b>0.71</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; to the connected locations. • Seamless Integration: VPN solution must fit into an organization network system as a complementary service. <mark class="match">In the User authentication requirement is to identify the user. The address management is mainly used for the addresses of the client machine will keep secret. The data compression mainly used for when the data is large. The data encryption management is used for secure data exchange. The key management effectively manages the key used for encryption and decryption. In user authentication part EAP protocol followed for user identity checking. In data encryption part MPPE algorithm mainly used RC4 stream cipher[1,2].</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5-6</span></p>
+      <p>Basic VPN requirements: The four basic requirements are mainly focused in VPN. <mark class="match">In the User authentication requirement is to identify the user. The address management is mainly used for the addresses of the client machine will keep secret. The data compression mainly used for when the data is large. The data encryption management is used for secure data exchange. The key management effectively manages the key used for encryption and decryption. In user authentication part EAP protocol followed for user identity checking. In data encryption part MPPE algorithm mainly used RC4 stream cipher[1,2].</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 16</h3>
+    <div class="metrics"><span>4 runs, <b>79 words</b> matched, in passages of 94 words (A) and 81 (B)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; Encryption Standard (AES) [5] is a computer security standard that became effective on May 26, 2002 by NIST to replace <mark class="match">DES. The cryptography scheme is a symmetric block cipher that encrypts and decrypts 128-bit blocks of data. Lengths of 128, 192 and 256 bits are standard key lengths used by</mark> AES [2-4]. <mark class="match">The algorithm consists of four stages that make up a round, which is iterated 10 times for a</mark> 128- bit <mark class="match">length key, 12 times for a 192-bit key and 14 times for a 256- bit key.</mark> There are four stages that AES [14] operates as explained below. <mark class="match">The first stage &quot;SubBytes&quot; transformation is a non-linear byte substitution for each byte of the</mark> block as follows. The Sub Bytes step In the Sub Bytes step, every byte in the state is substituted with &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-8</span></p>
+      <p>J. Computer Sci., 2 (9): 672-675, 2006 673 <mark class="match">DES. The cryptography scheme is a symmetric block cipher that encrypts and decrypts 128-bit blocks of data. Lengths of 128, 192 and 256 bits are standard key lengths used by</mark> AES[2-4]. <mark class="match">The algorithm consists of four stages that make up a round, which is iterated 10 times for a</mark> 128-bit <mark class="match">length key, 12 times for a 192-bit key and 14 times for a 256- bit key.</mark> <mark class="match">The first stage &quot;SubBytes&quot; transformation is a non-linear byte substitution for each byte of the</mark> block. The second stage &quot;ShiftRows&quot; transformation cyclically shifts (permutes) the bytes within the block. The third stage &quot;MixColumns&quot; transformation groups &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 16</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;18-19</span></p>
+      <p><mark class="match">The third stage &quot;MixColumns&quot; transformation groups 4-bytes together forming 4-term polynomials and multiplies the polynomials with a fixed polynomial mod (x^4+1). The</mark> Mix Columns step In the Mix Columns step, each column of the state is multiplied with a fixed polynomial c(x). &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; substitution for each byte of the block. The second stage &quot;ShiftRows&quot; transformation cyclically shifts (permutes) the bytes within the block. <mark class="match">The third stage &quot;MixColumns&quot; transformation groups 4-bytes together forming 4-term polynomials and multiplies the polynomials with a fixed polynomial mod (x^4+1). The</mark> fourth stage &quot;AddRoundKey&quot; transformation adds the round key with the block of data.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 16</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.46</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;20</span></p>
+      <p><mark class="match">The fourth stage &quot;AddRoundKey&quot; transformation adds the round key with the block of</mark> data as follows. International Journal of Distributed and Parallel Systems (IJDPS) Vol.3, No.1, January 2012</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; third stage &quot;MixColumns&quot; transformation groups 4-bytes together forming 4-term polynomials and multiplies the polynomials with a fixed polynomial mod (x^4+1). <mark class="match">The fourth stage &quot;AddRoundKey&quot; transformation adds the round key with the block of</mark> data.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>141 words</b> matched, in passages of 152 words (A) and 149 (B)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;21-23</span></p>
+      <p>&hellip; subkey is added by combining each byte of the state with the equivalent byte of the subkey with bitwise XOR. <mark class="match">In most ciphers, the iterated</mark> <mark class="match-diff">change</mark> <mark class="match">(or round)</mark> <mark class="match-diff">generally</mark> <mark class="match">has a Feistel Structure. Typically in this structure, some of the bits of the intermediate state are transposed</mark> unaffected to an additional <mark class="match">position (permutation). AES does not have a Feistel structure but is</mark> <mark class="match-diff">poised</mark> <mark class="match">of three distinct invertible transforms based on the Wide Trial Strategy design method. The Wide Trial Strategy design method provides resistance against linear and differential cryptanalysis. In the Wide Trail Strategy, every layer has its own function: * The linear mixing layer: guarantees high diffusion over multiply rounds * The non-linear layer:</mark> <mark class="match-diff">analogous</mark> <mark class="match">application of</mark> S boxes that have the best possible <mark class="match">worst-case nonlinearity properties. * The key addition layer: a simple XOR of the round key to the intermediate state The Rijndael</mark> <mark class="match-diff">function</mark> <mark class="match">for AES defined a cipher in which the block length and the key length can be</mark> <mark class="match-diff">separately</mark> <mark class="match">specified to be 128, 192 and 256 bits.</mark> exploit of three key size alternatives but confines the block length to 128 bits.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9-11</span></p>
+      <p><mark class="match">In most ciphers, the iterated</mark> <mark class="match-diff">transform</mark> <mark class="match">(or round)</mark> <mark class="match-diff">usually</mark> <mark class="match">has a Feistel Structure. Typically in this structure, some of the bits of the intermediate state are transposed</mark> unchanged to another <mark class="match">position (permutation). AES does not have a Feistel structure but is</mark> <mark class="match-diff">composed</mark> <mark class="match">of three distinct invertible transforms based on the Wide Trial Strategy design method. The Wide Trial Strategy design method provides resistance against linear and differential cryptanalysis. In the Wide Trail Strategy, every layer has its own function: * The linear mixing layer: guarantees high diffusion over multiply rounds * The non-linear layer:</mark> <mark class="match-diff">parallel</mark> <mark class="match">application of</mark> Sboxes that have the optimum <mark class="match">worst-case nonlinearity properties. * The key addition layer: a simple XOR of the round key to the intermediate state The Rijndael</mark> <mark class="match-diff">proposal</mark> <mark class="match">for AES defined a cipher in which the block length and the key length can be</mark> <mark class="match-diff">independently</mark> <mark class="match">specified to be 128, 192 and 256 bits.</mark> A use of three key size alternatives but limits the block length to 128 bits.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 16</h3>
+    <div class="metrics"><span>8 runs, <b>346 words</b> matched, in passages of 394 words (A) and 367 (B)</span><span>substitutions <b>19</b></span>
+      <span>LCS <b>0.11</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;24-29</span></p>
+      <p><mark class="match">* Design simplicity * Input to the encryption algorithm, decryption algorithm in a single 128 bit block In AES, four different stages are used i. Substitution bytes Use S-box to perform byte-to-byte substitution of the block ii. Shift rows A simple permutation iii. Mix columns</mark> International Journal of Distributed and Parallel Systems (IJDPS) Vol.3, No.1, January 2012 201 <mark class="match">A substitution that makes use of arithmetic iv. Add round key A</mark> <mark class="match-diff">straightforward</mark> <mark class="match">bit wise XOR of the</mark> <mark class="match-diff">existing</mark> <mark class="match">block with the</mark> <mark class="match-diff">section</mark> <mark class="match">of the</mark> <mark class="match-diff">extended key.</mark> <mark class="match">In add round key stage makes use of the key. Any other stage applied at the beginning or end is reversible without knowledge of the key, this</mark> <mark class="match-diff">method</mark> <mark class="match">is more efficient and secure. Each stage is easily reversible. For the</mark> <mark class="match-diff">alternative</mark> <mark class="match">byte, shift row, mix column stages, as inverse</mark> <mark class="match-diff">purpose</mark> <mark class="match">used in the decryption algorithm. For add round key stage, the inverse is achieved by XOR the</mark> <mark class="match-diff">similar</mark> <mark class="match">round key to the block. The decryption algorithm is not</mark> the same for the encryption algorithm. This is a result of the meticulous structure of the AES. 3.2. AES-Rijindael <mark class="match">We analyze various AES-standard algorithms like MARS, RC6, Rijndael, Serpent,</mark> and <mark class="match">Twofish for encryption and decryption performance, key scheduling performance and overall performance. An enormous amount of information has been gathered on the speed of the</mark> AESalgorithms <mark class="match">on a variety of software platforms. The Table 1 summarizes the overall performance of the finalists on the various platforms when using 128-keys.</mark> <mark class="match-diff">Furthermore,</mark> <mark class="match">an overall performance table is also</mark> <mark class="match-diff">built-in.</mark> <mark class="match">The following Table 1 shows the overall performance of various AES algorithms and the</mark> <mark class="match-diff">graph1</mark> <mark class="match">represents diagrammatic representation. In this overall performance the MARS provides average performance for encryption, decryption and key setup. RC6 provides</mark> <mark class="match-diff">regular</mark> <mark class="match">to</mark> <mark class="match-diff">highend</mark> <mark class="match">performance for encryption and decryption and average performance for key setup. Rijndael provides</mark> <mark class="match-diff">always</mark> <mark class="match">high-end performance for encryption, decryption and key setup,</mark> even though <mark class="match">performance decreases for the 192 and 256-bit key sizes. Serpent provides</mark> <mark class="match-diff">always lowend</mark> <mark class="match">performance for encryption and decryption and platform-dependent performance for key setup. Twofish provides</mark> platform dependent <mark class="match">performance for encryption and decryption and consistently low-end performance for key setup.</mark> Table 1: Overall performance of various AES standard algorithms 3.3. <mark class="match">Overview of</mark> <mark class="match-diff">RSA</mark> <mark class="match">In this</mark> <mark class="match-diff">fusion</mark> <mark class="match">Encryption technique, we take the data to encrypt by AES-Rijndael using a key. The key should be received as an encrypted form using RSA from user.</mark> A public-keyencryption technology developed by RSA Data Security, Inc. The acronym stands for Rivest, Shamir, and Adelman, the inventors of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12-16</span></p>
+      <p>&hellip; the following characteristics: * Resistance against all known attacks * Speed and code compactness on a wide range of platforms <mark class="match">* Design simplicity * Input to the encryption algorithm, decryption algorithm in a single 128 bit block In AES, four different stages are used i. Substitution bytes Use S-box to perform byte-to-byte substitution of the block ii. Shift rows A simple permutation iii. Mix columns</mark> <mark class="match">A substitution that makes use of arithmetic iv. Add round key A</mark> <mark class="match-diff">simple</mark> <mark class="match">bit wise XOR of the</mark> <mark class="match-diff">current</mark> <mark class="match">block with the</mark> <mark class="match-diff">portion</mark> <mark class="match">of the</mark> <mark class="match-diff">expanded key</mark> <mark class="match">In add round key stage makes use of the key. Any other stage applied at the beginning or end is reversible without knowledge of the key, this</mark> <mark class="match-diff">scheme</mark> <mark class="match">is more efficient and secure. Each stage is easily reversible. For the</mark> <mark class="match-diff">substitute</mark> <mark class="match">byte, shift row, mix column stages, as inverse</mark> <mark class="match-diff">function</mark> <mark class="match">used in the decryption algorithm. For add round key stage, the inverse is achieved by XOR the</mark> <mark class="match-diff">same</mark> <mark class="match">round key to the block. The decryption algorithm is not</mark> identical for the encryption algorithm. This is a consequence of the particular structure of the AES. AES-Rijindael: <mark class="match">We analyze various AES-standard algorithms like MARS, RC6, Rijndael, Serpent,</mark> <mark class="match">Twofish for encryption and decryption performance, key scheduling performance and overall performance. An enormous amount of information has been gathered on the speed of the</mark> AES- algorithms <mark class="match">on a variety of software platforms. The Table 1 summarizes the overall performance of the finalists on the various platforms when using 128-keys.</mark> <mark class="match-diff">Additionally,</mark> <mark class="match">an overall performance table is also</mark> <mark class="match-diff">included.</mark> <mark class="match">The following Table 1 shows the overall performance of various AES algorithms and the</mark> <mark class="match-diff">graph-1</mark> <mark class="match">represents diagrammatic representation. In this overall performance the MARS provides average performance for encryption, decryption and key setup. RC6 provides</mark> <mark class="match-diff">average</mark> <mark class="match">to</mark> <mark class="match-diff">high-end</mark> <mark class="match">performance for encryption and decryption and average performance for key setup. Rijndael provides</mark> <mark class="match-diff">consistently</mark> <mark class="match">high-end performance for encryption, decryption and key setup,</mark> although <mark class="match">performance decreases for the 192 and 256-bit key sizes. Serpent provides</mark> <mark class="match-diff">consistently low-end</mark> <mark class="match">performance for encryption and decryption and platform-dependent performance for key setup. Twofish provides</mark> platformdependent <mark class="match">performance for encryption and decryption and consistently low-end performance for key setup.</mark> <mark class="match">Overview of</mark> <mark class="match-diff">RSA:</mark> <mark class="match">In this</mark> <mark class="match-diff">Hybrid</mark> <mark class="match">Encryption technique, we take the data to encrypt by AES-Rijndael using a key. The key should be received as an encrypted form using RSA from user.</mark> The RSA scheme is a block cipher in which the plain text and cipher texts are integers between 0 and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 16</h3>
+    <div class="metrics"><span>near-exact run <b>51 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Deducing an RSA key, therefore, requires an extraordinary amount of computer processing power and time. <mark class="match">The RSA</mark> <mark class="match-diff">system</mark> <mark class="match">is a block cipher in which the plain text and cipher texts are integers between 0 and n-1 for some n. We</mark> <mark class="match-diff">inspect</mark> <mark class="match">RSA in this</mark> <mark class="match-diff">part</mark> <mark class="match">in some detail, beginning with an explanation of the algorithm. Then we</mark> <mark class="match-diff">inspect</mark> <mark class="match">some of the computational and cryptanalytical of RSA.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16</span></p>
+      <p>&hellip; to encrypt by AES-Rijndael using a key. The key should be received as an encrypted form using RSA from user. <mark class="match">The RSA</mark> <mark class="match-diff">scheme</mark> <mark class="match">is a block cipher in which the plain text and cipher texts are integers between 0 and n-1 for some n. We</mark> <mark class="match-diff">examine</mark> <mark class="match">RSA in this</mark> <mark class="match-diff">section</mark> <mark class="match">in some detail, beginning with an explanation of the algorithm. Then we</mark> <mark class="match-diff">examine</mark> <mark class="match">some of the computational and cryptanalytical of RSA.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 16</h3>
+    <div class="metrics"><span>3 runs, <b>72 words</b> matched, in passages of 76 words (A) and 74 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;33-34</span></p>
+      <p>3.4. Description of the Algorithm Plain text is encrypted in blocks, with every block having a binary value fewer <mark class="match">than some number n. That is, the block size must be</mark> <mark class="match-diff">fewer</mark> <mark class="match">than or equal to</mark> log2 (n); <mark class="match">in practice, the block size</mark> <mark class="match-diff">of</mark> <mark class="match">2k bits, where 2k&lt;n&lt;=2k+1. Encryption and decryption are of the following form, for some plaintext block M and</mark> cipher text <mark class="match">block C: C = Me mod n M = Cd mod n = (Me)d mod n = Med mod n Both sender and receiver must</mark> <mark class="match-diff">recognize</mark> <mark class="match">the value of n. The sender</mark> will know the value of e and only the receiver knows the value of d. Thus, the public key encryption &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19-20</span></p>
+      <p>Microsoft Point to Point EncryptionRC4 Hybrid Encryption <mark class="match">than some number n. That is, the block size must be</mark> <mark class="match-diff">less</mark> <mark class="match">than or equal to</mark> log2(n); <mark class="match">in practice, the block size</mark> <mark class="match-diff">is</mark> <mark class="match">2k bits, where 2k&lt;n&lt;=2k+1. Encryption and decryption are of the following form, for some plaintext block M and</mark> ciphertext <mark class="match">block C: C = Me mod n M = Cd mod n = (Me)d mod n = Med mod n Both sender and receiver must</mark> <mark class="match-diff">know</mark> <mark class="match">the value of n. The sender</mark> knows the value of e and only the receiver knows the value of d. Thus, the public key encryption algorithm &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 16</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;42</span></p>
+      <p>So, ed M mod n. Now, <mark class="match">C = Me mod n M = Cd mod n</mark> (Me)d mod n Med mod n M mod n Fig. 1a: Sender side encryption process Fig. 1b: Sender side encryption &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p>&hellip; bits, where 2k&lt;n&lt;=2k+1. Encryption and decryption are of the following form, for some plaintext block M and ciphertext block C: <mark class="match">C = Me mod n M = Cd mod n</mark> = (Me)d mod n = Med mod n</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 16</h3>
+    <div class="metrics"><span>7 runs, <b>233 words</b> matched, in passages of 292 words (A) and 275 (B)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34-40</span></p>
+      <p>&hellip; mod n = Med mod n Both sender and receiver must recognize the value of n. The sender will know <mark class="match">the value of e and only the receiver knows the value of d. Thus, the public key encryption algorithm with a public key of KU = {e, n} and private key of KR = {d, n}. For this algorithm to be satisfactory for public key encryption, the following requirements must be met: * It is possible to find values of e,d, n such that Med</mark> =M <mark class="match">mod n for all M&lt;n. * It is</mark> <mark class="match-diff">comparatively</mark> <mark class="match">easy to calculate Me and Cd for all values of M&lt;n. * It is infeasible to determine d given e and n. For now, we focus on the first</mark> <mark class="match-diff">question;</mark> <mark class="match">we need to find a relationship of the form Med = M mod n According to the Euler’s theorem, given two prime numbers, p and q and two integers, n and m, such that</mark> n= <mark class="match">pq and 0&lt;m&lt;n and arbitrary integer k, the following relationship holds:</mark> mk φ (n) +1 = mk(p-1) (q-1) +1 m mod n where φ (n) <mark class="match">is the Euler function, which is the number of positive integers less than n and relatively prime to n. Suppose p, q prime,</mark> <mark class="match-diff">φ(pq)</mark> <mark class="match">= (p-1)(q-1). Thus, we can achieve the desired relationship if ed</mark> k φ (n) <mark class="match">+ 1 This is equivalent to saying: ed 1 mod</mark> φ (n) d e-1 mod φ (n) That is, e and d are multiplicative inverses mod φ (n). Make a note of <mark class="match">that, according to the</mark> <mark class="match-diff">convention</mark> <mark class="match">of modular arithmetic, this is true only if d (and therefore e) is relatively prime to</mark> φ (n). Equivalently, gcd (φ (n),d) = 1. We are now ready to state the public-key RSA crypto <mark class="match">scheme. The ingredients are the following: p, q, two prime numbers (private, chosen) n=pq (public, calculated) e, with</mark> gcd((φ (n),e)=1; 1&lt;e&lt;( φ (n) (public, chosen) d = e-1 mod (φ (n) (private, calculated)</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;20-23</span></p>
+      <p>Both sender and receiver must know the value of n. The sender knows <mark class="match">the value of e and only the receiver knows the value of d. Thus, the public key encryption algorithm with a public key of KU = {e, n} and private key of KR = {d, n}. For this algorithm to be satisfactory for public key encryption, the following requirements must be met: * It is possible to find values of e,d, n such that Med</mark> = M <mark class="match">mod n for all M&lt;n. * It is</mark> <mark class="match-diff">relatively</mark> <mark class="match">easy to calculate Me and Cd for all values of M&lt;n. * It is infeasible to determine d given e and n. For now, we focus on the first</mark> <mark class="match-diff">question,</mark> <mark class="match">we need to find a relationship of the form Med = M mod n According to the Euler’s theorem, given two prime numbers, p and q and two integers, n and m, such that</mark> n = <mark class="match">pq and 0&lt;m&lt;n and arbitrary integer k, the following relationship holds:</mark> mk(n)+1 = mk(p-1)(q-1)+1 m mod n where (n) <mark class="match">is the Euler function, which is the number of positive integers less than n and relatively prime to n. Suppose p, q prime,</mark> <mark class="match-diff">(pq)</mark> <mark class="match">= (p-1)(q-1). Thus, we can achieve the desired relationship if ed</mark> k(n) <mark class="match">+ 1 This is equivalent to saying: ed 1 mod</mark> (n) d e-1 mod (n) That is, e and d are multiplicative inverses mod (n). Note <mark class="match">that, according to the</mark> <mark class="match-diff">rules</mark> <mark class="match">of modular arithmetic, this is true only if d (and therefore e) is relatively prime to</mark> (n). Equivalently, gcd((n),d) = 1. We are now ready to state the RSA <mark class="match">scheme. The ingredients are the following: p, q, two prime numbers (private, chosen) n=pq (public, calculated) e, with</mark> gcd((n),e)=1; 1&lt;e&lt; (n) (public, chosen) d = e-1 mod (n) (private, calculated)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 16</h3>
+    <div class="metrics"><span>2 runs, <b>87 words</b> matched, in passages of 89 words (A) and 88 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.56</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;41-42</span></p>
+      <p>International Journal of Distributed and Parallel Systems (IJDPS) Vol.3, No.1, January 2012 203 The private key contains <mark class="match">{d, n} and the public key consists of {e, n}. Suppose that user A has published its public key and that user B wishes to send the message M to A. Then B calculates C = Me (mod n) and transmits C. On receipt of this</mark> cipher text, <mark class="match">user A decrypts by calculating M = Cd (mod n). So,</mark> <mark class="match-diff">ed</mark> <mark class="match">M mod n. Now, C = Me mod n M = Cd mod n (Me)d mod n Med mod n M mod n Fig. 1a: Sender side encryption process</mark> Fig. 1b: Sender side encryption process (Ex. VPN client) (Ex. VPN Server)</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;24-25</span></p>
+      <p>The private key consists of <mark class="match">{d, n} and the public key consists of {e, n}. Suppose that user A has published its public key and that user B wishes to send the message M to A. Then B calculates C = Me (mod n) and transmits C. On receipt of this</mark> ciphertext, <mark class="match">user A decrypts by calculating M = Cd (mod n). So,</mark> <mark class="match-diff">Med</mark> <mark class="match">M mod n. Now, C = Me mod n M = Cd mod n (Me)d mod n Med mod n M mod n Fig. 1a: Sender side encryption process</mark> (Ex. VPN Server) Fig. 1b: Sender side encryption process (Ex. VPN client) VPN requirements PPTP, L2TP protocols Our Approach</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 16</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;34</span></p>
+      <p><mark class="match">C = Me mod n M = Cd mod n</mark> = (Me)d mod n = Med mod n Both sender and receiver must recognize the value of n. The sender &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;24</span></p>
+      <p>&hellip; receipt of this ciphertext, user A decrypts by calculating M = Cd (mod n). So, Med M mod n. Now, <mark class="match">C = Me mod n M = Cd mod n</mark> (Me)d mod n Med mod n M mod n</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 16</h3>
+    <div class="metrics"><span>6 runs, <b>364 words</b> matched, in passages of 404 words (A) and 399 (B)</span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.57</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;43-49</span></p>
+      <p>&hellip; Journal of Distributed and Parallel Systems (IJDPS) Vol.3, No.1, January 2012 204 Fig. 2: New proposed amalgam encryption protocol 3.5. <mark class="match">Overview of proposed</mark> <mark class="match-diff">system</mark> <mark class="match">In this paper we are going to perform new type of encryption technique in EAP and MPPE. In</mark> <mark class="match-diff">Amalgam</mark> <mark class="match">Encryption, a key is agreed between the VPN client and the VPN</mark> server [6]. <mark class="match">This key can be dynamic or can even be static. A key of length says, 128 bits are chosen.</mark> This is used to encrypt the plain text using AES Rijndael <mark class="match">steam cipher algorithm. The key is encrypted using the RSA algorithm with receiver’s public key. Both are attached and sent. Now, the VPN client can apply its private key to decipher the key and using the key with AES-Rijndael can decrypt the Cipher text to get back the plain text. The main advantage of this method is that it takes much lesser time when compared to normal encryption with secure key transformation process. The design of our system shown in Fig. 1a and b. This proposed</mark> <mark class="match-diff">fusion</mark> <mark class="match">encryption method is used instead of RC4 in MPPE. This will be illustrated in Fig. 2. The above protocol is only our view of to implement</mark> <mark class="match-diff">fusion</mark> <mark class="match">encryption technique in data encryption and user authentication part. This protocol</mark> is <mark class="match">to reduce the user authentication and data encryption layers into a single protocol layer.</mark> <mark class="match">The security of the proposed schemes. Basically, the security of the</mark> <mark class="match-diff">projected</mark> <mark class="match">schemes is based on the difficulty of cryptographic</mark> <mark class="match-diff">hypothesis</mark> <mark class="match">as follows. 1. The security part of the AES-Rijndael algorithm is very high than other stream ciphers like RC4, RC5, RC6 and so on. 2. The RSA is very high</mark> <mark class="match-diff">securing</mark> <mark class="match">than other public key cryptographic algorithms. But the RSA is very slow when we try to convert large number of data. To avoid this</mark> we used our proposal RSA to convert only the key values. International Journal of Distributed and Parallel Systems (IJDPS) Vol.3, No.1, January 2012 205 4. CONCLUSIONS <mark class="match">In this study we presented a new type of</mark> <mark class="match-diff">fusion</mark> <mark class="match">encryption protocol for VPN data encryption and key management. In this approach the VPN server is the trusted authority. The VPN client initiates the request; the VPN server gives the key value. Using the key value VPN client securely encrypt data with the help of AES-Rijndael. Then the key value encrypted using receivers public key with the help of RSA. Then these encrypted values integrated together and send to the receiver. The receiver using its private key and RSA identify the original key value. Using</mark> original key the encrypted data is decrypted with the help of AES-Rijndael. The main advantage of this method is that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;26-30</span></p>
+      <p>Fig. 2: Our new proposed hybrid encryption protocol <mark class="match">Overview of proposed</mark> <mark class="match-diff">system:</mark> <mark class="match">In this paper we are going to perform new type of encryption technique in EAP and MPPE. In</mark> <mark class="match-diff">Hybrid</mark> <mark class="match">Encryption, a key is agreed between the VPN client and the VPN</mark> server. <mark class="match">This key can be dynamic or can even be static. A key of length says, 128 bits are chosen.</mark> J. Computer Sci., 2 (9): 672-675, 2006 675 This is used to encrypt the plain text using AESRijndael <mark class="match">steam cipher algorithm. The key is encrypted using the RSA algorithm with receiver’s public key. Both are attached and sent. Now, the VPN client can apply its private key to decipher the key and using the key with AES-Rijndael can decrypt the Cipher text to get back the plain text. The main advantage of this method is that it takes much lesser time when compared to normal encryption with secure key transformation process. The design of our system shown in Fig. 1a and b. This proposed</mark> <mark class="match-diff">hybrid</mark> <mark class="match">encryption method is used instead of RC4 in MPPE. This will be illustrated in Fig. 2. The above protocol is only our view of to implement</mark> <mark class="match-diff">hybrid</mark> <mark class="match">encryption technique in data encryption and user authentication part. This protocol</mark> <mark class="match">to reduce the user authentication and data encryption layers into a single protocol layer.</mark> DISCUSSION Let us discuss <mark class="match">the security of the proposed schemes. Basically, the security of the</mark> <mark class="match-diff">proposed</mark> <mark class="match">schemes is based on the difficulty of cryptographic</mark> <mark class="match-diff">assumptions</mark> <mark class="match">as follows. 1. The security part of the AES-Rijndael algorithm is very high than other stream ciphers like RC4, RC5, RC6 and so on. 2. The RSA is very high</mark> <mark class="match-diff">secure</mark> <mark class="match">than other public key cryptographic algorithms. But the RSA is very slow when we try to convert large number of data. To avoid this</mark> in our proposal RSA used to convert only the key values. CONCLUSION <mark class="match">In this study we presented a new type of</mark> <mark class="match-diff">hybrid</mark> <mark class="match">encryption protocol for VPN data encryption and key management. In this approach the VPN server is the trusted authority. The VPN client initiates the request; the VPN server gives the key value. Using the key value VPN client securely encrypt data with the help of AES-Rijndael. Then the key value encrypted using receivers public key with the help of RSA. Then these encrypted values integrated together and send to the receiver. The receiver using its private key and RSA identify the original key value. Using</mark> the key to decrypt the encrypted data with the help of AES-Rijndael. The proposed approach is more secure compare than &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 16</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;49</span></p>
+      <p>&hellip; and RSA identify the original key value. Using original key the encrypted data is decrypted with the help of AES-Rijndael. <mark class="match">The main advantage of this method is that it takes much lesser time when compared to normal encryption with secure key transformation process.</mark> Compared to the previous approach, the proposed approach is more secure to transfer sensitive information through public network.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;27</span></p>
+      <p>&hellip; decipher the key and using the key with AES-Rijndael can decrypt the Cipher text to get back the plain text. <mark class="match">The main advantage of this method is that it takes much lesser time when compared to normal encryption with secure key transformation process.</mark> The design of our system shown in Fig. 1a and b.</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

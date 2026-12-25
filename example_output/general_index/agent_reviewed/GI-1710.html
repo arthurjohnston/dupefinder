@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal and Image Processing with Side Lo (29 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Signal and Image Processing with Side Looking Sonar &harr; SIDESCAN SONAR IMAGE PROCESSING: CORRECTING BRIGHTNESS VARIATION AND PATCHING GAPS</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Signal and Image Processing with Side Looking Sonar</h2><p class="meta">R Sathishkumar, T V S Prasad Gupta, M Ajay Babu &middot; 2013</p><a class="doi" href="https://doi.org/10.24297/ijct.v4i1a.3031">doi.org/10.24297/ijct.v4i1a.3031</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>SIDESCAN SONAR IMAGE PROCESSING: CORRECTING BRIGHTNESS VARIATION AND PATCHING GAPS</h2><p class="meta">Yet-Chung Chang, Shu-Kun Hsu, Ching-Hui Tsai &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>23%</strong> of doi:10.24297/ijct.v4i1a.3031 &middot; <strong>29%</strong> of doi:gi:29425a4feb54cadefd8359456c3b57c833142b0c</span> <span>matched words <strong>698</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>29</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>29</b> runs found (top 13 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 13</h3>
+    <div class="metrics"><span>2 runs, <b>57 words</b> matched, in passages of 61 words (A) and 61 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6</span></p>
+      <p>&hellip; The SLS is a powerful, versatile and low cost tool for surveying the sea floor. The sonar emits fan shaped <mark class="match">signals perpendicular to the direction of travel. The signals scan a swath of sea floor from a point just below the towfish to a limited distance away from the line of travel on both</mark> sides [5]. The raw <mark class="match">data are two time series of digitized sound: the</mark> <mark class="match-diff">backscattered</mark> <mark class="match">signals from each ping on the port and starboard sides of the towfish.</mark> The sonar signal has a finite width, and it spreads as it travels. Therefore the footprint of one ping is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; a ship tows a towfish mounted with two sonar arrays, one on each side. The sonar arrays emit fan-shaped sonar <mark class="match">signals perpendicular to the direction of travel. The signals scan a swath of sea floor from a point just below the towfish to a limited distance away from the line of travel on both</mark> sides. The raw sonar <mark class="match">data are two time series of digitized sound: the</mark> <mark class="match-diff">back-scattered</mark> <mark class="match">signals from each ping on the port and starboard sides of the towfish.</mark> If we display the data as gray level pixels representing the acoustic energy, the result is a image similar to &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 13</h3>
+    <div class="metrics"><span>3 runs, <b>96 words</b> matched, in passages of 120 words (A) and 133 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;20-21</span></p>
+      <p>4. BEAMFORMING <mark class="match">Images based directly on the raw time series data have a blind zone in the</mark> center and <mark class="match">needs to be processed into an image which roughly corresponds to a plane area of the sea floor. The most basic form of processing for</mark> <mark class="match-diff">the</mark> <mark class="match">data is</mark> slant range correction in which the seabed is assumed as a perfect flat plane. The Figure.4 shows the SLS operation at sea. <mark class="match">Then, given the altitude of the towfish, and the time at which the backscatter reaches the sonar array, we can calculate a position on the seabed. After processing the data, the blind zone in the center of image</mark> <mark class="match-diff">disappears</mark> <mark class="match">and every datum is relocated to a position more representative of the actual seabed.</mark> In general, the 16 bit raw data allows more flexible contrast exaggeration processing than the 8 bit data set.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9</span></p>
+      <p><mark class="match">Images based directly on the raw time series data have a blind zone in the</mark> center, so for most purposes, we do not use the data in this raw form. The raw waterfall <mark class="match">needs to be processed into an image which roughly corresponds to a plane area of the sea floor. The most basic form of processing for</mark> <mark class="match-diff">sidescan</mark> <mark class="match">data is</mark> “slant range correction” [5, 6, 8]. For this process, we assume that the seabed is a perfect flat plane. <mark class="match">Then, given the altitude of the towfish, and the time at which the backscatter reaches the sonar array, we can calculate a position on the seabed. After processing the data, the blind zone in the center of image</mark> <mark class="match-diff">disappears,</mark> <mark class="match">and every datum is relocated to a position more representative of the actual seabed.</mark> Figure 1 shows an example of a waterfall image before and after slant range correction.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 13</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;21</span></p>
+      <p>&hellip; disappears and every datum is relocated to a position more representative of the actual seabed. In general, the 16 bit <mark class="match">raw data allows more flexible contrast exaggeration processing than the</mark> 8 bit data set.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14</span></p>
+      <p>&hellip; based on 16-bit raw intensity data, where the darker gray color means higher intensity of backscattering. In general, the 16-bit <mark class="match">raw data allows more flexible contrast exaggeration processing than the</mark> 8-bit data set. Most images in this paper had been enhanced in gray level contrast to some extent without any &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 13</h3>
+    <div class="metrics"><span>7 runs, <b>182 words</b> matched, in passages of 204 words (A) and 274 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22-23</span></p>
+      <p>Figure.4 Overview of SLS operation at Sea 5. RESULT The most prominent feature of SLS <mark class="match">is the too strong intensity near the path of the towfish, and the weak response at the outer edge of the swath.</mark> Across the swath, the amount of <mark class="match">energy hitting the seabed will vary with the distance from the towfish. The angle at which the</mark> wave hits the sea floor also varies. The raw <mark class="match">data are the</mark> <mark class="match-diff">backscattered</mark> <mark class="match">energy from the seabed; both the level of incident energy and grazing angle will affect the data.</mark> Since the SLS is two sided <mark class="match">sonar, each side has its own main lobe pointed outward from the vertical line about 45 degrees, the maximum intensity therefore located around this angle, rather than right below the</mark> towfish. <mark class="match">To compensate for the uneven illumination, we need to know the energy distribution function relative to the angle. One simple way to find the energy distribution is to sum up the energy levels for each angle over the whole data series.</mark> <mark class="match">Using this statistical result, we can calculate the average energy for each angle; the inverse of this average can be applied as a correcting factor to individual data in the time series.</mark> <mark class="match">Most processing procedures for the same image correction purpose are executed by time variable gains (TVG), either at source</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;15-18</span></p>
+      <p>II. BEAM PATTERN CORRECTION The most prominent feature of sidescan images like Fig. 1 <mark class="match">is the too strong intensity near the path of the towfish, and the weak response at the outer edge of the swath.</mark> This is caused by the beam pattern of the sonar [8]. A typical sidescan sonar beam pattern is shown in Fig. 2. Across the swath, the amount of sonar <mark class="match">energy hitting the seabed will vary with the distance from the towfish. The angle at which the</mark> sonar wave hits the sea floor (grazing angle) also varies. The raw sidescan sonar <mark class="match">data are the</mark> <mark class="match-diff">back-scattered</mark> <mark class="match">energy from the seabed; both the level of incident energy and grazing angle will affect the data.</mark> Fig. 4. Images before and after beam pattern correction. Since the sidescan is actually two-sided <mark class="match">sonar, each side has its own main lobe pointed outward from the vertical line about 45 degrees, the maximum intensity therefore located around this angle, rather than right below the</mark> towfish (see Fig. 2). <mark class="match">To compensate for the uneven illumination, we need to know the energy distribution function relative to the angle. One simple way to find the energy distribution is to sum up the energy levels for each angle over the whole data series.</mark> The result is a histogram like Fig. 3. <mark class="match">Using this statistical result, we can calculate the average energy for each angle; the inverse of this average can be applied as a correcting factor to individual data in the time series.</mark> The images before and after this correction are shown in Fig. 4. The unwanted variation across the swath has been successfully removed. <mark class="match">Most processing procedures for the same image correction purpose are executed by time variable gains (TVG), either at source</mark> or in post-processing. However, the time based functions are not suitable to describe the variation of backscattering energy which is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 13</h3>
+    <div class="metrics"><span>exact run <b>23 words</b></span>
+      <span>LCS <b>0.85</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;25</span></p>
+      <p>or in post processing. <mark class="match">However, the time based functions are not suitable to describe the variation of backscattering energy which is basically controlled by the grazing angle.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18</span></p>
+      <p>&hellip; procedures for the same image correction purpose are executed by time variable gains (TVG), either at source or in post-processing. <mark class="match">However, the time based functions are not suitable to describe the variation of backscattering energy which is basically controlled by the grazing angle.</mark> For example, the TVG’s must be continuously adjusted to adapt the depth changes. In the other hand, the proposed method &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 13</h3>
+    <div class="metrics"><span>exact run <b>32 words</b></span>
+      <span>LCS <b>0.86</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>Figure.2 Overview of SLS Beam <mark class="match">The energy broadcast by the sonar array should be exactly the same for each ping. However, as the towfish is pulled under the water, it is constantly moving because of waves and</mark> currents. This causes the energy actually incident on the sea floor to vary from ping to ping. For example, rolling &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;20</span></p>
+      <p>III. PING ENERGY LEVEL NORMALIZATION <mark class="match">The energy broadcast by the sonar array should be exactly the same for each ping. However, as the towfish is pulled under the water, it is constantly moving because of waves and</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 13</h3>
+    <div class="metrics"><span>near-exact run <b>51 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; for each ping. However, as the towfish is pulled under the water, it is constantly moving because of waves and <mark class="match">currents. This causes the energy actually incident on the sea floor to vary from ping to ping. For example, rolling motion might cause the energy level to rise on one side and drop on the other side. The level of</mark> <mark class="match-diff">backscattered</mark> <mark class="match">energy also changes with the surface character of the seabed.</mark> To suppress this kind of noise, each ping should have a similar energy level to the pings before and after &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>&hellip; vertical axis denotes the average intensity of each ping. Fig. 6. Images before and after the ping energy level normalization. <mark class="match">currents. This causes the energy actually incident on the sea floor to vary from ping to ping. For example, rolling motion might cause the energy level to rise on one side and drop on the other side. The level of</mark> <mark class="match-diff">back-scattered</mark> <mark class="match">energy also changes with the surface character of the seabed.</mark> So the energy levels can change abruptly between pings, and these abrupt changes show up as the white and black &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 13</h3>
+    <div class="metrics"><span>2 runs, <b>50 words</b> matched, in passages of 52 words (A) and 69 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;10</span></p>
+      <p>The level of backscattered energy also changes with the surface character of the seabed. To suppress this kind of noise, <mark class="match">each ping</mark> <mark class="match-diff">should</mark> <mark class="match">have a similar energy level to the pings before and after</mark> it [9]. <mark class="match">For each ping, we find the average energy level of the 20 pings before and after it. This average is used as a reference value, and the total energy of the ping is smoothed to match</mark> it [10]. The ping energy level does vary in reality when the character of the sea floor changes. That is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;23</span></p>
+      <p>To suppress this kind of noise, we assume that <mark class="match">each ping</mark> <mark class="match-diff">“should”</mark> <mark class="match">have a similar energy level to the pings before and after</mark> it. The total back-scattered energy level for each ping is calculated, and represented as the histogram in Fig. 5. <mark class="match">For each ping, we find the average energy level of the 20 pings before and after it. This average is used as a reference value, and the total energy of the ping is smoothed to match</mark> it. The result is that the abrupt signal changes are mostly removed. The images before and after this process are &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 13</h3>
+    <div class="metrics"><span>4 runs, <b>79 words</b> matched, in passages of 83 words (A) and 102 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;10</span></p>
+      <p>&hellip; average is used as a reference value, and the total energy of the ping is smoothed to match it [10]. <mark class="match">The ping energy level does vary in reality when the character of the sea floor changes. That is why the smoothing must be done with reference to a fairly short sequence of</mark> pings. <mark class="match">If the smoothing is too extensive, real changes in the sea floor will be obscured.</mark> Moreover <mark class="match">the number of</mark> <mark class="match-diff">pings</mark> <mark class="match">is not an independent variable proportional to the real space</mark> occupation [11]. <mark class="match">The surveying speed and footprint’s width are also involved, which makes the criteria for reference window definition quite</mark> complicate [12].</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;24-25</span></p>
+      <p>It should be mentioned that the assumption here does not always hold. <mark class="match">The ping energy level does vary in reality when the character of the sea floor changes. That is why the smoothing must be done with reference to a fairly short sequence of</mark> pings (40 in this example). <mark class="match">If the smoothing is too extensive, real changes in the sea floor will be obscured.</mark> Fig. 7. An example of mosaic image with many gaps. Moreover, we should keep in mind that <mark class="match">the number of</mark> <mark class="match-diff">“pings”</mark> <mark class="match">is not an independent variable proportional to the real space</mark> occupation. <mark class="match">The surveying speed and footprint’s width are also involved, which makes the criteria for reference window definition quite</mark> complicate. So far, we can only adjust the averaging window according to the sense of geology knowledge subjectively.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 13</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>&hellip; make it an essential piece of kit for high definition images of the seabed [1]. The purpose of a SLS <mark class="match">survey is to determine the geographical location of targets or seabed features.</mark> Also it is used extensively for many commercial and military applications. Some examples include search and rescue operations, pipeline and &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;26</span></p>
+      <p>IV. PATCHING GAPS IN MOSAIC IMAGES The purpose of a sidescan sonar <mark class="match">survey is to determine the geographical location of targets or seabed features.</mark> The sonar data therefore need to be assembled into a “mosaic” which represents the geophysical features of the seabed. The &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 13</h3>
+    <div class="metrics"><span>exact run <b>27 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6</span></p>
+      <p>&hellip; time series of digitized sound: the backscattered signals from each ping on the port and starboard sides of the towfish. <mark class="match">The sonar signal has a finite width, and it spreads as it travels. Therefore the footprint of one ping is actually a fan-shaped segment rather than a</mark> line. The area of the swath furthest from the towfish is actually scanned more than areas near the path of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;28</span></p>
+      <p>&hellip; assumptions in the mosaicking process is that the sonar array scans only a “line segment”. However, this assumption is untrue. <mark class="match">The sonar signal has a finite width, and it spreads as it travels. Therefore the footprint of one ping is actually a fan-shaped segment rather than a</mark> line, as shown in Fig. 8.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 13</h3>
+    <div class="metrics"><span>exact run <b>22 words</b></span>
+      <span>LCS <b>0.52</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6</span></p>
+      <p>&hellip; of one ping is actually a fan-shaped segment rather than a line. The area of the swath furthest from the <mark class="match">towfish is actually scanned more than areas near the path of the towfish, because of the way the sonar beam spreads out.</mark> When the pixel is actually covered by more than one fan shaped footprint, it seems reasonable that we can introduce &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;31</span></p>
+      <p><mark class="match">towfish is actually scanned more than areas near the path of the towfish, because of the way the sonar beam spreads out.</mark> In a mosaic, therefore this area should not be blank. There should not be more gaps than in the middle &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 13</h3>
+    <div class="metrics"><span>4 runs, <b>57 words</b> matched, in passages of 59 words (A) and 69 (B)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6</span></p>
+      <p>&hellip; actually scanned more than areas near the path of the towfish, because of the way the sonar beam spreads out. <mark class="match">When the pixel is actually covered by more than one</mark> fan shaped <mark class="match">footprint, it seems reasonable that we can introduce some weighting algorithm to combine the contributions of all pings into the pixel’s intensity. However, it usually causes</mark> <mark class="match">smoothing effect, which makes the patched lines themselves become false features.</mark> <mark class="match">The main reason for this is the background intensities of</mark> images are generally with high frequency noises. It transmits a narrow fan shaped acoustic pulse perpendicular to its direction of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;33</span></p>
+      <p><mark class="match">When the pixel is actually covered by more than one</mark> fanshaped <mark class="match">footprint, it seems reasonable that we can introduce some weighting algorithm to combine the contributions of all pings into the pixel’s intensity. However, it usually causes</mark> some <mark class="match">smoothing effect, which makes the patched lines themselves become false features.</mark> An example of similar situation is shown in Fig. 11. <mark class="match">The main reason for this is the background intensities of</mark> sidescan images are generally with high frequency noises. Therefore choose only one raw datum for each pixel might be a &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

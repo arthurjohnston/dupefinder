@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise and Type 2 Diabetes: The Americ (21 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Exercise and Type 2 Diabetes: The American College of Sports Medicine and the American Diabetes Association: joint position statement &harr; Effect of Exercise in the Prevention and Management of Type 2 Diabetes Mellitus</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Exercise and Type 2 Diabetes: The American College of Sports Medicine and the American Diabetes Association: joint position statement</h2><p class="meta">Colberg, S. R., Sigal, R. J., Fernhall, B., Regensteiner, J. G., Blissmer, B. J., Rubin, R. R., Chasan-Taber, L., Albright, A. L., Braun, B. &middot; 2010</p><a class="doi" href="https://doi.org/10.2337/dc10-9990">doi.org/10.2337/dc10-9990</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Effect of Exercise in the Prevention and Management of Type 2 Diabetes Mellitus</h2><p class="meta">Mahmuda, Yasmin, Mahi Uddin, M, Begum &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>4%</strong> of doi:10.2337/dc10-9990 &middot; <strong>38%</strong> of doi:gi:2a39baaaf08699122cdd380f7538a84621063f71</span> <span>matched words <strong>522</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>21</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>21</b> runs found (top 8 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 8</h3>
+    <div class="metrics"><span>5 runs, <b>116 words</b> matched, in passages of 184 words (A) and 134 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.14</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;1-2</span></p>
+      <p>RICHARD R. RUBIN, PHD6 LISA CHASAN-TABER, SCD, FACSM7 ANN L. ALBRIGHT, PHD, RD8 BARRY BRAUN, PHD, FACSM9 Although <mark class="match">physical activity (PA) is a key element in the prevention and management of type 2</mark> diabetes, many with this chronic disease do not become or remain regularly active. High-quality studies establishing the importance of exercise and fitness in diabetes were lacking until recently, <mark class="match">but it is now well established that participation in regular PA improves blood glucose control and can prevent or delay</mark> type 2 diabetes, along with positively <mark class="match">affecting lipids, blood pressure, cardiovascular events,</mark> <mark class="match-diff">mortality,</mark> <mark class="match">and quality of life. Structured interventions combining PA and modest weight loss have been shown to lower type 2 diabetes</mark> <mark class="match-diff">risk</mark> <mark class="match">by up to 58% in high-risk populations. Most benefits of PA on diabetes management are realized through acute and chronic improvements in insulin action,</mark> accomplished with both aerobic and resistance training. The benefits of physical training are discussed, along with recommendations for varying activities, PA-associated blood glucose management, diabetes prevention, <mark class="match">gestational diabetes mellitus, and safe and effective practices for PA with diabetes-related</mark> complications. Diabetes Care 33:e147–e167, 2010 INTRODUCTION D iabetes <mark class="match">has become a widespread epidemic, primarily because of the increasing prevalence and incidence of type 2 diabetes.</mark> According to the Centers for Disease Control and Prevention, in 2007, almost 24 million Americans had diabetes, with one-quarter of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;0-1</span></p>
+      <p>&hellip; in the Prevention and Management of Type 2 Diabetes Mellitus Mahmuda F1, Yasmin A2, Mahi Uddin M3, Begum R4 Abstract <mark class="match">Physical activity (PA) is a key element in the prevention and management of type 2</mark> diabetes <mark class="match">but it is now well established that participation in regular PA improves blood glucose control and can prevent or delay</mark> the type 2 diabetes along with <mark class="match">affecting lipids, blood pressure, cardiovascular events,</mark> <mark class="match-diff">mortality</mark> <mark class="match">and quality of life. Structured interventions combining PA and modest weight loss have been shown to lower type 2 diabetes</mark> <mark class="match-diff">risks</mark> <mark class="match">by up to 58% in high-risk populations. Most benefits of PA on diabetes management are realized through acute and chronic improvements in insulin action,</mark> <mark class="match">gestational diabetes mellitus, and safe and effective practices for PA with diabetes-related</mark> complication. Key word Diabetes, blood glucose, PA (physical activity). Introduction Diabetes <mark class="match">has become a widespread epidemic, primarily because of the increasing prevalence and incidence of type 2 diabetes.</mark> Moderate aerobic exercise can lower the risk for type 2 diabetes. Exercise has positive benefits for those who have diabetes. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 8</h3>
+    <div class="metrics"><span>near-exact run <b>52 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.65</b></span><span>5-gram Jaccard <b>0.43</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p><mark class="match">In this article, the broader term “physical activity” (defined as “bodily movement produced by the contraction of skeletal muscle that substantially increases energy expenditure”) is used interchangeably with “exercise,” which is defined as “a subset of PA done with the intention of developing physical fitness (i.e., cardiovascular</mark> <mark class="match-diff">[CV],</mark> <mark class="match">strength, and flexibility training).”</mark> The intent is to recognize that many types of physical movement may have a positive effect on physical fitness, morbidity, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>&hellip; and strengthen the heart. Strength training, which increases muscle and reduces fat, may be particularly helpful for people with diabetes. <mark class="match">In this article, the broader term “physical activity” (defined as “bodily movement produced by the contraction of skeletal muscle that substantially increases energy expenditure”) is used interchangeably with “exercise,” which is defined as “a subset of PA done with the intention of developing physical fitness (i.e., cardiovascular</mark> <mark class="match-diff">(CV),</mark> <mark class="match">strength, and flexibility training).”</mark> Insulin resistance, a reduction in the</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 8</h3>
+    <div class="metrics"><span>2 runs, <b>68 words</b> matched, in passages of 70 words (A) and 69 (B)</span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.54</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16-17</span></p>
+      <p><mark class="match">ACUTE EFFECTS OF EXERCISE Fuel metabolism during exercise Fuel mobilization, glucose production, and muscle glycogenolysis. The maintenance of normal BG at rest and during exercise depends largely on the coordination and integration of the sympathetic nervous and endocrine</mark> systems (250). <mark class="match">Contracting muscles increase uptake of BG, although BG levels are usually maintained by glucose production via liver glycogenolysis and gluconeogenesis and mobilization of alternate fuels, such as free fatty acids</mark> (FFAs) (250,268). Several factors influence exercise fuel use, but the most important are the intensity and duration of PA (9,29,47,83,111, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-8</span></p>
+      <p><mark class="match">Acute Effects of Exercise Fuel metabolism during exercise Fuel mobilization, glucose production, and muscle glycogenolysis. The maintenance of normal BG at rest and during exercise depends largely on the coordination and integration of the sympathetic nervous and endocrine</mark> system2 <mark class="match">contracting muscles increase uptake of BG, although BG levels are usually maintained by glucose production via liver glycogenolysis and gluconeogenesis and mobilization of alternate fuels, such as free fatty acids</mark> (FFAs).2,3 Early in exercise, glycogen provides the bulk of the fuel for working muscles. As glycogen stores become depleted, muscles &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>56 words</b> matched, in passages of 61 words (A) and 58 (B)</span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;17</span></p>
+      <p>&hellip; intensity, there is a greater reliance on carbohydrate as long as sufficient amounts are available in muscle or blood (21,23,47,133). <mark class="match">Early in exercise, glycogen provides the bulk of the fuel for working muscles. As glycogen stores become depleted, muscles increase their uptake and use of circulating BG, along with FFA released from adipose</mark> tissue (15,132, 271). <mark class="match">Intramuscular lipid stores are more readily used during longer-duration activities and</mark> recovery (23,223,270). <mark class="match">Glucose production also shifts from hepatic glycogenolysis to enhanced gluconeogenesis as duration</mark> increases (250,268). Evidence statement. PA causes increased glucose uptake into active muscles balanced by hepatic glucose production, with a greater &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; maintained by glucose production via liver glycogenolysis and gluconeogenesis and mobilization of alternate fuels, such as free fatty acids (FFAs).2,3 <mark class="match">Early in exercise, glycogen provides the bulk of the fuel for working muscles. As glycogen stores become depleted, muscles increase their uptake and use of circulating BG, along with FFA released from adipose</mark> tissue.4,5 <mark class="match">Intramuscular lipid stores are more readily used during longer-duration activities and</mark> recovery. <mark class="match">Glucose production also shifts from hepatic glycogenolysis to enhanced gluconeogenesis as duration</mark> increases.2, 3 There are two well-defined pathways that stimulate glucose uptake by muscle. At rest and postprandial, its uptake by &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>53 words</b> matched, in passages of 64 words (A) and 63 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;17</span></p>
+      <p>&hellip; Medicine (ACSM) evidence category A (see Tables 1 and 2 for explanation). Insulin-independent and insulindependent muscle glucose uptake during exercise. <mark class="match">There are two well-defined pathways that stimulate glucose uptake by</mark> muscle (96). <mark class="match">At rest and</mark> <mark class="match-diff">postprandially,</mark> <mark class="match">its uptake by muscle is insulin dependent and serves primarily to replenish muscle glycogen stores. During exercise,</mark> contractions increase BG uptake to supplement intramuscular glycogenolysis (220,227). <mark class="match">As the two pathways are distinct, BG uptake into working muscle is normal even when insulin-mediated uptake is impaired in type 2</mark> diabetes (28,47,293). Muscular BG uptake remains elevated postexercise, with the contraction-mediated pathway persisting for several hours (86,119) and insulinmediated uptake &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; used during longer-duration activities and recovery. Glucose production also shifts from hepatic glycogenolysis to enhanced gluconeogenesis as duration increases.2, 3 <mark class="match">There are two well-defined pathways that stimulate glucose uptake by</mark> muscle. <mark class="match">At rest and</mark> <mark class="match-diff">postprandial,</mark> <mark class="match">its uptake by muscle is insulin dependent and serves primarily to replenish muscle glycogen stores. During exercise,</mark> muscle contractions increase BG uptake to supplement intramuscular glycogenolysis. <mark class="match">As the two pathways are distinct, BG uptake into working muscle is normal even when insulin-mediated uptake is impaired in type 2</mark> diabetes.7,8 Muscular BG uptake remains elevated post exercise, with the contraction-mediated pathway persisting for several hours. Glucose transports into skeletal &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 8</h3>
+    <div class="metrics"><span>2 runs, <b>29 words</b> matched, in passages of 44 words (A) and 43 (B)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;18-19</span></p>
+      <p>&hellip; in muscle modulated by both insulin and contractions (110,138). Insulin activates GLUT4 translocation through a complex signaling cascade (256,293). Contractions, <mark class="match">however, trigger GLUT4 translocation at least in part through activation of</mark> 5-AMP–activated protein kinase (198,293). Insulin-stimulated GLUT4 translocation is generally impaired in type 2 diabetes (96). <mark class="match">Both aerobic and resistance exercises increase GLUT4 abundance and BG uptake, even in the presence of type 2</mark> diabetes (39,51,204,270). Evidence statement. Insulin-stimulated BG uptake into skeletal muscle predominates at rest and is impaired in type 2 diabetes, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; with the contraction-mediated pathway persisting for several hours. Glucose transports into skeletal muscle is accomplished via GLUT proteins; with GLUT4 <mark class="match">however, trigger GLUT4 translocation at least in part through activation of</mark> 5AMP activated protein kinase. Insulin-stimulated GLUT4 translocation is generally impaired in type 2 diabetes. <mark class="match">Both aerobic and resistance exercises increase GLUT4 abundance and BG uptake, even in the presence of type 2</mark> diabetes.8, 9</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 8</h3>
+    <div class="metrics"><span>3 runs, <b>120 words</b> matched, in passages of 124 words (A) and 122 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.76</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p><mark class="match">Treatment goals in type 2 diabetes The goal of treatment in type 2 diabetes is to achieve and maintain optimal BG, lipid, and blood pressure (BP) levels to prevent or delay chronic complications of</mark> diabetes (5). <mark class="match">Many people with type 2 diabetes can achieve BG control by following a nutritious meal plan and exercise program, losing excess weight, implementing necessary self-care behaviors, and taking oral medications, although others may need supplemental</mark> insulin (261). <mark class="match">Diet and PA are central to the management and prevention of type 2 diabetes because they help treat the associated glucose, lipid, BP control abnormalities, as well as aid in weight loss and maintenance. When medications are used to control type 2</mark> <mark class="match-diff">diabetes,</mark> <mark class="match">they should augment lifestyle improvements, not replace them.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">Treatment goals in type 2 diabetes The goal of treatment in type 2 diabetes is to achieve and maintain optimal BG, lipid, and blood pressure (BP) levels to prevent or delay chronic complications of</mark> diabetes.10,11 <mark class="match">Many people with type 2 diabetes can achieve BG control by following a nutritious meal plan and exercise program, losing excess weight, implementing necessary self-care behaviors, and taking oral medications, although others may need supplemental</mark> insulin.12 <mark class="match">Diet and PA are central to the management and prevention of type 2 diabetes because they help treat the associated glucose, lipid, BP control abnormalities, as well as aid in weight loss and maintenance. When medications are used to control type 2</mark> <mark class="match-diff">diabetes;</mark> <mark class="match">they should augment lifestyle improvements, not replace them.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 8</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 29 words (A) and 30 (B)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;120</span></p>
+      <p>CONCLUSIONS — <mark class="match">Exercise plays a major role in the prevention and control of insulin resistance,</mark> prediabetes, <mark class="match">GDM, type 2 diabetes, and diabetes-related health complications. Both aerobic and resistance training improve insulin</mark> action, at least acutely, and can assist with the management of BG levels, lipids, BP, CV risk, mortality, and QOL, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;11</span></p>
+      <p>Conclusion <mark class="match">Exercise plays a major role in the prevention and control of insulin resistance,</mark> pre diabetes, <mark class="match">GDM, type 2 diabetes, and diabetes-related health complications. Both aerobic and resistance training improve insulin</mark> action. Exercise is important for people with diabetes especially type 2 diabetes because it helps regulate blood sugar and provide &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

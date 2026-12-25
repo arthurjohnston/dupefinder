@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIGP-A NEW SINGLE PROTOCOL THAT CAN WORK (59 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>BIGP-A NEW SINGLE PROTOCOL THAT CAN WORK AS AN IGP (INTERIOR GATEWAY PROTOCOL) AS WELL AS EGP (EXTERIOR GATEWAY PROTOCOL) &harr; THE AMAZING DUAL ROLE PLAYER -BIGP</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>BIGP-A NEW SINGLE PROTOCOL THAT CAN WORK AS AN IGP (INTERIOR GATEWAY PROTOCOL) AS WELL AS EGP (EXTERIOR GATEWAY PROTOCOL)</h2><p class="meta">Isha Gupta &middot; 2012</p><a class="doi" href="https://doi.org/10.7815/ijorcs.24.2012.034">doi.org/10.7815/ijorcs.24.2012.034</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>THE AMAZING DUAL ROLE PLAYER -BIGP</h2><p class="meta">Hemanta Kumar, Sahu &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>68%</strong> of doi:gi:7b13e2ab4342d39cc0a44fc7cdc2d6ef012d87ea &middot; <strong>58%</strong> of doi:10.7815/ijorcs.24.2012.034</span> <span>matched words <strong>1,686</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>59</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>59</b> runs found (top 15 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 15</h3>
+    <div class="metrics"><span>3 runs, <b>63 words</b> matched, in passages of 95 words (A) and 94 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;1</span></p>
+      <p>Abstract- EGP and IGP are the key components of the present internet infrastructure. Routers in a domain <mark class="match">forward IP packet within and between domains. Each domain uses an intra-domain routing protocol known as Interior Gateway Protocol (IGP) like IS-IS, OSPF, RIP etc to populate the routing tables of its routers.</mark> Routing information must also be exchanged between domains <mark class="match">to ensure that a host in one domain can reach another host in remote domain.</mark> This role is performed by inter-domain routing protocol called Exterior Gateway Protocol (EGP). Basically EGP used these days is Border Gateway Protocol (BGP). Basic <mark class="match">difference between the</mark> <mark class="match-diff">both</mark> <mark class="match">is that BGP has smaller convergence as compared to the IGP’s.</mark> And IGP’s on the other hand have lesser scalability as compared to the BGP. So in this paper a proposal &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2</span></p>
+      <p>Abstract: The protocols EGP and IGP are the two key components of the present internet infrastructure. In a domain, routers <mark class="match">forward IP packet within and between domains. Each domain uses an intra-domain routing protocol known as Interior Gateway Protocol (IGP) like IS-IS, OSPF, RIP etc to populate the routing tables of its routers.</mark> Between domains routing information must also be exchanged <mark class="match">to ensure that a host in one domain can reach another host in remote domain.</mark> The inter-domain routing protocol performing this is called Exterior Gateway Protocol (EGP). Basically EGP used nowadays is Border Gateway Protocol (BGP). The fundamental <mark class="match">difference between the</mark> <mark class="match-diff">two</mark> <mark class="match">is that BGP has smaller convergence as compared to the IGP’s.</mark> On the other hand IGP has lesser scalability as compared to BGP. So through this paper there is a proposal &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 15</h3>
+    <div class="metrics"><span>7 runs, <b>139 words</b> matched, in passages of 214 words (A) and 212 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2-4</span></p>
+      <p>I. INTRODUCTION Routing involves two basic <mark class="match">activities: determination of optimal routing paths and the transport of packets through an internetwork.</mark> The transport of packets through an internetwork is relatively straightforward. Path determination, on the other hand, can be very complex. <mark class="match">One protocol that addresses the task of path determination in today’s</mark> networks is the Border Gateway Protocol (BGP). BGP performs inter-domain routing in Transmission-Control <mark class="match">Protocol/Internet Protocol (TCP/IP) networks. BGP is an exterior gateway protocol</mark> (EGP), which means that <mark class="match">it performs routing between multiple autonomous systems or domains and exchanges routing and reachability information with other BGP systems. BGP was developed to replace its</mark> predecessor, the now obsolete Exterior Gateway Protocol (EGP), as <mark class="match">the standard exterior gateway-routing protocol used in the global Internet. BGP solves serious problems with EGP and</mark> scales to Internet growth more efficiently [1,11]. Figures 1: BGP topology In the above figure a simple BGP topology is shown. It <mark class="match">consists of three autonomous systems which are linked together using serial cables.</mark> R1, R2 and R3 are core routers <mark class="match">of the autonomous system AS1, AS2 and AS3 respectively. The primary function of a BGP system is to exchange network-reachability information, including information about the list of autonomous system paths, with other BGP systems. Each BGP router maintains a routing table</mark> <mark class="match-diff">that</mark> <mark class="match">lists all feasible paths to a particular network.</mark> The router does not refresh the routing table, however. Instead, routing information received from peer router is retained until an &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3-5</span></p>
+      <p>&hellip; Protocol (IGP), Exterior Gateway Protocol (EGP), Border Gateway Protocol (BGP), routing tables. INTRODUCTION In computer networking, routing basically involves two <mark class="match">activities: determination of optimal routing paths and the transport of packets through an internetwork.</mark> Through an internetwork the transport of packets is relatively straightforward. On the other hand, path determination can be very complex. Border Gateway Protocol (BGP) is <mark class="match">one protocol that addresses the task of path determination in today’s</mark> networks. It performs inter-domain routing in Transmission Control <mark class="match">Protocol/Internet Protocol (TCP/IP) networks. BGP is an exterior gateway protocol</mark> (EGP) that is <mark class="match">it performs routing between multiple autonomous systems or domains and exchanges routing and reachability information with other BGP systems. BGP was developed to replace its</mark> predecessor the Exterior Gateway Protocol (EGP). It is <mark class="match">the standard exterior gateway-routing protocol used in the global Internet. BGP solves serious problems with EGP and</mark> more efficiently scales the Internet growth [5,13]. Figure 1: A BGP topology The above figure shows a simple BGP topology which <mark class="match">consists of three autonomous systems which are linked together using serial cables.</mark> The core routers R1, R2 and R3 are <mark class="match">of the autonomous system AS1, AS2 and AS3 respectively. The primary function of a BGP system is to exchange network-reachability information, including information about the list of autonomous system paths, with other BGP systems. Each BGP router maintains a routing table</mark> <mark class="match-diff">which</mark> <mark class="match">lists all feasible paths to a particular network.</mark> However the router does not refresh the routing table. The routing information received from the peer routers is retained until &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 15</h3>
+    <div class="metrics"><span>6 runs, <b>72 words</b> matched, in passages of 135 words (A) and 113 (B)</span>
+      <span>LCS <b>0.11</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;4-6</span></p>
+      <p>&hellip; received from peer router is retained until an incremental update is received [2, 15 and 16]. IGP (interior gateway protocol) <mark class="match">are the protocols which are used to route the data in an autonomous system</mark> [6, 8]. <mark class="match">Three main branches of routing protocol algorithms exist for IGP routing protocol</mark> <mark class="match">Distance vector, Link-state and Balanced hybrid. RIP was first popularly used IP distance vector</mark> protocol, with the cisco-proprietary Interior Manuscript Number: IJV2435 Gateway Routing Protocol (IGRP) being introduced a little later. But because of their slow convergence and other problems Link-state protocols-in particular, <mark class="match">OSPF and integrated IS-IS-solved the main issue with distance vector protocols</mark> [3, 6]. Around same time as the introduction of OSPF, cisco created a proprietary routing protocol called Enhanced Interior Gateway Routing Protocol (IGRP). <mark class="match">Figure 2: Comparing Locations used for implementing IGPs and EGPs.</mark> In the above figure three different ISPs are shown. <mark class="match">Different IGPs are used to communicate intra-ISP. ISP1, ISP2 and ISP3</mark> using RIP, OSPF and EIGRP protocols respectively. Inter-ISP communication takes place using BGP. Here each ISP can be treated as &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6-7</span></p>
+      <p>Interior gateway protocols (IGP) <mark class="match">are the protocols which are used to route the data in an autonomous system</mark> [11,12]. <mark class="match">Three main branches of routing protocol algorithms exist for IGP routing protocol</mark> that are <mark class="match">Distance vector, Link-state and Balanced hybrid. RIP was first popularly used IP distance vector</mark> protocol. Interior Gateway Routing Protocol (IGRP) introduced a little later. Because of their slow convergence and other problems Link-state protocols in particular <mark class="match">OSPF and integrated IS-IS-solved the main issue with distance vector protocols</mark> [8, 11]. <mark class="match">Figure 2: Comparing Locations used for implementing IGPs and EGPs.</mark> The above figure shows three different ISPs which are treated as three autonomous systems. <mark class="match">Different IGPs are used to communicate intra-ISP. ISP1, ISP2 and ISP3</mark> are using RIP, OSPF and EIGRP protocols respectively. BGP is used for inter-ISP communication.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 15</h3>
+    <div class="metrics"><span>3 runs, <b>135 words</b> matched, in passages of 140 words (A) and 138 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.40</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;8-9</span></p>
+      <p>Figure 3: Header for BIGP As shown in the above example we have two fields in the header and <mark class="match">they are CBI (CARE BIT FOR IGP) and CBB (CARE BIT FOR BGP). When a packet enters a network</mark> where we have <mark class="match">large number of routers, the routing information with each router is more than a limit that an IGP protocol can handle. Then the CBB bit is set to one to turn functionality of BGP</mark> “ON” as <mark class="match">large amount of data can now be handled by this routing protocol.</mark> <mark class="match-diff">And in</mark> <mark class="match">case when a packet enters a network where each router has amount of data that can be handled by an IGP protocol, then the CBI bit is set to one to turn it ON and CBB is put to zero. In this way when CBI is one it will indicate that a packet has entered an intra-autonomous communication system and thus BIGP will work as a normal IGP.</mark> And on the other hand when CBB is one it will indicate that a packet has entered an interautonomous kind &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9</span></p>
+      <p>We can see that we have two fields in the header. <mark class="match">They are CBI (CARE BIT FOR IGP) and CBB (CARE BIT FOR BGP). When a packet enters a network</mark> with a <mark class="match">large number of routers, the routing information with each router is more than a limit that an IGP protocol can handle. Then the CBB bit is set to one to turn functionality of BGP</mark> ON. <mark class="match">Large amount of data can now be handled by this routing protocol.</mark> <mark class="match-diff">In the</mark> <mark class="match">case when a packet enters a network where each router has amount of data that can be handled by an IGP protocol, then the CBI bit is set to one to turn it ON and CBB is put to zero. In this way when CBI is one it will indicate that a packet has entered an intra-autonomous communication system and thus BIGP will work as a normal IGP.</mark> On the other hand when CBB is one it will indicate that a packet has entered an inter-autonomous communication. At &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; an intra-autonomous communication system and thus BIGP will work as a normal IGP. And on the other hand when CBB <mark class="match">is one it will indicate that a packet has entered an</mark> interautonomous kind of communication. This header can be put on packets by a normal or any core router at the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9</span></p>
+      <p>&hellip; bit is set to one to turn it ON and CBB is put to zero. In this way when CBI <mark class="match">is one it will indicate that a packet has entered an</mark> intra-autonomous communication system and thus BIGP will work as a normal IGP. On the other hand when CBB is one &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 15</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; indicate that a packet has entered an intra-autonomous communication system and thus BIGP will work as a normal IGP. And <mark class="match">on the other hand when CBB is one it will indicate that a packet has entered an</mark> interautonomous kind of communication. This header can be put on packets by a normal or any core router at the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9</span></p>
+      <p>&hellip; will indicate that a packet has entered an intra-autonomous communication system and thus BIGP will work as a normal IGP. <mark class="match">On the other hand when CBB is one it will indicate that a packet has entered an</mark> inter-autonomous communication. At the time of encapsulation this header can be put on packets by a normal or any core &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; bit is set to one to turn it ON and CBB is put to zero. In this way when CBI <mark class="match">is one it will indicate that a packet has entered an</mark> intra-autonomous communication system and thus BIGP will work as a normal IGP. And on the other hand when CBB is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9</span></p>
+      <p>&hellip; entered an intra-autonomous communication system and thus BIGP will work as a normal IGP. On the other hand when CBB <mark class="match">is one it will indicate that a packet has entered an</mark> inter-autonomous communication. At the time of encapsulation this header can be put on packets by a normal or any core &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 15</h3>
+    <div class="metrics"><span>12 runs, <b>259 words</b> matched, in passages of 372 words (A) and 365 (B)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9-11</span></p>
+      <p>&hellip; the other hand when CBB is one it will indicate that a packet has entered an interautonomous kind of communication. <mark class="match">This header can be put on packets by a normal or any core</mark> router at the time of encapsulation. And <mark class="match">during this time router will also ON the required care bit according to information given by its own as well its</mark> neighbour routers table (as explained in following topic). III. CONVERGENCE OF BIGP We know that <mark class="match">convergence is a very important issue when we talk of</mark> BGPs i.e. convergence rate of BGPs is slow. But all the IGPs eg. OSPF have a faster convergence. If we <mark class="match">make convergence faster for</mark> <mark class="match-diff">interautonomous</mark> <mark class="match">system this will make our system very unstable. Each update if flooded the way it is done in IGPs, this will</mark> crash the main backbone of our present day internet [5, 13]. So in BIGP we have a solution to this problem. We have two sets of algorithms, <mark class="match">Algorithm1 and Alogithm2. Algorithms basically deal with setting up path of data flow and transfer of</mark> packets hence <mark class="match">they play a very important role in handling convergence of a</mark> <mark class="match-diff">network under consideration.</mark> <mark class="match">Algorithm1 is used for intra-autonomous transfer of data and</mark> basically it is similar to Dijkstra shortest path first (SPF). This algorithm calculate the now-best routes and add those to the routing TABLE A (explained in following topic) <mark class="match">and will provide all functionalities of an algorithm used in various IGPs for path detection</mark> and <mark class="match">transfer of data. Algorithm2 is used for inter-autonomous transfer of data and</mark> it <mark class="match">is similar to Best path</mark> <mark class="match-diff">algorithm. It</mark> <mark class="match">assigns the first valid path as the current best path and then compares the best path with the next path in the</mark> <mark class="match-diff">list,</mark> <mark class="match">until BIGP reaches the end of the list of valid paths.</mark> All this data is stored in routing TABLE B. <mark class="match">The rules that are used to determine the best path are same as Best path algorithm used in</mark> normal <mark class="match">BGP router. Figure 4: Intra-autonomous interaction using BIGP When a router receives a packet having a BIGP header it checks its care bits. If CBI is ON then as shown in</mark> figure 4 <mark class="match">router will enable its ALGORITHM1 mode so that the convergence becomes faster. And all the information will be stored in routing TABLE A of the router (explained later). The network will converge faster</mark> [20]. Timely updates after every 30-60 sec will be sent to the neighbours. Router when in this mode need not &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9-11</span></p>
+      <p>&hellip; when CBB is one it will indicate that a packet has entered an inter-autonomous communication. At the time of encapsulation <mark class="match">this header can be put on packets by a normal or any core</mark> router. <mark class="match">During this time router will also ON the required care bit according to information given by its own as well its</mark> neighbor routers table. CONVERGENCE OF BIGP <mark class="match">Convergence is a very important issue when we talk of</mark> BGPs. This means that convergence rate of BGPs is slow. On the other hand all the IGPs such as OSPF have a faster convergence. If we are going to <mark class="match">make convergence faster for</mark> <mark class="match-diff">inter-autonomous</mark> <mark class="match">system this will make our system very unstable. Each update if flooded the way it is done in IGPs, this will</mark> lead to crash the main backbone of our present day internet [9,17]. In BIGP we have a solution to this problem that is we have two sets of algorithms i.e. <mark class="match">Algorithm1 and Alogithm2. Algorithms basically deal with setting up path of data flow and transfer of</mark> packets. That’s why <mark class="match">they play a very important role in handling convergence of a</mark> <mark class="match-diff">considered network under.</mark> <mark class="match">Algorithm1 is used for intra-autonomous transfer of data and</mark> it is similar to Dijkstra shortest path first (SPF) algorithm. This calculates the current best routes and adds those to the routing TABLE A <mark class="match">and will provide all functionalities of an algorithm used in various IGPs for path detection</mark> as well as <mark class="match">transfer of data. Algorithm2 is used for inter-autonomous transfer of data and</mark> <mark class="match">is similar to Best path</mark> <mark class="match-diff">algorithm which</mark> <mark class="match">assigns the first valid path as the current best path and then compares the best path with the next path in the</mark> <mark class="match-diff">list</mark> <mark class="match">until BIGP reaches the end of the list of valid paths.</mark> Routing TABLE B stores all this data. <mark class="match">The rules that are used to determine the best path are same as Best path algorithm used in</mark> <mark class="match">BGP router. Figure 4: Intra-autonomous interaction using BIGP When a router receives a packet having a BIGP header it checks its care bits. If CBI is ON then as shown in</mark> the above figure <mark class="match">router will enable its ALGORITHM1 mode so that the convergence becomes faster. And all the information will be stored in routing TABLE A of the router (explained later). The network will converge faster</mark> [2]. After every 30- 60 sec timely updates will be sent to the neighbors.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 15</h3>
+    <div class="metrics"><span>12 runs, <b>393 words</b> matched, in passages of 518 words (A) and 514 (B)</span><span>substitutions <b>14</b></span>
+      <span>LCS <b>0.08</b></span><span>5-gram Jaccard <b>0.41</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;12-16</span></p>
+      <p>Figure 5: Inter-autonomous interaction using BIGP When CBB bit is ON, then router switches to ALGORITHM2 mode. <mark class="match">This makes convergence slower. The network now does not send updates at every regular</mark> <mark class="match-diff">interval.</mark> <mark class="match">And routing TABLE B is</mark> filled (explained later). In this also router need not worry about routing TABLE A’s entries. IV. SCALABILITY OF BIGP One of the main problems with IGPs is that <mark class="match">it is difficult to scale them whenever there is an interaction with a larger network</mark> <mark class="match-diff">which means</mark> <mark class="match">large number of routers in a network. But this problem</mark> in BGP is corrected by the two ways, confederations and route reflectors [4]. But we <mark class="match">follow a different technique in BIGP. Instead of having autonomous numbers for each autonomous system, different domain numbers in case EIGRP and OSPF, we have a single number system known as ASN for dividing inter and intra both areas of autonomous</mark> systems [7,9]. There would be a specific number range based on complexity of the network. <mark class="match">While configuring a router we must know that if our network wants faster convergence those networks should be given a lower range of</mark> ASN and <mark class="match">if our requirement is of lower convergence then a larger range of ASN will be given. When we receive a packet in a particular network we will</mark> first check its ASN number present in its BIGP header. <mark class="match">If ASN number is large then there is a need of making BIGP more scalable</mark> <mark class="match-diff">[10].</mark> <mark class="match">But we can still</mark> <mark class="match-diff">use</mark> <mark class="match">the concepts of confederations and route reflectors</mark> along <mark class="match">with the use</mark> <mark class="match-diff">ASNs .</mark> <mark class="match">This will make it easy to use a single protocol</mark> <mark class="match-diff">which</mark> <mark class="match">can be used universally in the internet system.</mark> V. ROUTING TABLES OF BIGP As discussed above <mark class="match">the router will make entry to routing TABLE A or routing TABLE B depending on whether CBB or CBI is in ON</mark> state. But what exactly these routing tables contain is discussed in this section [12]. <mark class="match">ROUTING TABLE</mark> <mark class="match-diff">A</mark> <mark class="match">Whenever a router receives the packet having CBI bit ON, router shifts all its CPU processing for filling this table. The basic aim is to fill entries in such a way that it makes the convergence of the network</mark> faster, neighbour <mark class="match">relationships are made at faster rate and timely hello packets are exchanged between the routers which have enabled ALGORITHM1 mode of BIGP. So basically in this we will have the complete information of all the</mark> <mark class="match-diff">neighbouring</mark> <mark class="match">routers</mark> <mark class="match-diff">which</mark> <mark class="match">are in</mark> <mark class="match-diff">neighbour</mark> <mark class="match">relationship with the current router. It will also have the information of the DR (designated router) and BDR (backup designated router)</mark> <mark class="match-diff">if</mark> <mark class="match">elections take place in case of</mark> nonbroadcasting medium. It also consists of data of entire network that is in its reach. In case <mark class="match">our network is attached to a network using some other protocol except BIGP then a boundary router needs to be made as an</mark> <mark class="match-diff">ASBR,</mark> <mark class="match">this information is also present in this table. If we have configured a smaller network as a stub or a total stub then this information should also be stored in this table. So</mark> basically all information about networks (their packets consist of ASN number in the <mark class="match">headers) having smaller ASN values are stored in this table. This table is</mark> similar to routing table of an IGP routing protocol [17].</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12-15</span></p>
+      <p>Router switches to ALGORITHM2 mode when CBB bit is ON. <mark class="match">This makes convergence slower. The network now does not send updates at every regular</mark> <mark class="match-diff">interval</mark> <mark class="match">and routing TABLE B is</mark> filled. In this router need not worry about routing TABLE A’s entries. Figure 5: Inter-autonomous interaction using BIGP SCALABILITY OF BIGP There is a problem with IGPs that is <mark class="match">it is difficult to scale them whenever there is an interaction with a larger network</mark> <mark class="match-diff">with a</mark> <mark class="match">large number of routers in a network. But this problem</mark> is corrected in BGP by two ways i.e. confederations and route reflectors [7]. But we are going to <mark class="match">follow a different technique in BIGP. Instead of having autonomous numbers for each autonomous system, different domain numbers in case EIGRP and OSPF, we have a single number system known as ASN for dividing inter and intra both areas of autonomous</mark> systems[10,16]. Based on complexity of the network there would be a specific number range. <mark class="match">While configuring a router we must know that if our network wants faster convergence those networks should be given a lower range of</mark> ASN. <mark class="match">If our requirement is of lower convergence then a larger range of ASN will be given. When we receive a packet in a particular network we will</mark> check its ASN number present in its BIGP header first. <mark class="match">If ASN number is large then there is a need of making BIGP more scalable</mark> <mark class="match-diff">[16].</mark> <mark class="match">But we can still</mark> <mark class="match-diff">utilize</mark> <mark class="match">the concepts of confederations and route reflectors</mark> side by side <mark class="match">with the use</mark> <mark class="match-diff">of ASNs.</mark> <mark class="match">This will make it easy to use a single protocol</mark> <mark class="match-diff">that</mark> <mark class="match">can be used universally in the internet system.</mark> <mark class="match">The router will make entry to routing TABLE A or routing TABLE B depending on whether CBB or CBI is in ON</mark> state as per the earlier discussion. But we are discussing here what exactly these routing tables contain [14]. <mark class="match">Routing Table</mark> <mark class="match-diff">A:</mark> <mark class="match">Whenever a router receives the packet having CBI bit ON, router shifts all its CPU processing for filling this table. The basic aim is to fill entries in such a way that it makes the convergence of the network</mark> faster. The neighbor <mark class="match">relationships are made at faster rate and timely hello packets are exchanged between the routers which have enabled ALGORITHM1 mode of BIGP. So basically in this we will have the complete information of all the</mark> <mark class="match-diff">neighboring</mark> <mark class="match">routers</mark> <mark class="match-diff">those</mark> <mark class="match">are in</mark> <mark class="match-diff">neighbor</mark> <mark class="match">relationship with the current router. It will also have the information of the DR (designated router) and BDR (backup designated router)</mark> <mark class="match-diff">when</mark> <mark class="match">elections take place in case of</mark> non- broadcasting medium. It also contains data of entire network which is in its reach. If <mark class="match">our network is attached to a network using some other protocol except BIGP then a boundary router needs to be made as an</mark> <mark class="match-diff">ASBR.</mark> <mark class="match">This information is also present in this table. If we have configured a smaller network as a stub or a total stub then this information should also be stored in this table. So</mark> all information about networks (ASN number in the packet <mark class="match">headers) having smaller ASN values are stored in this table. This table is</mark> same as of the routing table of an IGP routing protocol [19].</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>49 words</b> matched, in passages of 55 words (A) and 49 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;17</span></p>
+      <p>&hellip; TABLE B A router commands its processor to fill this table whenever it receives a packet having CBB bit ON. <mark class="match">All routers who enable ALGORITHM2 mode of BIGP fill this table.</mark> <mark class="match-diff">This</mark> <mark class="match">happens in networks where we have smaller convergence requirement.</mark> As discussed in previous section that <mark class="match">if in a network we have smaller convergence requirements we have larger ASNs. So basically here we store ASN (generally ASNs here have large values) values of all</mark> neighbouring routers. All the paths to reach a particular router in such case are</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16</span></p>
+      <p>&hellip; Table B: Whenever a router receives a packet having CBB bit ON it commands its processor to fill this table. <mark class="match">All routers who enable ALGORITHM2 mode of BIGP fill this table.</mark> <mark class="match-diff">It</mark> <mark class="match">happens in networks where we have smaller convergence requirement.</mark> <mark class="match">If in a network we have smaller convergence requirements we have larger ASNs. So basically here we store ASN (generally ASNs here have large values) values of all</mark> neighboring routers. In such case all the paths, to reach a particular router, are calculated and stored [1,20]. The intermediate &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 15</h3>
+    <div class="metrics"><span>3 runs, <b>112 words</b> matched, in passages of 145 words (A) and 149 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;18-19</span></p>
+      <p>&hellip; stored [18, 19]. Here the intermediate neighbour cannot exchange the information of its other two connected neighbours in between them. <mark class="match">For this case the other two have to be made the</mark> neighbours. So all the information related to this has to be stored in this table. In short <mark class="match">this table is similar to routing table of a BGP routing protocol.</mark> VI. SIMPLE EXAMPLE OF HOW THIS NEW PROTOCOL WILL WORK In figure 6 we have shown <mark class="match">a simple network where we have both inter (between R3 and R4) and intra (say between R2 and R3). Suppose we need to transfer data between R3 and R4. Router R3 will send its hello packet to all its</mark> <mark class="match-diff">neighbours</mark> <mark class="match">and from this it will come to know about the type of network. Since here inter-autonomous transfer of data is required R3 will set an ASN number in the BIGP header</mark> <mark class="match-diff">that</mark> <mark class="match">will be selected from a larger range of ASN numbers. This ASN number will let the routers</mark> receiving the packet from R3 know that the network in which data is transferred is large and hence larger scalability &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16-17</span></p>
+      <p>&hellip; and stored [1,20]. The intermediate neighbor cannot exchange the information of its other two connected neighbors in between them here. <mark class="match">For this case the other two have to be made the</mark> neighbors. So in this table all the information related to this has to be stored. We can say that <mark class="match">this table is similar to routing table of a BGP routing protocol.</mark> WORKING OF THIS NEW PROTOCOL (EXAMPLE) Figure 6: A Simple Network In the above figure we can see <mark class="match">a simple network where we have both inter (between R3 and R4) and intra (say between R2 and R3). Suppose we need to transfer data between R3 and R4. Router R3 will send its hello packet to all its</mark> <mark class="match-diff">neighbors</mark> <mark class="match">and from this it will come to know about the type of network. Since here inter-autonomous transfer of data is required R3 will set an ASN number in the BIGP header</mark> <mark class="match-diff">which</mark> <mark class="match">will be selected from a larger range of ASN numbers. This ASN number will let the routers</mark> receive the packets from is required. It will prepare other routers in ISP 1 and ISP 2 for inter-autonomous interactions. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 15</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>&hellip; network. Since here intra-autonomous transfer of data is required R2 will set an ASN number that is selected from smaller <mark class="match">range of ASN numbers. This ASN number will let the routers</mark> receiving packets from R2 know that the network in which data is transferred is small. This will prepare other routers &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>&hellip; data is required R3 will set an ASN number in the BIGP header which will be selected from a larger <mark class="match">range of ASN numbers. This ASN number will let the routers</mark> receive the packets from is required. It will prepare other routers in ISP 1 and ISP 2 for inter-autonomous interactions. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 15</h3>
+    <div class="metrics"><span>near-exact run <b>163 words</b></span><span>substitutions <b>8</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.66</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>&hellip; receiving the packet from R3 know that the network in which data is transferred is large and hence larger scalability <mark class="match">is required.</mark> <mark class="match-diff">This</mark> <mark class="match">will prepare other routers in ISP 1 and ISP 2 for inter-autonomous interactions.</mark> <mark class="match-diff">Also it will</mark> <mark class="match">send data packets to R4 in which BIGP header will have CBB field set to one, so that BGP type of data flow can take place. Now suppose we want to send data between R2 and R3. R2 will send hello packets to all its</mark> <mark class="match-diff">neighbours</mark> <mark class="match">and from this it will come to know about type of network. Since here intra-autonomous transfer of data is required R2 will set an ASN number that is selected from smaller range of ASN numbers. This ASN number will let the routers receiving packets from R2 know that the network in which data is transferred is small. This will prepare other routers within ISP 2 for intra-autonomous interactions.</mark> <mark class="match-diff">Also it will</mark> <mark class="match">send packets to R3 via R1 having BIGP header in which CBI field is set to one, so that IGP type of data flow can take place.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>&hellip; be selected from a larger range of ASN numbers. This ASN number will let the routers receive the packets from <mark class="match">is required.</mark> <mark class="match-diff">It</mark> <mark class="match">will prepare other routers in ISP 1 and ISP 2 for inter-autonomous interactions.</mark> <mark class="match-diff">It will also</mark> <mark class="match">send data packets to R4 in which BIGP header will have CBB field set to one, so that BGP type of data flow can take place. Now suppose we want to send data between R2 and R3. R2 will send hello packets to all its</mark> <mark class="match-diff">neighbors</mark> <mark class="match">and from this it will come to know about type of network. Since here intra-autonomous transfer of data is required R2 will set an ASN number that is selected from smaller range of ASN numbers. This ASN number will let the routers receiving packets from R2 know that the network in which data is transferred is small. This will prepare other routers within ISP 2 for intra-autonomous interactions.</mark> <mark class="match-diff">It will also</mark> <mark class="match">send packets to R3 via R1 having BIGP header in which CBI field is set to one, so that IGP type of data flow can take place.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 15</h3>
+    <div class="metrics"><span>2 runs, <b>22 words</b> matched, in passages of 26 words (A) and 25 (B)</span>
+      <span>LCS <b>0.18</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>&hellip; data is required R3 will set an ASN number in the BIGP header that will be selected from a larger <mark class="match">range of ASN numbers. This ASN number will let the routers receiving</mark> the packet from R3 <mark class="match">know that the network in which data is transferred is</mark> large and hence larger scalability is required. This will prepare other routers in ISP 1 and ISP 2 for inter-autonomous &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>&hellip; network. Since here intra-autonomous transfer of data is required R2 will set an ASN number that is selected from smaller <mark class="match">range of ASN numbers. This ASN number will let the routers receiving</mark> packets from R2 <mark class="match">know that the network in which data is transferred is</mark> small. This will prepare other routers within ISP 2 for intra-autonomous interactions. It will also send packets to R3 via &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 15</h3>
+    <div class="metrics"><span>4 runs, <b>273 words</b> matched, in passages of 297 words (A) and 302 (B)</span><span>substitutions <b>7</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;20</span></p>
+      <p>&hellip; WORK In our present day internet across the globe we use different routing protocols for configuring different networks; our IBGP <mark class="match">protocol can solve this problem. Using it we need to configure just a single routing protocol.</mark> <mark class="match-diff">It</mark> <mark class="match">makes a bridge between IGP and BGP routing protocols. This can save our cost of setup and can increase the efficiency</mark> [11, 14]. Time is also saved <mark class="match">as we need not</mark> <mark class="match-diff">re-distribute</mark> <mark class="match">the packets for making data flow possible between two different routing protocols.</mark> Now we don’t have to separately configure IGP and BGP. <mark class="match">Both can be configured by configuring a single BIGP protocol. Care of scalability and convergence will be</mark> <mark class="match-diff">automatically done.</mark> <mark class="match">So we can say BIGP will lead to faster network setup. There are some limitations involved with using this kind of a protocol. It will take lots of time and effort to completely remove the concept of using different routing protocols for different types of network that are in use these days and introducing a new concept of using a single routing protocol all over the internet. Also for new protocol new specifications will need to be formulated regarding</mark> <mark class="match-diff">routers, wires</mark> <mark class="match">etc. New IOS supporting this protocol need to be made and uploaded on routers so that BIGP can work on various networks. As we have seen that we have maintained two different tables TABLE A and TABLE B. Both these tables maintain data for IGP and BGP interactions in the network respectively. If we are able to make the data of both these tables interact with each</mark> <mark class="match-diff">other</mark> <mark class="match">then this will increase efficiency of BIGP hundred times. So in future we can try to make</mark> interaction between TABLE A and TABLE B possible. <mark class="match">Also there is a need to find more ways on how to make BIGP more scalable for actual implementation in our present day internet. Also our protocol should support both IPV4 and IPV6.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18-19</span></p>
+      <p>CONCLUSION AND FUTURE PROSPECTUS Nowadays in internet we use different routing protocols for configuring different networks across the globe. BIGP <mark class="match">protocol can solve this problem. Using it we need to configure just a single routing protocol.</mark> <mark class="match-diff">This</mark> <mark class="match">makes a bridge between IGP and BGP routing protocols. This can save our cost of setup and can increase the efficiency</mark> as well as[13,18]. We can also save time <mark class="match">as we need not</mark> <mark class="match-diff">redistribute</mark> <mark class="match">the packets for making data flow possible between two different routing protocols.</mark> So now we don’t have to separately configure IGP and BGP because <mark class="match">both can be configured by configuring a single BIGP protocol. Care of scalability and convergence will be</mark> <mark class="match-diff">done automatically.</mark> <mark class="match">So we can say BIGP will lead to faster network setup. There are some limitations involved with using this kind of a protocol. It will take lots of time and effort to completely remove the concept of using different routing protocols for different types of network that are in use these days and introducing a new concept of using a single routing protocol all over the internet. Also for new protocol new specifications will need to be formulated regarding</mark> <mark class="match-diff">wires, routers</mark> <mark class="match">etc. New IOS supporting this protocol need to be made and uploaded on routers so that BIGP can work on various networks. As we have seen that we have maintained two different tables TABLE A and TABLE B. Both these tables maintain data for IGP and BGP interactions in the network respectively. If we are able to make the data of both these tables interact with each</mark> <mark class="match-diff">other,</mark> <mark class="match">then this will increase efficiency of BIGP hundred times. So in future we can try to make</mark> possible the interaction between TABLE A and TABLE B. <mark class="match">Also there is a need to find more ways on how to make BIGP more scalable for actual implementation in our present day internet. Also our protocol should support both IPV4 and IPV6.</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

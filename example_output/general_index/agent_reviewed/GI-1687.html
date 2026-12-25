@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The diagnostic role of Saliva -A Review (41 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>The diagnostic role of Saliva -A Review &harr; Saliva-A Diagnostic Tool</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>The diagnostic role of Saliva -A Review</h2><p class="meta">Sanjeev Mittal, Vikram Bansal, Sushant Garg, Gaurav Atreja, Sanjay Bansal &middot; 2011</p><a class="doi" href="https://doi.org/10.4317/jced.3.e314">doi.org/10.4317/jced.3.e314</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Saliva-A Diagnostic Tool</h2><p class="meta">Dr Vijaylaxmi, B Madalli, M Shrinivas, Krishna Basavaraddi, Priya Burde, Horatti &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>55%</strong> of doi:gi:f8b8f0be3388b395aa61ddd4358e049dea695031 &middot; <strong>25%</strong> of doi:10.4317/jced.3.e314</span> <span>matched words <strong>992</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>41</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>41</b> runs found (top 25 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 25</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>Received: 05/01/2011 Accepted: 23/07/2011 Abstract As a diagnostic fluid, saliva <mark class="match">offers distinctive advantages over serum because it can be collected</mark> non-invasively by individuals, even by patient. Does not require special equipment for collection and storage as unlike blood saliva does &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>Abstract: Saliva as a diagnostic fluid <mark class="match">offers distinctive advantages over serum because it can be collected</mark> noninvasively by individuals with modest training. Furthermore, saliva may provide a cost-effective approach for the screening of large populations. Whole &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 25</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6</span></p>
+      <p>&hellip; of the fluid. Valuable for children, since collection of the fluid is associated with fewer compliance problems. Further, analysis of <mark class="match">saliva may provide a cost-effective approach for the screening of large populations.</mark> Advances in the use of saliva as a diagnostic fluid have been affected by current technological developments: enzyme–linked fluorescence technique, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>&hellip; a diagnostic fluid offers distinctive advantages over serum because it can be collected noninvasively by individuals with modest training. Furthermore, <mark class="match">saliva may provide a cost-effective approach for the screening of large populations.</mark> Whole saliva may be used for diagnosis of systemic diseases, because it contains serum constituents. This review explains the diagnostic &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>100 words</b> matched, in passages of 119 words (A) and 103 (B)</span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; does not clot. Advantageous for person in whom blood drawing is difficult as in obese and haemophilic patient. Whole saliva <mark class="match">used for diagnosis of systemic diseases, because it contains serum constituents.</mark> These constituents are derived from the local vasculature of the salivary glands and gingival cervicular fluid.This review examines <mark class="match">the diagnostic application of saliva for hereditary disorders, autoimmune diseases, malignant and infectious diseases, and endocrine disorders, as well as in the assessment of therapeutic levels of drugs and the monitoring of illicit drug use, and also for forensic evidence and others.</mark> . <mark class="match">In future we are likely to see the increased utilization of saliva as a diagnostic fluid. As we enter the era of genomic medicine, sialochemistry will play an increasingly important role in the early detection, the monitoring and progression of the systemic and oral diseases. Key words:</mark> saliva, diagnosis, diseases, disorders, alcohol, caries Mittal S, Bansal V, Garg S, Atreja G, Bansal S. The diagnostic role of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>&hellip; with modest training. Furthermore, saliva may provide a cost-effective approach for the screening of large populations. Whole saliva may be <mark class="match">used for diagnosis of systemic diseases, because it contains serum constituents.</mark> This review explains <mark class="match">the diagnostic application of saliva for hereditary disorders, autoimmune diseases, malignant and infectious diseases, and endocrine disorders, as well as in the assessment of therapeutic levels of drugs and the monitoring of illicit drug use, and also for forensic evidence and others.</mark> <mark class="match">In future we are likely to see the increased utilization of saliva as a diagnostic fluid. As we enter the era of genomic medicine, sialochemistry will play an increasingly important role in the early detection, the monitoring and progression of the systemic and oral diseases. Key words:</mark> Saliva. Sialochemistry, Caries, Disease, Diagnosis.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 25</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>e319 J Clin Exp Dent. 2011;3(4):e314-20. The diagnostic role of Saliva - A Review. <mark class="match">10. Diagnosis of Oral Disease with Relevance for Systemic Diseases</mark> Some systemic diseases affect salivary glands directly or indirectly, and may influence the quantity and quality of saliva. These characteristic &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7</span></p>
+      <p>&hellip; Monitoring of levels of drugs. 7. Bone turnover marker in saliva 8. Forensic Evidence 9. Dental caries and periodontal disease <mark class="match">10. Diagnosis of Oral Disease with Relevance for Systemic Diseases</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 25</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;7</span></p>
+      <p>&hellip; saliva 7. Forensic Evidence 8. Dental caries and periodontal disease 9. Diagnosis of Oral Disease with Relevance for Sys10. temic <mark class="match">Diseases 1. Hereditary diseases Cystic fibrosis (CF) is a genetically transmitted disease</mark> of children and young adults, which is considered a generalized exocrinopathy. A defective electrolyte trans-</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; in saliva 8. Forensic Evidence 9. Dental caries and periodontal disease 10. Diagnosis of Oral Disease with Relevance for Systemic <mark class="match">Diseases 1. Hereditary diseases Cystic fibrosis (CF) is a genetically transmitted disease</mark> genetically transmitted disease of children and young adults. Elevations in electrolytes (sodium, chloride, calcium, and phosphorus), urea and uric acid, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>113 words</b> matched, in passages of 160 words (A) and 120 (B)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;8</span></p>
+      <p>&hellip; glands and epithelia characterize this disorder. The organs mostly affected in CF are: sweat glands, the lungs and the pancreas. <mark class="match">Elevations in electrolytes (sodium, chloride, calcium, and phosphorus), urea and uric acid, total protein and lipid were observed in the submandibuar saliva of CF</mark> patients (1). Most of the studies concerning the diagnostic application of saliva for CF are relatively old, and saliva is not currently used for the diagnosis of this disorder. <mark class="match">21-Hydroxylase deficiency is an inherited disorder of steroidogenesis which leads to congenital adrenal hyperplasia. Early morning salivary levels of 17-hydroxyprogesterone (17-OHP) determined by ELISA is an excellent screening test for the diagnosis of non-classic 21-hydroxylase deficiency, since the salivary levels accurately reflected serum levels of</mark> 17-OHP (2). 2. Autoimmune diseases Sjögren’s syndrome — Sjögren’s syndrome (SS) is an autoimmune exocrinopathy of unknown etiology. <mark class="match">Serum chemistry can demonstrate polyclonal hypergammaglobulinemia and elevated levels of rheumatoid factor, antinuclear antibody, anti-SS-A, and anti-SS-B antibody. In addition, increased concentrations of sodium and chloride, IgA, IgG, lacoferrin, and albumin, and a decreased concentration of phosphate were reported in saliva of patients with</mark> SS (3).</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8-9</span></p>
+      <p>1. Hereditary diseases Cystic fibrosis (CF) is a genetically transmitted disease genetically transmitted disease of children and young adults. <mark class="match">Elevations in electrolytes (sodium, chloride, calcium, and phosphorus), urea and uric acid, total protein and lipid were observed in the submandibuar saliva of CF</mark> patients.8 <mark class="match">21-Hydroxylase deficiency is an inherited disorder of steroidogenesis which leads to congenital adrenal hyperplasia. Early morning salivary levels of 17-hydroxyprogesterone (17-OHP) determined by ELISA is an excellent screening test for the diagnosis of non-classic 21-hydroxylase deficiency, since the salivary levels accurately reflected serum levels of</mark> 17-OHP.9 2. Autoimmune diseases Sjögren’s syndrome <mark class="match">Serum chemistry can demonstrate polyclonal hypergammaglobulinemia and elevated levels of rheumatoid factor, antinuclear antibody, anti-SS-A, and anti-SS-B antibody. In addition, increased concentrations of sodium and chloride, IgA, IgG, lacoferrin, and albumin, and a decreased concentration of phosphate were reported in saliva of patients with</mark> SS.10</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 25</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; aid in the early detection and screening of certain malignant tumors. Saliva also aids in monitoring the efficacy of treatment. <mark class="match">The mRNA levels for specific proteins are elevated in the saliva of head and neck cancer patients.</mark> p53 p53 is a tumor suppressor protein which is produced in cells exposed to various types of DNA-damaging stress. Inactivation &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p>3. Malignancy <mark class="match">The mRNA levels for specific proteins are elevated in the saliva of head and neck cancer patients.</mark> The p53 antibodies can be detected in the saliva of patients diagnosed with oral squamous cell carcinoma (SCC), and can &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>45 words</b> matched, in passages of 48 words (A) and 46 (B)</span>
+      <span>LCS <b>0.42</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; Accumulation of inactive p53 protein occur, which in turn lead to the production of antibodies directed against this p53 protein.The <mark class="match">p53 antibodies can be detected in the saliva of patients diagnosed with oral squamous cell carcinoma (SCC), and can thus assist in the early detection and screening for, this</mark> tumor (4). Defensins <mark class="match">Elevated levels of salivary defensin-1 were found to be indicative of the presence of oral SCC.</mark> A</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p>3. Malignancy The mRNA levels for specific proteins are elevated in the saliva of head and neck cancer patients. The <mark class="match">p53 antibodies can be detected in the saliva of patients diagnosed with oral squamous cell carcinoma (SCC), and can thus assist in the early detection and screening for, this</mark> tumor. <mark class="match">Elevated levels of salivary defensin-1 were found to be indicative of the presence of oral SCC.</mark> CA 125 is a tumor marker for cancer. Elevated salivary levels of CA 125 were detected in patients with untreated &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 25</h3>
+    <div class="metrics"><span>exact run <b>32 words</b></span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;11</span></p>
+      <p>&hellip; lesions and healthy controls. They appear to hold greater promise for the early screening and detection of breast cancer (6). <mark class="match">CA 125 is a tumor marker for cancer. Elevated salivary levels of CA 125 were detected in patients with untreated breast cancer than healthy controls and patients who were treated for breast</mark> cancer. A positive correlation was found between salivary and serum levels of CA 125 (7). Higher levels of salivary nitrate &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p>&hellip; screening for, this tumor. Elevated levels of salivary defensin-1 were found to be indicative of the presence of oral SCC. <mark class="match">CA 125 is a tumor marker for cancer. Elevated salivary levels of CA 125 were detected in patients with untreated breast cancer than healthy controls and patients who were treated for breast</mark> cancer.11</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 25</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;11</span></p>
+      <p>&hellip; Helicobacter pylori infection has been associated with peptic ulcer and chronic gastritis. Oral cavity may be the source of infection. <mark class="match">There was considerable variation in the detection rate of H.pylori DNA in salivary</mark> samples. There is controversy whether saliva act as permanent reservoir for this bacterium and gastric and salivary specimen harbor identical &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;11</span></p>
+      <p>4. Infectious diseases <mark class="match">There was considerable variation in the detection rate of H.pylori DNA in salivary</mark> samples.12 In the children infected with Shigella revealed higher titers of anti-Shiga toxin antibody in comparison with healthy controls.13 Reactivation &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 25</h3>
+    <div class="metrics"><span>exact run <b>17 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;11</span></p>
+      <p>&hellip; and gastric and salivary specimen harbor identical or different strains. PCR cannot distinguish between living and dead organism (9). Shigella <mark class="match">In the children infected with Shigella revealed higher titers of anti-Shiga toxin antibody in comparison with healthy</mark> controls (10). Pneumococcal pneumonia the detection of pneumococcal C polysaccharide in saliva by ELISA may offer a valuable complement to &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;11</span></p>
+      <p>4. Infectious diseases There was considerable variation in the detection rate of H.pylori DNA in salivary samples.12 <mark class="match">In the children infected with Shigella revealed higher titers of anti-Shiga toxin antibody in comparison with healthy</mark> controls.13 Reactivation of herpes simplex virus type-1 (HSV-1) is involved in the pathogenesis of Bell’s palsy and PCR based identification &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 25</h3>
+    <div class="metrics"><span>4 runs, <b>77 words</b> matched, in passages of 98 words (A) and 89 (B)</span>
+      <span>LCS <b>0.19</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;12</span></p>
+      <p>&hellip; Saliva - A Review. antibodies could be used to monitor the immune response to vaccination and infection with RV (20). <mark class="match">Reactivation of herpes simplex virus type-1 (HSV-1) is involved in the pathogenesis of Bell’s palsy and</mark> PCRbased <mark class="match">identification of virus DNA in saliva is a useful method for the early detection of HSV-1 reactivation in patients with Bell’s</mark> palsy (21). <mark class="match">Dengue is a mosquito-transmitted viral disease. Salivary levels of anti-dengue IgM and IgG demonstrated sensitivity of 92% and specificity of 100% in the diagnosis of</mark> infection. So, detection of dengue specific salivary IgG and IgM antibodies is useful markers for dengue infection (22). <mark class="match">5. Detection of drugs Saliva has been proposed for the monitoring of systemic levels of</mark> drugs (Table 1). A fundamental prerequisite for this diagnostic application of saliva is a definable relationship between the concentration of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;11-12</span></p>
+      <p>&hellip; salivary samples.12 In the children infected with Shigella revealed higher titers of anti-Shiga toxin antibody in comparison with healthy controls.13 <mark class="match">Reactivation of herpes simplex virus type-1 (HSV-1) is involved in the pathogenesis of Bell’s palsy and</mark> PCR based <mark class="match">identification of virus DNA in saliva is a useful method for the early detection of HSV-1 reactivation in patients with Bell’s</mark> palsy.14 <mark class="match">Dengue is a mosquito-transmitted viral disease. Salivary levels of anti-dengue IgM and IgG demonstrated sensitivity of 92% and specificity of 100% in the diagnosis of</mark> infection.15 Saliva- A Diagnostic Tool www.iosrjournals.org 98 | Page <mark class="match">5. Detection of drugs Saliva has been proposed for the monitoring of systemic levels of</mark> drugs. Saliva may be used for monitoring patient compliance with psychiatric medications. Saliva is also useful for the monitoring of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 25</h3>
+    <div class="metrics"><span>near-exact run <b>54 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.38</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;12</span></p>
+      <p>&hellip; saliva in comparison with drug monitoring in serum, where both bound and unbound fractions of a drug can be detected. <mark class="match">Saliva may be used for monitoring patient compliance with psychiatric medications. Saliva is also useful for the monitoring of</mark> <mark class="match-diff">anti-epileptic</mark> <mark class="match">drugs and anti-cancer drugs. Estimation of salivary carbamazepine levels is predictable and convenient method of drug monitoring in epileptic patient, and a positive correlation (r = 0.659) between salivary and serum carbamazepine levels was</mark> observed (23).</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12</span></p>
+      <p>&hellip; www.iosrjournals.org 98 | Page 5. Detection of drugs Saliva has been proposed for the monitoring of systemic levels of drugs. <mark class="match">Saliva may be used for monitoring patient compliance with psychiatric medications. Saliva is also useful for the monitoring of</mark> <mark class="match-diff">antiepileptic</mark> <mark class="match">drugs and anti-cancer drugs. Estimation of salivary carbamazepine levels is predictable and convenient method of drug monitoring in epileptic patient, and a positive correlation (r = 0.659) between salivary and serum carbamazepine levels was</mark> observed.16Other recreational drugs that can be identified in saliva are amphetamines, barbiturates, benzodiazepines, cocaine, phencyclidine (PCP), and opioids. 17.Nicotine saliva &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>44 words</b> matched, in passages of 47 words (A) and 46 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.21</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;13</span></p>
+      <p>&hellip; for absorption and distribution of alcohol, and prevent a falsely elevated reading due to the oral route of consumption. Other <mark class="match">recreational drugs that can be identified in saliva are amphetamines, barbiturates, benzodiazepines, cocaine, phencyclidine (PCP), and</mark> opioids (24). Nicotine <mark class="match">saliva can be used to monitor tobacco smoking and exposure to tobacco smoke. The major nicotine metabolite</mark> <mark class="match-diff">cotinine</mark> <mark class="match">was investigated as an indicator of exposure to tobacco smoking.</mark> Cotinine is tobacco-specific and has a relatively long half-life (17hours) compared with nicotine. Salivary cotinine levels were found to be &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12</span></p>
+      <p>&hellip; drug monitoring in epileptic patient, and a positive correlation (r = 0.659) between salivary and serum carbamazepine levels was observed.16Other <mark class="match">recreational drugs that can be identified in saliva are amphetamines, barbiturates, benzodiazepines, cocaine, phencyclidine (PCP), and</mark> opioids. 17.Nicotine <mark class="match">saliva can be used to monitor tobacco smoking and exposure to tobacco smoke. The major nicotine metabolite</mark> <mark class="match-diff">nicotinine</mark> <mark class="match">was investigated as an indicator of exposure to tobacco smoking.</mark> Monitoring level of salivary cotinine has proven useful in monitoring compliance with smoking cessation programs.18</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>45 words</b> matched, in passages of 47 words (A) and 46 (B)</span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;13</span></p>
+      <p>&hellip; a relatively long half-life (17hours) compared with nicotine. Salivary cotinine levels were found to be indicative of active and passive <mark class="match">smoking. Monitoring level of salivary cotinine has proven useful in monitoring compliance with smoking cessation</mark> programs (25). <mark class="match">6. The Monitoring of Hormone Levels Saliva can be analyzed as part of the evaluation of endocrine function. Cortisol Due to their lipid solubility, steroid hormones can be detected in</mark> saliva. Salivary cortisol levels were found to be useful in identifying patients with Cushing’s syndrome, Addison’s disease and the effect &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12-13</span></p>
+      <p>&hellip; smoking and exposure to tobacco smoke. The major nicotine metabolite nicotinine was investigated as an indicator of exposure to tobacco <mark class="match">smoking. Monitoring level of salivary cotinine has proven useful in monitoring compliance with smoking cessation</mark> programs.18 <mark class="match">6. The Monitoring of Hormone Levels Saliva can be analyzed as part of the evaluation of endocrine function. Cortisol due to their lipid solubility, steroid hormones can be detected in</mark> saliva Salivary aldosterone correlated significantly to plasma aldosterone levels (r = 0.60), and increased aldosterone levels were found in both &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 25</h3>
+    <div class="metrics"><span>exact run <b>29 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;13</span></p>
+      <p>&hellip; increased incidence of primary aldosteronism (PA) in approximately 10% of the hypertensive population, making noninvasive and simple screening methods necessary. <mark class="match">Salivary aldosterone correlated significantly to plasma aldosterone levels (r = 0.60), and increased aldosterone levels were found in both the serum and saliva of patients with primary aldosteronism (Conn’s</mark> syndrome) (27). Testosterone and dehydroepiandrosterone have also been identified in saliva. Salivary concentrations were found to be 1.5-7.5% of the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;13</span></p>
+      <p>&hellip; part of the evaluation of endocrine function. Cortisol due to their lipid solubility, steroid hormones can be detected in saliva <mark class="match">Salivary aldosterone correlated significantly to plasma aldosterone levels (r = 0.60), and increased aldosterone levels were found in both the serum and saliva of patients with primary aldosteronism (Conn’s</mark> syndrome).19</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>50 words</b> matched, in passages of 52 words (A) and 51 (B)</span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>Table 1. Drug monitoring in saliva e318 J Clin Exp Dent. 2011;3(4):e314-20. The diagnostic role of Saliva - A Review. <mark class="match">Progesterone - Salivary progesterone levels showed good correlation with free serum levels. Elevated salivary estriol is associated with increased risk of preterm</mark> birth (29). <mark class="match">Insulin - Insulin can be detected in saliva, a positive correlation between saliva and serum insulin levels following a glucose tolerance test was reported for healthy subjects, diabetic</mark> patients. But the use of salivary insulin levels for the evaluation of serum insulin levels could be misleading, since significant &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14</span></p>
+      <p><mark class="match">Progesterone - Salivary progesterone levels showed good correlation with free serum levels. Elevated salivary estriol is associated with increased risk of preterm</mark> birth.20 <mark class="match">Insulin - Insulin can be detected in saliva, a positive correlation between saliva and serum insulin levels following a glucose tolerance test was reported for healthy subjects, diabetic</mark> patients.21 Saliva also contains multiple components whose concentrations are altered by diabetes, some of which (glucose, α-amylase, and ghrelin) have &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>106 words</b> matched, in passages of 129 words (A) and 108 (B)</span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.48</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>&hellip; Additional studies are required to determine if salivary insulin levels should be used for the evaluation of serum insulin levels. <mark class="match">Saliva also contains multiple components whose concentrations are altered by diabetes, some of which (glucose, α-amylase, and ghrelin) have strong diagnostic</mark> potential (31). In general, <mark class="match">serum and salivary levels of protein hormones are not well-correlated. These hormones are too large to reach saliva by means of passive diffusion across cells or by ultrafiltration, and the detection of these hormones in saliva is primarily due to contamination from serum through GCF or oral</mark> wounds. Protein hormones such as gonadotrophins, prolactin, and thyrotropin cannot be accurately monitored by means of salivary analysis (32). <mark class="match">7. Bone Turnover Marker in Saliva Saliva can be used to measure bone turnover. Mcgehee and johnson used commercially available ELISA to test for the presence of osteocalcin (OC) and pyridinoline (PYD) in the whole human saliva of</mark> women. Level of OC and PYD in saliva correlated reasonably well with calcaneus bone mineral density BMD/t scores. Suggesting that &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; positive correlation between saliva and serum insulin levels following a glucose tolerance test was reported for healthy subjects, diabetic patients.21 <mark class="match">Saliva also contains multiple components whose concentrations are altered by diabetes, some of which (glucose, α-amylase, and ghrelin) have strong diagnostic</mark> potential.22 <mark class="match">Serum and salivary levels of protein hormones are not well-correlated. These hormones are too large to reach saliva by means of passive diffusion across cells or by ultrafiltration, and the detection of these hormones in saliva is primarily due to contamination from serum through GCF or oral</mark> wounds.23 <mark class="match">7. Bone Turnover Marker in Saliva Saliva can be used to measure bone turnover. Mcgehee and johnson used commercially available ELISA to test for the presence of osteocalcin (OC) and pyridinoline (PYD) in the whole human saliva of</mark> women.24</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 25</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.97</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>&hellip; of bone turnover. Further research is necessary to determine whether salivary level of bone turnover marker correlate with serum (33). <mark class="match">8. Forensic Evidence Saliva may be found on victims of several violent crimes. Saliva can potentially be recovered from bite marks, cigarette butts, postage stamps, envelopes and other</mark> objects. Stains of dried saliva are invisible, making its recognition and collection difficult. However, the presence of saliva can be &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16</span></p>
+      <p><mark class="match">8. Forensic Evidence Saliva may be found on victims of several violent crimes. Saliva can potentially be recovered from bite marks, cigarette butts, postage stamps, envelopes and other</mark> objects.25</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 25</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14-15</span></p>
+      <p>&hellip; Saliva secretion rate and buffering capacity have proven to be sensitive parameters in caries prediction models. High numbers of S.Mutans <mark class="match">and Lactobacillus indicate a shift in oral microflora from healthy to more cariogenic.</mark> Diagnostic kits for S. mutans and Lactobacillus counting are widely used in dental practice and can be conducted without laboratory &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>9. Dental Caries and Periodontal Disease High numbers of S. Mutans <mark class="match">and Lactobacillus indicate a shift in oral microflora from healthy to more cariogenic.</mark> Progress from gingivitis to periodontal disease is determined by genetic susceptibility, and the presence of pathogenic bacteria.26 People at high &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 25</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>&hellip; correlated with a specific salivary protein. Periodontal Disease Another oral disease, for which salivary diagnostics are evaluated, is periodontal disease. <mark class="match">Progress from gingivitis to periodontal disease is determined by genetic susceptibility, and the presence of pathogenic</mark> bacteria. There is a large, genetically determined, variation in susceptibility for periodontal disease (37). Mutations in the cathepsin C gene &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>&hellip; Periodontal Disease High numbers of S. Mutans and Lactobacillus indicate a shift in oral microflora from healthy to more cariogenic. <mark class="match">Progress from gingivitis to periodontal disease is determined by genetic susceptibility, and the presence of pathogenic</mark> bacteria.26 People at high risk for periodontal disease can be determined by genetic screening. DNA can easily be isolated from &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 25</h3>
+    <div class="metrics"><span>exact run <b>35 words</b></span>
+      <span>LCS <b>0.62</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>&hellip; as causal for the Papillon-Lefèvre syndrome. In addition, multiple genes have been associated with less severe forms of periodontal disease. <mark class="match">People at high risk for periodontal disease can be determined by genetic screening. DNA can easily be isolated from oral epithelial cells, collected by use of a buccal swab, one of the most common oral</mark> diagnostics. The loss of attachment and deepening of the periodontal pocket leads to increased leakage of a serum-like fluid designated &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>&hellip; to more cariogenic. Progress from gingivitis to periodontal disease is determined by genetic susceptibility, and the presence of pathogenic bacteria.26 <mark class="match">People at high risk for periodontal disease can be determined by genetic screening. DNA can easily be isolated from oral epithelial cells, collected by use of a buccal swab, one of the most common oral</mark> diagnostics.27</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 25</h3>
+    <div class="metrics"><span>exact run <b>28 words</b></span>
+      <span>LCS <b>0.58</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>e319 J Clin Exp Dent. 2011;3(4):e314-20. The diagnostic role of Saliva - A Review. <mark class="match">10. Diagnosis of Oral Disease with Relevance for Systemic Diseases Some systemic diseases affect salivary glands directly or indirectly, and may influence the quantity and quality of saliva.</mark> These characteristic changes may contribute to the diagnosis and early detection of these diseases. Systemic disorders that may affect salivary &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18</span></p>
+      <p><mark class="match">10. Diagnosis of Oral Disease with Relevance for Systemic Diseases Some systemic diseases affect salivary glands directly or indirectly, and may influence the quantity and quality of saliva.</mark> Quantitative alterations in saliva may be a result of medications. Atleast 400 drugs may induce xerostomia.28 Reduced salivary flows may &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 25</h3>
+    <div class="metrics"><span>3 runs, <b>54 words</b> matched, in passages of 104 words (A) and 61 (B)</span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>&hellip; glands and saliva are presented in Table 2. Evaluation of whole saliva quantity may provide information which has systemic relevance. <mark class="match">Quantitative alterations in saliva may be a result of medications.</mark> At least 400 drugs may induce xerostomia (39). (Diuretics, antihypertensives, antipsychotics, antihistamines, antidepressants, anticholinergics, antineoplastics, and recreational drugs such as opiates, amphetamines, barbiturates, hallucinogens, cannabis, and alcohol ). <mark class="match">Reduced salivary flows may lead to progressive dental caries, fungal infection, oral pain, and</mark> dysphagia. The reasons for such clinical findings should be thoroughly investigated, since they may be signs of an underlying systemic problem. Qualitative <mark class="match">changes in salivary composition can also provide diagnostic information concerning oral problems. Increased levels of albumin in whole saliva were detected in patients who received chemotherapy and subsequently developed stomatitis.</mark> Monitoring of salivary albumin can assist in the identification of stomatitis at a pre-clinical stage and enable the treatment for &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18</span></p>
+      <p>&hellip; Systemic Diseases Some systemic diseases affect salivary glands directly or indirectly, and may influence the quantity and quality of saliva. <mark class="match">Quantitative alterations in saliva may be a result of medications.</mark> Atleast 400 drugs may induce xerostomia.28 <mark class="match">Reduced salivary flows may lead to progressive dental caries, fungal infection, oral pain, and</mark> dysphagia.28Qualitative <mark class="match">changes in salivary composition can also provide diagnostic information concerning oral problems. Increased levels of albumin in whole saliva were detected in patients who received chemotherapy and subsequently developed stomatitis.</mark> It is envisioned that with the human salivary proteome available, one can begin to exam and as sjogren syndrome, osteoporosis, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 25</h3>
+    <div class="metrics"><span>2 runs, <b>42 words</b> matched, in passages of 60 words (A) and 53 (B)</span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16-17</span></p>
+      <p>&hellip; entire content of the salivary proteome in healthy subjects can be viewed at the UCLA data centralization site (www. hspp.ucla.edu). <mark class="match">It is envisioned that with the human salivary proteome available, one can begin to exam and</mark> compare salivary proteomes of high impact disease such as sjogren syndrome, osteoporosis, rheumatoid arthritis, diabetes, and cancers. Conclusion <mark class="match">Although blood is still the gold standard for diagnostics of diseases and drugs, Saliva offers an alternative to serum as a biologic fluid for diagnostic purposes.</mark> Saliva is particularly useful for the detection of viral infection (especially HIV due to the non-invasive method of collection), the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18-19</span></p>
+      <p>&hellip; oral problems. Increased levels of albumin in whole saliva were detected in patients who received chemotherapy and subsequently developed stomatitis. <mark class="match">It is envisioned that with the human salivary proteome available, one can begin to exam and</mark> as sjogren syndrome, osteoporosis, rheumatoid arthritis, diabetes, and cancers.29 IV. Conclusion: <mark class="match">Although blood is still the gold standard for diagnostics of diseases and drugs, Saliva offers an alternative to serum as a biologic fluid for diagnostic purposes.</mark> The components of saliva act as a―mirror of the body’s health,‖ and the widespread use and growing acceptability of saliva &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

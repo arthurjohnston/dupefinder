@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-principles study of naphthalene-ba (28 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>First-principles study of naphthalene-based single-electron transistor &harr; Semi-empirical Study of Modeling of Molecule Based Single Electron Transistor</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>First-principles study of naphthalene-based single-electron transistor</h2><p class="meta">Parashar, Sweta, Srivastava, Pankaj, Pattanaik, Manisha &middot; 2012</p><a class="doi" href="https://doi.org/10.1007/s13204-012-0112-x">doi.org/10.1007/s13204-012-0112-x</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Semi-empirical Study of Modeling of Molecule Based Single Electron Transistor</h2><p class="meta">Preferencial Kala, Arunapriya, John Thiruvadigal &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>41%</strong> of doi:gi:7e94e7328f9a4c7240290060ee083e1052f072b7 &middot; <strong>33%</strong> of doi:10.1007/s13204-012-0112-x</span> <span>matched words <strong>679</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>28</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>28</b> runs found (top 19 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;1</span></p>
+      <p>&hellip; calculating the charging energies of molecular system weakly coupled to an environment. We apply this approach to the molecule naphthalene, <mark class="match">which is lying flat on gate dielectric between the source and drain electrodes.</mark> <mark class="match-diff">Our</mark> <mark class="match">calculated values of charging</mark> energy for naphthalene in an isolated case are in good agreement with experimental values. Further, in an electrostatic environment, the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2</span></p>
+      <p>&hellip; of molecular systems weakly coupled to the single electron transistor environment. This approach is applied to phenyldithiol and borazine molecules, <mark class="match">which is lying flat on gate dielectric between the source and drain electrodes.</mark> <mark class="match-diff">The</mark> <mark class="match">calculated values of charging</mark> energies for isolated phenyldithiol and borazine molecules are in good agreement with experimental values. The charging energy of these molecules &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 19</h3>
+    <div class="metrics"><span>3 runs, <b>47 words</b> matched, in passages of 59 words (A) and 67 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;1</span></p>
+      <p>&hellip; an electrostatic environment, the result shows renormalization of molecular energy levels and therefore reduces the charging energy of naphthalene. Subsequently, <mark class="match">the charge stability diagram of</mark> <mark class="match-diff">naphthalene</mark> <mark class="match">based single-electron transistor (SET) has been obtained by calculating the charging energies as a function of an external gate</mark> potential. This diagram shows the dependence of SET conductanceonthe gatevoltage andthesource-drainbias.Our <mark class="match">implementation is intended to predict the charging energies of the</mark> naphthalene-based <mark class="match">SETs that reveals further scope in realization of the devices at nanoscale.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2</span></p>
+      <p>&hellip; molecules is reduced in a considerable manner in an SET environment due to the renormalization of molecular energy levels. Further, <mark class="match">the charge stability diagram of</mark> <mark class="match-diff">molecule</mark> <mark class="match">based single-electron transistor (SET) has been obtained by calculating the charging energies as a function of an external gate</mark> potential,the result shows the dependence of SET conductance on the gate voltage and the source-drain bias. Our <mark class="match">implementation is intended to predict the charging energies of the</mark> phenyldithiol and borazinebased <mark class="match">SETs that reveals further scope in realization of the devices at nanoscale.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 19</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>&hellip; single-molecule single-electron transistors (SETs) has been recently introduced (Kaasbjerg and Flensberg 2008) and showed the importance of including renormalization of <mark class="match">molecular charge states due to the polarization of the environment.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>&hellip; semi-empirical model for simulating the properties of molecular SETs. In particular they showed the importance of including renormalization of the <mark class="match">molecular charge states due to the polarization of the environment.</mark> There have been a lot of discoveries dealing with experimental studies, recently experimental investigations on single-molecule SET constructing from bottom &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 19</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>and nanoelectronics which has attracted the vast community of researchers. <mark class="match">There have been a lot of discoveries dealing with experimental</mark> studies (Cuniberti et al. 2005; Liang et al. 2002; Kubatkin et al. 2003; Osorio et al. 2007; Yu et al. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>&hellip; particular they showed the importance of including renormalization of the molecular charge states due to the polarization of the environment. <mark class="match">There have been a lot of discoveries dealing with experimental</mark> studies, recently experimental investigations on single-molecule SET constructing from bottom up approach8,9using organic molecule as an active component shows its &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 19</h3>
+    <div class="metrics"><span>exact run <b>41 words</b></span>
+      <span>LCS <b>0.67</b></span><span>5-gram Jaccard <b>0.46</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2-3</span></p>
+      <p>&hellip; Fatemi et al. 2011), are not widely reported. Recent experimental investigations on single-molecule SET constructing from bottom up approach, using <mark class="match">organic molecule as an active component shows its applicability towards future nanoelectronic systems. Theoretically, two limiting regimes can be distinguished, namely coherent transport (CT) for strong coupling between the molecule and the source/drain electrodes and coulomb blockade (CB) for weak coupling.</mark> The firstprinciple calculations for CT regime have been successfully performed by non-equilibrium green’s function (NEGF) methods in conjunction with density &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3-4</span></p>
+      <p>&hellip; been a lot of discoveries dealing with experimental studies, recently experimental investigations on single-molecule SET constructing from bottom up approach8,9using <mark class="match">organic molecule as an active component shows its applicability towards future nanoelectronic systems. Theoretically, two limiting regimes can be distinguished, namely coherent transport (CT) for strong coupling between the molecule and the source/drain electrodes and coulomb blockade (CB) for weak coupling.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>28 words</b> matched, in passages of 37 words (A) and 34 (B)</span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3</span></p>
+      <p>&hellip; Corbel et al. 1999; Cerda and Soria 2000; Emberly and Kirczenow 2000; Zahid et al. 2005; Kienle et al. 2006). <mark class="match">However, in the case of single-molecule SET operating in CB</mark> regime, the transport is incoherent (Stokbro 2010). Therefore, another <mark class="match">approach based on semi-empirical model for simulating the properties of single-molecule single-electron transistors (SETs) has been recently introduced</mark> (Kaasbjerg and Flensberg 2008) and showed the importance of including renormalization of molecular charge states due to the polarization of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; /Int.J. ChemTech Res.2014-2015,7(2),pp 695-699. 696 Calculations for CT regime have been successfully performed by First principle approach or semi-empirical approach. <mark class="match">However, in the case of single-molecule SET operating in CB</mark> regime,the transport is incoherent 10. Therefore,the <mark class="match">approach based on semi-empirical model for simulating the properties of single-molecule single-electron transistors (SETs) has been recently introduced</mark> by 7, and showed the importance of renormalization of molecular charge states due tothe polarization of the environment. To understand &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 19</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5-6</span></p>
+      <p>&hellip; the CB and CT regimes was also debated (Toher et al. 2005; Koentopp et al. 2008). Therefore, a more realistic <mark class="match">and quantitative theoretical description is needed. In this study, we have adopted</mark> the approach introduced (Stokbro 2010) and applied it to calculate the charging energy of a large molecule of naphthalene weakly &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6-7</span></p>
+      <p>&hellip; molecular charge states due tothe polarization of the environment. To understand the concept of CT and CB clearly a morerealistic <mark class="match">and quantitative theoretical description is needed. In this study, we have adopted</mark> semi-empirical approach to calculate the charging energy of phenyldithiol and borazinemolecules weakly coupled to an SET environment. Thus, we obtain &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 19</h3>
+    <div class="metrics"><span>3 runs, <b>61 words</b> matched, in passages of 91 words (A) and 90 (B)</span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6-7</span></p>
+      <p>&hellip; of a large molecule of naphthalene weakly coupled to an environment. Thus, we obtain the charge stability diagram of naphthalene-based <mark class="match">SET by calculating the charging energies as the function of external gate potential.</mark> Specifically using first-principle approach, <mark class="match">the influence of the SET environment on the positions of the molecular energy levels of</mark> naphthalene has been demonstrated. Computational method We have performed ab initio calculations for calculating the charging energies of naphthalene molecule in the gas phase and in <mark class="match">electrostatic SET environment. For this purpose the total energies are evaluated by performing selfconsistent calculations for different charge states of the molecule, i.e., with varying number of electrons on the molecule. The molecular</mark> IP and EA are given by the difference in total energy between the neutral and singly charged states of the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-8</span></p>
+      <p>&hellip; phenyldithiol and borazinemolecules weakly coupled to an SET environment. Thus, we obtain the charge stability diagram of phenyldithiol and borazinebased <mark class="match">SET by calculating the charging energies as the function of external gate potential.</mark> Specifically, <mark class="match">the influence of the SET environment on the positions of the molecular energy levels of</mark> phenyldithiol and borazine has been demonstrated. 2. Computational method In this section we will discusses the semi-empirical approach for calculating the charging energies of phenyldithiol and borazine moleculesin <mark class="match">electrostatic SET environment. For this purpose the total energies are evaluated by performing selfconsistent calculations for different charge states of the molecule, i.e., with varying number of electrons on the molecule. The molecular</mark> ionization potential (IP) and the electron affinity(EA) are given by the differencein total energy between the neutral and singlycharged states &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>39 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; carried out using DFT-based NEGF formalism which is implemented in Atomistix ToolKit (ATK 2011, quantumwise). The DFT model used here <mark class="match">is based on</mark> <mark class="match-diff">pseudopotential</mark> <mark class="match">with numerical localized basis functions. In this framework, a compensation charge is introduced for each atomic site. The compensation charge has the same charge as the</mark> <mark class="match-diff">pseudopotential</mark> <mark class="match">and is used to screen the electrostatic interactions.</mark> We next extend the total energy functional to include interactions with a number of dielectric and metallic regions surrounding the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p>&hellip; calculations are performed based on Extended Huckel theory combined with NEGF formalism using AtomistixToolKit (ATK)11. The semi-empirical approach in ATK <mark class="match">is based on</mark> <mark class="match-diff">pseudopotentials</mark> <mark class="match">with numerical localized basis functions. In this framework, a compensation charge is introduced for each atomic site. The compensation charge has the same charge as the</mark> <mark class="match-diff">pseudopotential,</mark> <mark class="match">and is used to screen the electrostatic interactions.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>16 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9-10</span></p>
+      <p>&hellip; a typical SET geometry, where naphthalene molecule is positioned on the top of a dielectric material and surrounded by metallic <mark class="match">electrodes. Within the metallic regions the potential is fixed to the applied</mark> <mark class="match-diff">bias</mark> <mark class="match">on each respective</mark> electrode. For the calculations we use non-polarized DFT in the local density approximation (LDA) and expand the wave functions in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;12</span></p>
+      <p>Source Drain Preferencial Kala C et al /Int.J. ChemTech Res.2014-2015,7(2),pp 695-699. 697 <mark class="match">electrodes. Within the metallic regions the potential is fixed to the applied</mark> <mark class="match-diff">voltage</mark> <mark class="match">on each respective</mark> electrode.Tothe left and the right of the molecule, there are metallicsource-drain electrodes and the system consists of a metallic back-gate, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>46 words</b> matched, in passages of 63 words (A) and 73 (B)</span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.34</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>It is evident from Table 1 that <mark class="match">for isolated case, our calculated values of charging energy for</mark> naphthalene are in good agreement with that of experimental values (Foerster et al. 2011). While in an <mark class="match">electrostatic SET environment, the charging energy is strongly reduced as compared to its gas phase values. The reduction in the charging energy arises from the screening of the charged molecule by the surrounding dielectric and metal</mark> electrodes (Kaasbjerg and Flensberg 2008).</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;13</span></p>
+      <p>&hellip; obtain some reference energies, we first calculate the charging energies of the molecules in gas phase denoted as ‘isolated’ molecules. <mark class="match">For isolated case, our calculated values of charging energy for</mark> phenyldithiol and borazine molecules are reported in table 1. The charging energy for phenyldithioland borazine molecules is in good agreement with that of experimental values. While in <mark class="match">electrostatic SET environment, the charging energy is strongly reduced as compared to its gas phase values. The reduction in the charging energy arises from the screening of the charged molecule by the surrounding dielectric and metal</mark> electrodes.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 19</h3>
+    <div class="metrics"><span>exact run <b>21 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;17</span></p>
+      <p><mark class="match">After that, we calculate the total energy of the different charge states in SET environment as a function of gate voltage</mark> (VG) as shown in Fig. 2a. The total energy includes reservoir energy qW, where q represents charge of naphthalene molecule &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;15</span></p>
+      <p>(a) (b) <mark class="match">After that, we calculate the total energy of the different charge states in SET environment as a function of gate voltage</mark> (VG), it is represented in Figure 2. Figure 2 shows, the neutral molecule has the lowest energy and hence it &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 19</h3>
+    <div class="metrics"><span>exact run <b>87 words</b></span>
+      <span>LCS <b>0.76</b></span><span>5-gram Jaccard <b>0.62</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;17</span></p>
+      <p>&hellip; of naphthalene molecule and W is the work function of gold electrode. Figure 2a shows that at zero gate voltage, <mark class="match">the neutral molecule has the lowest energy and hence it is a stable charge state. Negative charge states lower energy by positive gate voltage, while positive charge states lower energy at negative gate potentials. This is in agreement with HOMO and LUMO levels following -eVG, thus, at positive gate voltage the LUMO level gets below the electrode Fermi level and therefore attracts an electron and the molecule gets negatively charged. At negative bias, the HOMO level gets above the electrode Fermi level, hence, an electron escapes from</mark> naphthalene and the molecule becomes positively charged.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;15</span></p>
+      <p>&hellip; states in SET environment as a function of gate voltage (VG), it is represented in Figure 2. Figure 2 shows, <mark class="match">the neutral molecule has the lowest energy and hence it is a stable charge state. Negative charge states lower energy by positive gate voltage, while positive charge states lower energy at negative gate potentials. This is in agreement with HOMO and LUMO levels following -eVG, thus, at positive gate voltage the LUMO level gets below the electrode Fermi level and therefore attracts an electron and the molecule gets negatively charged. At negative bias, the HOMO level gets above the electrode Fermi level, hence, an electron escapes from</mark> phenyldithiol and borazine molecules and the molecule becomes positively charged.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>27 words</b> matched, in passages of 32 words (A) and 36 (B)</span>
+      <span>LCS <b>0.44</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;20</span></p>
+      <p>Fig. 2 a <mark class="match">The total energy as a function of gate voltage for</mark> naphthalene in the SET environment. <mark class="match">Different curves for different charge states of naphthalene, blue (-2), green (-1), red (0), turquoise (1), violet</mark> (2); b Charge stability diagram for naphthalene based SET. The color shows the number of charge states dark blue (-2), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;16</span></p>
+      <p>Figure. 3 <mark class="match">The total energy as a function of gate voltage for</mark> (a) phenyldithiol (b) borazine in the SET environment , <mark class="match">Different curves for different charge states of naphthalene, blue (-2), green (-1), red (0), turquoise (1), violet</mark> (2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 19</h3>
+    <div class="metrics"><span>exact run <b>62 words</b></span>
+      <span>LCS <b>0.76</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p><mark class="match">electron affinity (EA) is positioned within the bias window. If on the other hand, no levels are present in the bias window, current is blocked and the molecule remains in a fixed charged state. To reach the regime where transport is possible, one can either shift the IP and EA levels with the gate voltage or apply a sufficiently large source-drain bias.</mark> The results are so-called charge stability diagram. We next calculate the charge stability diagram for naphthalene based SET as shown &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18</span></p>
+      <p>&hellip; operating in the coulomb blockade regime, charge transfer through molecule is possible when either the ionization potential (IP) or the <mark class="match">electron affinity (EA) is positioned within the bias window. If on the other hand, no levels are present in the bias window, current is blocked and the molecule remains in a fixed charged state. To reach the regime where transport is possible, one can either shift the IP and EA levels with the gate voltage or apply a sufficiently large source-drain bias.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 19</h3>
+    <div class="metrics"><span>exact run <b>33 words</b></span>
+      <span>LCS <b>0.49</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>&hellip; based SET as shown in Fig. 2b by evaluating total energies of the neutral, singly charged and doubly charged molecule <mark class="match">as a function of gate and source-drain bias. The different colors in this diagram show the number of molecular levels inside the bias window for given values of the gate and source-drain bias.</mark> Charge stability diagram for naphthalene based SETs therefore provide a useful tool for measuring</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p>&hellip; stability diagram for phenyldithiol and borazine based SET as shown in Figure. 4 by evaluating total energies of these molecules <mark class="match">as a function of gate and source-drain bias. The different colors in this diagram show the number of molecular levels inside the bias window for given values of the gate and source-drain bias.</mark> The conductance is directly related to the number of energy levels inside the bias window and hence this diagram indicates &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 19</h3>
+    <div class="metrics"><span>3 runs, <b>78 words</b> matched, in passages of 103 words (A) and 78 (B)</span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.42</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;21</span></p>
+      <p>Appl Nanosci (2012) 2:385–388 387 123 the energy differences between the molecular levels. <mark class="match">The conductance is directly related to the number of energy levels inside the bias window and hence this diagram indicates an indirect measure of the current level for a given gate and source-drain voltage.</mark> We observe that the excitation energy of naphthalene-based SET for second electron is much smaller than that of first electron. <mark class="match">It can also be noted that charge stability diagram depends only on the difference in energies between charge states and</mark> second-order term in Eq (3) <mark class="match">is independent of charge states and hence in charge stability diagram, the non-linear dependence of the total energy on gate voltage is not observed.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p>&hellip; diagram show the number of molecular levels inside the bias window for given values of the gate and source-drain bias. <mark class="match">The conductance is directly related to the number of energy levels inside the bias window and hence this diagram indicates an indirect measure of the current level for a given gate and source-drain voltage.</mark> <mark class="match">It can also be noted that charge stability diagram depends only on the difference in energies between charge states and</mark> <mark class="match">is independent of charge states and hence in charge stability diagram, the non-linear dependence of the total energy on gate voltage is not observed.</mark> The present study reveals that that the SET environment renormalizes the molecular energy levels by changing the charging energies of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 19</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>&hellip; charging energies for the naphthalene molecule. The present investigation further demonstrates the use of ab initio method to gain new <mark class="match">insights into the properties of single-molecule SET operating in coulomb blockade regime.</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;19</span></p>
+      <p>&hellip; that that the SET environment renormalizes the molecular energy levels by changing the charging energies of these molecules and also <mark class="match">insights into the properties of single-molecule SET operating in coulomb blockade regime.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 19</h3>
+    <div class="metrics"><span>exact run <b>31 words</b></span>
+      <span>LCS <b>0.70</b></span><span>5-gram Jaccard <b>0.45</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;20</span></p>
+      <p>&hellip; of naphthalene, blue (-2), green (-1), red (0), turquoise (1), violet (2); b Charge stability diagram for naphthalene based SET. <mark class="match">The color shows the number of charge states dark blue (-2), blue (-1), red (0), green (1), yellow (2) within the bias window for a given gate voltage and source-drain bias</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;20</span></p>
+      <p>Figure.4 Charge stability diagram for (a) phenyldithiol (b) borazine in the SET environment. <mark class="match">The color shows the number of charge states dark blue (-2), blue (-1), red (0), green (1), yellow (2) within the bias window for a given gate voltage and source-drain bias</mark></p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

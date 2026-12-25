@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Observational Analysis of Immunologica (30 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>A Observational Analysis of Immunological Intensity with Bleeding Manifestation use as Prognostic with Survival Tool for Patients of Spectrum of Dengue Disease at Health Care Centre &harr; Clinical Profile and Outcome in Children of Dengue Hemorrhagic Fever in North India</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>A Observational Analysis of Immunological Intensity with Bleeding Manifestation use as Prognostic with Survival Tool for Patients of Spectrum of Dengue Disease at Health Care Centre</h2><p class="meta">N Uma, Shivam Yadav &middot; 2018</p><a class="doi" href="https://doi.org/10.18535/jmscr/v6i4.209">doi.org/10.18535/jmscr/v6i4.209</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>Clinical Profile and Outcome in Children of Dengue Hemorrhagic Fever in North India</h2><p class="meta">Gurdeep S Dhooria, Deepak Bhat, Pediatrician, Harmesh, S Bains &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>32%</strong> of doi:gi:b72951b9bb7da0589cbdd883517ee2e849684745 &middot; <strong>38%</strong> of doi:10.18535/jmscr/v6i4.209</span> <span>matched words <strong>809</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>30</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>30</b> runs found (top 19 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>18 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; manifestations, such as petechiae, melena, headache, retro-orbital pain, joint pain, myalgia, nausea and vomiting were more common in adult patients[8]. <mark class="match">This study was undertaken to evaluate clinical profile and outcome of</mark> <mark class="match-diff">adult</mark> <mark class="match">admitted with DHF/Dengue Shock Syndrome (DSS),</mark> dengue like illnesses</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;3</span></p>
+      <p>Abstract Objective: The number of dengue fever (DF)/dengue hemorrhagic fever (DHF) cases reported in India has risen in recent years. <mark class="match">This study was undertaken to evaluate clinical profile and outcome of</mark> <mark class="match-diff">children</mark> <mark class="match">admitted with DHF/dengue shock syndrome (DSS),</mark> in the 2006 DHF epidemic in Ludhiana, Punjab.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 19</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>&hellip; pleural effusion was noted in 15% cases and all were on right side. In a study by Dhooria et al <mark class="match">common symptoms seen were fever (91%), vomiting (41%), poor intake (21%), abdominal</mark> pain(16%) and significant bleeding (15%). Hepatomegaly was seen in 60% of cases[4]. Ratageri et al reported fever (100%), vomiting (82%), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;5</span></p>
+      <p>&hellip; least affected sub-group (3.7%). Ninety two percent of all children were of DHF and 8% cases presented in DSS. The <mark class="match">common symptoms seen were fever (91%), vomiting (41%), poor intake (21%), abdominal</mark> pain (16%) and significant bleeding (15%). Hepatomegaly was present in 60% of cases. 85% of cases had petechiae alone, 15% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>67 words</b> matched, in passages of 68 words (A) and 92 (B)</span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.39</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; Dengue is a mosquito borne viral disease caused by Dengue virus (DEN-1, 2, 3&amp;4). Dengue is endemic in more than <mark class="match">100 countries[1]. Dengue constitutes a major cause of pediatric morbidity and mortality in South East Asian countries[2]. Dengue fever (DF) has been reported from India over a</mark> longtime, <mark class="match">but dengue hemorrhagic fever (DHF) was first reported in 1963 from Calcutta city[3]. Since then several outbreaks of dengue fever have been reported from India with a major epidemic of dengue hemorrhagic fever that occurred in Delhi in 1996 when</mark> 10,252cases and 423 deaths were reported[3]. Manifestation in children and adults differ in many ways. In a study, children had &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;7-8</span></p>
+      <p><mark class="match">100 countries[1]. Dengue constitutes a major cause of pediatric morbidity and mortality in South East Asian countries[2]. Dengue fever (DF) has been reported from India over a</mark> long Original Article Iran J Pediatr Sep 2008; Vol 18 ( o 3), Pp:222-228 223 Iran J Pediatr, Vol 18 (o 3); Sep 2008 time, <mark class="match">but dengue hemorrhagic fever (DHF) was first reported in 1963 from Calcutta city[3]. Since then several outbreaks of dengue fever have been reported from India with a major epidemic of dengue hemorrhagic fever that occurred in Delhi in 1996 when</mark> 10 252 cases and 423 deaths were reported[3]. The number of DF/DHF cases and deaths reported since the epidemic has &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 19</h3>
+    <div class="metrics"><span>exact run <b>50 words</b></span>
+      <span>LCS <b>0.56</b></span><span>5-gram Jaccard <b>0.37</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; a major epidemic of dengue hemorrhagic fever that occurred in Delhi in 1996 when 10,252cases and 423 deaths were reported[3]. <mark class="match">Manifestation in children and adults differ in many ways. In a study, children had higher proportion of DHF I (42.9%) cases, whereas 51% adults were of DHF II. Some clinical manifestations, such as petechiae, melena, headache, retro-orbital pain, joint pain, myalgia, nausea and vomiting were more common in adult patients[8].</mark> This study was undertaken to evaluate clinical profile and outcome of adult admitted with DHF/Dengue Shock Syndrome (DSS), dengue like &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; Northern India[ 4-6]. The identification of dengue cases is by distinct clinical features but they can present with varied manifestations[7]. <mark class="match">Manifestation in children and adults differ in many ways. In a study, children had higher proportion of DHF I (42.9%) cases, whereas 51% adults were of DHF II. Some clinical manifestations, such as petechiae, melena, headache, retro-orbital pain, joint pain, myalgia, nausea and vomiting were more common in adult patients[8].</mark> Signs found commonly in children were epistaxis, oliguria, and liver enlargement. Hemoconcentration, thrombocytopenia, increased alanine aminotransferase, and longer prothrombin time &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>14 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; manifestations, such as petechiae, melena, headache, retro-orbital pain, joint pain, myalgia, nausea and vomiting were more common in adult patients[8]. <mark class="match">This study was undertaken to evaluate clinical profile and outcome of</mark> <mark class="match-diff">adult</mark> <mark class="match">admitted with</mark> DHF/Dengue Shock Syndrome (DSS), dengue like illnesses</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; children[8]. Dengue remains a puzzling disease in many aspects, such as the virus-vector and host-virus relationship, and clinical expression variability[9]. <mark class="match">This study was undertaken to evaluate clinical profile and outcome of</mark> <mark class="match-diff">children</mark> <mark class="match">admitted with</mark> DHF/ Dengue Shock Syndrome(DSS), in the DHF epidemic in Ludhiana in 2006.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 19</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>&hellip; 10.5% cases had platelets less than 20,000/cumm. In the study by Dhooria et al on DHF cases all patients had <mark class="match">platelet counts less than 100,000/cumm (part of case definition of</mark> DHF), while 59% of cases had</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10</span></p>
+      <p>&hellip; addition to the previously mentioned criteria, the presence of hypotension or narrow pulse pressure was required. Thrombocytopenia was defined as <mark class="match">platelet counts less than 100,000/cumm (part of case definition of</mark> DHF) and was further categorized, depending on severity as those with platelet count less than 50,000/cumm and with platelet count &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 19</h3>
+    <div class="metrics"><span>5 runs, <b>98 words</b> matched, in passages of 115 words (A) and 155 (B)</span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.32</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p>&hellip; pulse pressure (&lt;20mmHg) c. Hypotension for age (Sys Press&lt;80mmHg for &lt;5yrs, &lt;90mmHg for&gt;5yrs) d. Cold, clammy skin e. Restlessness Thrombocytopenia <mark class="match">was further categorized, depending on severity as those with platelet count less than 50,000/cumm and with platelet</mark> countless than 20,000/ cumm. <mark class="match">Disease severity was assessed according to the WHO grading system: - Grade I: Positive tourniquet test - Grade II: Spontaneous bleeding - Grade III: Circulatory failure - Grade IV: Undetectable blood pressure and pulse Grades III and IV DHF also referred to as DSS.</mark> <mark class="match">Hemoglobin, hematocrit, platelet count and total leukocyte count was done in all cases.</mark> <mark class="match">Platelet count was monitored as and when required in certain cases. Liver function test,</mark> renal function test were done in all those cases where it was possible. <mark class="match">Chest X-ray and ultrasound abdomen was done in some patients.</mark> Serological diagnosis</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;10-11</span></p>
+      <p>&hellip; pulse pressure was required. Thrombocytopenia was defined as platelet counts less than 100,000/cumm (part of case definition of DHF) and <mark class="match">was further categorized, depending on severity as those with platelet count less than 50,000/cumm and with platelet</mark> count less than 20,000/ cumm. Of these 81 patients, 6 fulfilled the criteria for the diagnosis of DSS. All patients underwent a detailed clinical evaluation and relevant investigations. <mark class="match">Disease severity was assessed according to the WHO grading system: - Grade I: Positive tourniquet test - Grade II: Spontaneous bleeding - Grade III: Circulatory failure - Grade IV: Undetectable blood pressure and pulse Grades III and IV DHF also referred to as DSS.</mark> All children were managed with fluids and blood products according to standard WHO guidelines. Severe cases of DHF were admitted in PICU. <mark class="match">Hemoglobin, hematocrit, platelet count and total leukocyte count was done in all cases.</mark> Hemoconcentration was detected by serial hematocrit measurement. <mark class="match">Platelet count was monitored as and when required in certain cases. Liver function test,</mark> <mark class="match">chest X-ray and ultrasound abdomen was done in some patients.</mark> Other investigations like renal function tests, blood gas analysis, blood culture etc. were done according to clinical condition. Serological diagnosis &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 19</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6</span></p>
+      <p>was carried out with IgM ELISA. <mark class="match">Patients in whom the serological tests were negative but presented with characteristic features of</mark> DHF or DSS, were classified under Viral Hemorrhagic Fever and those with features of dengue fever were classified as Dengue &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;11</span></p>
+      <p>&hellip; to clinical condition. Serological diagnosis was carried out with Panbio IgM Capture ELISA with antibody titres (&gt;1.1) interpreted as positive-results. <mark class="match">Patients in whom the serological tests were negative but presented with characteristic features of</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 19</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>&hellip; pleural effusion was noted in 15% cases and all were on right side. In a study by Dhooria et al <mark class="match">common symptoms seen were fever (91%), vomiting (41%), poor intake (21%), abdominal</mark> pain(16%) and significant bleeding (15%). Hepatomegaly was seen in 60% of cases[4]. Ratageri et al reported fever (100%), vomiting (82%), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;13</span></p>
+      <p>&hellip; least affected sub-group with 3 cases (3.7%) all of which survived. The youngest child affected was 9 months old. The <mark class="match">common symptoms seen were fever (91%), vomiting (41%), poor intake (21%), abdominal</mark> pain (16%) and significant bleeding (15%). The mean duration of fever was 5.08 days. Hepatomegaly was present in 60% of &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>20 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; than 50,000/cumm and 10.5% cases had platelets less than 20,000/cumm. In the study by Dhooria et al on DHF cases <mark class="match">all patients had platelet counts less than 100,000/cumm (part of case definition of</mark> <mark class="match-diff">DHF), while 59%</mark> <mark class="match">of cases had platelet</mark> cout less than 50,000/cumm. There was poor correlation between thrombocytopenia and bleeding diathesis indicating thereby that the abnormal platelet aggregation &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;14</span></p>
+      <p>&hellip; 35.5 (SD=3.92) gm%. The mean platelet count was 51,333 (SD=26,187)/cumm. Hematocrit more than 40% was seen in 27% of cases. <mark class="match">All patients had platelet counts less than 100,000/cumm (part of case definition of</mark> <mark class="match-diff">DHF). Forty-one percent</mark> <mark class="match">of cases had platelet</mark> count more than 50,000/cumm while 59% of cases had platelet count less than 50,000/cumm. Platelet counts was below 20,000/cumm in &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 19</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>&hellip; failure (73%), electrolyte imbalances (80%) and shock (40%) as factors contributing to encephalopathy [23]. In study by Dhooria et al, <mark class="match">of the 3 patients (3.7%) which presented with altered sensorium, 1 patient had persistent low</mark> GSC and seizures in spite of correction of shock[4]. Soloman et al found that altered consciousness and convulsions are the &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;17</span></p>
+      <p>&hellip; fulfilled the criteria for ARDS, both presented with DSS and expired. Three children required assisted ventilation, 2 patients had ARDS. <mark class="match">Of the 3 patients (3.7%) which presented with altered sensorium, 1 patient had persistent low</mark> Glasgow Coma Scale and seizures despite correction of shock. Dengue encephalopathy was suspected in view of normal metabolic profile and &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>25 words</b> matched, in passages of 26 words (A) and 32 (B)</span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>Discussion In this study most of the cases were between 18- 90 yrs of age. <mark class="match">In a study by Faridi et al, 76 % of all cases of DHF</mark> /DSS[10]. <mark class="match">In a study by Anju et al, 45% cases presented with</mark> DHF/DSS[11]. In our study, Dengue fever was present in 27 cases of IgM Positive out of 57 final diagnosed cases. &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;20</span></p>
+      <p>&hellip; (DHF) most of the cases (91%) were of less than 6 yrs of age. Only 3.7% of cases were infants. <mark class="match">In a study by Faridi et al, 76 % of all cases of DHF</mark> /DSS were aged 6 years or more[10]. <mark class="match">In a study by Anju et al, 45% cases presented with</mark> DHF/DSS at the age of 6 years or less of which 9% of cases were infants[11]. In our study, 92% &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>85 words</b> matched, in passages of 85 words (A) and 96 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.40</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>&hellip; DHF I, III &amp; IV each were present in near 5% of cases. In a study by Dhooria et al <mark class="match">92% of cases presented in Grade II and 7.4% cases presented in Grade III of WHO classification. No patient presented in Grade IV severity. Patients with Grade I disease did not require</mark> <mark class="match-diff">admission[4].</mark> <mark class="match">In a study by Ratageri et al, dengue fever was present in 18%, DHF in 60% and DSS in 22% of cases[9]. In a study of 134 cases by Anju et al 67% of cases were of DHF whereas remaining 33%</mark> <mark class="match">were of DSS[11]. In this study, common symptoms seen were fever</mark> with chills n rigors(57.5%), fever without chills n rigors in 42.5% cases, vomiting (23%), bodyache (37.5%), abdominal pain (37.5%), headache &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;20-21</span></p>
+      <p>&hellip; with DHF/DSS at the age of 6 years or less of which 9% of cases were infants[11]. In our study, <mark class="match">92% of cases presented in Grade II and 7.4% cases presented in Grade III of WHO classification. No patient presented in Grade IV severity. Patients with Grade I disease did not require</mark> <mark class="match-diff">admission.</mark> <mark class="match">In a study by Ratageri et al, dengue fever was present in 18%, DHF in 60% and DSS in 22% of cases[9]. In a study of 134 cases by Anju et al 67% of cases were of DHF whereas remaining 33%</mark> 226 Dengue Hemorrhagic Fever in North India; GS Dhooria, et al <mark class="match">were of DSS[11]. In this study, common symptoms seen were fever</mark> (91%), vomiting (41%), poor intake (21%), abdominal pain(16%) and significant bleeding (15%). Hepatomegaly was seen in 60% of our cases. &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>56 words</b> matched, in passages of 57 words (A) and 58 (B)</span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;14</span></p>
+      <p>&hellip; pleural effusion was noted in 15% cases and all were on right side. In a study by Dhooria et al <mark class="match">common symptoms seen were fever (91%), vomiting (41%), poor intake (21%), abdominal pain(16%) and significant bleeding (15%). Hepatomegaly was seen in 60% of</mark> cases[4]. <mark class="match">Ratageri et al reported fever (100%), vomiting (82%), abdominal pain (61%), restlessness (65%), headache (22%), and hepatomegaly (87%)[9]. The mean duration of fever prior to admission was 5.47 days (2-12 days)[9] which was</mark> 6 days(2-15 days) in our study. In a study by Kabra et al pleural effusion occurred in 19 patients (90%/o), &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;21</span></p>
+      <p>226 Dengue Hemorrhagic Fever in North India; GS Dhooria, et al were of DSS[11]. In this study, <mark class="match">common symptoms seen were fever (91%), vomiting (41%), poor intake (21%), abdominal pain(16%) and significant bleeding (15%). Hepatomegaly was seen in 60% of</mark> our cases. <mark class="match">Ratageri et al reported fever (100%), vomiting (82%), abdominal pain (61%), restlessness (65%), headache (22%), and hepatomegaly (87%)[9]. The mean duration of fever prior to admission was 5.47 days (2-12 days)[9] which was</mark> similar to our study. The most common bleeding manifestation was petechiae seen in 85% of cases. Significant bleeding was seen &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 19</h3>
+    <div class="metrics"><span>3 runs, <b>230 words</b> matched, in passages of 234 words (A) and 241 (B)</span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.59</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>&hellip; at injection site (5%) was seen. In a study by Dhooria et al petechiae was seen in 85% of cases, <mark class="match">melena (6%), ecchymosis (2.5%) and epistaxis</mark> <mark class="match-diff">(2.5%)[4].</mark> <mark class="match">In a study by Ratageri et al, common bleeding manifestations were GI bleeding (22%) and petechiae (18%)[9]. Gastrointestinal tract was reported as the commonest site of bleeding (61%) in a study by Ahmed et al[13] as well as Rachel et al[12]. In our study, gastrointestinal bleeding in the form of</mark> melena, hematochezia <mark class="match">and hematemesis was seen in</mark> <mark class="match-diff">25%</mark> <mark class="match">of cases. Gastrointestinal bleeding is secondary to microvascular damage leading to increased permeability (particularly when platelet function is decreased) or actual disruption and local</mark> <mark class="match-diff">hemorrhage[14]</mark> <mark class="match">The main pathogenic feature of dengue is an increase in vascular permeability leading to loss of plasma from blood vessels, which causes hemoconcentration, low blood pressure and shock. This may also be accompanied by hemostatic abnormalities such as thrombocytopenia, vascular changes and coagulopathy[15]. A drop in platelet count to below 100,000/cumm and an increase of 20% or more in the hematocrit, both resulting from increased vascular permeability, are consistent findings. Other signs of plasma leakage include pleural effusion, ascites and hypoproteinemia. In the study the mean hematocrit at presentation was</mark> 28.3 gm% <mark class="match">and since preillness hematocrit was not known it was difficult to document hemoconcentration. These observations suggest that hemoconcentration may not be a good indicator for diagnosis and monitoring of fluid if pre-illness hematocrit is not known, particularly because there is a high prevalence of anemia in the population[13]. In the current study,</mark> out of 40 cases only 6 patients (15.5%) had platelet count over 1,00,000/cumm and 50% cases had platelet count less &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;21-22</span></p>
+      <p>&hellip; The most common bleeding manifestation was petechiae seen in 85% of cases. Significant bleeding was seen in the form of <mark class="match">melena (6%), ecchymosis (2.5%) and epistaxis</mark> <mark class="match-diff">(2.5%).</mark> <mark class="match">In a study by Ratageri et al, common bleeding manifestations were GI bleeding (22%) and petechiae (18%)[9]. Gastrointestinal tract was reported as the commonest site of bleeding (61%) in a study by Ahmed et al[13] as well as Rachel et al[12]. In our study, gastrointestinal bleeding in the form of</mark> melena <mark class="match">and hematemesis was seen in</mark> <mark class="match-diff">7.4%</mark> <mark class="match">of cases. Gastrointestinal bleeding is secondary to microvascular damage leading to increased permeability (particularly when platelet function is decreased) or actual disruption and local</mark> <mark class="match-diff">hemorrhage[14].</mark> <mark class="match">The main pathogenic feature of dengue is an increase in vascular permeability leading to loss of plasma from blood vessels, which causes hemoconcentration, low blood pressure and shock. This may also be accompanied by hemostatic abnormalities such as thrombocytopenia, vascular changes and coagulopathy[15]. A drop in platelet count to below 100,000/cumm and an increase of 20% or more in the hematocrit, both resulting from increased vascular permeability, are consistent findings. Other signs of plasma leakage include pleural effusion, ascites and hypoproteinemia. In the study the mean hematocrit at presentation was</mark> 35.5 gm%. Only 27% cases had hematocrit more than 40% <mark class="match">and since preillness hematocrit was not known it was difficult to document hemoconcentration. These observations suggest that hemoconcentration may not be a good indicator for diagnosis and monitoring of fluid if pre-illness hematocrit is not known, particularly because there is a high prevalence of anemia in the population[13]. In the current study,</mark> all patients had platelet counts less than 100,000/cumm (part of case definition of DHF), while 59% of cases had platelet &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 19</h3>
+    <div class="metrics"><span>near-exact run <b>24 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15-16</span></p>
+      <p>&hellip; than 50,000/cumm and 10.5% cases had platelets less than 20,000/cumm. In the study by Dhooria et al on DHF cases <mark class="match">all patients had platelet counts less than 100,000/cumm (part of case definition of DHF), while 59% of cases had platelet</mark> <mark class="match-diff">cout</mark> <mark class="match">less than 50,000/cumm.</mark> There was poor correlation between thrombocytopenia and bleeding diathesis indicating thereby that the abnormal platelet aggregation rather than reduction in &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>hematocrit is not known, particularly because there is a high prevalence of anemia in the population[13]. In the current study, <mark class="match">all patients had platelet counts less than 100,000/cumm (part of case definition of DHF), while 59% of cases had platelet</mark> <mark class="match-diff">count</mark> <mark class="match">less than 50,000/cumm.</mark> Twelve children had platelet counts below 20,000/cumm but only one child had evidence of spontaneous bleeding. Although thrombocytopenia was a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 19</h3>
+    <div class="metrics"><span>exact run <b>35 words</b></span>
+      <span>LCS <b>0.51</b></span><span>5-gram Jaccard <b>0.35</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>platelet cout less than 50,000/cumm. There was poor correlation between thrombocytopenia and bleeding diathesis <mark class="match">indicating thereby that the abnormal platelet aggregation rather than reduction in absolute numbers was the cause of bleeding diathesis. In the study by Kamath et al, platelet counts less than 50,000/cumm were noted in 62.3%[16].</mark> Dengue infection can cause neurological manifestation ranging from nonspecific symptoms to encephalitis and rarely GuillainBarre Syndrome[17]. Apart from abnormal neurology &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>&hellip; constant finding, there was poor correlation between thrombocytopenia and bleeding diathesis. No correlation was found between platelet count and ecchymosis, <mark class="match">indicating thereby that the abnormal platelet aggregation rather than reduction in absolute numbers was the cause of bleeding diathesis. In the study by Kamath et al, platelet counts less than 50,000/cumm were noted in 62.3%[16].</mark> DHF patients with a platelet count less than 50,000/cumm were found to have a six-fold higher mortality than those with &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 19</h3>
+    <div class="metrics"><span>2 runs, <b>89 words</b> matched, in passages of 89 words (A) and 99 (B)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.36</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>&hellip; cause of bleeding diathesis. In the study by Kamath et al, platelet counts less than 50,000/cumm were noted in 62.3%[16]. <mark class="match">Dengue infection can cause neurological manifestation ranging from</mark> <mark class="match-diff">nonspecific</mark> <mark class="match">symptoms to encephalitis and rarely GuillainBarre</mark> <mark class="match-diff">Syndrome[17].</mark> <mark class="match">Apart from abnormal neurology secondary to cerebral hypoperfusion on account of shock other significant</mark> <mark class="match">reasons for neurological presentations include cerebral edema, direct neurotropic effect of dengue virus resulting in encephalitis/ encephalopathy, or secondary to hepatic dysfunction and metabolic derangements such as hypoglycemia and</mark> <mark class="match-diff">hyponatremia[18-21].</mark> <mark class="match">Encephalopathy is known to occur in 0.5% of patients with</mark> <mark class="match-diff">DHF[22].</mark> <mark class="match">Malavige et al reported acute liver failure (73%), electrolyte imbalances (80%) and shock (40%) as factors contributing to</mark> encephalopathy [23]. In study by Dhooria et al, of the 3 patients (3.7%) which presented with altered sensorium, 1 patient &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22-23</span></p>
+      <p>&hellip; been correlated with disease severity[19]. In our study, out of 5 patients with significant hyponatremia, 3 patients had poor outcome. <mark class="match">Dengue infection can cause neurological manifestation ranging from</mark> <mark class="match-diff">non-specific</mark> <mark class="match">symptoms to encephalitis and rarely GuillainBarre</mark> <mark class="match-diff">Syndrome[20].</mark> <mark class="match">Apart from abnormal neurology secondary to cerebral hypoperfusion on account of shock other significant</mark> 227 Iran J Pediatr, Vol 18 (o 3); Sep 2008 <mark class="match">reasons for neurological presentations include cerebral edema, direct neurotropic effect of dengue virus resulting in encephalitis/ encephalopathy, or secondary to hepatic dysfunction and metabolic derangements such as hypoglycemia and</mark> <mark class="match-diff">hyponatremia[21-24].</mark> <mark class="match">Encephalopathy is known to occur in 0.5% of patients with</mark> <mark class="match-diff">DHF[25].</mark> <mark class="match">Malavige et al reported acute liver failure (73%), electrolyte imbalances (80%) and shock (40%) as factors contributing to</mark> encephalopathy[26]. In our study, of the 3 patients (3.7%) which presented with altered sensorium, 1 patient had persistent low GSC &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 19</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16</span></p>
+      <p>&hellip; failure (73%), electrolyte imbalances (80%) and shock (40%) as factors contributing to encephalopathy [23]. In study by Dhooria et al, <mark class="match">of the 3 patients (3.7%) which presented with altered sensorium, 1 patient had persistent low GSC and seizures</mark> in spite of correction of shock[4]. Soloman et al found that altered consciousness and convulsions are the major manifestations of &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;23</span></p>
+      <p>&hellip; al reported acute liver failure (73%), electrolyte imbalances (80%) and shock (40%) as factors contributing to encephalopathy[26]. In our study, <mark class="match">of the 3 patients (3.7%) which presented with altered sensorium, 1 patient had persistent low GSC and seizures</mark> inspite of correction of shock. Dengue encephalopathy was suspected in view of normal metabolic profile and CSF examination. Two of &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemannian manifolds with a semi-symmetr (75 shingle matches)</title>
+<style>
+:root {
+  --bg: #f2f4ef; --surface: #ffffff; --surface-2: #eceee7;
+  --ink: #1a1f1a; --ink-muted: #565f57; --border: #d7dbd0;
+  --accent: #a8641f; --accent-strong: #7c4a15;
+  --diff-a: #b6472f; --diff-a-bg: #fbe9e4;
+  --diff-b: #2f7a4a; --diff-b-bg: #e6f3e9;
+  --match-ink: #6b5600; --match-bg: #fdeaa0;
+  --match-diff-ink: #7a1710; --match-diff-bg: #f6c9c0;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+    --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+    --accent: #d99a4e; --accent-strong: #f0b46a;
+    --diff-a: #e2897a; --diff-a-bg: #3a221e;
+    --diff-b: #83c99a; --diff-b-bg: #1c3323;
+    --match-ink: #f0d878; --match-bg: #4a3d10;
+    --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14170f; --surface: #1c2016; --surface-2: #242a1c;
+  --ink: #e9ede4; --ink-muted: #a2ab98; --border: #333a29;
+  --accent: #d99a4e; --accent-strong: #f0b46a;
+  --diff-a: #e2897a; --diff-a-bg: #3a221e;
+  --diff-b: #83c99a; --diff-b-bg: #1c3323;
+  --match-ink: #f0d878; --match-bg: #4a3d10;
+  --match-diff-ink: #f5b3a4; --match-diff-bg: #4a1e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.lede { max-width: 760px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-strong); margin: 0 0 0.9rem;
+}
+.classification {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.3rem 0.85rem; margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15; margin: 0 0 1rem; text-wrap: balance;
+}
+.dek {
+  font-size: 1.05rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 2.5rem;
+}
+.dek a { color: var(--accent-strong); }
+.source-note {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0.9rem 0 2.5rem;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+.source-note a { color: var(--accent-strong); }
+
+/* --whole-document: one continuous diff of both papers, not N per-run exhibits. */
+.wdd {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.5rem 1.7rem; font-size: 0.94rem; line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.wdd p { margin: 0 0 0.95rem; }
+.wdd p:last-child { margin-bottom: 0; }
+.wdd .same { background: var(--match-bg); color: var(--match-ink); }
+.wdd .shared-weak { background: var(--surface-2); color: var(--ink-muted); }
+.wdd del { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd ins { background: var(--diff-b-bg); color: var(--diff-b); text-decoration: none; }
+.wdd details { margin: 0 0 0.95rem; }
+.wdd summary {
+  cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ink-muted); padding: 0.2rem 0;
+}
+.wdd-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.1rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted);
+}
+.wdd-legend b { font-weight: 400; padding: 0 0.35em; }
+.wdd-legend .same-key { background: var(--match-bg); color: var(--match-ink); }
+.wdd-legend .weak-key { background: var(--surface-2); color: var(--ink-muted); }
+.wdd-legend .del-key { background: var(--diff-a-bg); color: var(--diff-a); text-decoration: line-through; }
+.wdd-legend .ins-key { background: var(--diff-b-bg); color: var(--diff-b); }
+.wdd-caveat {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 1.1rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.9rem;
+}
+
+.comparison {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.1rem; align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+@media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .connector { display: none; } }
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.25rem 1.35rem;
+}
+.paper-card .role {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.55rem;
+}
+.paper-card .role.later { color: var(--diff-a); }
+.paper-card h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance;
+}
+.paper-card .meta {
+  font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 0.35rem;
+}
+.paper-card a.doi {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-strong);
+  word-break: break-all;
+}
+.connector {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); color: var(--ink-muted); font-size: 1.3rem;
+}
+
+.summary-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; align-items: baseline;
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; margin-bottom: 2.75rem;
+}
+.summary-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.actions {
+  margin-bottom: 2.75rem;
+}
+.actions .actions-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem;
+}
+.actions pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0.7rem 0.9rem; margin: 0 0 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
+}
+.actions pre .comment { color: var(--ink-muted); }
+
+.exhibit { margin-bottom: 2.75rem; }
+.exhibit-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; max-width: 760px; margin-inline: auto;
+}
+.exhibit-head h3 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0;
+}
+.metrics {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+  display: flex; gap: 1rem; font-variant-numeric: tabular-nums;
+}
+.metrics b { color: var(--ink); font-weight: 600; }
+
+.passage-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start;
+}
+@media (max-width: 760px) { .passage-pair { grid-template-columns: 1fr; } }
+.passage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1.1rem 1.25rem; min-width: 0;
+}
+.passage .label {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+.passage .label .idx { font-variant-numeric: tabular-nums; }
+.passage p { margin: 0; font-size: 0.97rem; overflow-wrap: break-word; }
+.passage.earlier { border-top: 3px solid var(--diff-a); }
+.passage.later { border-top: 3px solid var(--diff-b); }
+mark.match { background: var(--match-bg); color: var(--match-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; }
+mark.match-diff { background: var(--match-diff-bg); color: var(--match-diff-ink); padding: 0.03em 0.1em; border-radius: 2px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--ink-muted); font-family: var(--font-mono);
+}
+
+.shots { display: flex; flex-direction: column; gap: 0.35rem; }
+.shots a { display: contents; }
+.shots img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border);
+  background: #fff; }
+.shot-break { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  margin: 0.15rem 0; text-align: center; }
+.locate-note { font-size: 0.8rem; color: var(--ink-muted); margin: 0.55rem 0 0;
+  border-left: 2px solid var(--border); padding-left: 0.6rem; }
+.passage .shot-text { font-size: 0.92rem; margin-top: 0.5rem; }
+.title-shots { margin-bottom: 2.75rem; }
+.passage-pair.stacked { grid-template-columns: 1fr; gap: 1rem; }
+.omitted-note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);
+  text-align: center; margin: 0 0 2.75rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice" role="note" style="border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;background:rgba(181,101,29,.08);line-height:1.5"><p style="margin:0 0 .5rem"><strong>Not an accusation.</strong> <strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has reviewed it. This page shows which passages the two articles share, nothing more.</p><p style="margin:0 0 .5rem">No person has checked it, the AI and the measurements can both be wrong, and the authors have not been asked for their side. Text in common between two articles has many legitimate explanations: the same authors publishing under different name forms or affiliations, an earlier or later version of the same work, reuse the publisher or authors permitted, quotation with a citation, a shared template or standard text, or an error in the index, in the metadata or in which PDF was retrieved. Nothing here says or implies that any author, editor, journal or publisher did anything wrong, and nothing here should be cited as evidence that they did without reading both articles in full.</p><p style="margin:0">If you are an author of a listed article and it is listed in error, or this page leaves out context that matters, please <a href="https://github.com/arthurjohnston/dupefinder/issues">open an issue</a> and it will be corrected or removed.</p></div>
+  <div class="lede">
+    
+    <p class="eyebrow">Text-overlap comparison</p>
+    <h1>Riemannian manifolds with a semi-symmetric metric connection satisfying some semisymmetry conditions &harr; SOME SEMISYMMETRY CONDITIONS ON RIEMANNIAN MANIFOLDS</h1>
+    
+    
+    <div class="comparison">
+      <div class="paper-card"><p class="role ">PAPER A</p><h2>Riemannian manifolds with a semi-symmetric metric connection satisfying some semisymmetry conditions</h2><p class="meta">Murathan, C, Özgür, C &middot; 2008</p><a class="doi" href="https://doi.org/10.3176/proc.2008.4.02">doi.org/10.3176/proc.2008.4.02</a></div>
+      <div class="connector">&harr;</div>
+      <div class="paper-card"><p class="role ">PAPER B</p><h2>SOME SEMISYMMETRY CONDITIONS ON RIEMANNIAN MANIFOLDS</h2><p class="meta">Ahmet Yıldız, Azime Ç Etinkaya &middot; n.d.</p></div>
+    </div>
+    <div class="summary-bar"><span>shared text <strong>38%</strong> of doi:10.3176/proc.2008.4.02 &middot; <strong>29%</strong> of doi:gi:9bba79e283c57698a980b31a31f0c06884f8e4bd</span> <span>matched words <strong>873</strong></span> 
+      
+      <span>near-exact shingle runs (10+ words) <strong>75</strong></span>
+    </div>
+    
+  </div>
+  
+<style>
+.pubpeer-box { border: 2px solid var(--accent, #2b6cb0); border-radius: 8px; padding: 12px 16px; margin: 16px auto;
+  max-width: 760px; box-sizing: border-box; }
+.pubpeer-box h3 { margin: 0 0 6px; }
+.pubpeer-box p { margin: 4px 0; }
+.pubpeer-box textarea { width: 100%; box-sizing: border-box; min-height: 16em; font: 13px/1.4 ui-monospace, monospace;
+  background: inherit; color: inherit; border: 1px solid #8888; border-radius: 4px; padding: 8px; }
+.pubpeer-box button { margin-top: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.pubpeer-box #pp-copied { margin-left: 8px; }
+.pubpeer-box .pp-shot { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #8888;
+  background: #fff; }
+</style>
+
+<div class="exhibit-head" style="margin-top:0.5rem;">
+  <h3>Near-exact word-shingle matches (10+ consecutive words, allowing substituted words within a run)</h3>
+  <div class="metrics"><span><b>75</b> runs found (top 63 by length shown)</span></div>
+</div>
+  
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 1 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>Received 8 May 2008, in revised form 18 August 2008 Abstract. We study Riemannian manifolds <mark class="match">M admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection</mark> <mark class="match-diff">e∇such</mark> <mark class="match">that the vector field U is a parallel unit vector field with respect to the Levi-Civita connection ∇.</mark> We prove that R· ̃R = 0 if and only if M is semisymmetric; if ̃R·R = 0 or R· &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>Abstract. We study a Riemannian manifold <mark class="match">M admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection</mark> <mark class="match-diff">̃∇such</mark> <mark class="match">that the vector field U is a parallel unit vector field with respect to the Levi-Civita connection ∇.</mark> Firstly, we show that if M is projectively flat with respect to the semisymmetric metric connection ̃∇then M is a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 2 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.45</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>Proposition 4.1. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>Abstract. We study a Riemannian manifold M admitting a semisymmetric metric connection ̃∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Firstly, we show that if M is projectively flat with respect to the semisymmetric metric connection ̃∇then M is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 3 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) be a semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric connection. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>Abstract. We study a Riemannian manifold M admitting a semisymmetric metric connection ̃∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Firstly, we show that if M is projectively flat with respect to the semisymmetric metric connection ̃∇then M is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 4 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.12</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37</span></p>
+      <p>Theorem 4.4. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R· ̃R− ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>Abstract. We study a Riemannian manifold M admitting a semisymmetric metric connection ̃∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Firstly, we show that if M is projectively flat with respect to the semisymmetric metric connection ̃∇then M is &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 5 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>eR(X,Y,Z,W) = R(X,Y,Z,W)−θ(Y,Z)g(X,W) +θ(X,Z)g(Y,W)−g(Y,Z)θ(X,W) +g(X,Z)θ(Y,W), (5) where θ(X,Y) = g(AX,Y) = (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita</mark> connection, i.e., ∇U = 0 and ∥U∥= 1. Then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>Abstract. We study a Riemannian manifold M admitting a semisymmetric metric connection ̃∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita</mark> connection ∇. Firstly, we show that if M is projectively flat with respect to the semisymmetric metric connection ̃∇then M &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 6 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>&hellip; 2008, 57, 4, 210–216 Theorem 4.2. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇.</mark> Then R· ̃R = 0 if and only if M is semisymmetric.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;1</span></p>
+      <p>Abstract. We study a Riemannian manifold M admitting a semisymmetric metric connection ̃∇such that the vector field U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇.</mark> Firstly, we show that if M is projectively flat with respect to the semisymmetric metric connection ̃∇then M is a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 7 of 63</h3>
+    <div class="metrics"><span>2 runs, <b>110 words</b> matched, in passages of 111 words (A) and 113 (B)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.17</b></span><span>5-gram Jaccard <b>0.50</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;3-5</span></p>
+      <p>Key words: Levi-Civita connection, semi-symmetric metric connection, conformally flat manifold, quasi-Einstein manifold. <mark class="match">1. INTRODUCTION Let ̃∇be a linear connection in an n-dimensional differentiable manifold M. The torsion tensor T is given by</mark> <mark class="match-diff">T (X,Y)</mark> <mark class="match">= ̃∇XY − ̃∇YX</mark> −[X,Y]. <mark class="match">The connection ̃∇is symmetric if its torsion tensor T vanishes, otherwise it is non-symmetric. If there is a Riemannian metric</mark> <mark class="match-diff">g</mark> <mark class="match">in M such that</mark> <mark class="match-diff">̃∇g</mark> <mark class="match">= 0, then the connection ̃∇is a metric connection, otherwise it is non-metric</mark> <mark class="match-diff">[19].</mark> <mark class="match">It is well known that a linear connection is symmetric and metric if and only if it is the Levi-Civita connection. Hayden</mark> <mark class="match-diff">[9]</mark> <mark class="match">introduced a metric connection ̃∇with a non-zero torsion on a Riemannian manifold. Such a connection is called a Hayden connection. In</mark> [8,13], Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable manifold. A linear connection is &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;2-4</span></p>
+      <p><mark class="match">1. Introduction Let ̃∇be a linear connection in an n-dimensional differentiable manifold M. The torsion tensor T is given by</mark> <mark class="match-diff">T(X, Y)</mark> <mark class="match">= ̃∇XY − ̃∇YX</mark> −[X, Y] . <mark class="match">The connection ̃∇is symmetric if its torsion tensor T vanishes, otherwise it is non-symmetric. If there is a Riemannian metric</mark> <mark class="match-diff"></mark> <mark class="match">in M such that</mark> <mark class="match-diff">̃∇</mark> <mark class="match">= 0, then the connection ̃∇is a metric connection, otherwise it is non-metric</mark> <mark class="match-diff">[24].</mark> <mark class="match">It is well known that a linear connection is symmetric and metric if and only if it is the Levi-Civita connection. Hayden</mark> <mark class="match-diff">[13]</mark> <mark class="match">introduced a metric connection ̃∇with a non-zero torsion on a Riemannian manifold. Such a connection is called a Hayden connection. In</mark> [12] and [18], Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable manifold. A linear &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 8 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>34 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.61</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p>&hellip; metric connection ̃∇with a non-zero torsion on a Riemannian manifold. Such a connection is called a Hayden connection. In [8,13], <mark class="match">Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable manifold. A linear connection is said to be a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">connection if its torsion tensor T is of the form</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;4</span></p>
+      <p>&hellip; ̃∇with a non-zero torsion on a Riemannian manifold. Such a connection is called a Hayden connection. In [12] and [18], <mark class="match">Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable manifold. A linear connection is said to be a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">connection if its torsion tensor T is of the form</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 9 of 63</h3>
+    <div class="metrics"><span>2 runs, <b>81 words</b> matched, in passages of 99 words (A) and 82 (B)</span><span>substitutions <b>6</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.29</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;6-7</span></p>
+      <p>T(X,Y) = ω(Y)X −ω(X)Y, (1) where the 1-form ω is defined by ω(X) = g(X,U), <mark class="match">and U is a vector field. In</mark> <mark class="match-diff">[12],</mark> <mark class="match">Pak showed that a Hayden connection with the torsion tensor of the form</mark> <mark class="match-diff">(1)</mark> <mark class="match">is a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection. In</mark> <mark class="match-diff">[18],</mark> <mark class="match">Yano considered a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection and studied some of its properties. He proved that in order that a Riemannian manifold admits a</mark> semi-symmetric ∗Corresponding author, cozgur@balikesir.edu.tr C. Murathan and C. ̈Ozg ̈ur: Riemannian manifolds with a semi-symmetric metric connection 211 <mark class="match">metric connection whose curvature tensor vanishes, it is necessary and sufficient that the Riemannian manifold be conformally flat. For some properties of Riemannian manifolds with a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection</mark> see also [1,4,10,16,17].</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6</span></p>
+      <p>1 2 A. Yıldız and A. C ̧ etinkaya <mark class="match">and U is a vector field. In</mark> <mark class="match-diff">[17],</mark> <mark class="match">Pak showed that a Hayden connection with the torsion tensor of the form</mark> <mark class="match-diff">(1.1)</mark> <mark class="match">is a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection. In</mark> <mark class="match-diff">[23],</mark> <mark class="match">Yano considered a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection and studied some of its properties. He proved that in order that a Riemannian manifold admits a</mark> semisymmetric <mark class="match">metric connection whose curvature tensor vanishes, it is necessary and sufficient that the Riemannian manifold be conformally flat. For some properties of Riemannian manifolds with a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection</mark> (see also [1], [6], [4], [5], [7], [14], [21], [22]). Then, Murathan and ̈Ozg ̈ur [16] studied Riemannian manifolds admitting &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 10 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.36</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.5. Let (M,g) be an n &gt; 3 dimensional semisymmetric Riemannian manifold admitting a semisymmetric metric connection. If <mark class="match">U is a parallel vector field with respect to the Levi-Civita connection</mark> ∇ and ̃R· ̃R = 0, then M is conformally flat and quasi-Einstein.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6</span></p>
+      <p>&hellip; [22]). Then, Murathan and ̈Ozg ̈ur [16] studied Riemannian manifolds admitting a semisymmetric metric connection ̃∇such that the vector field <mark class="match">U is a parallel vector field with respect to the Levi-Civita connection</mark> ∇.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 11 of 63</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; authors, in this paper we consider Riemannian manifolds (M,g) admitting a semi-symmetric metric connection such that U is a unit <mark class="match">parallel vector field with respect to the Levi-Civita connection ∇.</mark> We investigate the conditions R· ̃R = 0, ̃R·R = 0, R· ̃R− ̃R·R = 0, and ̃R· ̃R = &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;6</span></p>
+      <p>&hellip; and ̈Ozg ̈ur [16] studied Riemannian manifolds admitting a semisymmetric metric connection ̃∇such that the vector field U is a <mark class="match">parallel vector field with respect to the Levi-Civita connection ∇.</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 12 of 63</h3>
+    <div class="metrics"><span>2 runs, <b>36 words</b> matched, in passages of 37 words (A) and 38 (B)</span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p><mark class="match">Motivated by the studies of the above authors, in this paper we consider Riemannian manifolds</mark> (M,g) <mark class="match">admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection such that U is a unit parallel vector field with respect to the Levi-Civita connection ∇.</mark> We investigate the conditions R· ̃R = 0, ̃R·R = 0, R· ̃R− ̃R·R = 0, and ̃R· ̃R = &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p><mark class="match">Motivated by the studies of the above authors, in this paper we consider Riemannian manifolds</mark> (M, ) <mark class="match">admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection such that U is a unit parallel vector field with respect to the Levi-Civita connection ∇.</mark> The paper is organized as follows: In Section 2 and Section 3, we give the necessary notions and results which &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 13 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>26 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.43</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;10</span></p>
+      <p><mark class="match">The paper is organized as</mark> <mark class="match-diff">follows.</mark> <mark class="match">In Section 2 and Section 3, we give the necessary notions and results which will be used in the next</mark> sections. In Section 4, we prove that R · ̃R = 0 if and only if M is semisymmetric, if &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;8</span></p>
+      <p>&hellip; a semisymmetric metric connection such that U is a unit parallel vector field with respect to the Levi-Civita connection ∇. <mark class="match">The paper is organized as</mark> <mark class="match-diff">follows:</mark> <mark class="match">In Section 2 and Section 3, we give the necessary notions and results which will be used in the next</mark> section. In the last section, firstly we show that if M is projectively flat with respect to the semisymmetric metric &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 14 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>39 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.30</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;11-12</span></p>
+      <p>2. PRELIMINARIES An n-dimensional Riemannian manifold (M,g), <mark class="match">n &gt; 2, is said to be an Einstein manifold if its Ricci tensor S satisfies the condition S =</mark> <mark class="match-diff">r ng,</mark> <mark class="match">where</mark> <mark class="match-diff">r</mark> <mark class="match">denotes the scalar curvature of M. If the Ricci tensor S is of the form</mark> S(X,Y) = ag(X,Y)+bD(X)D(Y), (2) where a,b are scalars of which b̸ = 0 and D is a non-zero 1-form, then &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;9-10</span></p>
+      <p>2. Preliminaries An n-dimensional Riemannian manifold (Mn, ), <mark class="match">n &gt; 2, is said to be an Einstein manifold if its Ricci tensor S satisfies the condition S =</mark> <mark class="match-diff">τ n,</mark> <mark class="match">where</mark> <mark class="match-diff">τ</mark> <mark class="match">denotes the scalar curvature of M. If the Ricci tensor S is of the form</mark> (2.1) S(X, Y) = a(X, Y) + bA(X)A(Y), where a, b are smooth functions and A is a non-zero 1-form &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 15 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;15</span></p>
+      <p>Q(E,T)(X1,...,Xk;X,Y) = − T((X ∧E Y)X1,X2,...,Xk) − ...−T(X1,...,Xk−1,(X ∧E Y)Xk), (4) <mark class="match">where X ∧E Y is defined by (X ∧E Y)Z =</mark> E(Y,Z)X −E(X,Z)Y. The Weyl tensor of a Riemannian manifold (M,g) is defined by</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;13</span></p>
+      <p>Q(E, T)(X1, ..., Xk; X, Y) = −T((X ∧E Y)X1, ..., Xk) −.... (2.3) −T(X1, ...Xk−1, (X ∧E Y)Xk), <mark class="match">where X ∧E Y is defined by (X ∧E Y)Z =</mark> E(Y, Z)X −E(X, Z)Y.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 16 of 63</h3>
+    <div class="metrics"><span>7 runs, <b>111 words</b> matched, in passages of 162 words (A) and 168 (B)</span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.16</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;16-18</span></p>
+      <p>C(X,Y,Z,W) = R(X,Y,Z,W)− 1 n−2 [S(Y,Z)g(X,W)−S(X,Z)g(Y,W) +g(Y,Z)S(X,W)−g(X,Z)S(Y,W)] + r (n−1)(n−2) [g(Y,Z)g(X,W)−g(X,Z)g(Y,W)], where r <mark class="match">denotes the scalar curvature of M. For n ≥4, if C = 0, the manifold is called conformally flat</mark> [19]. <mark class="match">Now we give the Lemmas which will be used in</mark> Section 4. 212 Proceedings of the Estonian Academy of Sciences, 2008, 57, 4, 210–216 Lemma 2.1. [6] Let (M,g), n ≥3, <mark class="match">be a semi-Riemannian manifold. Let at a point x ∈M be given a</mark> nonzero symmetric (0,2)-tensor <mark class="match">E and a generalized curvature tensor B such that at x the following condition is</mark> satisfied: Q(E,B) <mark class="match">= 0. Moreover, let V be a vector at x such that the scalar ρ = a(V) is non-zero, where a is a covector defined by a(X) =</mark> E(X,V), X ∈TxM. (i) If E = 1 ρ a⊗a, then at x we have ∑X,Y,Z a(X)B(Y,Z) = 0, where X,Y,Z ∈TxM. (ii) <mark class="match">If E −1</mark> <mark class="match-diff">ρ a⊗a</mark> <mark class="match">is non-zero, then at x we have B = γ</mark> 2E <mark class="match">∧E, γ ∈R. Moreover, in both cases, at x we have</mark> B·B = Q(Ric(B),B).</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;15-17</span></p>
+      <p>respectively, where τ <mark class="match">denotes the scalar curvature of M. For n ≥4, if C = 0, the manifold is called conformally flat</mark> [24]. If P = 0, the manifold is called projectively flat. <mark class="match">Now we give the Lemmas which will be used in</mark> the last section. Lemma 2.1. [10] Let (Mn, ), n ⩾3, <mark class="match">be a semi-Riemannian manifold. Let at a point x ∈M be given a</mark> non-zero symmetric (0, 2)-tensor <mark class="match">E and a generalized curvature tensor B such that at x the following condition is</mark> satisfied Q(E, B) <mark class="match">= 0. Moreover, let V be a vector at x such that the scalar ρ = a(V) is non-zero, where a is a covector defined by a(X) =</mark> E(X, V), X ∈TXM. i) If E = 1 ρa ⊗a, then at x we have X,Y,Za(X)B(Y, Z) = 0, where X, Y, Z ∈TXM. ii) <mark class="match">If E −1</mark> <mark class="match-diff">ρa ⊗a</mark> <mark class="match">is non-zero, then at x we have B = γ</mark> 2 E <mark class="match">∧E, γ ∈R. Moreover, in both cases, at x we have</mark> B · B = Q(Ric(B), B).</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 17 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.28</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;19</span></p>
+      <p>&hellip; be the symmetric (0,2) tensor at x ∈M defined by E = αg+βω ⊗ω, ω ∈T ∗ x M, α,β <mark class="match">∈R. If at x the curvature tensor R is expressed by R = γ</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;18</span></p>
+      <p>&hellip; the symmetric (0, 2)-tensor at x ∈M defined by E = α + βω ⊗ω, ω ∈T∗ XM, α, β <mark class="match">∈R. If at x the curvature tensor R is expressed by R = γ</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 18 of 63</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.31</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>eR(X,Y,Z,W) = R(X,Y,Z,W)−θ(Y,Z)g(X,W) +θ(X,Z)g(Y,W)−g(Y,Z)θ(X,W) +g(X,Z)θ(Y,W), (5) where θ(X,Y) = g(AX,Y) = (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). <mark class="match">Now assume that U is a parallel unit vector field with respect to the Levi-Civita</mark> connection, i.e., ∇U = 0 and ∥U∥= 1. Then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p><mark class="match">Now assume that U is a parallel unit vector field with respect to the Levi-Civita</mark> connection ∇, i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y = ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 19 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.23</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>Proposition 4.1. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection ∇,</mark> then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection ∇,</mark> i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y = ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 20 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; form 18 August 2008 Abstract. We study Riemannian manifolds M admitting a semi-symmetric metric connection e∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. We prove that R· ̃R = 0 if and only if M is semisymmetric; if ̃R·R = 0 or &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y = ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 21 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) be a semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric connection. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y = ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 22 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.41</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37</span></p>
+      <p>Theorem 4.4. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R· ̃R− ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y = ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 23 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>&hellip; 2008, 57, 4, 210–216 Theorem 4.2. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R· ̃R = 0 if and only if M is semisymmetric.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Now assume that U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y = ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 24 of 63</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.47</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22-23</span></p>
+      <p>&hellip; (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). Now assume that U is a parallel unit vector field with respect to the Levi-Civita connection, <mark class="match">i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y =</mark> ∇Xω(Y)−ω(∇XY) = 0. (6) So θ is a symmetric (0,2)-tensor field. Hence equation (5) can be written as eR = &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;22</span></p>
+      <p>Now assume that U is a parallel unit vector field with respect to the Levi-Civita connection ∇, <mark class="match">i.e., ∇U = 0 and ∥U∥= 1. Then (∇Xω)Y =</mark> ∇Xω(Y) −ω(∇XY) = 0. (3.2)</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 25 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>1</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.26</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;24</span></p>
+      <p>(g∧θ)(X,Y,Z,W) = g(Y,Z)θ(X,W)−g(X,Z)θ(Y,W) +g(X,W)θ(Y,Z)−g(Y,W)θ(X,Z). <mark class="match">Since U is a parallel unit vector field, it is easy to see that</mark> <mark class="match-diff">eR</mark> <mark class="match">is a generalized curvature tensor and it is trivial that</mark> R(X,Y)U = 0. Hence by a contraction we find S(Y,U) = ω(QY) = 0, where S denotes the Ricci tensor &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;24</span></p>
+      <p>&hellip; ⊼ θ)(X, Y, Z, W) = θ(Y, Z)(X, W) −θ(X, Z)(Y, W) + (Y, Z)θ(X, W) −(X, Z)θ(Y, W). (3.4) <mark class="match">Since U is a parallel unit vector field, it is easy to see that</mark> <mark class="match-diff">̃R</mark> <mark class="match">is a generalized curvature tensor and it is trivial that</mark> R(X, Y)U = 0. Hence by a contraction we find S(Y, U) = w(SY), where S denotes the Ricci tensor &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 26 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;24</span></p>
+      <p>&hellip; = 0, where S denotes the Ricci tensor of ∇and Q is the Ricci operator defined by g(QX,Y) = S(X,Y). <mark class="match">It is easy to see that we also have the following</mark> relations:</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;24</span></p>
+      <p>&hellip; where S denotes the Ricci tensor of ∇and S is the Ricci operator defined by (SX, Y) = S(X, Y). <mark class="match">It is easy to see that we also have the following</mark> relations [16]:</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 27 of 63</h3>
+    <div class="metrics"><span>exact run <b>16 words</b></span>
+      <span>LCS <b>0.55</b></span><span>5-gram Jaccard <b>0.33</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>Proposition 4.1. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection ∇, then</mark></p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>&hellip; M is a quasi-Einstein manifold. Proposition 4.1. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection ∇, then</mark></p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 28 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) be a semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric connection. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>&hellip; M is a quasi-Einstein manifold. Proposition 4.1. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 29 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.39</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37</span></p>
+      <p>Theorem 4.4. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R· ̃R− ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>&hellip; M is a quasi-Einstein manifold. Proposition 4.1. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 30 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; form 18 August 2008 Abstract. We study Riemannian manifolds M admitting a semi-symmetric metric connection e∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. We prove that R· ̃R = 0 if and only if M is semisymmetric; if ̃R·R = 0 or &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>&hellip; is a quasi-Einstein manifold. Proposition 4.1. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 31 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.14</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>eR(X,Y,Z,W) = R(X,Y,Z,W)−θ(Y,Z)g(X,W) +θ(X,Z)g(Y,W)−g(Y,Z)θ(X,W) +g(X,Z)θ(Y,W), (5) where θ(X,Y) = g(AX,Y) = (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita</mark> connection, i.e., ∇U = 0 and ∥U∥= 1. Then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>&hellip; is a quasi-Einstein manifold. Proposition 4.1. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita</mark> connection ∇, then</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 32 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.33</b></span><span>5-gram Jaccard <b>0.15</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>&hellip; 2008, 57, 4, 210–216 Theorem 4.2. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R· ̃R = 0 if and only if M is semisymmetric.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;34</span></p>
+      <p>&hellip; quasi-Einstein manifold. Proposition 4.1. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇. If U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 33 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>25 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.24</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>214 Proceedings of the Estonian Academy of Sciences, 2008, 57, 4, 210–216 Theorem 4.2. Let (M,g) <mark class="match">be a Riemannian manifold admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection</mark> <mark class="match-diff">and</mark> <mark class="match">U be a parallel unit vector field with respect to the Levi-Civita connection ∇. Then</mark> R· ̃R = 0 if and only if M is semisymmetric.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.2. Let (M, ) <mark class="match">be a Riemannian manifold admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection</mark> <mark class="match-diff">̃∇and</mark> <mark class="match">U be a parallel unit vector field with respect to the Levi-Civita connection ∇. Then</mark> R · ̃P = 0 if and only if M is projectively semisymmetric.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 34 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>Proposition 4.1. Let (M,g) <mark class="match">be a Riemannian manifold admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection. If</mark> <mark class="match">U</mark> <mark class="match-diff">is</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.2. Let (M, ) <mark class="match">be a Riemannian manifold admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection ̃∇and</mark> <mark class="match">U</mark> <mark class="match-diff">be</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R · ̃P = 0 if and only if M is projectively semisymmetric.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 35 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>23 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37</span></p>
+      <p>Theorem 4.4. Let (M,g) <mark class="match">be a Riemannian manifold admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection. If</mark> <mark class="match">U</mark> <mark class="match-diff">is</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R· ̃R− ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.2. Let (M, ) <mark class="match">be a Riemannian manifold admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection ̃∇and</mark> <mark class="match">U</mark> <mark class="match-diff">be</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R · ̃P = 0 if and only if M is projectively semisymmetric.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 36 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) be a semisymmetric n &gt; 3 dimensional <mark class="match">Riemannian manifold admitting a semisymmetric metric</mark> <mark class="match-diff">connection. If</mark> <mark class="match">U</mark> <mark class="match-diff">is</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.2. Let (M, ) be a <mark class="match">Riemannian manifold admitting a semisymmetric metric</mark> <mark class="match-diff">connection ̃∇and</mark> <mark class="match">U</mark> <mark class="match-diff">be</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R · ̃P = 0 if and only if M is projectively semisymmetric.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 37 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; August 2008 Abstract. We study Riemannian manifolds M admitting a semi-symmetric metric connection e∇such that the vector field U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇.</mark> We prove that R· ̃R = 0 if and only if M is semisymmetric; if ̃R·R = 0 or R· &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.2. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇.</mark> Then R · ̃P = 0 if and only if M is projectively semisymmetric.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 38 of 63</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>eR(X,Y,Z,W) = R(X,Y,Z,W)−θ(Y,Z)g(X,W) +θ(X,Z)g(Y,W)−g(Y,Z)θ(X,W) +g(X,Z)θ(Y,W), (5) where θ(X,Y) = g(AX,Y) = (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). Now assume that U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita</mark> connection, i.e., ∇U = 0 and ∥U∥= 1. Then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.2. Let (M, ) be a Riemannian manifold admitting a semisymmetric metric connection ̃∇and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita</mark> connection ∇. Then R · ̃P = 0 if and only if M is projectively semisymmetric.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 39 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.16</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) <mark class="match">be a semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric</mark> connection. If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and ̃R·R = 0, then &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40</span></p>
+      <p>Theorem 4.3. Let (Mn, ) <mark class="match">be a semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric</mark> connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. If U is a &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 40 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>3</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37-38</span></p>
+      <p>Theorem 4.4. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> <mark class="match-diff">R· ̃R− ̃R·R</mark> <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof.</mark> Using (11) and (12), we get Q(g−ω ⊗ω,R)hijklm = 0. Using the same method in the proof of Theorem 4.3, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40-41</span></p>
+      <p>&hellip; admitting a semisymmetric metric connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> <mark class="match-diff">̃P · R</mark> <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof.</mark> Since the condition ̃P · R = 0 holds on M, from (4.4),we have (P · R)hijklm = 1 n &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 41 of 63</h3>
+    <div class="metrics"><span>exact run <b>15 words</b></span>
+      <span>LCS <b>0.34</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) be a semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric connection. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40</span></p>
+      <p>&hellip; admitting a semisymmetric metric connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 42 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.48</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>Proposition 4.1. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40</span></p>
+      <p>&hellip; admitting a semisymmetric metric connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. <mark class="match">If U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 43 of 63</h3>
+    <div class="metrics"><span>exact run <b>13 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; form 18 August 2008 Abstract. We study Riemannian manifolds M admitting a semi-symmetric metric connection e∇such that the vector field <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. We prove that R· ̃R = 0 if and only if M is semisymmetric; if ̃R·R = 0 or &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40</span></p>
+      <p>&hellip; a semisymmetric metric connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 44 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.31</b></span><span>5-gram Jaccard <b>0.11</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>eR(X,Y,Z,W) = R(X,Y,Z,W)−θ(Y,Z)g(X,W) +θ(X,Z)g(Y,W)−g(Y,Z)θ(X,W) +g(X,Z)θ(Y,W), (5) where θ(X,Y) = g(AX,Y) = (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). Now assume that <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita</mark> connection, i.e., ∇U = 0 and ∥U∥= 1. Then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40</span></p>
+      <p>&hellip; a semisymmetric metric connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. If <mark class="match">U is a parallel unit vector field with respect to the Levi-Civita</mark> connection ∇and ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 45 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.09</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>&hellip; 2008, 57, 4, 210–216 Theorem 4.2. Let (M,g) be a Riemannian manifold admitting a semi-symmetric metric connection and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R· ̃R = 0 if and only if M is semisymmetric.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40</span></p>
+      <p>&hellip; metric connection ̃∇and S be the symmetric (0, 2)-tensor defined by S = α + βω ⊗ω. If U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 46 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.28</b></span><span>5-gram Jaccard <b>0.30</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32-33</span></p>
+      <p>&hellip; a semisymmetric metric connection. If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and ̃R·R <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof. Since the condition</mark> ̃R·R = 0 holds on M, from Proposition 4.1 we have Q(g−ω ⊗ω,R)hijklm = 0. (14) So we have two &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;40-41</span></p>
+      <p>&hellip; βω ⊗ω. If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and ̃P · R <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof. Since the condition</mark> ̃P · R = 0 holds on M, from (4.4),we have (P · R)hijklm = 1 n −1Q( −ω ⊗ω, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 47 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>29 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.27</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32</span></p>
+      <p>Theorem 4.3. Let (M,g) <mark class="match">be a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric</mark> <mark class="match-diff">connection. If</mark> <mark class="match">U</mark> <mark class="match-diff">is</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47</span></p>
+      <p>8 A. Yıldız and A. C ̧ etinkaya Theorem 4.4. Let (Mn, ) <mark class="match">be a</mark> <mark class="match-diff">Ricci-semisymmetric</mark> <mark class="match">n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric</mark> <mark class="match-diff">connection ̃∇and</mark> <mark class="match">U</mark> <mark class="match-diff">be</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> R · ̃P − ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 48 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>22 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.29</b></span><span>5-gram Jaccard <b>0.18</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37</span></p>
+      <p>Theorem 4.4. Let (M,g) be a <mark class="match">Riemannian manifold admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection. If</mark> <mark class="match">U</mark> <mark class="match-diff">is</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> R· ̃R− ̃R·R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47</span></p>
+      <p>8 A. Yıldız and A. C ̧ etinkaya Theorem 4.4. Let (Mn, ) be a Ricci-semisymmetric n &gt; 3 dimensional <mark class="match">Riemannian manifold admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection ̃∇and</mark> <mark class="match">U</mark> <mark class="match-diff">be</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection ∇and</mark> R · ̃P − ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 49 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.38</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;28</span></p>
+      <p>Proposition 4.1. Let (M,g) be a <mark class="match">Riemannian manifold admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection. If</mark> <mark class="match">U</mark> <mark class="match-diff">is</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇, then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47</span></p>
+      <p>8 A. Yıldız and A. C ̧ etinkaya Theorem 4.4. Let (Mn, ) be a Ricci-semisymmetric n &gt; 3 dimensional <mark class="match">Riemannian manifold admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric</mark> <mark class="match-diff">connection ̃∇and</mark> <mark class="match">U</mark> <mark class="match-diff">be</mark> <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R · ̃P − ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 50 of 63</h3>
+    <div class="metrics"><span>near-exact run <b>21 words</b></span><span>substitutions <b>2</b></span>
+      <span>LCS <b>0.25</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;31</span></p>
+      <p>214 Proceedings of the Estonian Academy of Sciences, 2008, 57, 4, 210–216 Theorem 4.2. Let (M,g) be a <mark class="match">Riemannian manifold admitting a</mark> <mark class="match-diff">semi-symmetric</mark> <mark class="match">metric connection</mark> <mark class="match-diff">and</mark> <mark class="match">U be a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. Then R· ̃R = 0 if and only if M is semisymmetric.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47</span></p>
+      <p>8 A. Yıldız and A. C ̧ etinkaya Theorem 4.4. Let (Mn, ) be a Ricci-semisymmetric n &gt; 3 dimensional <mark class="match">Riemannian manifold admitting a</mark> <mark class="match-diff">semisymmetric</mark> <mark class="match">metric connection</mark> <mark class="match-diff">̃∇and</mark> <mark class="match">U be a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R · ̃P − ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 51 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.22</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;2</span></p>
+      <p>&hellip; August 2008 Abstract. We study Riemannian manifolds M admitting a semi-symmetric metric connection e∇such that the vector field U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇. We prove that R· ̃R = 0 if and only if M is semisymmetric; if ̃R·R = 0 or &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47</span></p>
+      <p>&hellip; Let (Mn, ) be a Ricci-semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric connection ̃∇and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita connection</mark> ∇and R · ̃P − ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 52 of 63</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.08</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;22</span></p>
+      <p>eR(X,Y,Z,W) = R(X,Y,Z,W)−θ(Y,Z)g(X,W) +θ(X,Z)g(Y,W)−g(Y,Z)θ(X,W) +g(X,Z)θ(Y,W), (5) where θ(X,Y) = g(AX,Y) = (∇Xω)Y −ω(X)ω(Y)+ 1 2g(X,Y). Now assume that U is <mark class="match">a parallel unit vector field with respect to the Levi-Civita</mark> connection, i.e., ∇U = 0 and ∥U∥= 1. Then</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47</span></p>
+      <p>&hellip; Let (Mn, ) be a Ricci-semisymmetric n &gt; 3 dimensional Riemannian manifold admitting a semisymmetric metric connection ̃∇and U be <mark class="match">a parallel unit vector field with respect to the Levi-Civita</mark> connection ∇and R · ̃P − ̃P · R = 0, then M is a conformally flat quasi-Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 53 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.23</b></span><span>5-gram Jaccard <b>0.21</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;37-38</span></p>
+      <p>&hellip; metric connection. If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and R· ̃R− ̃R·R <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof. Using</mark> (11) and (12), we get Q(g−ω ⊗ω,R)hijklm = 0. Using the same method in the proof of Theorem 4.3, we &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47-48</span></p>
+      <p>&hellip; be a parallel unit vector field with respect to the Levi-Civita connection ∇and R · ̃P − ̃P · R <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof. Using</mark> (4.3) and (4.4), we obtain 0 = R · ̃P − ̃P · R = R · P −P · &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 54 of 63</h3>
+    <div class="metrics"><span>exact run <b>11 words</b></span>
+      <span>LCS <b>0.24</b></span><span>5-gram Jaccard <b>0.20</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;32-33</span></p>
+      <p>&hellip; a semisymmetric metric connection. If U is a parallel unit vector field with respect to the Levi-Civita connection ∇and ̃R·R <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof.</mark> Since the condition ̃R·R = 0 holds on M, from Proposition 4.1 we have Q(g−ω ⊗ω,R)hijklm = 0. (14) So &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;47-48</span></p>
+      <p>&hellip; be a parallel unit vector field with respect to the Levi-Civita connection ∇and R · ̃P − ̃P · R <mark class="match">= 0, then M is a conformally flat quasi-Einstein manifold. Proof.</mark> Using (4.3) and (4.4), we obtain 0 = R · ̃P − ̃P · R = R · P −P &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 55 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;38</span></p>
+      <p>Proof. Using (11) and (12), we get Q(g−ω ⊗ω,R)hijklm = 0. <mark class="match">Using the same method in the proof of Theorem 4.3, we obtain</mark> that M is conformally flat and quasi-Einstein. So we get the result as required. □</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;49</span></p>
+      <p>&hellip; · S = 0), then from the above equation, we get Q(S +  −ω ⊗ω, R)hijklm = 0. (4.13) <mark class="match">Using the same method in the proof of Theorem 4.3, we obtain</mark> M is a conformally flat quasi Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 56 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.32</b></span><span>5-gram Jaccard <b>0.13</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;42</span></p>
+      <p>We suppose that ( ̃R · ̃R)hi jklm = 0 and M is semisymmetric. <mark class="match">Using the same method in the proof of Theorem 4.3, we obtain</mark> that M is conformally flat and quasi-Einstein. This proves the theorem. □</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;49</span></p>
+      <p>&hellip; · S = 0), then from the above equation, we get Q(S +  −ω ⊗ω, R)hijklm = 0. (4.13) <mark class="match">Using the same method in the proof of Theorem 4.3, we obtain</mark> M is a conformally flat quasi Einstein manifold.</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 57 of 63</h3>
+    <div class="metrics"><span>3 runs, <b>73 words</b> matched, in passages of 100 words (A) and 113 (B)</span><span>substitutions <b>4</b></span>
+      <span>LCS <b>0.15</b></span><span>5-gram Jaccard <b>0.25</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;44-47</span></p>
+      <p>&hellip; M2m+1 be a (2m+1)-dimensional almost contact manifold endowed with an almost contact structure (φ,ξ,η), that is, φ is a (1,1)-tensor <mark class="match">field, ξ is a vector field, and η is a 1-form such that φ2 = I −η ⊗ξ and η(ξ) =</mark> <mark class="match-diff">1.</mark> <mark class="match">Then φ(ξ) = 0 and η</mark> <mark class="match-diff">◦φ</mark> <mark class="match">= 0. Let</mark> <mark class="match-diff">g</mark> <mark class="match">be a compatible Riemannian metric with</mark> (φ,ξ,η), that is, g(φX,φY) = g(X,Y)−η(X)η(Y) or, equivalently, g(X,φY) = −g(φX;Y) and g(X,ξ) = η(X) for all X,Y <mark class="match">∈χ(M). Then</mark> <mark class="match-diff">M2m+1</mark> <mark class="match">becomes an almost contact metric manifold equipped with an almost contact metric structure</mark> (φ,ξ,η,g). An almost contact metric manifold is cosymplectic [2] <mark class="match">if ∇Xφ = 0. From the formula ∇Xφ = 0 it follows that ∇Xξ = 0, ∇Xη =</mark> 0, and R(X,Y)ξ = 0. So we have the following relations: T(X,Y) = η(Y)X −η(X)Y, ̃∇XY = ∇XY +η(Y)X −g(X,Y)ξ, &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;50-53</span></p>
+      <p>&hellip; 1)-dimensional almost contact manifold endowed with an almost contact structure (φ, ξ, η), that is, φ is a (1, 1)-tensor <mark class="match">field, ξ is a vector field, and η is a 1-form such that φ2 = I −η ⊗ξ and η(ξ) =</mark> <mark class="match-diff">1</mark> <mark class="match">Then φ(ξ) = 0 and η</mark> <mark class="match-diff">◦ξ</mark> <mark class="match">= 0. Let</mark> <mark class="match-diff"></mark> <mark class="match">be a compatible Riemannian metric with</mark> (φ, ξ, η), that is (φX, φY) = (X, Y) −η(X)η(Y), or, equivalently (X, φY) = −(φX, Y) and (X, ξ) = η(X), for all X, Y <mark class="match">∈χ(M). Then</mark> <mark class="match-diff">M2n+1</mark> <mark class="match">becomes an almost contact metric manifold equipped with an almost contact metric structure</mark> (φ, ξ, η, ). An almost contact metric manifold is cosymplectic [15] , <mark class="match">if ∇Xφ = 0. From the formula ∇Xφ = 0 it follows that ∇Xξ = 0, ∇Xη =</mark> 0 and R(X, Y)ξ = 0. Then we have P(X, Y)ξ = 0. So we have the following relations: T(X, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 58 of 63</h3>
+    <div class="metrics"><span>2 runs, <b>41 words</b> matched, in passages of 41 words (A) and 42 (B)</span>
+      <span>LCS <b>0.60</b></span><span>5-gram Jaccard <b>0.52</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;48</span></p>
+      <p><mark class="match">A cosymplectic manifold M is said to be a cosymplectic space form if the φ-sectional curvature</mark> <mark class="match">is constant c along M. A cosymplectic space form will be denoted by M(c). Then the Riemannian curvature tensor R on M(c) is given by</mark> [11]</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;54</span></p>
+      <p>&hellip; Hence ∇θ = 0 and R · θ = 0, which gives us R · ̃P = R · P. <mark class="match">A cosymplectic manifold M is said to be a cosymplectic space form if the φ-sectional curvature</mark> tensor <mark class="match">is constant c along M. A cosymplectic space form will be denoted by M(c). Then the Riemannian curvature tensor R on M(c) is given by</mark> [15]</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 59 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.35</b></span><span>5-gram Jaccard <b>0.22</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p>Hayden [9] <mark class="match">introduced a metric connection ̃∇with a non-zero torsion on a Riemannian manifold.</mark> Such a connection is called a Hayden connection. In [8,13], Friedmann and Schouten introduced the idea of a semisymmetric linear &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;56</span></p>
+      <p>&hellip; W) = nc 2 (X, W) −η(X)η(W), which gives us that M is a quasi-Einstein manifold. 5. Conclusions Hayden [13] <mark class="match">introduced a metric connection ̃∇with a non-zero torsion on a Riemannian manifold.</mark> Then, Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable manifold ([12], [18]). In [23], &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 60 of 63</h3>
+    <div class="metrics"><span>exact run <b>14 words</b></span>
+      <span>LCS <b>0.26</b></span><span>5-gram Jaccard <b>0.19</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;5</span></p>
+      <p>&hellip; metric connection ̃∇with a non-zero torsion on a Riemannian manifold. Such a connection is called a Hayden connection. In [8,13], <mark class="match">Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable</mark> manifold. A linear connection is said to be a semi-symmetric connection if its torsion tensor T is of the form</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;56</span></p>
+      <p>&hellip; a quasi-Einstein manifold. 5. Conclusions Hayden [13] introduced a metric connection ̃∇with a non-zero torsion on a Riemannian manifold. Then, <mark class="match">Friedmann and Schouten introduced the idea of a semisymmetric linear connection in a differentiable</mark> manifold ([12], [18]). In [23], Yano proved that a Riemannian manifold admits a semisymmetric metric connection whose curvature tensor vanishes, &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 61 of 63</h3>
+    <div class="metrics"><span>exact run <b>18 words</b></span>
+      <span>LCS <b>0.37</b></span><span>5-gram Jaccard <b>0.17</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;7</span></p>
+      <p>∗Corresponding author, cozgur@balikesir.edu.tr C. Murathan and C. ̈Ozg ̈ur: Riemannian manifolds with a semi-symmetric metric connection 211 <mark class="match">metric connection whose curvature tensor vanishes, it is necessary and sufficient that the Riemannian manifold be conformally flat.</mark> For some properties of Riemannian manifolds with a semi-symmetric metric connection see also [1,4,10,16,17].</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;56</span></p>
+      <p>&hellip; semisymmetric linear connection in a differentiable manifold ([12], [18]). In [23], Yano proved that a Riemannian manifold admits a semisymmetric <mark class="match">metric connection whose curvature tensor vanishes, it is necessary and sufficient that the Riemannian manifold be conformally flat.</mark> Recently, Murathan and ̈Ozg ̈ur [16] studied Riemannian manifolds admitting a semisymmetric metric connection ̃∇ such that the vector field &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 62 of 63</h3>
+    <div class="metrics"><span>exact run <b>12 words</b></span>
+      <span>LCS <b>0.27</b></span><span>5-gram Jaccard <b>0.10</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;39</span></p>
+      <p>Theorem 4.5. Let (M,g) be an n &gt; 3 dimensional semisymmetric Riemannian manifold admitting a semisymmetric metric connection. If <mark class="match">U is a parallel vector field with respect to the Levi-Civita connection</mark> ∇ and ̃R· ̃R = 0, then M is conformally flat and quasi-Einstein.</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;56</span></p>
+      <p>&hellip; Recently, Murathan and ̈Ozg ̈ur [16] studied Riemannian manifolds admitting a semisymmetric metric connection ̃∇ such that the vector field <mark class="match">U is a parallel vector field with respect to the Levi-Civita connection</mark> ∇. On the other hand, if a Riemannian manifold satisfying the condition R · R = 0 (R.S = 0), &hellip;</p></div>
+  </div>
+</section>
+<section class="exhibit">
+  <div class="exhibit-head">
+    <h3>Shingle match 63 of 63</h3>
+    <div class="metrics"><span>exact run <b>10 words</b></span>
+      <span>LCS <b>0.20</b></span><span>5-gram Jaccard <b>0.07</b></span></div>
+  </div>
+  <div class="passage-pair">
+    <div class="passage earlier"><p class="label"><span>PARAGRAPH A</span><span class="idx">&para;9</span></p>
+      <p>&hellip; authors, in this paper we consider Riemannian manifolds (M,g) admitting a semi-symmetric metric connection such that U is a unit <mark class="match">parallel vector field with respect to the Levi-Civita connection ∇.</mark> We investigate the conditions R· ̃R = 0, ̃R·R = 0, R· ̃R− ̃R·R = 0, and ̃R· ̃R = &hellip;</p></div>
+    <div class="passage later"><p class="label"><span>PARAGRAPH B</span><span class="idx">&para;56</span></p>
+      <p>&hellip; ̈Ozg ̈ur [16] studied Riemannian manifolds admitting a semisymmetric metric connection ̃∇ such that the vector field U is a <mark class="match">parallel vector field with respect to the Levi-Civita connection ∇.</mark> On the other hand, if a Riemannian manifold satisfying the condition R · R = 0 (R.S = 0), then &hellip;</p></div>
+  </div>
+</section>
+  <footer>Generated by write_dupe_reports_screenshots.py from library.sqlite3&rsquo;s potential_dupes table
+    (grouping/stats only) and a 10+-word word-shingle scan, extended with X-drop 3 &mdash; so a run may contain substituted words, but no insertions or deletions.</footer>
+</div>
+</body>
+</html>
