@@ -483,6 +483,7 @@ is meant to move it. Twice in the pilot a rule that looked right hid a known pla
 | `gi_rank_leads.py` | tiers 1-5, two-sided before one-sided |
 | `gi_verify.sh` / `gi_verify.py` | select -> retrieve -> extract -> embed -> measure, into `fulltext` |
 | `gi_unobtainable_sort.py` / `gi_lead_score.py` | the unobtainable list as a scored download worklist (.csv + .xlsx with links); see UNOBTAINABLE_WORKLIST.md |
+| (handoff) | which missing papers to get, by institution: pools, rules, data gaps; see MISSING_PAPERS_PRIORITY.md |
 | `gi_manual_import.py` | hand-downloaded PDFs (any filename) -> matched to the unobtainable list's needed papers -> run `manual_s16` -> measure -> pages |
 | `gi_resolve_titles.py` | title -> DOI via Crossref (not yet run on text-extracted titles) |
 | `gi_db.py` | the database: schema, views, `import-documents`, `import-rw`, `migrate` (one-off from the TSV era) |
