@@ -36,6 +36,25 @@ LONGEST_SHOT = re.compile(r'<section class="exhibit">\s*<div class="exhibit-head
 DECISION_ORDER = {"problem": 0, "unsure": 1, "no problem": 2}
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2, "none": 3}
 
+NOTICE = gi_site_index.notice_html(
+    "These pairs were flagged by an automated scan and an AI reviewer only. An AI verdict of \"copying\" is a "
+    "reason for a person to look, not a conclusion about what happened.")
+
+# Top of every pair page under agent_reviewed/: the page itself is the same neutral comparison as a reported case,
+# but a visitor can land on it without seeing the list page's notice.
+PAGE_NOTICE = gi_site_index.notice_html(
+    "<strong>Unreviewed lead.</strong> An automated scan and an AI reviewer flagged this pair; no person has "
+    "reviewed it. This page shows which passages the two articles share, nothing more.")
+PAGE_NOTICE_MARK = '<div class="notice"'
+
+
+def add_page_notice(page):
+    """Insert PAGE_NOTICE at the top of a comparison page's body (once)."""
+    if PAGE_NOTICE_MARK in page:
+        return page
+    return page.replace('<div class="page">', '<div class="page">\n' + PAGE_NOTICE, 1)
+
+
 INTRO = """<p>Pairs of articles whose full text shares substantial passages, that an AI reviewer judged to be
 copying from another author's work (text or data) but that <strong>no person has reviewed yet</strong>. Each was found by the <a href="https://archive.org/details/GeneralIndex">General
 Index</a> and both articles' PDFs were compared word by word; the AI reviewer then read both and gave its view of
@@ -99,6 +118,7 @@ def index_page(rows):
 <body><main>
 <p><a href="index.html">General Index cases</a></p>
 <h1>Agent-reviewed leads</h1>
+{NOTICE}
 {INTRO.format(count=len(rows), n_known=len(known), n_unknown=len(unknown))}
 <h2>Order known from publication years ({len(known):,})</h2>
 {table(known, True)}
@@ -135,7 +155,7 @@ def main():
     for case, (f, fd) in fds.items():
         try:
             page, _, _ = pp.publisher_page(f, fd, images=False)
-            page = LONGEST_SHOT.sub("", page)
+            page = add_page_notice(LONGEST_SHOT.sub("", page))
         except Exception as ex:  # one broken pair shouldn't stop the page
             print(f"{case}: page failed: {ex}", file=sys.stderr)
             continue

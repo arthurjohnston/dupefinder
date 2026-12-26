@@ -23,8 +23,9 @@ Nothing is refetched once stored (--refresh to). OpenAlex calls are filter calls
 Crossref (50 DOIs a call) and Europe PMC (25) are free; ORCID is one request per person.
 
 Usage:
-  gi_metadata.py fetch [--runs useu% top30_s16] [--no-cases] [--max-calls 50000] [--workers 6]
-      the DOIs of every pair full-text-checked in those runs (SQL LIKE patterns), plus every real-overlap pair
+  gi_metadata.py fetch [--runs useu% top30_s16] [--no-cases] [--dois-file FILE ...] [--max-calls 50000] [--workers 6]
+      the DOIs of every pair full-text-checked in those runs (SQL LIKE patterns), plus every real-overlap pair,
+      plus any DOI lists given (--runs with nothing after it: no runs)
   gi_metadata.py show DOI | PAIR_ID | GI-N ...   what is cached, per paper and per author
 """
 import argparse
@@ -58,7 +59,8 @@ create table if not exists oa_institutions (inst_id text primary key, name text,
 """
 CROSSREF_API = "https://api.crossref.org/works"
 EPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
-CONTACT_EMAIL = "arthur.j.johnston@gmail.com"   # Crossref/OpenAlex polite pool (NEXT_STEPS.md)
+# Crossref/OpenAlex polite pool (NEXT_STEPS.md): the contact address comes from the environment, never this file
+CONTACT_EMAIL_ENV = "GI_CONTACT_EMAIL"
 ORCID_RECORD = "https://pub.orcid.org/v3.0/{}/record"
 INSTITUTIONS_API = "https://api.openalex.org/institutions"
 CROSSREF_BATCH, EPMC_BATCH = 50, 25
@@ -263,9 +265,13 @@ class Metadata:
 
 
 def cmd_fetch(db, args):
-    dois = target_dois(db, args.runs, not args.no_cases)
-    log.info("%d DOIs (runs %s%s)", len(dois), ", ".join(args.runs), " + real-overlap cases" if not args.no_cases
-             else "")
+    dois = set(target_dois(db, args.runs, not args.no_cases))
+    for f in args.dois_file or []:
+        dois.update(line.strip().lower() for line in open(f) if ga.queryable(line.strip()))
+    dois = sorted(dois)
+    log.info("%d DOIs (runs %s%s%s)", len(dois), ", ".join(args.runs) or "none",
+             " + real-overlap cases" if not args.no_cases else "",
+             f" + {', '.join(args.dois_file)}" if args.dois_file else "")
     m = Metadata(db, args)
     m.works(dois)
     m.authors(dois)
@@ -390,12 +396,17 @@ def main():
     ap.add_argument("command", choices=["fetch", "show"])
     ap.add_argument("items", nargs="*", help="show: DOI, pair_id or GI-N")
     ap.add_argument("--db", default=str(gi_db.DB_PATH))
-    ap.add_argument("--runs", nargs="+", default=["useu%", "top30_s16"], help="fetch: fulltext runs (LIKE patterns)")
+    ap.add_argument("--runs", nargs="*", default=["useu%", "top30_s16"],
+                    help="fetch: fulltext runs (LIKE patterns); the flag alone means no runs")
+    ap.add_argument("--dois-file", action="append", help="fetch: also these DOIs, one per line (repeatable)")
     ap.add_argument("--no-cases", action="store_true", help="fetch: leave out the real-overlap pairs of other runs")
     ap.add_argument("--max-calls", type=int, default=50_000, help="fetch: OpenAlex calls at most")
     ap.add_argument("--workers", type=int, default=6, help="fetch: parallel ORCID requests")
-    ap.add_argument("--email", default=CONTACT_EMAIL)
+    ap.add_argument("--email", default=os.environ.get(CONTACT_EMAIL_ENV),
+                    help=f"fetch: contact address for Crossref/OpenAlex (default: ${CONTACT_EMAIL_ENV})")
     args = ap.parse_args()
+    if args.command == "fetch" and not args.email:
+        ap.error(f"fetch needs a contact address: set {CONTACT_EMAIL_ENV} (or pass --email)")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     db = sqlite3.connect(args.db, timeout=300, check_same_thread=False)
     {"fetch": cmd_fetch, "show": cmd_show}[args.command](db, args)

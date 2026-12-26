@@ -96,6 +96,39 @@ class TestFiles(unittest.TestCase):
         self.assertEqual(cf.review("GI-07", ask=lambda p: next(answers), report_dir=self.dir), 1)
         self.assertEqual(cf.counts("GI-07", self.dir)["pending"], 0)
 
+    def _with_summary(self):
+        text = TEXT.replace("## Findings", "## Summary\n- Cited: no\n- Data copied: yes: Table 2\n  (means and SDs)\n\n## Findings", 1)
+        cf.findings_path("GI-07", self.dir).write_text(text, encoding="utf-8")
+        return text
+
+    def test_summary_not_a_finding(self):
+        text = self._with_summary()
+        self.assertEqual(cf.summary(text), ["Cited: no", "Data copied: yes: Table 2 (means and SDs)"])
+        self.assertEqual(cf.counts("GI-07", self.dir), {"pending": 1, "include": 2, "leave out": 1})
+        self.assertEqual(cf.summary(TEXT), [])
+
+    def test_review_summary_include_all(self):
+        import io, contextlib
+        self._with_summary()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            changed = cf.review("GI-07", ask=lambda p: "a", report_dir=self.dir)
+        self.assertEqual(changed, 1)
+        self.assertEqual(cf.counts("GI-07", self.dir)["pending"], 0)
+        self.assertIn("Data copied: yes: Table 2 (means and SDs)", out.getvalue())
+        self.assertNotIn("Who wrote it first?", out.getvalue())   # questions only when reading one by one
+
+    def test_review_summary_read_one_by_one(self):
+        self._with_summary()
+        answers = iter(["r", "n"])
+        self.assertEqual(cf.review("GI-07", ask=lambda p: next(answers), report_dir=self.dir), 1)
+        self.assertEqual(cf.counts("GI-07", self.dir)["leave out"], 2)
+
+    def test_review_summary_quit(self):
+        text = self._with_summary()
+        self.assertEqual(cf.review("GI-07", ask=lambda p: "q", report_dir=self.dir), 0)
+        self.assertEqual(cf.findings_path("GI-07", self.dir).read_text(encoding="utf-8"), text)
+
     def test_review_keep_and_quit_change_nothing(self):
         for script in (["k", "k"], ["q"]):
             answers = iter(script)

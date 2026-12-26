@@ -33,6 +33,10 @@ import gi_site_index  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "example_output" / "general_index"
 
+NOTICE = gi_site_index.notice_html(
+    "These pairs come from an automated scan of word counts; for most, nobody has read both articles. A high "
+    "\"likelihood\" is a reason for a person to look, not a conclusion about what happened.")
+
 INTRO = """<p>Pairs of articles that the <a href="https://archive.org/details/GeneralIndex">General Index</a>
 (word n-grams from over 100 million articles) shows sharing a large share of their text, and that have not been
 read in full, usually because one of them is paywalled. <strong>These are leads, not findings.</strong> The
@@ -226,6 +230,7 @@ def page(rows, intro):
 <body><main>
 <p><a href="index.html">General Index cases</a></p>
 <h1>Leads not yet read in full</h1>
+{NOTICE}
 {intro}
 <h2>Order known from publication years ({len(known):,})</h2>
 {table(known, True)}

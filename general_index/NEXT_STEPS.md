@@ -4,6 +4,48 @@ Handoff for the next session, written 2026-10-06 ~05:30 after the overnight run.
 (every measurement, each filter rule and why it exists, dead ends) is in `PILOT_FINDINGS.md`; this
 file is the short version.
 
+## In progress: metadata for every likely case, and cases by university / field (2026-12-24)
+
+`gi_metadata.py fetch --dois-file data/metadata_dois/all.txt` (log data/meta_fetch.log, started 09:17) fills the
+OpenAlex / Crossref / Europe PMC / ORCID gaps for the AI-confirmed, AI-unsure and human-copying pairs plus the
+unobtainable (no open access) pool: 107,546 DOIs, ~100k ORCID records. Resumable (nothing is refetched).
+`gi_metadata.py` now takes its contact address from `$GI_CONTACT_EMAIL` (no address in the file) and lists of DOIs
+with `--dois-file`.
+
+When it finishes: `gi_case_index.py build` (~3 min) -> data/case_index.sqlite3, then e.g.
+`gi_case_index.py find --university stanford --tiers 1 2`, `find --field psychiatry`,
+`top universities --tiers 1 2 --country US`, `top fields`. Ranking: your problem verdict, AI problem (by
+severity), measured-but-unreviewed, unsure, then no-full-text pairs by model score. A test build on the partial
+data (2026-12-24 09:35) had 1,912 tier 1-2 pairs and answered queries in under a second. Rebuild after new
+reviews or fetches.
+
+State 13:45: everything but ORCID fetched (33 Crossref batches failed: rerun). ORCID rate-limited us (429) from
+~11:55 after ~24k records at 6 workers; 30k of 120k done, 5,192 gave up. Rerun with `--workers 2`, reviewed pairs
+first (`--dois-file data/metadata_dois/reviewed.txt`, 3,966 DOIs, regenerated 13:45), then all.txt. Index built
+13:45 on that data (data/case_index.sqlite3); rebuild after the ORCID rerun.
+
+## Done: DOIs for the no-DOI pool papers (2026-12-22 to 24)
+
+Finished; results and the whole OpenAlex full-text procedure are in OPENALEX_FULLTEXT.md. The notes below are
+the plan as it was run.
+
+37,641 of the 44,235 pool pairs scoring 0.1+ have a side known only by an extracted title (48,680 papers,
+`data/nodoi_pool_dkeys_2026-12-21.json`). `gi_resolve_titles.py` resolves them into gi_meta.sqlite3 meta_alt:
+Crossref did the first 14,900 (6.5% resolved, ~4s a search, rate-limits past 2 at a time); `--source openalex`
+does the rest ($0.001 a search, ~400 a minute, ~14% resolved), also storing `resolved_pdf` and
+`resolved_openalex_id`. Plan once it finishes:
+1. Running (queued after the OpenAlex pass, 2026-12-22): `gi_resolve_titles_fallback.py` tries every title
+   OpenAlex gave no DOI for on Crossref, Europe PMC, DataCite and (only for works OpenAlex holds without a DOI,
+   which go first) Semantic Scholar, keeping only DOIs that resolve at doi.org: Semantic Scholar gave
+   10.14708/cm.v51i2.5318 for "The hat problem on a union of disjoint graphs", which doi.org and Crossref don't
+   know. DBLP is out: its API now answers scripts with a bot check. Marks `fallback_checked`.
+2. Those with `resolved_pdf = 1` don't need a DOI to be fetched: OpenAlex serves the PDF by work ID, and
+   gi_manual_import.py matches a PDF by its page-1 title. Worth running even if no DOI turns up.
+3. Re-pair: pairs with a DOI (or a PDF) on both sides go through the OpenAlex availability check, then the
+   batch-4 steps (download, import/measure, quick AI review).
+4. Generic titles ("The Great Gatsby", "Reviews and Notices of Books") match the wrong work at 1.0; the import's
+   page-1 title check catches them, but count them before quoting a resolution rate.
+
 ## In progress: score every lead without the PDFs (2026-12-10)
 
 Goal (the user): publish potential cases worth someone looking into even where the articles are paywalled.

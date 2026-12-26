@@ -326,7 +326,7 @@ def overview_html(fd, text_sources, other, m, later_title=None, cards=""):
                          s.get("url") or s.get("fulltext_url"))
             cited, shared = s.get("cited"), s.get("shared")
         c = m[k]
-        what = (html.escape(shared) + ". " if shared else "") + \
+        what = (html.escape(shared.rstrip().rstrip(".")) + ". " if shared else "") + \
             f"{len(c['covered']):,} words in {c['runs']} passage{'s' if c['runs'] != 1 else ''}, the longest {c['longest']}"
         rows.append(f'<tr {ROW}><td {TD}><a href="#article-{letter.lower()}">{letter}.</a> {work}</td>'
                     f'<td {TD}>{what}</td><td {TD}>{_yes_no(cited)}</td>'

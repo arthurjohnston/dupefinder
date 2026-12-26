@@ -49,19 +49,54 @@ def leads_html(prefix="", site_dir=SITE_DIR):
     full (leads.html/.csv), with how many each lists."""
     n_agent, n_leads = leads_counts(site_dir)
     count = lambda n: f"{n:,} pairs" if n is not None else ""
-    return (f'<p>Leads (not findings):</p>\n<ul>\n'
+    return (f'<p>Leads: unverified, not findings, and not accusations against anyone:</p>\n<ul>\n'
             f'<li><a href="{prefix}agent_reviewed_leads.html">Agent-reviewed leads</a>'
             f'{" (" + count(n_agent) + ")" if n_agent is not None else ""}: pairs whose'
             " full text an AI reviewer judged to be copying, not yet reviewed by a person.</li>\n"
             f'<li><a href="{prefix}leads.html">Leads not yet read in full</a>'
             f' ({count(n_leads) + "; " if n_leads is not None else ""}<a href="{prefix}leads.csv">CSV</a>):'
             " pairs the index shows sharing a large share of text that have not been checked against the articles,"
-            " usually because one is paywalled.</li>\n</ul>")
+            " usually because one is paywalled.</li>\n"
+            + (f'<li><a href="{prefix}openalex_run_2026-12.html">The OpenAlex full-text run, December 2026</a>:'
+               " what opening paywalled pairs through OpenAlex found, and what was reported.</li>\n"
+               if (Path(site_dir) / "openalex_run_2026-12.html").exists() else "")
+            + "</ul>")
 
-INTRO_HTML = """<p>Found by scanning the <a href="https://archive.org/details/GeneralIndex">General Index</a>
+ISSUES_URL = "https://github.com/arthurjohnston/dupefinder/issues"
+
+# Why shared text is not proof of wrongdoing, said once and reused on every page that lists or shows a pair.
+INNOCENT_EXPLANATIONS = ("the same authors publishing under different name forms or affiliations, an earlier or "
+                         "later version of the same work, reuse the publisher or authors permitted, quotation with a "
+                         "citation, a shared template or standard text, or an error in the index, in the metadata "
+                         "or in which PDF was retrieved")
+
+CORRECTIONS = (f'If you are an author of a listed article and it is listed in error, or this page leaves out '
+               f'context that matters, please <a href="{ISSUES_URL}">open an issue</a> and it will be corrected or '
+               f'removed.')
+
+NOTICE_STYLE = ("border:2px solid #b5651d;border-radius:6px;padding:.8rem 1rem;margin:1rem 0 1.5rem;"
+                "background:rgba(181,101,29,.08);line-height:1.5")
+
+
+def notice_html(lead, unchecked=True):
+    """A boxed notice for the top of a page: `lead` (HTML) says what the page is; the rest says what it is not."""
+    checked = ("No person has checked it, the AI and the measurements can both be wrong, and the authors have not "
+               "been asked for their side. " if unchecked else
+               "The authors have not necessarily been asked for their side. ")
+    return (f'<div class="notice" role="note" style="{NOTICE_STYLE}"><p style="margin:0 0 .5rem">'
+            f'<strong>Not an accusation.</strong> {lead}</p><p style="margin:0 0 .5rem">{checked}Text in common '
+            f'between two articles has many legitimate explanations: {INNOCENT_EXPLANATIONS}. Nothing here says or '
+            f'implies that any author, editor, journal or publisher did anything wrong, and nothing here should be '
+            f'cited as evidence that they did without reading both articles in full.</p>'
+            f'<p style="margin:0">{CORRECTIONS}</p></div>')
+
+
+INTRO_HTML = notice_html("These pages measure the text two articles have in common. They say nothing about how "
+                         "it came to be shared or who, if anyone, is responsible.", unchecked=False) + """
+<p>Found by scanning the <a href="https://archive.org/details/GeneralIndex">General Index</a>
 (word n-grams from over 100 million articles), then checked against both articles' full text. Each page shows
 the shared passages as printed in both articles. "Shared text" is the share of each article's words inside a
-run of 10+ matching words. Measured overlap only: not a finding of misconduct.</p>
+run of 10+ matching words.</p>
 <p>The later article is listed first; where the years are the same, the order means nothing. Tables are sorted
 by the larger shared-text figure.</p>"""
 

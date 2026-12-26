@@ -20,6 +20,14 @@ background) and ticked by you. Only [x] items are published, in the PubPeer Mark
     ## Questions
     - anything the agent couldn't settle (never published)
 
+    ## Summary                                              <- the fact sheet review() shows first (never published):
+    - Cited: no                                                one line each; with it, "a" includes every finding
+    - Other sources: none
+    - Data copied: yes: Table 2 (means and SDs)
+    - Data altered: none found
+    - Weighing: high
+    - Decide: none
+
 An item's text may wrap onto indented lines that don't start with "- ". Items before any "## " heading
 count as findings; everything under another heading is ignored, except that review() prints the
 Questions (questions()) before you tick, since one of them can change what the case is (who wrote it first,
@@ -123,6 +131,24 @@ def questions(text):
     return out
 
 
+def summary(text):
+    """The lines under ## Summary, in file order (the agent's fact sheet: cited, other sources, data copied,
+    data altered, weighing, decide), each a top-level "- " line with its wrapped lines joined on; [] for a
+    findings.md written before the summary existed (2026-12-20)."""
+    out, section = [], None
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            section = line[3:].strip().lower()
+            continue
+        if section != "summary" or not line.strip():
+            continue
+        if line.startswith("- "):
+            out.append(line[2:].strip())
+        elif line[:1].isspace() and out:
+            out[-1] += " " + line.strip()
+    return out
+
+
 def load(case, report_dir=REPORT_DIR):
     """parse() of the case's findings.md, [] when there isn't one."""
     p = findings_path(case, report_dir)
@@ -214,12 +240,31 @@ def review(case, ask=input, edit=prefilled_input, report_dir=REPORT_DIR, only_pe
     if not todo:
         print(f"  {case}: nothing to check ({len(items)} finding(s), all decided)")
         return 0
+    changes = {}
+    facts = summary(text)
+    if facts:
+        # The short view (2026-12-20): the fact sheet, then every finding at once, unless you want to go
+        # through them. The full items, their evidence and the questions are one key away.
+        print(f"\n  {case}:")
+        for f in facts:
+            print(f"    {f}")
+        print(f"    ({len(todo)} finding(s) to publish)")
+        while True:
+            ans = ask("  a include all  r read them one by one  q stop > ").strip().lower()
+            if ans in ("a", "r", "q"):
+                break
+        if ans == "q":
+            return 0
+        if ans == "a":
+            for k in todo:
+                changes[k] = ("include", None)
+            p.write_text(update(text, changes), encoding="utf-8")
+            return len(changes)
     qs = questions(text)
     if qs:
         print(f"\n  {case}: the agent's open questions (never published; the first may change what the case is):")
         for q in qs:
             print(f"    - {q}")
-    changes = {}
     for n, k in enumerate(todo, 1):
         it = items[k]
         print(f"\n  {case} finding {n} of {len(todo)} [{it['state']}]:\n    {it['text']}")
