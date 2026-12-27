@@ -96,6 +96,21 @@ Other lists built over the same pairs, each a filtered view:
 - Name-matched "current affiliation" is mostly OpenAlex merging people with common names (affiliation_hunt/README.md):
   use the byline, or a verified author check, before calling a pair Western.
 
+## The triage tool: `gi_missing_triage.py` (2026-12-26)
+
+Code plus a sub-agent per pair, for "is this missing paper worth getting by hand" (docstring has the details):
+`select` (the p >= 0.1 pool minus excluded / shared-author / retracted / measured / both-held pairs; Western
+level from the byline or a verified check, US first; one-held before neither-held; known order; near-identical
+titles, surveys and a surname match between the sides ranked down) -> `evidence` (per pair a packet: both
+papers' metadata, abstracts, and for a held paper where the index's shared 5-grams fall in its text, lemmatized
+the index's way) -> `review` (`claude -p`, Sonnet, subscription only: real prose? metadata sensible? survey?
+Western author really on the paper? shared author? get yes/maybe/no) -> `worklist` (.csv/.xlsx in the
+UNOBTAINABLE_WORKLIST.md format). Data in data/missing_triage/.
+
+First run, 2026-12-26: 49,466 candidates; Western byline or verified and no surname match: 647 one-held (198 US),
+6,113 neither-held (2,891 US). The agent costs about $0.21 API-equivalent a pair (Sonnet, ~12 s). Tested on 3
+pairs: it rejected a scatter of generic phrases and caught a shared author the code had missed.
+
 ## A sensible order of work
 
 1. The 30 both-held-unmeasured pairs, then the 3,076 one-held pairs at p >= 0.1 with DOIs on both sides (one

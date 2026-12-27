@@ -34,9 +34,11 @@ an OpenAlex institution id (I97018004) or ROR id (00f54p054) matches exactly.
 Usage:
   gi_case_index.py build                                     (re-run after new reviews, fetches or measures)
   gi_case_index.py find --university "Stanford" [--field psychology] [--tiers 1 2 3] [--type cross]
-                        [--now | --any-time] [--country US] [--any-side] [--include-disowned] [--limit 40]
+                        [--now | --byline-or-now | --any-time] [--unreported] [--country US] [--any-side] [--include-disowned] [--limit 40]
                         [--csv FILE]
   gi_case_index.py top universities|fields|countries [--field Y] [--university X] [--tiers 1 2] [--limit 40]
+  Unreported US cases: find --country US --tiers 1 2 --byline-or-now --unreported --limit 1000 --csv FILE
+  (more in NEXT_STEPS.md, "Unreported cases at US (or any) institutions")
 Index: data/case_index.sqlite3 (rebuilt whole by build; gi.sqlite3 is only read).
 """
 import argparse
@@ -435,6 +437,8 @@ def place_filter(args):
         params += [c.upper() for c in args.country]
     if args.now:
         where.append("p.now = 1")
+    elif args.byline_or_now:
+        where.append("(p.now = 1 or p.source like 'byline%')")
     elif not args.any_time:
         where.append("p.since_paper = 1")
     if not args.include_disowned:
@@ -446,9 +450,23 @@ def side_sql(args):
     return "1" if args.any_side else "cd.copying = 1"
 
 
+def reported_gi():
+    """GI numbers of every case already reported (gi_western_csv.reported_cases: the site's cases.json
+    'reported' date, or a send / noted audience in gi_reports.py's case_reports, as of its last sync)."""
+    import gi_western_csv
+    db = sqlite3.connect(f"file:{gi_db.DB_PATH}?mode=ro", uri=True)
+    return {int(m.group(1)) for c in gi_western_csv.reported_cases(db)
+            if (m := re.fullmatch(r"GI-(\d+)", c.strip(), re.I))}
+
+
 def matching_cases(args):
     """('cases c where ...', params): the cases matching every filter given."""
     where, params = [f"c.tier in ({ga._qs(args.tiers)})"], list(args.tiers)
+    if args.unreported:
+        rep = reported_gi()
+        if rep:
+            where.append(f"(c.gi is null or c.gi not in ({ga._qs(rep)}))")
+            params += sorted(rep)
     if args.type:
         where.append("lower(coalesce(c.type, '')) like ?")
         params.append(f"%{args.type.lower()}%")
@@ -588,6 +606,10 @@ def main():
         p.add_argument("--type", help="substring of the review type: cross, data, recycling, duplicate")
         p.add_argument("--now", action="store_true",
                        help="only where the author is now (OpenAlex last known, current ORCID job, a check)")
+        p.add_argument("--byline-or-now", action="store_true",
+                       help="only the byline, or where the author is now (no past stays)")
+        p.add_argument("--unreported", action="store_true",
+                       help="leave out cases already reported (site cases.json, gi_reports.py's case_reports)")
         p.add_argument("--any-time", action="store_true",
                        help="also places the author had left before the paper came out")
         p.add_argument("--any-side", action="store_true", help="match the earlier paper's authors too")

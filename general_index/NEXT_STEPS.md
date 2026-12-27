@@ -19,6 +19,35 @@ severity), measured-but-unreviewed, unsure, then no-full-text pairs by model sco
 data (2026-12-24 09:35) had 1,912 tier 1-2 pairs and answered queries in under a second. Rebuild after new
 reviews or fetches.
 
+**Unreported cases at US (or any) institutions** -- the standing query, from general_index/ with
+`../.venv/bin/python3`:
+
+    gi_case_index.py build                       # first, if reviews/fetches/sends changed (~3 min)
+    gi_case_index.py find --country US --tiers 1 2 --byline-or-now --unreported --limit 1000 \
+        --csv data/case_index_reports/us_unreported_YYYY-MM-DD.csv
+
+- `--tiers 1 2`: you said problem (1) or the AI did and you haven't decided (2). `--tiers 2` = AI-only.
+- `--byline-or-now`: the US place is printed on the copying paper's byline, or is where an author is now
+  (current ORCID job, OpenAlex last-known institution, an author check). Without it past stays count too.
+- `--unreported`: drops cases with a 'reported' date in the site's cases.json or a send / noted audience in
+  case_reports (`gi_reports.py` sync -- run it first if you've sent mail since).
+- ORCID/OpenAlex links our author checks judged to be someone else are left out (`--include-disowned` keeps
+  them). OpenAlex "now" can still be a merged namesake: check the source column before writing to anyone.
+- Other countries: `--country GB CA AU ...`; one university: `--university harvard`; counts per university:
+  `top universities --country US --tiers 1 2 --byline-or-now --unreported`.
+
+2026-12-26 (after the reviewed-pairs ORCID rerun, 99% of their ORCIDs have a full record): 1,912 tier 1-2
+cases, 119 reported. Unreported with a US tie: 98 (37 yours, 61 AI-only; 77 on the byline, 38 current ORCID
+job, 81 OpenAlex now; 37 have no GI page). data/case_index_reports/us_unreported_tier1-2_2026-12-26.csv,
+us_ai_only_tier2_2026-12-26.csv; per-institution counts us_institutions_tier1-2.csv.
+
+Web check of the 61 AI-only US cases (2026-12-26, `gi_web_author_check.py run CSV`, then `load` into author_checks
+as checked_by 'web', then `gi_case_index.py build`; $22): 28 have an author at a US institution now. 20 of those 28
+are shared-author pairs (text recycling / duplicate publication, no GI page) -- the user said leave them out;
+add `--type cross` to `find` to skip self-reuse. Of the 8 with pages, GI-48 and GI-1335 are already retracted;
+GI-1299, 1322, 1353, 224, 42, 600 are prepped for review. Results:
+data/case_index_reports/us_ai_only_web_checks_2026-12-26.csv.
+
 State 13:45: everything but ORCID fetched (33 Crossref batches failed: rerun). ORCID rate-limited us (429) from
 ~11:55 after ~24k records at 6 workers; 30k of 120k done, 5,192 gave up. Rerun with `--workers 2`, reviewed pairs
 first (`--dois-file data/metadata_dois/reviewed.txt`, 3,966 DOIs, regenerated 13:45), then all.txt. Index built
