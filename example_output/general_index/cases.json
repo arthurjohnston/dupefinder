@@ -5907,5 +5907,31 @@
   "matched_words": 342,
   "runs": 18,
   "longest": 43
+ },
+ "GI-1322": {
+  "file": "GI-1322.html",
+  "reported": null,
+  "unreported": "too minor",
+  "published": "2026-12-27",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Arthroscopic Inside-Out Repair of a Meniscus Bucket-Handle Tear Augmented With Bone Marrow Aspirate Concentrate",
+   "year": 2017,
+   "doi": "10.1016/j.eats.2017.04.014",
+   "pct": 26.0,
+   "journal": "Arthroscopy Techniques"
+  },
+  "earlier": {
+   "title": "Inside-Out Meniscus Repair",
+   "year": 2013,
+   "doi": "10.1016/j.eats.2013.07.006",
+   "pct": 23.0,
+   "journal": "Arthroscopy Techniques"
+  },
+  "matched_words": 964,
+  "runs": 43,
+  "longest": 81
  }
 }
