@@ -6069,5 +6069,31 @@
   "sources": 2,
   "union_words": 2563,
   "union_pct": 27.8
+ },
+ "GI-1517": {
+  "file": "GI-1517.html",
+  "reported": null,
+  "unreported": "too minor",
+  "published": "2026-12-28",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Glossary of Dental Implantology || Appendix A: Digital Dental Terms",
+   "year": 2018,
+   "doi": "10.1002/9781119308881.app1",
+   "pct": 74.0,
+   "journal": "Glossary of Dental Implantology"
+  },
+  "earlier": {
+   "title": "Glossary of Digital Dental Terms",
+   "year": 2016,
+   "doi": "10.1111/jopr.12532",
+   "pct": 17.0,
+   "journal": "Journal of Prosthodontics"
+  },
+  "matched_words": 1053,
+  "runs": 42,
+  "longest": 95
  }
 }
