@@ -5958,7 +5958,11 @@
   },
   "matched_words": 2084,
   "runs": 43,
-  "longest": 175
+  "longest": 175,
+  "reported_to": [
+   "IOSR Journal of Dental and Medical Sciences",
+   "Bundelkhand Medical College, Sagar"
+  ]
  },
  "GI-600": {
   "file": "GI-600.html",
@@ -5987,7 +5991,10 @@
   "longest": 35,
   "sources": 3,
   "union_words": 806,
-  "union_pct": 26.3
+  "union_pct": 26.3,
+  "reported_to": [
+   "Hospice and Palliative Medicine International Journal"
+  ]
  },
  "GI-1397": {
   "file": "GI-1397.html",
@@ -6017,7 +6024,7 @@
  },
  "GI-921": {
   "file": "GI-921.html",
-  "reported": "2026-12-27",
+  "reported": "2026-12-28",
   "unreported": null,
   "published": "2026-12-27",
   "earlier_known": true,
@@ -6039,7 +6046,12 @@
   },
   "matched_words": 728,
   "runs": 29,
-  "longest": 68
+  "longest": 68,
+  "reported_to": [
+   "Frontiers in Oncology",
+   "Morehouse School of Medicine",
+   "University of Toledo"
+  ]
  },
  "GI-1415": {
   "file": "GI-1415.html",
@@ -6068,7 +6080,14 @@
   "longest": 79,
   "sources": 2,
   "union_words": 2563,
-  "union_pct": 27.8
+  "union_pct": 27.8,
+  "reported_to": [
+   "Journal of Stem Cell Research & Therapeutics",
+   "University of Illinois Chicago",
+   "Henry Ford Health",
+   "University Hospitals Cleveland",
+   "MetroHealth"
+  ]
  },
  "GI-1517": {
   "file": "GI-1517.html",
@@ -6120,7 +6139,13 @@
   },
   "matched_words": 2588,
   "runs": 100,
-  "longest": 346
+  "longest": 346,
+  "reported_to": [
+   "ARC Journal of Gynecology and Obstetrics",
+   "Gajra Raja Medical College, Gwalior",
+   "ITM University, Gwalior",
+   "Thomas Jefferson University"
+  ]
  },
  "GI-1809": {
   "file": "GI-1809.html",
@@ -6146,7 +6171,12 @@
   },
   "matched_words": 1187,
   "runs": 38,
-  "longest": 172
+  "longest": 172,
+  "reported_to": [
+   "International Journal of Renewable Energy Research",
+   "Ahsanullah University of Science and Technology",
+   "Pennsylvania State University"
+  ]
  },
  "GI-1744": {
   "file": "GI-1744.html",
@@ -6172,6 +6202,13 @@
   },
   "matched_words": 2696,
   "runs": 47,
-  "longest": 269
+  "longest": 269,
+  "reported_to": [
+   "IOSR Journal of Humanities and Social Science",
+   "Begum Rokeya University",
+   "Pabna University of Science and Technology",
+   "University of Rajshahi",
+   "University of Oklahoma"
+  ]
  }
 }
