@@ -6014,5 +6014,31 @@
   "matched_words": 2475,
   "runs": 75,
   "longest": 408
+ },
+ "GI-921": {
+  "file": "GI-921.html",
+  "reported": "2026-12-27",
+  "unreported": null,
+  "published": "2026-12-27",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Radiation-induced effects and the immune system in cancer",
+   "year": 2012,
+   "doi": "10.3389/fonc.2012.00191",
+   "pct": 11.0,
+   "journal": "Frontiers in Oncology"
+  },
+  "earlier": {
+   "title": "The Confluence of Stereotactic Ablative Radiotherapy and Tumor Immunology",
+   "year": 2011,
+   "doi": "10.1155/2011/439752",
+   "pct": 22.0,
+   "journal": "Clinical and Developmental Immunology"
+  },
+  "matched_words": 728,
+  "runs": 29,
+  "longest": 68
  }
 }
