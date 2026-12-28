@@ -6147,5 +6147,31 @@
   "matched_words": 1187,
   "runs": 38,
   "longest": 172
+ },
+ "GI-1744": {
+  "file": "GI-1744.html",
+  "reported": "2026-12-28",
+  "unreported": null,
+  "published": "2026-12-28",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Empirical Analysis of Twins' Deficits in Bangladesh",
+   "year": 2014,
+   "doi": "10.9790/0837-191126572",
+   "pct": 61.0,
+   "journal": "IOSR Journal of Humanities and Social Science"
+  },
+  "earlier": {
+   "title": "An Empirical Investigation of Budget and Trade Deficits: The Case of Bangladesh",
+   "year": null,
+   "doi": "gi:5c60ba6de96339071d9b0770c459339859fd8ff6",
+   "pct": 63.0,
+   "journal": "International Journal of Economics and Financial Issues"
+  },
+  "matched_words": 2696,
+  "runs": 47,
+  "longest": 269
  }
 }
