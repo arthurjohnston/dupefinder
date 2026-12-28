@@ -6095,5 +6095,31 @@
   "matched_words": 1053,
   "runs": 42,
   "longest": 95
+ },
+ "GI-198": {
+  "file": "GI-198.html",
+  "reported": "2026-12-28",
+  "unreported": null,
+  "published": "2026-12-28",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "ARC Journal of Gynecology and Obstetrics ARC Journal of Gynecology and Obstetrics Page |20 Radiology in IUGR: A Study",
+   "year": 2017,
+   "doi": "10.20431/2456-0561.0204005",
+   "pct": 42.0,
+   "journal": "ARC Journal of Gynecology and Obstetrics"
+  },
+  "earlier": {
+   "title": "Intrauterine Fetal Growth Assesement and its Prognostic Significance",
+   "year": 2015,
+   "doi": "10.14260/jemds/2015/448",
+   "pct": 69.0,
+   "journal": "Journal of Evolution of Medical and Dental Sciences"
+  },
+  "matched_words": 2588,
+  "runs": 100,
+  "longest": 346
  }
 }
