@@ -6121,5 +6121,31 @@
   "matched_words": 2588,
   "runs": 100,
   "longest": 346
+ },
+ "GI-1809": {
+  "file": "GI-1809.html",
+  "reported": "2026-12-28",
+  "unreported": null,
+  "published": "2026-12-28",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "An Efficient Solar-Wind-Diesel-Battery Hybrid Power System for St. Martin Island of Bangladesh",
+   "year": null,
+   "doi": "gi:65cb0a074a1d0b6da3b9eb0373112a746c9f9bb5",
+   "pct": 44.0,
+   "journal": "International Journal of Renewable Energy Research"
+  },
+  "earlier": {
+   "title": "Hybrid energy system for St. Martin Island, Bangladesh: An optimized model",
+   "year": 2012,
+   "doi": "10.1016/j.proeng.2012.10.126",
+   "pct": 46.0,
+   "journal": "Procedia Engineering"
+  },
+  "matched_words": 1187,
+  "runs": 38,
+  "longest": 172
  }
 }
