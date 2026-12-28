@@ -5959,5 +5959,34 @@
   "matched_words": 2084,
   "runs": 43,
   "longest": 175
+ },
+ "GI-600": {
+  "file": "GI-600.html",
+  "reported": "2026-12-27",
+  "unreported": null,
+  "published": "2026-12-27",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Citation: Jain A, Ranka R (2017) The Real Face of \"Face of Poverty\": An Insight on Noma",
+   "year": 2017,
+   "doi": "10.15406/hpmij.2017.01.00011",
+   "pct": 16.0,
+   "journal": "Hospice and Palliative Medicine International Journal"
+  },
+  "earlier": {
+   "title": "A Review on Noma: A Recent Update",
+   "year": 2015,
+   "doi": "10.5539/gjhs.v8n4p53",
+   "pct": 17.0,
+   "journal": "Global Journal of Health Science"
+  },
+  "matched_words": 486,
+  "runs": 26,
+  "longest": 35,
+  "sources": 3,
+  "union_words": 806,
+  "union_pct": 26.3
  }
 }
