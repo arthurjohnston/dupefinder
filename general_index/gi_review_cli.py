@@ -795,6 +795,28 @@ def set_earlier(shown, ans):
         conn.close()
 
 
+def redo_drafts(db, pair, case, report_dir=None):
+    """After the order changes, rewrite the case's draft emails if it already has some: they name the earlier
+    and later article and go to the later one's journal, so drafts written before the change are backwards
+    or say the order is unknown (GI-1397, 2026-12-27: set 4 minutes after its drafts, which kept the old order
+    and went to the earlier article's journal). The old drafts move to old/ with a -before-order-<time> suffix;
+    the PubPeer page, attachment and site page are rewritten with them (pubpeer_page()). False when the case
+    had no drafts."""
+    import datetime
+    import gi_case_findings
+    d = Path(report_dir or gi_case_findings.REPORT_DIR) / case
+    emls = sorted(d.glob(f"{case}-email-*.eml"))
+    if not emls:
+        return False
+    (d / "old").mkdir(exist_ok=True)
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d-%H%M")
+    for e in emls:
+        e.rename(d / "old" / f"{e.stem}-before-order-{stamp}.eml")
+    print(f"  {case}'s drafts were written with the old order: rewriting them (old ones in {d / 'old'}) ...")
+    pubpeer_page(db, pair, open_it=False)
+    return True
+
+
 def titles_of(pair, shown):
     return [paper_info(pair["library"], shown["paper_a"]), paper_info(pair["library"], shown["paper_b"])]
 
@@ -1016,6 +1038,18 @@ DISCUSS_PROMPT = ("Let's talk through {case}. Read its findings.md first (and no
                   "tool then has me tick the findings in findings.md, so put anything new there.")
 
 
+def session_saved(sid):
+    """Whether Claude Code still has session sid to resume. It deletes sessions after cleanupPeriodDays (30 by
+    default), so a case prepped over a month ago has a session ID in its prep-stream.jsonl that --resume
+    rejects ("No conversation found with session ID"). Sessions live under ~/.claude/projects/<this folder,
+    every non-alphanumeric character as ->/<sid>.jsonl."""
+    if not sid:
+        return False
+    import re
+    here = re.sub(r"[^A-Za-z0-9]", "-", str(Path(__file__).resolve().parent))
+    return (Path.home() / ".claude" / "projects" / here / f"{sid}.jsonl").exists()
+
+
 def discuss(case, prep=None, claude="claude"):
     """d at the menu: talk the case through with the gi-cases agent in this terminal (/exit comes back). Resumes
     the background run's session when it finished with one (prep, or an earlier session's run); otherwise a new
@@ -1034,6 +1068,10 @@ def discuss(case, prep=None, claude="claude"):
         else:
             return False
     sid = prep.result().get("session_id") if prep else None
+    if sid and not session_saved(sid):
+        print(f"  the agent's session on {case} has been deleted (Claude Code keeps sessions 30 days): "
+              f"starting a new one from findings.md")
+        sid = None
     if not sid and not gi_case_findings.findings_path(case).exists():
         return run_agent(case, claude)
     why = subscription_problem(claude)
@@ -1361,6 +1399,8 @@ def report_flow(db, pair, open_it=True, severity=None, prep=None, authors_only=F
         else:
             print(wrap("  agent: ", " ".join((res.get("result") or "").split())[:600]))
         sid = res.get("session_id")
+        if not session_saved(sid):
+            sid = None
         ans = ask("[Enter: go to its findings, " + ("d: discuss them with the agent first, " if sid else "")
                   + CHANGE_MIND + "] ").lower()
         if sid and ans.startswith("d"):
@@ -1590,6 +1630,7 @@ def main():
                 now = {"a": "A", "b": "B"}.get(shown["earlier"])
                 print(f"  order saved: {'paper ' + now + ' first' if now else 'unknown'}"
                       + (" (A / B relabelled to match the page: the earlier paper is A)" if now == "A" else ""))
+                redo_drafts(db, pair, case)
                 return shown
 
             while True:   # asked again when you change your verdict while reporting (report_flow())

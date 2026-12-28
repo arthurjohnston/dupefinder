@@ -288,6 +288,8 @@ class TestReportFlow(unittest.TestCase):
             orig = getattr(gi_case_findings, fn)
             setattr(self, "_" + fn, orig)
             setattr(gi_case_findings, fn, lambda case, report_dir=None, o=orig: o(case, self.dir))
+        real_saved, cli.session_saved = cli.session_saved, lambda sid: bool(sid)   # fake IDs count as kept
+        self.addCleanup(setattr, cli, "session_saved", real_saved)
         self.site = False   # pubpeer_page() reports a site page, so the push runs
         self.extra = {}   # more paths pubpeer_page() reports
         (self.dir / "GI-07-email-authors.eml").write_text("To: me@x.org\nCc: earlier@uni.edu\nSubject: s\n\nb\n")
@@ -504,6 +506,16 @@ class TestDiscuss(unittest.TestCase):
     def test_resumes_the_session(self):
         self.assertTrue(cli.discuss("GI-07", self.prep()))
         self.assertEqual(self.runs[0][1:3], ["--resume", "s1"])
+
+    def test_deleted_session_starts_a_new_one(self):
+        # Claude Code deletes sessions after 30 days: --resume on one prepped earlier fails
+        # ("No conversation found with session ID"), so a new conversation starts from findings.md.
+        (self.dir / "GI-07").mkdir()
+        (self.dir / "GI-07" / "findings.md").write_text("## Findings\n- [ ] One.\n")
+        cli.session_saved = lambda sid: False
+        self.assertTrue(cli.discuss("GI-07", self.prep()))
+        self.assertNotIn("--resume", self.runs[0])
+        self.assertIn("findings.md", self.runs[0][-1])
 
     def test_new_conversation_from_findings(self):
         (self.dir / "GI-07").mkdir()
@@ -807,3 +819,30 @@ class TestMedicalPairs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRedoDrafts(unittest.TestCase):
+    """Setting the order after the drafts exist rewrites them (GI-1397: drafts kept the old order)."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.calls = []
+        real, cli.pubpeer_page = cli.pubpeer_page, lambda db, pair, open_it=True, **kw: self.calls.append(open_it)
+        self.addCleanup(setattr, cli, "pubpeer_page", real)
+
+    def test_rewrites_and_keeps_the_old_ones(self):
+        (self.dir / "GI-07").mkdir()
+        (self.dir / "GI-07" / "GI-07-email-publisher.eml").write_text("To: wrong@journal.org\n\nb\n")
+        self.assertTrue(cli.redo_drafts(None, {}, "GI-07", report_dir=self.dir))
+        self.assertEqual(self.calls, [False])
+        self.assertFalse((self.dir / "GI-07" / "GI-07-email-publisher.eml").exists())
+        old = list((self.dir / "GI-07" / "old").glob("GI-07-email-publisher-before-order-*.eml"))
+        self.assertEqual(len(old), 1)
+
+    def test_no_drafts_nothing_written(self):
+        (self.dir / "GI-07").mkdir()
+        self.assertFalse(cli.redo_drafts(None, {}, "GI-07", report_dir=self.dir))
+        self.assertEqual(self.calls, [])
