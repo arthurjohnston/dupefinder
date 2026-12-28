@@ -6040,5 +6040,34 @@
   "matched_words": 728,
   "runs": 29,
   "longest": 68
+ },
+ "GI-1415": {
+  "file": "GI-1415.html",
+  "reported": "2026-12-28",
+  "unreported": null,
+  "published": "2026-12-28",
+  "earlier_known": true,
+  "type": "cross-author copying",
+  "data": false,
+  "later": {
+   "title": "Inflammatory Bowel Diseases: Current Therapeutic Approaches and Potential of Using Stem Cells",
+   "year": 2017,
+   "doi": "10.15406/jsrt.2017.02.00057",
+   "pct": 21.0,
+   "journal": "Journal of Stem Cell Research &amp; Therapeutics"
+  },
+  "earlier": {
+   "title": "Stem cell-based therapies in inflammatory bowel disease: promises and pitfalls",
+   "year": 2016,
+   "doi": "10.1177/1756283x16642190",
+   "pct": 32.0,
+   "journal": "Therapeutic Advances in Gastroenterology"
+  },
+  "matched_words": 1968,
+  "runs": 87,
+  "longest": 79,
+  "sources": 2,
+  "union_words": 2563,
+  "union_pct": 27.8
  }
 }
