@@ -5998,18 +5998,18 @@
   "type": "data copying",
   "data": true,
   "later": {
-   "title": "Financial Sector Development and Economic Growth in Bangladesh: A Factor Analysis Based Causality Approach",
-   "year": 2017,
-   "doi": "10.5539/ijef.v9n8p229",
-   "pct": 60.0,
-   "journal": "International Journal of Economics and Finance"
-  },
-  "earlier": {
    "title": "The Relationship between Economic Growth and Financial Sector Development in Indonesia",
    "year": 2017,
    "doi": "10.20448/2001.12.61.67",
    "pct": 59.0,
    "journal": "International Journal of Emerging Trends in Social Sciences"
+  },
+  "earlier": {
+   "title": "Financial Sector Development and Economic Growth in Bangladesh: A Factor Analysis Based Causality Approach",
+   "year": 2017,
+   "doi": "10.5539/ijef.v9n8p229",
+   "pct": 60.0,
+   "journal": "International Journal of Economics and Finance"
   },
   "matched_words": 2475,
   "runs": 75,
