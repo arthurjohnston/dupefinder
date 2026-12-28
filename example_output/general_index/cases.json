@@ -5933,5 +5933,31 @@
   "matched_words": 964,
   "runs": 43,
   "longest": 81
+ },
+ "GI-224": {
+  "file": "GI-224.html",
+  "reported": "2026-12-27",
+  "unreported": null,
+  "published": "2026-12-27",
+  "earlier_known": true,
+  "type": "data copying",
+  "data": true,
+  "later": {
+   "title": "Emotional Impact of Long Term Chronic Obstructive Pulmonary Disease",
+   "year": 2014,
+   "doi": "10.9790/0853-13522328",
+   "pct": 69.0,
+   "journal": "IOSR Journal of Dental and Medical Sciences"
+  },
+  "earlier": {
+   "title": "Risk of depression in patients with chronic obstructive pulmonary disease and its determinants",
+   "year": 2002,
+   "doi": "10.1136/thorax.57.5.412",
+   "pct": 48.0,
+   "journal": "Thorax"
+  },
+  "matched_words": 2084,
+  "runs": 43,
+  "longest": 175
  }
 }
